@@ -26,6 +26,13 @@ struct ResultView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
+            Text(String(localized: "ui.disclaimer"))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("result.disclaimer")
+
             Button(action: restart) {
                 Image(systemName: "arrow.clockwise")
                     .font(.title2)

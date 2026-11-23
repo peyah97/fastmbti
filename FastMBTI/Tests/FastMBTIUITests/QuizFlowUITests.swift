@@ -82,6 +82,16 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertEqual(restart.label, try localized("ui.restart"))
     }
 
+    func testDisclaimerIsLocalizedOnResult() throws {
+        app.launch()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        let disclaimer = app.staticTexts["result.disclaimer"]
+        XCTAssertTrue(disclaimer.waitForExistence(timeout: 5))
+        XCTAssertEqual(disclaimer.label, try localized("ui.disclaimer"))
+    }
+
     func testCaptureZhHantScreenshots() throws {
         app.launch()
 
