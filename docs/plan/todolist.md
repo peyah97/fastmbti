@@ -15,8 +15,8 @@
 - [x] AdMob 帳號 + 付款 profile（見 `ids.md` §7）
 - [x] AdMob 稅表 `W-8BEN` + 收款銀行（2026-11-24 已提交；馬來西亞本地銀行）
 - [x] 地址 PIN：改為收入達驗證門檻才觸發，現階段不需寄
-- [ ] 網域 `fastmbti.nobaggage2rome.com` + 靜態落地頁
-- [ ] `app-ads.txt` 放網域根目錄，瀏覽器實測可抓
+- [x] 網域 `fastmbti.nobaggage2rome.com` + 靜態落地頁（2026-11-25，Cloudflare Pages `fastmbti-site`）
+- [x] `app-ads.txt` 放網域根目錄，瀏覽器實測可抓（2026-11-25，curl 200）
 - [ ] 隱私政策頁 + 服務條款頁（2 語，含廣告與娛樂免責、裝置端生成；不寫「不收集」）
 - [ ] `EU DSA` 宣告 trader / non-trader
 
@@ -30,7 +30,7 @@
 - [ ] IAP `com.fastmbti.remove_ads`（Non-Consumable、$2.99；去廣告＋報告＋全 16 型）
 - [x] `Pass Type ID` + certificate + 私鑰（值與路徑見 `ids.md` §7；憑證已入 login Keychain）
 - [ ] App entitlements 加 `com.apple.developer.pass-type-identifiers`（Wallet）
-- [ ] 全部回填 `ids.md` §7 對帳表
+- [x] 全部回填 `ids.md` §7 對帳表（2026-11-25，含網域／ASC 網址）
 
 ## 3 i18n 與 catalog（W1）
 

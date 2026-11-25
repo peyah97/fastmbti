@@ -80,7 +80,7 @@
 - [ ] A 啟用、`Team ID` 已知、角色 `Admin`
 - [ ] B 有 10 位 `Apple ID`、SBP 已申請、Sandbox tester 可登入；DSA 待填
 - [x] C 稅表已送、銀行已填（馬來西亞本地）、AdMob App ID + 2 Unit ID 已知；**PIN 達門檻才觸發**
-- [ ] D 網域可達、`app-ads.txt` 可抓、與 `Developer Website` 一致
+- [x] D 網域可達、`app-ads.txt` 可抓、與 `Developer Website` 一致（2026-11-25）
 
 ## 1. 時間線總覽
 
@@ -110,7 +110,7 @@
 > 本節是**唯一**的阻擋勾選處；定義與理由見 `spec.md` §5（B1–B9）。實際操作步驟見 `todolist.md`；Wallet 見 `add-to-wallet.md`，widget 見 `widget.md`。
 
 - [ ] **B1** 商標風險告知與接受留痕（`MBTI` 商標、風險自負）
-- [ ] **B2** `app-ads.txt` 抓取成功，`Developer Website` 與網域一致
+- [x] **B2** `app-ads.txt` 抓取成功，`Developer Website` 與網域一致（2026-11-25；AdMob 爬蟲驗證待上架後）
 - [ ] **B3** `Restore Purchases` 實測通過，IAP 隨版本一起送審；IAP = 去廣告＋報告＋全 16 型
 - [ ] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID
 - [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）

@@ -12,7 +12,7 @@
 | 2 | `Team ID` + 權限 | 建 `Certificate` / `Identifier` / `Connect App` 要 `Admin` 或 `Account Holder`，`Member` 建不了 | 已確認：`Admin`，`Team ID` = `AMX7659GJJ` |
 | 3 | 簽名方式 | 自動簽名不用手動管 `Profile`；手動才要 `CSR` + `Profile` 下載 | Debug = `Automatic`；Release = 手動 `fastmbti_AppStore`（Archive 成功） |
 | 4 | `App` 主體資料 | `App Store Connect` 建 App 要 `SKU` + 分級 `13+` + 類別，否則建到一半停 | `SKU` = `fastmbti-001`，`Name` = `fast mbti` 不翻譯 |
-| 5 | 網域 + `Privacy URL` | 不擋發證，但擋 `AdMob` 驗證 + `app-ads.txt` + 送審 | 已鎖：`https://fastmbti.nobaggage2rome.com`（子域可用）；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根 |
+| 5 | 網域 + `Privacy URL` | 不擋發證，但擋 `AdMob` 驗證 + `app-ads.txt` + 送審 | 已鎖：`https://fastmbti.nobaggage2rome.com`（子域可用）；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根；2026-11-25 已部署並填好 ASC 網址（見 §7） |
 
 ## 1. 定 BundleID（已定案）
 
@@ -109,7 +109,10 @@
 - **兩套收款勿混用**：Apple／IAP 收款人 = 個人法定姓名（Developer Program 為 `Individual`；**2026-11-24 確認：App Store Connect 銀行帳戶名 = 個人法定姓名，已核對**），走 Apple 的銀行資料；AdMob payee = `NOBAGGAGE ENTERPRISE`，走馬來西亞本地銀行。兩者不同系統、不同帳戶。
 - `IAP` = `com.fastmbti.remove_ads`（`$2.99`；去廣告＋性格對照報告＋全 16 型解鎖；Wallet 不另收費）
 - 本機記錄：三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存 `UserDefaults`；無帳號，重開有記錄，刪 App 消失；報告可存圖，IAP 用 `AppStore.sync()` restore 資格
-- 網域 = `https://fastmbti.nobaggage2rome.com`；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根（`Developer Website` 填同子域）
+- 網域 = `https://fastmbti.nobaggage2rome.com`（2026-11-25 已上線）；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根
+- 託管 = Cloudflare Pages 專案 `fastmbti-site`（帳號 `Xuehang_98@hotmail.com`）；四個檔 `app-ads.txt`／`index.html`／`privacy.html`／`support.html` 在根部，`.html` 自動 307 轉乾淨網址
+- `app-ads.txt` 驗證：`curl https://fastmbti.nobaggage2rome.com/app-ads.txt` → 200 `text/plain`，內容 `google.com, pub-9603007011739375, DIRECT, f08c47fec0942fa0`；AdMob 爬蟲驗證待 App 上架後（最多 24h）
+- ASC（2026-11-25 已填並重載確認）：`Marketing URL`（= iOS 的 Developer Website）= `https://fastmbti.nobaggage2rome.com`；`Privacy Policy URL` = `https://fastmbti.nobaggage2rome.com/privacy`；`Support URL` = `https://fastmbti.nobaggage2rome.com/support`
 
 ## 8. 常見卡點
 
