@@ -1,15 +1,17 @@
 # widget.md — widget 每日一句：範圍與實作
 
-> 2026-11-22 建立（自 `todolist.md` 抽出）。
+> 2026-11-22 建立（自 `todolist.md` 抽出）；2026-11-25 改為三個脈絡 widget，移除 selector。
 > **本檔唯一職責：widget 功能範圍與工程實作**（target、App Group、timeline、通知、合規、送審）。
 > 句子內容與寫作規格見 `quotes.md`；上架規則見 `spec.md`；進度勾選見 `todolist.md` §widget。
 
 ## 1. 範圍鎖定
 
-- 主畫面 `small` + 鎖屏 `rectangular` + 每天 09:00 本地通知，三處同一天同一句。
-- **不做**：streak／收藏／widget 內按鈕／多風格／medium-large／伺服器／APNs。
-- widget 顯示名稱 = `today's meme`（2026-11-22 定案）：**不含 `MBTI`／`Myers-Briggs`**，縮小商標暴露面；App 名 `fast mbti` 不動。之後若要 A/B，`InfoPlist.xcstrings` 留 key。
-- widget 不在主畫面換型別（型別只由測驗決定，省一層 intent）。
+- 三個 widget：`today's meme · 以前的你`／`現在的你`／`別人眼中的你`；各自綁一個脈絡，顯示該脈絡最新型的當日句。
+- 主畫面 `small` + 鎖屏 `rectangular`；每天 09:00 本地通知用「現在的你」型。
+- **首發 v1（2026-11-24 確認）**：widget 留在 v1，對應 `launch.md` B8；不降到 v1.1。
+- **不做**：streak／收藏／widget 內按鈕／多風格／medium-large／伺服器／APNs／selector。
+- widget 顯示名稱 = `today's meme`（2026-11-22 定案）：**不含 `MBTI`／`Myers-Briggs`**，縮小商標暴露面；App 名目前 `fast mbti`，5.2.1 退件時依 `spec.md` 改 `Fast Type`，不影響 widget 名稱／App Group。之後若要 A/B，`InfoPlist.xcstrings` 留 key。
+- 已測脈絡的 widget 顯示該型；未測的顯示通用 fallback；玩家可只加已測的。型別由該脈絡最新結果決定，重測只更新該 widget。
 
 ## 2. 前置（卡住就整案停）
 
@@ -19,19 +21,19 @@
 
 ## 3. 骨架
 
-1. `Xcode` 新增 `Widget Extension` target，不勾 `Configuration Intent`。
+1. `Xcode` 新增 `Widget Extension` target，不勾 `Configuration Intent`；`WidgetBundle` 內建三個 StaticConfiguration：以前／現在／別人眼中。
 2. 主 App 與 extension **都**開 `App Group` capability。
 3. extension `CFBundleShortVersionString` + `CFBundleVersion` 與主 App 完全一致（不一致 = `Invalid Bundle` 退件）。
 4. extension `deployment target` 不低於主 App；指定同一 `Team`，重簽 provisioning。
-5. 先放一句寫死的句子，確認主畫面與鎖屏都加得到，再往下做。
+5. 先放一句寫死的句子，確認三個 widget 都加得到、主畫面與鎖屏正常，再往下做。
 
 ## 4. 資料
 
 1. `FastMBTICore` link 進 widget target；句子庫放 SPM resources（`Bundle.module` 可讀）。
-2. 測驗完成／重測時把型別寫進 `App Group`，並觸發 timeline 重排。
-3. 未測驗 fallback：通用句 + 導向 60 秒測驗（缺這條新安裝看到空白）。
-4. 句子索引 = `day number` + 型別 → 固定索引，禁隨機（同一天跨裝置必須同句）。
-5. 換型後重排整個 timeline，不只換當前那句。
+2. 每個脈絡完成／重測時把型別寫進 `App Group` 的 `widgetType.past/.present/.social`，只重排該 widget timeline；其他兩個不動。
+3. 未測脈絡 fallback：通用句 + 導向 60 秒測驗（缺這條新安裝看到空白）。
+4. 句子索引 = `day-of-year`（1–365）+ 型別 → 固定索引，禁隨機（同一天同型跨裝置必須同句；第 366 天回到 01）。
+5. 三個 widget 共用同一個 provider 邏輯，只換脈絡 key；不再做 selector／intent。
 
 ## 5. 畫面
 
@@ -43,17 +45,17 @@
 
 ## 6. 換句
 
-1. 一次交 90 天 entries，`policy` = 第 90 天。
-2. App 啟動比對上次交件日，超過 60 天就重交（防凍結）。
-3. 偽時間測試：裝置日期推到 90 天後仍正常續句。
+1. 一次交 **365 天** entries，`policy = .after(第 365 天)`（2026-11-24 改）。
+2. App 啟動比對上次交件日，超過 **300 天**就重交（防凍結）。
+3. 偽時間測試：裝置日期推到 365 天後仍正常續句；跨年到 day-of-year 1 不跳號。
 4. 跨時區／跨日測試：不重複、不跳號。
 5. 低耗電模式測一次，確認不是靠背景更新換句。
 
 ## 7. 通知
 
-1. 權限請求放在「看到第一句之後」，不在一開 App 就彈。
-2. 09:00 本地排程，內容 = 當天那句，一天一則。
-3. App 內關閉開關；換型後重排。
+1. 權限請求放在**測驗完成、看到結果卡片之後**（2026-11-24 定案）：此時型別已寫入 App Group、widget 已有第一句可顯示。不在一開 App 就彈，也不在 `QuizView` 中途彈。
+2. 09:00 本地排程，內容 = 「現在的你」當天那句，一天一則。
+3. App 內關閉開關；換型後重排對應 widget／通知。
 4. 通知被拒不得影響 widget（兩者獨立）。
 5. 文案直接放句子，不寫「快回來看看」。
 
@@ -72,14 +74,15 @@
 
 ## 9. 送審
 
-1. 測試矩陣：全新安裝、未測驗、已測驗、換型、深色、Clear／Tinted、鎖屏、飛航。
-2. 截圖含主畫面 widget 實照；描述提 widget；build 號往上跳，不沿用已送審 build。
+1. 測試矩陣：全新安裝、只測一個脈絡、三個脈絡、重測換型、深色、Clear／Tinted、鎖屏、飛航、三個 widget 並存。
+2. 截圖含主畫面 widget 實照（三個 context 名稱清楚）；描述提 widget；build 號往上跳，不沿用已送審 build。
 3. `TestFlight` 外部測試一輪（驗簽章與版本號）。
 
 ## 10. 驗收條件
 
-1. 三處（`small`、`rectangular`、通知）同一天同一句，跨裝置一致。
-2. 90 天不凍結；App 超過 60 天未開仍能續句。
-3. 未測驗狀態有 fallback 句 + 導引，不是空白。
+1. 三個 widget（以前／現在／別人眼中）各自顯示該脈絡最新型的當日句；`small`、`rectangular` 正常；跨裝置同型同日一致。
+2. 365 天不凍結；App 超過 300 天未開仍能續句。
+3. 未測脈絡有 fallback 句 + 導引，不是空白。
 4. widget target 不含任何廣告程式碼；extension manifest 齊全。
 5. `small` 最長句不截斷；Clear／Tinted 可讀。
+6. 重測只更新該脈絡 widget，其他兩個不變；不做 selector／intent。

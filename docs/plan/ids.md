@@ -9,11 +9,10 @@
 | # | 確認項 | 為什麼卡 | 定案值填這 |
 |---|---|---|---|
 | 1 | 最終 `BundleID` | `App ID` / `Connect` / `AdMob` / `IAP` 全綁它，建錯要重建 | 已鎖：`app.fastmbti.ios`（免網域，`reverse-DNS` 只求唯一，不驗所有權） |
-| 2 | `Team ID` + 權限 | 建 `Certificate` / `Identifier` / `Connect App` 要 `Admin` 或 `Account Holder`，`Member` 建不了 | 已確認：`Admin`，`Team ID` = 待填 |
-| 3 | 簽名方式 | 自動簽名不用手動管 `Profile`；手動才要 `CSR` + `Profile` 下載 | 已鎖：`Automatic`（`Xcode 26` 自動簽） |
+| 2 | `Team ID` + 權限 | 建 `Certificate` / `Identifier` / `Connect App` 要 `Admin` 或 `Account Holder`，`Member` 建不了 | 已確認：`Admin`，`Team ID` = `AMX7659GJJ` |
+| 3 | 簽名方式 | 自動簽名不用手動管 `Profile`；手動才要 `CSR` + `Profile` 下載 | Debug = `Automatic`；Release = 手動 `fastmbti_AppStore`（Archive 成功） |
 | 4 | `App` 主體資料 | `App Store Connect` 建 App 要 `SKU` + 分級 `13+` + 類別，否則建到一半停 | `SKU` = `fastmbti-001`，`Name` = `fast mbti` 不翻譯 |
 | 5 | 網域 + `Privacy URL` | 不擋發證，但擋 `AdMob` 驗證 + `app-ads.txt` + 送審 | 已鎖：`https://fastmbti.nobaggage2rome.com`（子域可用）；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根 |
-| 6 | `Facebook App ID` | 2023 起 Meta 強制；沒有它 IG 限動分享會顯示「此 App 不支援」 | 待填（建立一個免費 FB App，Basic settings 填完即可） |
 
 ## 1. 定 BundleID（已定案）
 
@@ -32,9 +31,9 @@
 
 驗收：`Identifiers` 列表出現該 `BundleID`，狀態 `Enabled`。
 
-## 3. 拿 Certificate（推自動簽名）
+## 3. 拿 Certificate（Debug 自動／Release 手動）
 
-### 3A. 自動簽名（推薦，Xcode 26）
+### 3A. 自動簽名（Debug 用；Release 見 3B）
 
 1. `Xcode` 開專案 → `Target` → `Signing & Capabilities` → 勾 `Automatically manage signing`。
 2. `Team` 選你的 `Team`。
@@ -85,9 +84,9 @@
 
 1. `App Store Connect` → 該 `App` → `Monetization` → `In-App Purchases` → `+` → `Non-Consumable`。
 2. `Product ID` = `com.fastmbti.remove_ads`（與 `BundleID` 前綴一致，鎖死不改）。
-3. `Reference Name` = `Pro Bundle - Remove Ads & Unlimited Cards`，Display Name = `去廣告＋無限生成` / `No Ads & Unlimited Cards`，Description = `永久移除所有廣告，享無限次生成與儲存結果卡片，並可加入 Apple Wallet。`；價格與調價條件見 `spec.md` §2，審核圖截付費牆。
+3. `Reference Name` = `Pro Bundle - No Ads, Report & All Types`，Display Name = `去廣告＋報告＋全型解鎖` / `No Ads, Report & All Types`，Description = `永久移除所有廣告、解鎖三視角性格對照報告、全 16 型卡片解鎖；Wallet 不另收費。`；價格與調價條件見 `spec.md` §2，審核圖截付費牆。
 4. 本地先建 `StoreKit Configuration (.storekit)` 同 `Product ID` 跑通購買 + `Restore Purchases` 按鈕，再隨版本一起送審（`3.1.1` 要求）。
-5. `UserDefaults` 存 3 key：`quiz_version`、`ads_removed`（`Bool`）、`quiz_progress`（`currentID` + `path`，重新開始／進結果頁／買 IAP 後清除）；不存答案內容或結果型別。
+5. 本機資料：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`；`ads_removed` 只當 cache；`quiz_progress` 只存 `{context, currentID}`。不存答案內容；不存 `path`、`app_language`。無帳號，重開有記錄、刪 App 消失；IAP 用 StoreKit restore，報告不自動回來。
 
 驗收：沙盒帳號買過 + 刪 App 重裝按 `Restore` 能回來。
 
@@ -106,9 +105,10 @@
 - `Rewarded Unit (Card_Generate)` = `ca-app-pub-9603007011739375/4323423117`（reward `1 Card`）
 - `Banner Unit (shared)` = `ca-app-pub-9603007011739375/9237993394`
 - `app-ads.txt` 內容 = `google.com, pub-9603007011739375, DIRECT, f08c47fec0942fa0`
-- AdMob 稅表 = `W-8BEN`（個人／sole proprietor，2026-11-24 已提交）；收款銀行待加，帳戶名須為 `NOBAGGAGE ENTERPRISE`
-- `IAP` = `com.fastmbti.remove_ads`（價格見 `spec.md` §2）
-- `Facebook App ID` = 待填（IG 限動分享強制；見 §0 第 6 項）
+- AdMob 稅表 = `W-8BEN`（個人／sole proprietor，2026-11-24 已提交）；收款銀行 = 馬來西亞本地銀行；AdMob payee = `NOBAGGAGE ENTERPRISE`（sole proprietor 商業登記名，須與銀行帳戶名完全相同）
+- **兩套收款勿混用**：Apple／IAP 收款人 = 個人法定姓名（Developer Program 為 `Individual`；**2026-11-24 確認：App Store Connect 銀行帳戶名 = 個人法定姓名，已核對**），走 Apple 的銀行資料；AdMob payee = `NOBAGGAGE ENTERPRISE`，走馬來西亞本地銀行。兩者不同系統、不同帳戶。
+- `IAP` = `com.fastmbti.remove_ads`（`$2.99`；去廣告＋性格對照報告＋全 16 型解鎖；Wallet 不另收費）
+- 本機記錄：三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存 `UserDefaults`；無帳號，重開有記錄，刪 App 消失；報告可存圖，IAP 用 `AppStore.sync()` restore 資格
 - 網域 = `https://fastmbti.nobaggage2rome.com`；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根（`Developer Website` 填同子域）
 
 ## 8. 常見卡點
