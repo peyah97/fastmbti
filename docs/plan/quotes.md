@@ -2,7 +2,7 @@
 
 > 本檔唯一職責：**句子怎麼寫、寫了什麼**。場景卡（跨語言、寫句子只看它）見 `quotes.scenes.md`；widget 實作與合規見 `widget.md`；上架規則見 `spec.md`；進度勾選見 `todolist.md`。
 > 用途：句子庫的寫作規格。之後補第二個月、擴語版、或加新型別，**照這份做，不要重新發明規則**。
-> 產出：16 型 × 30 = **480 條 × 3 語**（`en` / `zh-Hant` / `zh-Hans`），一列一 key、三語並排，見 §7。
+> 產出（2026-11-24 改）：16 型 × **365** = **5,840 條 × 2 語**（`en` / `zh-Hant`）；`zh-Hans` 480 條保留但**不同步擴寫**。§7 的 480 表是 seed，擴寫庫直接寫在 §7.1。
 > 舊稿 v1（作廢）已刪除；結構與本版不同，不需要語氣對照。
 
 ## 1 語版狀態
@@ -80,14 +80,14 @@
 
 判斷方式：找一個該型的人讀，直接問兩句——「你笑了嗎」「這是你嗎」。兩題都答不出來就退。
 
-## 5 配額（每型 30 條）
+## 5 配額（每型 365 條，2026-11-24 改）
 
-- `GOAL` 9
-- `BAN` 7
-- `PERMISSION` 7
-- `WARNING` 7
+- `GOAL` 110
+- `BAN` 85
+- `PERMISSION` 85
+- `WARNING` 85
 
-`GOAL` 最多，因為它最像「今天有事發生」；`BAN` 與 `PERMISSION` 各 7 才不會每天都在禁止；`WARNING` 7 條剛好一個月被說中幾次，多了變碎念。
+`GOAL` 最多，因為它最像「今天有事發生」；`BAN` 與 `PERMISSION` 同量才不會每天都在禁止；`WARNING` 佔 23%，一年被說中幾十次，多了變碎念。§7 的 9／7／7／7 是舊 seed 配額。
 
 ## 6 六條驗收（每句都跑）
 
@@ -98,11 +98,11 @@
 5. 讀完 3 秒內有沒有「對」的反應（沒有 → 重寫）。
 6. 是否在該語版的字數上限內（超過 → 砍字，不要縮字級；上限見 §1）。
 
-## 7. 句子庫（480 條 × 3 語）
+## 7. 句子庫（seed 480 條 × 3 語；擴寫 5,840 × 2 語見 §7.1）
 
 > key = `quote.<type>.<label>.<idx>`，例 INTJ 的 `G01` → `quote.intj.goal.1`。
 
-> 上架語版：`en`、`zh-Hant`；`zh-Hans` 保留不送審（480 條已寫滿，留作備援）。
+> 上架語版：`en`、`zh-Hant`（各 5,840 條）；`zh-Hans` 保留 480 條、不同步擴寫、不送審。
 
 > 每列一句，三語同一 key；`en` 為來源語。`G` = TODAY'S GOAL、`B` = TODAY'S BAN、`P` = TODAY'S PERMISSION、`W` = TODAY'S WARNING。
 
@@ -957,6 +957,62 @@
 | W06 | You'll check your phone during the good part. | 最好玩的時候，你在看手機。 | 最好玩的时候你在看手机。 |
 | W07 | You'll be honest and it'll be a whole thing. | 你會說實話，然後變成一件事。 | 你会说实话，然后变成一件事。 |
 
+## 7.1 擴寫庫（2026-11-25 重建，單句內心 OS）
+
+> **草稿，未過 gate，不得進 `xcstrings`**。格式：`key | en | zh-Hant | label | tone`。
+> 寫作規則：單句、一個句點；場合寫在句子裡；禁通用尾巴、禁指令句、不安慰不解釋；en 為完整美式句子、不以 `I` 開頭。
+> 進度：16 型示範各 1 句已定稿；INTJ 第一批 30 句（31/365）。其餘 15 型待批量產出。
+> 舊的 5,840 句模板草稿已整批作廢。
+
+| key | en | zh-Hant | label | tone |
+|---|---|---|---|---|
+| quote.intj.goal.1 | In the elevator I changed it twice, bored by my own certainty. | 我宣布就這樣，電梯裡又改一版，改到自己都覺得吵。 | goal | clean |
+| quote.enfj.ban.1 | They hung up and I kept typing into a black screen, couldn't stop. | 他們一掛電話，我還對著黑掉的螢幕把回覆打完。 | ban | clean |
+| quote.esfp.permission.1 | When my birthday turned out to be "sometime," I waited for him to ask. | 我說改天，改天是我生日，我還在等他先開口。 | permission | clean |
+| quote.intp.goal.1 | Two hours after "let me check," I'd forgotten the question. | 我說查一下就好，兩小時後還在查，連問題是什麼都忘了。 | goal | clean |
+| quote.entp.ban.1 | One counterpoint was enough to shut him up, and I called it helping. | 我只是補個反例，講到他不敢再提案，我還覺得自己很幫忙。 | ban | clean |
+| quote.enfp.permission.1 | By the third yes, I'd stopped looking at the calendar. | 我答應第三件才發現那天我已經有兩場，還都是我辦的。 | permission | clean |
+| quote.istj.ban.1 | After three checks I went back for a fourth; nobody was waiting. | 我檢查了三遍，出門前又回去看第四遍，其實沒有人在等。 | ban | clean |
+| quote.estj.goal.1 | Once I'd finished his work, I waited around for the thanks. | 我做完了他的工作，轉頭等他謝我。 | goal | clean |
+| quote.esfj.goal.1 | After remembering everyone's umbrella, I forgot my own dinner. | 我替每個人記著傘，散場才想起自己晚飯還沒吃。 | goal | clean |
+| quote.infj.warning.1 | By the thirtieth replay, his words sounded worse than he said them. | 我當場沒回，回家把那句話講了三十遍，每一遍都比原文更難聽。 | warning | clean |
+| quote.infp.permission.1 | After eight honest drafts, I sent ok. | 我寫了八版真心話，最後傳出去的是「好」。 | permission | clean |
+| quote.isfj.goal.1 | While remembering everyone's birthday, I nearly forgot my own. | 我記得每個人的生日，我的生日連我自己都差點忘了。 | goal | clean |
+| quote.isfp.warning.1 | When they called me cold, even defending myself felt like acting. | 我沒講話，他們說我冷，我連澄清都覺得是在演戲。 | warning | clean |
+| quote.entj.goal.1 | By minute three I'd taken over, and I called the silence agreement. | 我嫌會議太慢，自己講完，安靜得讓我以為大家同意了。 | goal | clean |
+| quote.istp.goal.1 | After fixing it quietly, I dodged the thanks like a chore. | 我修好了，沒跟任何人說，連被感謝都覺得麻煩。 | goal | clean |
+| quote.estp.ban.1 | By the time he forgot the dare, I'd lost my whole weekend. | 我為了贏他一句話，賠掉整個週末，他早就忘了賭過。 | ban | clean |
+| quote.intj.goal.2 | Ten minutes after I called it the final version, I sent a fix marked "last one." | 我跟他說這版是最終版，十分鐘後又寄了修正版，主旨寫著「最後一次」。 | goal | clean |
+| quote.intj.ban.1 | He asked me to simplify a file he'd never opened, and I thanked him before cutting him from the thread. | 他沒看就叫我用簡單點的，我說好，轉手把他從副本移除。 | ban | clean |
+| quote.intj.permission.1 | Three appendix pages later, I was still pretending I had nothing to add. | 我說不想補充了，還是把附錄加了三頁，怕別人覺得我沒想過。 | permission | clean |
+| quote.intj.warning.1 | Two hours after "let me check," I was still editing and he hadn't finished asking. | 我說順手看一下，改到半夜才發現他根本還沒問完。 | warning | clean |
+| quote.intj.goal.3 | One question about his plan turned into a ten-minute lecture; he didn't ask again. | 他只問我怎麼想，我講了十分鐘，他後來沒再問。 | goal | clean |
+| quote.intj.ban.2 | He circled one typo, and I reread the page twenty times, not because of the typo. | 他圈出一個錯字，我改完又看了二十遍，不是因為那個字。 | ban | clean |
+| quote.intj.permission.2 | Three approvals later, the rule turned out to protect the person who wrote it. | 我照規矩走了三層簽核，最後發現起頭的人是我自己的主管。 | permission | clean |
+| quote.intj.warning.2 | By the second meeting I was bored of my own explanation and kept going anyway. | 我九點開完會，十點又把同一件事講給另一組人聽，講到第三段自己都膩。 | warning | clean |
+| quote.intj.goal.4 | A new tool arrived before I finished with the old one; now both are open. | 我換了新工具，舊的還沒用完，現在兩個都開著。 | goal | clean |
+| quote.intj.ban.3 | Three times I asked what he wanted, and three times he told me to use my judgment. | 他說「你判斷就好」，我問了三次，他還是說「你判斷就好」。 | ban | clean |
+| quote.intj.permission.3 | One more thing at five, and I cut half the plan without telling anyone. | 他下班前丟來一件事，我接了，然後把原本的進度砍掉一半。 | permission | clean |
+| quote.intj.warning.3 | The answer was obvious, but I asked again to hear him say it the same way. | 我知道答案，還是問了一次，只為了確認他沒換說法。 | warning | clean |
+| quote.intj.goal.5 | Six minutes after his Sunday message I replied, then wished I'd waited longer. | 週日收到他的訊息，我六分鐘就回了，然後後悔沒有等久一點。 | goal | clean |
+| quote.intj.ban.4 | He replied before finishing, and I reread my own email to find the unclear part. | 他沒看完就回「收到」，我把重點又讀了一次，怕是我沒寫清楚。 | ban | clean |
+| quote.intj.permission.4 | Three weeks later I couldn't read the note I'd left for myself and blamed someone else. | 我寫備忘錄給未來的自己，三週後看不懂，還懷疑是別人寫的。 | permission | clean |
+| quote.intj.warning.4 | He doubted the number, I ran it again, and being right felt better than being liked. | 他質疑我的數字，我重算一次，還是一樣，我反而更高興。 | warning | clean |
+| quote.intj.goal.6 | The mistake was obvious; I said nothing and fixed it three times in my head. | 我看到了那個錯，沒說，回家在腦裡幫他改了三次。 | goal | clean |
+| quote.intj.ban.5 | Nobody objected, so I took the silence as a vote I had already counted. | 我問有意見嗎，沒人說話，我就當作大家都同意了。 | ban | clean |
+| quote.intj.permission.5 | By the fourth form I suspected I was the one who had asked for the other three. | 同一份表填了第四次，我開始懷疑前三次是我自己要求重填的。 | permission | clean |
+| quote.intj.warning.5 | A meeting landed on my calendar, so I renamed the old block "prep for the meeting." | 行事曆被插了一場會，我把原本那格改名為「準備那場會」。 | warning | clean |
+| quote.intj.goal.7 | He asked what I thought, and after I finished he said "fair," which I counted as a waste. | 他問我覺得呢，我講完，他說「也是」，我覺得那句話是浪費。 | goal | spicy |
+| quote.intj.ban.6 | Twelve lines in, one word out, after seven drafts nobody will ever see. | 他寄了十二行，我回了一行，又改了七次，最後送出「好」。 | ban | clean |
+| quote.intj.permission.6 | Two explanations later, I realized the second one was for me; he'd understood the first. | 我解釋了兩遍，發現第二遍是講給自己聽的，他第一遍就懂了。 | permission | clean |
+| quote.intj.warning.6 | Three pages of notes turned a hunch into a fact, at least in the document. | 直覺告訴我哪裡不對，我把直覺寫成三頁，再假那三頁是事實。 | warning | clean |
+| quote.intj.goal.8 | He forwarded a report he hadn't read; I said I'd seen it to skip the conversation. | 他把沒讀過的資料轉給我，我回「我看過了」，只是不想再解釋。 | goal | clean |
+| quote.intj.ban.7 | Five minutes between meetings was enough to rewrite the first one's conclusion. | 兩場會中間隔了五分鐘，我拿來改第一場的結論。 | ban | spicy |
+| quote.intj.permission.7 | It didn't matter, I said, right before reading his reply until I could quote it. | 我說我不在意，然後把他的回覆讀到能背。 | permission | spicy |
+| quote.intj.warning.7 | Eighty percent was good enough until I reopened it and finished it alone. | 我降到八成就交，交完又自己改回十成，沒有人叫住我。 | warning | spicy |
+| quote.intj.goal.9 | They said I moved too fast, so I chopped the schedule into smaller boxes. | 他們說我跟不上節奏，我點頭，回家把行程拆成更小的格子。 | goal | clean |
+| quote.intj.ban.8 | No plans, I said, with three versions of Saturday on the calendar, one labeled "if the meeting happens." | 我跟他說週末沒事，行事曆上卻開了三個版本，其中一個標著「那場會如果開」。 | ban | clean |
+
 ## 8 產出流程（五步）
 
 1. 選型，先寫 5 條 `WARNING`（最難，先確認聲音對不對）。
@@ -969,8 +1025,9 @@
 
 - key：`quote.<type>.<label>.<idx>`（例 `quote.intj.warning.3`）；表內 `W03` = `warning.3`。
 - 每條一個 `spicy` / `clean` 標記；clean 池給「鎖屏不想被看到粗口」的人用（標記尚未填，見 `todolist.md`）。
-- 索引：`day index` + 型別 → 固定句子，跨裝置、重裝一致，禁隨機。
-- 一個月 30 條，第 31 天回到 01；句子庫只增不減。
+- 索引：`day-of-year`（1–365）+ 型別 → 固定句子，跨裝置、重裝一致，禁隨機。
+- 天序 → key 對應：day 1–110 → `goal.1–110`；111–195 → `ban.1–85`；196–280 → `permission.1–85`；281–365 → `warning.1–85`。
+- 一年 365 條，第 366 天回到 01（閏年 12/31 亦回到 01）；句子庫只增不減。
 
 ## 10 四個必踩的反例
 
@@ -989,8 +1046,8 @@
 
 ## 12 驗收條件
 
-1. 三語 480 列、key 完全對齊，無缺列、無重複。
-2. 每型 `G9／B7／P7／W7`，共 480。
+1. `en`／`zh-Hant` 各 5,840 列、key 完全對齊，無缺列、無重複；`zh-Hans` 480 列保留。
+2. 每型 `G110／B85／P85／W85`，共 5,840／語。
 3. 每句通過 §6 六條，且不超過該語版字數上限。
 4. 句子不含標籤文字、不含絕對日期、不含人名地點。
 5. 商店截圖只用 `clean` 句（`todolist.md` 追蹤）。
@@ -999,9 +1056,17 @@
 
 > 狀態：**暫緩**。建 App 前必須完成，這是進 `xcstrings` 的硬 gate。
 
-1. 抽樣：分層隨機，每型最多 1 條，標籤比例 `G3／B2／P2／W3`；`en` 與 `zh-Hant` 各 10 條。
+1. 抽樣（2026-11-24 改）：分層隨機，**每語 16 句（每型 1 句）、兩語合計 32 句**。`en` 標籤 `G6／B3／P3／W4`、`zh-Hant` `G5／B4／P4／W3`（合計 `G11／B7／P7／W7`）。**兩語分開測、不同受測者，不讓同一人同時看到同一句的兩語版本**，避免翻譯干擾。原本 10 條/語對 5,840 句代表性不足。
 2. 遮資訊：只給句子，不給型別、標籤、key。
 3. 三題：① 笑了嗎 0/1 ② 這是你嗎 0/1 ③ 哪個詞看不懂（寫詞，無則 `-`）。
 4. 判定：兩題都 1 = 過；一題 = 待改；都 0 = 重寫。
 5. 門檻：達標率 < 70% → 整批改；≥ 70% 才准鎖定句子並進 `xcstrings`。
-6. 限制：受測者須是該型本人；一次最多 10 條，避免疲勞；下一輪換 seed。
+6. 限制：受測者須是該型本人、且是該語言讀者；每語 16 條分 2 輪（每輪 ≤10 條），兩語共 4 輪，避免疲勞；下一輪換 seed。
+
+## 13. 擴寫決策（2026-11-24）
+
+1. 範圍：每型 365 句、`day-of-year` 定址；Widget timeline 一次交 365 天 entries（見 `widget.md` §6）。
+2. 語版：只做 `en`／`zh-Hant`；`zh-Hans` 480 條保留但不同步擴寫。
+3. 来源：AI 批量生成草稿，保留 §7 的 480 句當 seed，補足到每型 365 句。
+4. 場景卡：改組合式（型別聲音 × 標籤動作 × 場景槽），不逐張寫 5,840 張。
+5. 擴寫庫直接寫在 §7.1；gate 通過後才展開進 `xcstrings`，未過不進。
