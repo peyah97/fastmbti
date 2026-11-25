@@ -190,6 +190,66 @@ final class QuizFlowUITests: XCTestCase {
         }
     }
 
+    /// B6: two launch languages at AccessibilityXL, with screenshot evidence.
+    func testCaptureExpansionScreenshotsForTwoLocales() throws {
+        for current in ["en", "zh-Hant"] {
+            let expanded = XCUIApplication()
+            expanded.launchArguments = Self.arguments(for: current) + [
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
+            ]
+            expanded.launch()
+
+            let rootShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+            rootShot.name = "expanded-\(current)-root"
+            rootShot.lifetime = .keepAlways
+            add(rootShot)
+
+            let longestNode = try XCTUnwrap(tree.nodes.max {
+                value($0.questionKey, locale: current).count < value($1.questionKey, locale: current).count
+            })
+            for index in try XCTUnwrap(tree.path(to: longestNode.id)) {
+                expanded.buttons["option.\(index)"].tap()
+            }
+            let nodeQuestion = value(longestNode.questionKey, locale: current)
+            assertFits(
+                expanded.staticTexts[nodeQuestion], label: nodeQuestion, in: expanded,
+                "\(current) longest question"
+            )
+            for (index, option) in longestNode.options.enumerated() {
+                let label = value(option.labelKey, locale: current)
+                assertFits(
+                    expanded.buttons["option.\(index)"], label: label, in: expanded,
+                    "\(current) option \(index)"
+                )
+            }
+            let nodeShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+            nodeShot.name = "expanded-\(current)-node-\(longestNode.id)"
+            nodeShot.lifetime = .keepAlways
+            add(nodeShot)
+            expanded.terminate()
+            expanded.launch()
+
+            let longestType = try XCTUnwrap(tree.types.max {
+                value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count
+                    < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count
+            })
+            for index in try XCTUnwrap(tree.path(to: longestType.id)) {
+                expanded.buttons["option.\(index)"].tap()
+            }
+            let resultShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+            resultShot.name = "expanded-\(current)-result-\(longestType.id)"
+            resultShot.lifetime = .keepAlways
+            add(resultShot)
+
+            assertFits(
+                expanded.staticTexts["result.disclaimer"],
+                label: value("ui.disclaimer", locale: current), in: expanded,
+                "\(current) disclaimer"
+            )
+            expanded.terminate()
+        }
+    }
+
     private func assertFits(
         _ element: XCUIElement,
         label expected: String,
