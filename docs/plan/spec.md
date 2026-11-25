@@ -1,6 +1,6 @@
 # fast mbti — 產品規格、變現與上架限制
 
-> 2026-11 版；2026-11-25 更新：三脈絡＋2/3 型報告＋三個 widget；移除 IG／Facebook 分享；IAP 改「去廣告＋報告＋全 16 型」。eCPM 為公開 benchmark 區間（估算，非報價）；實際以 AdMob 後台為準。
+> 2026-11 版；2026-11-25 更新：三脈絡＋2/3 脈絡報告＋三個 widget；移除 IG／Facebook 分享；IAP 改「去廣告＋報告＋全 16 型」。eCPM 為公開 benchmark 區間（估算，非報價）；實際以 AdMob 後台為準。
 >
 > **本檔唯一職責：產品與變現決策、上架法規、風險。** 它是**唯一規格來源**，其他檔只准引用、不准重述。
 > 分工：時間軸與門檻勾選在 `launch.md`，進度與步驟在 `todolist.md`，題庫在 `quiz/quiz_tree.md`，Wallet 在 `add-to-wallet.md`，widget 在 `widget.md`，句子庫在 `quotes.md`，憑證與 ID 在 `ids.md`。
@@ -12,7 +12,7 @@
 2. 這個 app 的終身價值約 **US$0.020–0.093 / 安裝（基準 $0.048）**。一個 US$2.99 付費用戶 ≈ 262 個免費用戶的廣告收入 → 調價與轉換率比換廣告網更值錢。
 3. **不能買量**。US CPI 約 $1–3，LTV $0.05，虧 20 倍以上。成長靠 ASO + Wallet QR；**不做 IG／Facebook 直接分享**。
 4. 上架最大兩個坑不是廣告，是 **商標**（MBTI / Myers-Briggs 不可入名、不可入 keyword）與 **4.2 / 4.3**（quiz app 被當模板 / 最小功能不足）。
-5. **2026-11-25 三脈絡＋報告**：以前／現在／別人眼中的你；2 型即可生成報告，3 型完整；IAP `$2.99` 去廣告＋報告＋全 16 型；三個 widget 各綁一個脈絡；只做存相簿／Add to Wallet。
+5. **2026-11-25 三脈絡＋報告**：以前／現在／別人眼中的你；2 個脈絡即可生成報告，3 個脈絡完整（同型另走同型報告）；IAP `$2.99` 去廣告＋報告＋全 16 型；三個 widget 各綁一個脈絡；只做存相簿／Add to Wallet。
 
 ## 0.5 已鎖定規格（之後改動要改這張表）
 
@@ -27,7 +27,7 @@
 | 結果 | 翻卡動畫→4 字母→`title`／`text`／`analysis` 段落＋免責；**無強度、無不穩/亂答標記**；不做分享卡 |
 | 變現 | AdMob Banner（測驗中＋結果頁）＋ Rewarded 1 點（`fastmbti_Card_Generate`，新型解鎖生成）＋ StoreKit 2 `$2.99`（去廣告＋性格對照報告＋全 16 型解鎖） |
 | 廣告解鎖 | 免費版每個**新型**看一次 rewarded；同型解鎖後無限生成／存圖／加 Wallet；連續失敗 2 次顯示 grace unlock（所有使用者同一規則） |
-| 報告 | 2 型即可生成；3 型升級完整三視角；免費看類型差距 teaser，IAP 解鎖完整矩陣／解釋／結論；`1080×1920` 可存相簿 |
+| 報告 | 2 個脈絡即可生成；3 個脈絡完整三視角；不以不同型數當解鎖條件，同型另走同型報告；免費看類型差距 teaser，IAP 解鎖完整矩陣／解釋／結論；`1080×1920` 可存相簿 |
 | 資料 | 三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存本機；無帳號；重開有記錄、刪 App 消失；報告可存圖；IAP `restore` 只恢復資格，不恢復結果 |
 | 圖片 | 16 張 `4:5` `1080×1350` 主圖（16 型各一張；Wallet poster 與生成卡共用）；`seed` 只換框／排序；**不另做 9:16／strip／貼文專用尺寸** |
 | 輸出 | 只做「存相簿」＋「Add to Wallet」；**不做 IG／Facebook 直接分享**，也不做 `UIActivityViewController` |
@@ -177,8 +177,8 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | 條號 | 你會踩什麼 | 對策 |
 |---|---|---|
 | **5.2.1** | `Myers-Briggs`、`16Personalities`、`Enneagram` 入名或 keyword → 商標侵權直接拒 | 名稱已定 `fast mbti`（風險自負）；subtitle / keywords / 描述只用描述性詞：`personality types`、`16 types`、`type quiz`，並加「not affiliated with …」 |
-| **4.3** | 心理測驗屬高度飽和類別，被判定 spam / template | 審查備註寫差異點：小光點路線動畫、3–6 題決策樹、三次脈絡、2/3 型性格對照報告、三個 widget、Wallet QR、裝置端生成、無雲端；附 30 秒 demo |
-| **4.2** | 「3–6 題決策樹 + Wallet + 一組圖」可能被認定功能過少 | **不補雜項，維持小 app**；以三脈絡、2/3 型報告、三個 widget 當差異點；被退再補 16 型圖鑑／結果解釋頁 |
+| **4.3** | 心理測驗屬高度飽和類別，被判定 spam / template | 審查備註寫差異點：小光點路線動畫、3–6 題決策樹、三次脈絡、2/3 脈絡性格對照報告、三個 widget、Wallet QR、裝置端生成、無雲端；附 30 秒 demo |
+| **4.2** | 「3–6 題決策樹 + Wallet + 一組圖」可能被認定功能過少 | **不補雜項，維持小 app**；以三脈絡、2/3 脈絡報告、三個 widget 當差異點；被退再補 16 型圖鑑／結果解釋頁 |
 | **3.1.1** | 去廣告 / 無限生成用非 IAP 途徑（外部連結、解鎖碼） | 一律 StoreKit 2；必須有 **Restore Purchases** 按鈕；IAP 要跟版本一起送審 |
 | **5.1.1 / 5.1.2** | 隱私標籤寫「不收集」但裝了 AdMob → 與 SDK 行為不符 | 誠實勾 `Identifiers → Device ID`、`Usage Data → Advertising Data`、`Diagnostics`，用途 Third-Party Advertising；Device ID 用於防作弊與頻次控制。**不放進「Data Used to Track You」**——那等於宣告跨 app 追蹤，會和 `NSPrivacyTracking=false`／不彈 ATT 打架；以 AdMob SDK manifest 實際宣告為準（2026-11-24 定案） |
 | **2.3.3 / 2.3.14** | 截圖是合成圖、不是 app 畫面；素材寫「#1」「最準」或標價 | 截圖必須真機畫面；新規 2.3.14（2026-10）禁止價格、不可驗證宣稱、其他平台 logo |

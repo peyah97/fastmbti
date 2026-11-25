@@ -1,0 +1,305 @@
+import SwiftUI
+import FastMBTICore
+
+enum ContextCopy {
+    static func string(_ key: String) -> String {
+        String(localized: String.LocalizationValue(key))
+    }
+
+    static func progress(_ count: Int) -> String {
+        String(format: string("ui.context.progress"), Int64(count))
+    }
+
+    static func step(_ step: Int) -> String {
+        String(format: string("ui.context.step"), Int64(step))
+    }
+}
+
+struct RouteNodeFrameKey: PreferenceKey {
+    static var defaultValue: [Context: CGRect] = [:]
+
+    static func reduce(value: inout [Context: CGRect], nextValue: () -> [Context: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+struct ResultTypeFrameKey: PreferenceKey {
+    static var defaultValue: CGRect = .null
+
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if !next.isNull {
+            value = next
+        }
+    }
+}
+
+struct ContextPicker: View {
+    let model: AppModel
+    let onStart: (Context) -> Void
+    let onContinue: (Context) -> Void
+    let onRestart: (Context) -> Void
+    let onViewResult: (Context) -> Void
+    let onRetake: (Context) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                hero
+                ContextRoute(results: model.results, active: model.active?.context)
+
+                VStack(spacing: 12) {
+                    ForEach(Context.allCases) { context in
+                        contextCard(context)
+                    }
+                }
+
+                footer
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+            .padding(.bottom, 28)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+        .accessibilityIdentifier("context.picker")
+    }
+
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(ContextCopy.string("ui.context.hero"))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+
+            Text(ContextCopy.string("ui.context.subtitle"))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var footer: some View {
+        VStack(spacing: 6) {
+            Text(ContextCopy.progress(model.completedCount))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("context.progress")
+
+            Text(ContextCopy.string("ui.disclaimer"))
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("context.disclaimer")
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private func contextCard(_ context: Context) -> some View {
+        let result = model.results[context]
+        let type = result.flatMap { model.tree?.result(id: $0.typeID) }
+        let inProgress = model.active?.context == context
+        let retesting = inProgress && result != nil
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(ContextCopy.string(context.titleKey))
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Spacer(minLength: 8)
+
+                if inProgress {
+                    statusBadge(
+                        ContextCopy.string(retesting ? "ui.context.status.retesting" : "ui.context.status.in_progress"),
+                        highlighted: true
+                    )
+                } else if result == nil {
+                    statusBadge(ContextCopy.string("ui.context.not_tested"), highlighted: false)
+                }
+            }
+
+            if let result, let type {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(result.typeID)
+                        .font(.system(size: 36, weight: .black, design: .rounded))
+                        .accessibilityIdentifier("context.\(context.rawValue).type")
+
+                    Text(ContextCopy.string(type.titleKey))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                Text(ContextCopy.string(context.blurbKey))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            HStack(spacing: 10) {
+                Button {
+                    primaryAction(for: context, inProgress: inProgress, hasResult: result != nil)
+                } label: {
+                    Text(primaryLabel(inProgress: inProgress, hasResult: result != nil))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("context.\(context.rawValue).primary")
+
+                if let secondaryLabel = secondaryLabel(inProgress: inProgress, hasResult: result != nil) {
+                    Button {
+                        secondaryAction(for: context, inProgress: inProgress)
+                    } label: {
+                        Text(secondaryLabel)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("context.\(context.rawValue).secondary")
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(
+                    inProgress ? Color.accentColor.opacity(0.55) : Color.primary.opacity(0.08),
+                    lineWidth: 1
+                )
+        }
+    }
+
+    private func statusBadge(_ text: String, highlighted: Bool) -> some View {
+        Text(text)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(highlighted ? Color.accentColor : Color.secondary)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(
+                highlighted ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.1),
+                in: Capsule()
+            )
+    }
+
+    private func primaryAction(for context: Context, inProgress: Bool, hasResult: Bool) {
+        if inProgress {
+            onContinue(context)
+        } else if hasResult {
+            onViewResult(context)
+        } else {
+            onStart(context)
+        }
+    }
+
+    private func secondaryAction(for context: Context, inProgress: Bool) {
+        if inProgress {
+            onRestart(context)
+        } else {
+            onRetake(context)
+        }
+    }
+
+    private func primaryLabel(inProgress: Bool, hasResult: Bool) -> String {
+        if inProgress {
+            return ContextCopy.string("ui.context.continue")
+        }
+        if hasResult {
+            return ContextCopy.string("ui.context.view_result")
+        }
+        return ContextCopy.string("ui.context.start")
+    }
+
+    private func secondaryLabel(inProgress: Bool, hasResult: Bool) -> String? {
+        if inProgress {
+            return ContextCopy.string("ui.context.restart")
+        }
+        if hasResult {
+            return ContextCopy.string("ui.context.retake")
+        }
+        return nil
+    }
+}
+
+private struct ContextRoute: View {
+    let results: ContextResults
+    let active: Context?
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(Context.allCases.enumerated()), id: \.offset) { index, context in
+                RouteNode(
+                    isComplete: results[context] != nil,
+                    isActive: active == context
+                )
+                .background {
+                    GeometryReader { geometry in
+                        Color.clear.preference(
+                            key: RouteNodeFrameKey.self,
+                            value: [context: geometry.frame(in: .named("root"))]
+                        )
+                    }
+                }
+
+                if index < Context.allCases.count - 1 {
+                    Rectangle()
+                        .fill(Color.secondary.opacity(0.2))
+                        .frame(height: 2)
+                        .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .frame(height: 24)
+        .padding(.horizontal, 12)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct RouteNode: View {
+    let isComplete: Bool
+    let isActive: Bool
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(isComplete ? Color.accentColor : Color.secondary.opacity(0.25))
+                .frame(width: 10, height: 10)
+
+            if isActive {
+                Circle()
+                    .stroke(Color.accentColor.opacity(0.55), lineWidth: 1.5)
+                    .frame(width: 20, height: 20)
+            }
+        }
+        .frame(width: 24, height: 24)
+    }
+}
+
+#Preview("en") {
+    ContextPicker(
+        model: AppModel(),
+        onStart: { _ in },
+        onContinue: { _ in },
+        onRestart: { _ in },
+        onViewResult: { _ in },
+        onRetake: { _ in }
+    )
+    .environment(\.locale, Locale(identifier: "en"))
+}
+
+#Preview("zh-Hant") {
+    ContextPicker(
+        model: AppModel(),
+        onStart: { _ in },
+        onContinue: { _ in },
+        onRestart: { _ in },
+        onViewResult: { _ in },
+        onRetake: { _ in }
+    )
+    .environment(\.locale, Locale(identifier: "zh-Hant"))
+}

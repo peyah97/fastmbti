@@ -31,12 +31,30 @@ final class QuizFlowUITests: XCTestCase {
     private static func arguments(for locale: String) -> [String] {
         [
             "-AppleLanguages", "(\(locale))",
-            "-AppleLocale", locale.replacingOccurrences(of: "-", with: "_")
+            "-AppleLocale", locale.replacingOccurrences(of: "-", with: "_"),
+            "-uiTestDisableAnimations",
+            "-uiTestResetLocalData"
         ]
+    }
+
+    private func enterQuiz(in target: XCUIApplication? = nil) {
+        let running = target ?? app!
+        let button = running.buttons["context.present.primary"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "context picker missing")
+        button.tap()
+        XCTAssertTrue(
+            running.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5),
+            "quiz did not start"
+        )
+    }
+
+    private func progressText(_ count: Int, locale: String? = nil) throws -> String {
+        String(format: try localized("ui.context.progress", locale: locale), Int64(count))
     }
 
     func testRootIsLocalizedInZhHant() throws {
         app.launch()
+        enterQuiz()
         XCTAssertTrue(
             app.staticTexts[try localized("tree.root.q")].waitForExistence(timeout: 5),
             "root question is not zh-Hant"
@@ -51,6 +69,7 @@ final class QuizFlowUITests: XCTestCase {
         for type in tree.types {
             let steps = try XCTUnwrap(tree.path(to: type.id), "no path to \(type.id)")
             app.launch()
+            enterQuiz()
 
             for (index, optionIndex) in steps.enumerated() {
                 let button = app.buttons["option.\(optionIndex)"]
@@ -72,18 +91,20 @@ final class QuizFlowUITests: XCTestCase {
         }
     }
 
-    func testRestartButtonHasLocalizedLabel() throws {
+    func testRetakeButtonHasLocalizedLabel() throws {
         app.launch()
+        enterQuiz()
         for index in try XCTUnwrap(tree.path(to: "ESTP")) {
             app.buttons["option.\(index)"].tap()
         }
-        let restart = app.buttons["restart"]
-        XCTAssertTrue(restart.waitForExistence(timeout: 5))
-        XCTAssertEqual(restart.label, try localized("ui.restart"))
+        let retake = app.buttons["result.retake"]
+        XCTAssertTrue(retake.waitForExistence(timeout: 5))
+        XCTAssertEqual(retake.label, try localized("ui.context.retake"))
     }
 
     func testDisclaimerIsLocalizedOnResult() throws {
         app.launch()
+        enterQuiz()
         for index in try XCTUnwrap(tree.path(to: "INTJ")) {
             app.buttons["option.\(index)"].tap()
         }
@@ -92,8 +113,119 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertEqual(disclaimer.label, try localized("ui.disclaimer"))
     }
 
+    func testContextProgressAndRetest() throws {
+        app.launch()
+        XCTAssertEqual(app.staticTexts["context.progress"].label, try progressText(0))
+
+        enterQuiz()
+        XCTAssertEqual(
+            app.staticTexts["quiz.contextStep"].label,
+            String(format: try localized("ui.context.step"), Int64(1))
+        )
+
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(1))
+
+        app.buttons["result.switchContext"].tap()
+        XCTAssertEqual(app.staticTexts["context.progress"].label, try progressText(1))
+        XCTAssertTrue(app.staticTexts["context.present.type"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["context.present.type"].label, "INTJ")
+
+        app.buttons["context.present.secondary"].tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["quiz.contextStep"].label, try localized("ui.context.retake"))
+
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(1))
+    }
+
+    func testPauseResumeAndDiscardPrompt() throws {
+        app.launch()
+        enterQuiz()
+        app.buttons["option.0"].tap()
+        app.buttons["quiz.back"].tap()
+
+        let progress = app.staticTexts["context.progress"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.label, try progressText(0))
+        XCTAssertEqual(
+            app.buttons["context.present.primary"].label,
+            try localized("ui.context.continue")
+        )
+
+        app.buttons["context.past.primary"].tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        let discardMessage = String(
+            format: try localized("ui.context.discard.message"),
+            try localized("ui.context.present.title")
+        )
+        XCTAssertTrue(alert.staticTexts[discardMessage].exists, "alert names the wrong unfinished context")
+        alert.buttons[try localized("ui.context.discard.cancel")].tap()
+
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertEqual(
+            app.buttons["context.present.primary"].label,
+            try localized("ui.context.continue")
+        )
+
+        app.buttons["context.present.primary"].tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+        XCTAssertEqual(
+            app.staticTexts["quiz.contextStep"].label,
+            String(format: try localized("ui.context.step"), Int64(1))
+        )
+    }
+
+    func testContextResultsAndQuizProgressPersistAcrossRelaunch() throws {
+        app.launch()
+        enterQuiz()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(1))
+
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLocalData" }
+        app.launch()
+
+        XCTAssertEqual(app.staticTexts["context.progress"].label, try progressText(1))
+        XCTAssertEqual(app.staticTexts["context.present.type"].label, "INTJ")
+
+        app.buttons["context.present.secondary"].tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["quiz.contextStep"].label, try localized("ui.context.retake"))
+
+        let rootNode = try XCTUnwrap(tree.node(id: tree.root))
+        let resumedNode = try XCTUnwrap(tree.node(id: rootNode.options[0].next))
+        let resumedQuestion = value(resumedNode.questionKey, locale: locale)
+        app.buttons["option.0"].tap()
+        XCTAssertTrue(app.staticTexts[resumedQuestion].waitForExistence(timeout: 5))
+
+        app.terminate()
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["quiz.contextStep"].label, try localized("ui.context.retake"))
+        XCTAssertTrue(
+            app.staticTexts[resumedQuestion].waitForExistence(timeout: 5),
+            "quiz did not resume at the saved node"
+        )
+        XCTAssertFalse(app.staticTexts["context.progress"].exists)
+    }
+
     func testCaptureZhHantScreenshots() throws {
         app.launch()
+
+        let picker = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+        picker.name = "zh-context-picker"
+        add(picker)
+
+        enterQuiz()
 
         let root = XCTAttachment(image: XCUIScreen.main.screenshot().image)
         root.name = "zh-root"
@@ -108,6 +240,7 @@ final class QuizFlowUITests: XCTestCase {
 
         app.terminate()
         app.launch()
+        enterQuiz()
         for index in try XCTUnwrap(tree.path(to: "ESTP")) {
             app.buttons["option.\(index)"].tap()
         }
@@ -125,6 +258,7 @@ final class QuizFlowUITests: XCTestCase {
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
             ]
             expanded.launch()
+            enterQuiz(in: expanded)
 
             let rootQuestion = value("tree.root.q", locale: current)
             assertFits(
@@ -165,6 +299,7 @@ final class QuizFlowUITests: XCTestCase {
 
             expanded.terminate()
             expanded.launch()
+            enterQuiz(in: expanded)
             let longestType = try XCTUnwrap(tree.types.max {
                 value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count
                     < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count
@@ -177,14 +312,14 @@ final class QuizFlowUITests: XCTestCase {
             assertFits(expanded.staticTexts[title], label: title, in: expanded, "\(current) result title")
             assertFits(expanded.staticTexts[text], label: text, in: expanded, "\(current) result text")
             assertFits(
-                expanded.buttons["restart"],
-                label: value("ui.restart", locale: current), in: expanded,
-                "\(current) restart button"
+                expanded.buttons["result.retake"],
+                label: value("ui.context.retake", locale: current), in: expanded,
+                "\(current) retake button"
             )
             XCTAssertLessThanOrEqual(
                 expanded.staticTexts[text].frame.maxY,
-                expanded.buttons["restart"].frame.minY + 1,
-                "\(current) result text overlaps restart button"
+                expanded.buttons["result.retake"].frame.minY + 1,
+                "\(current) result text overlaps retake button"
             )
             expanded.terminate()
         }
@@ -198,6 +333,7 @@ final class QuizFlowUITests: XCTestCase {
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
             ]
             expanded.launch()
+            enterQuiz(in: expanded)
 
             let rootShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
             rootShot.name = "expanded-\(current)-root"
@@ -228,6 +364,7 @@ final class QuizFlowUITests: XCTestCase {
             add(nodeShot)
             expanded.terminate()
             expanded.launch()
+            enterQuiz(in: expanded)
 
             let longestType = try XCTUnwrap(tree.types.max {
                 value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count
@@ -269,7 +406,13 @@ final class QuizFlowUITests: XCTestCase {
     }
 
     private func value(_ key: String, locale: String) -> String {
-        (try? localized(key, locale: locale)) ?? key
+        if let value = try? localized(key, locale: locale) {
+            return value
+        }
+        if let fallback = try? localized(key, locale: "en") {
+            return fallback
+        }
+        return key
     }
 
     private func localized(_ key: String, locale: String? = nil) throws -> String {
@@ -279,8 +422,16 @@ final class QuizFlowUITests: XCTestCase {
         let entry = (json?["strings"] as? [String: Any])?[key] as? [String: Any]
         let localization = (entry?["localizations"] as? [String: Any])?[locale ?? self.locale] as? [String: Any]
         let unit = localization?["stringUnit"] as? [String: Any]
-        return try XCTUnwrap(unit?["value"] as? String, "missing value for \(key)")
+        guard let value = unit?["value"] as? String else {
+            throw MissingLocalization(key: key, locale: locale ?? self.locale!)
+        }
+        return value
     }
+}
+
+private struct MissingLocalization: Error {
+    let key: String
+    let locale: String
 }
 
 private struct QuizTreeFixture: Decodable {

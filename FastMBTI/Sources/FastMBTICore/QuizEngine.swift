@@ -5,12 +5,13 @@ public struct QuizEngine: Sendable {
     public private(set) var currentID: String
     public private(set) var path: [String]
 
-    public init(tree: QuizTree) throws {
-        guard tree.node(id: tree.root) != nil else {
-            throw QuizError.nodeNotFound(tree.root)
+    public init(tree: QuizTree, startingAt id: String? = nil) throws {
+        let start = id ?? tree.root
+        guard tree.node(id: start) != nil || tree.isResult(start) else {
+            throw QuizError.nodeNotFound(start)
         }
         self.tree = tree
-        self.currentID = tree.root
+        self.currentID = start
         self.path = []
     }
 

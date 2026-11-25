@@ -3,13 +3,40 @@ import FastMBTICore
 
 struct ResultView: View {
     let result: ResultType
-    let restart: () -> Void
+    let context: Context
+    let completedCount: Int
+    let switchContext: () -> Void
+    let retake: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 16) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(ContextCopy.string(context.titleKey))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("result.contextTitle")
+
+                Spacer(minLength: 8)
+
+                Text(ContextCopy.progress(completedCount))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("result.contextProgress")
+            }
+
             Text(result.id)
                 .font(.system(size: 56, weight: .black, design: .rounded))
                 .accessibilityIdentifier("result.\(result.id)")
+                .background {
+                    GeometryReader { geometry in
+                        Color.clear.preference(
+                            key: ResultTypeFrameKey.self,
+                            value: geometry.frame(in: .named("root"))
+                        )
+                    }
+                }
 
             ViewThatFits {
                 Text(String(localized: String.LocalizationValue(result.titleKey)))
@@ -33,34 +60,63 @@ struct ResultView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("result.disclaimer")
 
-            Button(action: restart) {
-                Image(systemName: "arrow.clockwise")
-                    .font(.title2)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityLabel(String(localized: "ui.restart"))
-            .accessibilityIdentifier("restart")
+            actions
         }
-        .padding()
+        .padding(.horizontal)
+        .padding(.bottom)
+        .padding(.top, 24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(spacing: 10) {
+                actionButtons
+            }
+        } else {
+            HStack(spacing: 12) {
+                actionButtons
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var actionButtons: some View {
+        Button(action: switchContext) {
+            Text(ContextCopy.string("ui.context.switch"))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("result.switchContext")
+
+        Button(action: retake) {
+            Text(ContextCopy.string("ui.context.retake"))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("result.retake")
     }
 }
 
 #Preview("en") {
-    ResultView(result: try! QuizTree.load().result(id: "INTJ")!, restart: {})
-        .environment(\.locale, Locale(identifier: "en"))
+    ResultView(
+        result: try! QuizTree.load().result(id: "INTJ")!,
+        context: .present,
+        completedCount: 1,
+        switchContext: {},
+        retake: {}
+    )
+    .environment(\.locale, Locale(identifier: "en"))
 }
 
 #Preview("zh-Hant") {
-    ResultView(result: try! QuizTree.load().result(id: "INTJ")!, restart: {})
-        .environment(\.locale, Locale(identifier: "zh-Hant"))
-}
-
-#Preview("ja") {
-    ResultView(result: try! QuizTree.load().result(id: "INTJ")!, restart: {})
-        .environment(\.locale, Locale(identifier: "ja"))
-}
-
-#Preview("ko") {
-    ResultView(result: try! QuizTree.load().result(id: "INTJ")!, restart: {})
-        .environment(\.locale, Locale(identifier: "ko"))
+    ResultView(
+        result: try! QuizTree.load().result(id: "INTJ")!,
+        context: .present,
+        completedCount: 1,
+        switchContext: {},
+        retake: {}
+    )
+    .environment(\.locale, Locale(identifier: "zh-Hant"))
 }

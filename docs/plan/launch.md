@@ -1,6 +1,6 @@
 # launch.md — fast mbti 上線時間軸與門檻
 
-> 2026-11-21 建立，2026-11-22 瘦身；2026-11-25 更新三脈絡／2-3 型報告／3 widget，移除 IG／Facebook 分享。
+> 2026-11-21 建立，2026-11-22 瘦身；2026-11-25 更新三脈絡／2-3 脈絡報告／3 widget，移除 IG／Facebook 分享。
 > **本檔唯一職責：時間軸（哪一週做什麼、卡在哪）+ 上線門檻勾選。**
 > 規格與理由見 `spec.md`；每一步的逐步操作與進度勾選見 `todolist.md`；題庫見 `quiz/quiz_tree.md`；Wallet 見 `add-to-wallet.md`；widget 見 `widget.md`。
 > **先看 §0：啟動前要申請哪些帳號、每個帳號怎麼申請（W0 先跑 A/B/C/D；C 只做稅表＋本地銀行，PIN 達門檻才觸發）**，再回 §1 看時間軸；ID／憑證怎麼拿見 `ids.md`。IG／Facebook 分享已移除，不再申請 FB App。
@@ -88,10 +88,10 @@
 | 週 | 主題 | 產出 | 卡關風險 |
 |---|---|---|---|
 | W0 | 帳號法務起跑（最久）+ ID 取得 | Developer / AdMob / IAP 帳號、網域落地頁 | 收款銀行名不符、`app-ads.txt` 未佈署 |
-| W1 | Xcode 專案 + 2 語 catalog + 三脈絡決策樹引擎 | 可跑的 Quiz→Result、128 key 既有（89 題庫＋39 UI）、三脈絡與 16 段 analysis 待補至 144 | 2 語版面膨脹 |
-| W2 | 三脈絡 + 生成圖 + 廣告 + IAP + 報告 + Wallet + 句子庫 | `4:5` 生成卡（存相簿）、Banner 兩處 + Rewarded 新型解鎖、2/3 型報告、Restore 可測、預簽 16 張 pass、句子庫驗收 | AdMob 測試 ID 回調、Pass 簽章、沒填充 |
+| W1 | Xcode 專案 + 2 語 catalog + 三脈絡決策樹引擎 | 可跑的 Quiz→Result、153 key 既有（89 題庫＋39 UI＋25 脈絡）、16 段 analysis 待補至 169 | 2 語版面膨脹 |
+| W2 | 三脈絡 + 生成圖 + 廣告 + IAP + 報告 + Wallet + 句子庫 | `4:5` 生成卡（存相簿）、Banner 兩處 + Rewarded 新型解鎖、2/3 脈絡報告、Restore 可測、預簽 16 張 pass、句子庫驗收 | AdMob 測試 ID 回調、Pass 簽章、沒填充 |
 | W3 | 商店素材 + 2 語 ASO + 審查備註 + 3 widget | Icon、截圖、描述、keywords、三個 context widget 與 2 語截圖 | 4.2/4.3 被判模板 |
-| W4 | QA + 阻擋條件 + 送審 | TestFlight、B1–B9 全過（含 Wallet 加入、三 widget 各自型、2/3 型報告） | 商標、`app-ads.txt`、Restore |
+| W4 | QA + 阻擋條件 + 送審 | TestFlight、B1–B9 全過（含 Wallet 加入、三 widget 各自型、2/3 脈絡報告） | 商標、`app-ads.txt`、Restore |
 | W5 | 審查等待 + 行銷前置 | 素材排程、落地頁就緒 | 審查 1–7 天（4.3 可能 2–4 週） |
 | W6 | 上線 + 7 天指標監控 | App Store 上架、M1–M6 | 崩潰率、填充率 |
 | W7+ | 成長 + 變現優化 | ASO、Wallet QR、Phase 2 中介（無 IG 分享迴圈） | eCPM 低預期 |
@@ -138,7 +138,7 @@
 | 週 | 可能卡住 | 對策 | 詳細 |
 |---|---|---|---|
 | W0 | 收款銀行名不符、`app-ads.txt` 未佈署 | 個人帳號已開；PIN 達門檻才寄 | `spec.md` §7 |
-| W1 | 2 語版面爆、catalog 缺 key | 先跑 128 key 再補 16 段 analysis；`ViewThatFits` | `todolist.md` §i18n |
+| W1 | 2 語版面爆、catalog 缺 key | 先跑 153 key 再補 16 段 analysis；`ViewThatFits` | `todolist.md` §i18n |
 | W2 | AdMob 測試 ID 不回調、StoreKit 沙盒卡、rewarded 沒填充 | 測試 ID 固定三組先跑通再換正式；連續失敗 2 次走 grace unlock | `todolist.md` §廣告與 IAP |
 | W3 | 4.2/4.3 被判模板 | 備註寫差異點 + demo；不補功能 | `spec.md` §3 |
 | W4 | 任一 B 項沒過 | 缺哪項補哪項，不要帶傷送審 | 本檔 §3 |

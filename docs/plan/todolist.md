@@ -35,11 +35,11 @@
 ## 3 i18n 與 catalog（W1）
 
 - [x] 89 題庫 key 定稿（`quiz/quiz_tree.md` §5）
-- [x] 建 `Localizable.xcstrings`（`sourceLanguage = en`；目前 128 key）
-- [x] 貼 `en`/`zh-Hant` 值，state 全 `translated`（128 key；目前 4 語，ja/ko 待移除）
-- [x] `extractionState: manual`（128 key 全 manual）
+- [x] 建 `Localizable.xcstrings`（`sourceLanguage = en`；目前 153 key）
+- [x] 貼 `en`/`zh-Hant` 值，state 全 `translated`（153 key；目前 4 語，ja/ko 待移除）
+- [x] `extractionState: manual`（153 key 全 manual）
 - [x] 4 個單按鈕 node 的 `o1` 用通用「嗯」按鈕
-- [x] `xcrun xcstringstool print` 驗證 JSON（128 key OK）
+- [x] `xcrun xcstringstool print` 驗證 JSON（153 key OK）
 - [ ] 全字串走 `String(localized:)` / `Text("key")`，禁硬編（widget 仍寫死）
 - [ ] 數字/日期/時長用 `FormatStyle`
 - [x] 台灣用語（設定／訊息／影片），不用大陸詞（设置／消息／视频）——catalog 已掃
@@ -52,7 +52,7 @@
 - [ ] 翻譯流程走 `xcstrings` → `XLIFF` → `TranslationSession` → 人工複核
 - [ ] 商品頁 2 語（subtitle／描述／keywords 各自寫，不直翻）
 - [ ] 16 段 `type.<ID>.analysis`（zh-Hant）＋紅線掃描
-- [ ] `type.<ID>.analysis` en 同步；catalog 到 144 key
+- [ ] `type.<ID>.analysis` en 同步；catalog 到 169 key
 
 ## 4 決策樹與畫面（W1）
 
@@ -63,7 +63,7 @@
 - [ ] `ContextPicker` → `QuizView` → `ResultView` → `GenerateView` → 存相簿／Add to Wallet；`ReportView`
 - [ ] 檔案：`QuizEngine`／`QuizProgressStore`／`QuizView`／`ResultView`／`ContextPicker`／`GenerateView`／`CardUnlockManager`／`OnDeviceGenerator`／`AdBannerView`／`AdsManager`／`StoreManager`／`ResultStore`／`ReportView`／`RewardService`／`WalletPassProvider`
 - [x] node 題目 ≤ 12 繁中字
-- [ ] 三脈絡：以前／現在／別人眼中的你（任意順序、可重測、1/3–3/3）
+- [x] 三脈絡：以前／現在／別人眼中的你（任意順序、可重測、1/3–3/3）
 - [ ] 結果頁翻卡動畫＋`accessibilityReduceMotion` 跳過
 - [ ] 4 字母下顯示 `type.<ID>.title`／`text`／`analysis`，不加「玩梗性格解析」標題
 
@@ -96,8 +96,8 @@
 - [ ] `Restore Purchases` 按鈕
 - [ ] 沙盒買過 → 刪 App → 重裝 → Restore 回來
 - [ ] IAP = 去廣告 + 性格對照報告 + 全 16 型解鎖
-- [ ] 本機資料：`contextResults`／`unlockedTypes`／`walletAddedTypes`／`quizVersion`；`ads_removed` 只當 cache
-- [ ] `quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除；買 IAP 不清進度
+- [x] 本機資料：`contextResults`／`unlockedTypes`／`walletAddedTypes`／`quizVersion`；`ads_removed` 只當 cache
+- [x] `quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除；買 IAP 不清進度
 - [ ] 不存答題過程、不上傳；只存型別＋時間；widget 每脈絡各自型別
 - [ ] 無帳號：重開有記錄、刪 App 消失；報告可存圖；購買頁寫明需重測
 - [ ] StoreKit `currentEntitlements` 當 IAP 真相
@@ -118,7 +118,7 @@
 - [ ] 名稱不翻譯；subtitle／描述各自寫（功能 → 報告／Wallet → 免責 → 廣告說明）
 - [ ] keywords 各 ≤100 字、不含商標
 - [ ] 分級問卷（含 Advertising 能力）→ `13+`
-- [ ] Review Notes：三脈絡、2/3 型報告、Banner／Rewarded／IAP 位置、三個 widget、grace unlock、免責位置
+- [ ] Review Notes：三脈絡、2/3 脈絡報告、Banner／Rewarded／IAP 位置、三個 widget、grace unlock、免責位置
 
 ## 10 QA 與送審（W4）
 
@@ -126,7 +126,7 @@
 - [ ] 舊機測試：iPhone SE 3、iPhone 12（發熱、記憶體）
 - [ ] 崩潰率、2 語切換、AdMob 填充、Restore、Reduce Motion 全測
 - [ ] 同型不二次廣告、新型才廣告、連續失敗 grace unlock
-- [ ] 2/3 型報告、3/3 升級、IAP 解鎖、報告存圖
+- [ ] 2/3 脈絡報告、3/3 升級、IAP 解鎖、報告存圖
 - [ ] 三個 widget 各自脈絡、未測 fallback、重測更新
 - [ ] 送審前逐項核對 `launch.md` §3 的 B1–B9
 - [ ] Archive → TestFlight 內部 → Review Notes → 送審
@@ -148,7 +148,7 @@
 - [x] 20 node、18 路徑、16 型全可達
 - [x] 89 key 四語表完成、敏感詞全替換
 - [ ] 16 段 `type.<ID>.analysis` 紅線掃描（無 MBTI／精準／很準）
-- [ ] 128 key 現況 → 加 16 analysis → 144 key 進 catalog
+- [ ] 153 key 現況 → 加 16 analysis → 169 key 進 catalog
 - [ ] 結果頁翻卡＋分析段落實機截圖
 
 ## 13 widget（逐步驟見 `widget.md`）
@@ -174,8 +174,10 @@
 
 - [x] 範圍定案（2026-11-24）：每型 365 句、`day-of-year` 定址；`en`／`zh-Hant` 各 5,840 句；`zh-Hans` 不同步擴寫
 - [ ] **A1 重寫（2026-11-25 定案寫法）**：舊 5,840 句模板草稿已作廢；按「單句內心 OS」規則重寫每型 365 句，寫入 `quotes.md` §7.1
-- [x] 16 型示範各 1 句已定稿（zh 口語自曝、en 完整美式且不以 `I` 開頭），寫入 `quotes.md` §7.1
-- [ ] INTJ 第一批 30 句已產出（31/365）；每完成一型先抽 5 句確認再繼續
+- [x] 批次 prompt pipeline 就位（`quotes.prompt.md`、`scripts/quotes_prompt.py`、`scripts/quotes_check.py`；單型 × ≤20 句，day/scenario 由腳本配）
+- [ ] INTJ 365 句聲音確認（已產、21 批 checker PASS；`quotes.md` §7.1）
+- [ ] INTP 365 句聲音確認（已產、21 批 checker PASS；`quotes.md` §7.1）
+- [ ] 其餘 14 型 365 句（舊示範句一併重產）；每完成一型先抽 5 句確認再繼續
 - [ ] 場景卡重建：`quotes.scenes.md` 改為 `場合 | 自我欺騙 | 荒謬角度`，每型 30 場合 × 12 角度 = 360 組合
 - [ ] `en` 5,840 條逐句跑六條驗收（2026-11-23 已跑 seed 480 的衝突／標籤／重複三種檢查並修 25 條）
 - [x] `zh-Hant` seed 480 條照場景卡重寫（2026-11-23，台灣腔 · 嗆 · 最長 22 字、零重複、零簡體詞）
