@@ -66,9 +66,10 @@
 #### D. 網域 + 靜態落地頁 + app-ads.txt
 
 1. 在既有 `nobaggage2rome.com` 加子域 `fastmbti`，或向域名商註冊 → DNS 指向靜態託管（GitHub Pages / Cloudflare Pages 等）。
-2. 部署四個檔案：
+2. 部署五個檔案：
    - `index.html`：說明頁（娛樂免責、non-affiliated 聲明）
    - `privacy.html`：隱私政策（含廣告、裝置端生成說明；只寫「測驗答案不離機」，不寫「不收集」）
+   - `terms.html`：服務條款（2 語，娛樂用途／免責／智慧財產／購買）
    - `support.html`：支援頁
    - `app-ads.txt`：放**網域根目錄**，內容見 `ids.md` §7（勿用過期 placeholder）
 3. 此網域 = App Store Connect 的 `Developer Website`（`app-ads.txt` 驗證與 `5.2.1` 一致性都看它，見 `spec.md` §7.1）。
@@ -77,8 +78,8 @@
 
 ### 0.4 申請完成驗收（全部回填 `ids.md` §7）
 
-- [ ] A 啟用、`Team ID` 已知、角色 `Admin`
-- [ ] B 有 10 位 `Apple ID`、SBP 已申請、Sandbox tester 可登入；DSA 待填
+- [x] A 啟用、`Team ID` 已知、角色 `Admin`（2026-11-25）
+- [ ] B 有 10 位 `Apple ID`、SBP 已申請、`EU DSA` 已填 `non-trader`；Sandbox tester 待實測登入
 - [x] C 稅表已送、銀行已填（馬來西亞本地）、AdMob App ID + 2 Unit ID 已知；**PIN 達門檻才觸發**
 - [x] D 網域可達、`app-ads.txt` 可抓、與 `Developer Website` 一致（2026-11-25）
 
@@ -109,7 +110,7 @@
 
 > 本節是**唯一**的阻擋勾選處；定義與理由見 `spec.md` §5（B1–B9）。實際操作步驟見 `todolist.md`；Wallet 見 `add-to-wallet.md`，widget 見 `widget.md`。
 
-- [ ] **B1** 商標風險告知與接受留痕（`MBTI` 商標、風險自負）
+- [x] **B1** 商標風險告知與接受留痕（`MBTI` 商標、風險自負；`todolist.md` §1 已勾）
 - [x] **B2** `app-ads.txt` 抓取成功，`Developer Website` 與網域一致（2026-11-25；AdMob 爬蟲驗證待上架後）
 - [ ] **B3** `Restore Purchases` 實測通過，IAP 隨版本一起送審；IAP = 去廣告＋報告＋全 16 型
 - [ ] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID

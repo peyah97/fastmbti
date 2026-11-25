@@ -17,8 +17,8 @@
 - [x] 地址 PIN：改為收入達驗證門檻才觸發，現階段不需寄
 - [x] 網域 `fastmbti.nobaggage2rome.com` + 靜態落地頁（2026-11-25，Cloudflare Pages `fastmbti-site`）
 - [x] `app-ads.txt` 放網域根目錄，瀏覽器實測可抓（2026-11-25，curl 200）
-- [ ] 隱私政策頁 + 服務條款頁（2 語，含廣告與娛樂免責、裝置端生成；不寫「不收集」）
-- [ ] `EU DSA` 宣告 trader / non-trader
+- [x] 隱私政策頁 + 服務條款頁（2 語，含廣告與娛樂免責、裝置端生成；不寫「不收集」；2026-11-25 `/privacy`／`/terms` 已上線）
+- [x] `EU DSA` 宣告 trader / non-trader（2026-11-25：ASC App Compliance 設為 `non-trader`）
 
 ## 2 ID 與憑證（W0）
 
