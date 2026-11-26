@@ -32,7 +32,7 @@
 1. `FastMBTICore` link 進 widget target；句子庫放 SPM resources（`Bundle.module` 可讀）。
 2. 每個脈絡完成／重測時把型別寫進 `App Group` 的 `widgetType.past/.present/.social`，只重排該 widget timeline；其他兩個不動。
 3. 未測脈絡 fallback：通用句 + 導向 60 秒測驗（缺這條新安裝看到空白）。
-4. 句子索引 = `day-of-year`（1–365）+ 型別 → 固定索引，禁隨機（同一天同型跨裝置必須同句；第 366 天回到 01）。
+4. 句子索引 = 當日序 + 型別 → 固定句子，禁隨機（同一天同型跨裝置必須同句）。v9 目前只有 7 天樣本；365 天排程待定。
 5. 三個 widget 共用同一個 provider 邏輯，只換脈絡 key；不再做 selector／intent。
 
 ## 5. 畫面
@@ -41,13 +41,13 @@
 2. 鎖屏 `rectangular`：同一句，字級降一級。
 3. 深色 + `iOS 26` `Clear`／`Tinted` 各出一版單色設計（`containerBackground` 必備）。
 4. `widgetAccentable()` / `widgetAccentedRenderingMode` 調過，clear 模式不變一坨白。
-5. 最長句子（60 字元）在 `small` 不截斷、不縮成螞蟻字。
+5. 最長句子（22 字）在 `small` 不截斷、不縮成螞蟻字。
 
 ## 6. 換句
 
-1. 一次交 **365 天** entries，`policy = .after(第 365 天)`（2026-11-24 改）。
-2. App 啟動比對上次交件日，超過 **300 天**就重交（防凍結）。
-3. 偽時間測試：裝置日期推到 365 天後仍正常續句；跨年到 day-of-year 1 不跳號。
+1. 一次交目前可用的天數 entries（v9：7 天），`policy = .after(最後一天)`；365 天版本待句子庫擴充。
+2. App 啟動比對上次交件日，超過目前天數（v9：7 天）就重交（防凍結）。
+3. 偽時間測試：裝置日期推過最後一天仍正常續句；接回第 1 天不跳號（v9 先測 7 天）。
 4. 跨時區／跨日測試：不重複、不跳號。
 5. 低耗電模式測一次，確認不是靠背景更新換句。
 
@@ -81,7 +81,7 @@
 ## 10. 驗收條件
 
 1. 三個 widget（以前／現在／別人眼中）各自顯示該脈絡最新型的當日句；`small`、`rectangular` 正常；跨裝置同型同日一致。
-2. 365 天不凍結；App 超過 300 天未開仍能續句。
+2. v9 的 7 天不凍結；App 超過 7 天未開仍能續句；365 天版本待定。
 3. 未測脈絡有 fallback 句 + 導引，不是空白。
 4. widget target 不含任何廣告程式碼；extension manifest 齊全。
 5. `small` 最長句不截斷；Clear／Tinted 可讀。
