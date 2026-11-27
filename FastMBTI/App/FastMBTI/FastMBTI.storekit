@@ -1,0 +1,28 @@
+{
+  "identifier" : "7C4A9E10-3B2D-4F8A-9C61-5E0D2B7A1F34",
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "8E3D1A76-5C42-4B90-AE17-6D2F9C0B4A58",
+      "localizations" : [
+        {
+          "description" : "Remove all ads, unlock the three-context comparison report and all 16 card designs. Wallet is included at no extra cost.",
+          "displayName" : "No Ads, Report & All Types",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.fastmbti.remove_ads",
+      "referenceName" : "Pro Bundle - No Ads, Report & All Types",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

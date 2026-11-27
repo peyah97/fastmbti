@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import FastMBTICore
 
 enum Screen: Equatable {
@@ -164,6 +165,17 @@ final class AppModel {
         return true
     }
 
+    func isUnlocked(_ typeID: String) -> Bool {
+        store.loadUnlockedTypes().contains(typeID)
+    }
+
+    /// One unlocked type covers every output path (save / Wallet).
+    func unlock(_ typeID: String) {
+        var types = store.loadUnlockedTypes()
+        types.insert(typeID)
+        store.saveUnlockedTypes(types)
+    }
+
     func showResult(for context: Context) {
         guard let result = result(for: context) else { return }
         resultSnapshot = ResultSnapshot(
@@ -204,6 +216,11 @@ final class AppModel {
 
 struct ContentView: View {
     @State private var model = AppModel()
+    @State private var store = StoreManager()
+    @State private var showPurchase = false
+    @State private var rewardService = RewardService()
+    @State private var generatedCard: UIImage?
+    @State private var showCard = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var dotStage: DotStage = .hidden
@@ -225,6 +242,12 @@ struct ContentView: View {
         GeometryReader { proxy in
             ZStack {
                 content
+                    .safeAreaInset(edge: .bottom) {
+                        if showsBanner {
+                            AdBannerView(adUnitID: AdMobConfig.bannerUnitID)
+                                .frame(height: AdMobConfig.bannerHeight)
+                        }
+                    }
                 lightDot(in: proxy.size)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -272,6 +295,24 @@ struct ContentView: View {
                 )
             }
         }
+        .task { await store.start() }
+        .sheet(isPresented: $showPurchase) {
+            PurchaseView(store: store) { showPurchase = false }
+        }
+        .sheet(isPresented: $showCard) {
+            if let image = generatedCard {
+                CardView(
+                    image: image,
+                    onSave: { saveCard(image) },
+                    onClose: { showCard = false }
+                )
+            }
+        }
+    }
+
+    /// Banner only on quiz/result, never on the picker (welcome) screen.
+    private var showsBanner: Bool {
+        !store.isPro && (model.screen == .quiz || model.screen == .result)
     }
 
     private var discardAlertBinding: Binding<Bool> {
@@ -342,12 +383,20 @@ struct ContentView: View {
                         result: snapshot.result,
                         context: snapshot.context,
                         completedCount: snapshot.completedCount,
+                        store: store,
                         switchContext: {
                             model.switchContext()
                         },
                         retake: {
                             model.retake(snapshot.context)
-                        }
+                        },
+                        openPurchase: {
+                            showPurchase = true
+                        },
+                        generateCard: {
+                            generateCard()
+                        },
+                        isUnlocked: model.isUnlocked(snapshot.result.id)
                     )
                 }
             }
@@ -377,6 +426,44 @@ struct ContentView: View {
     private func handleAnswer(_ index: Int) {
         guard model.answer(index) else { return }
         pulseDot()
+    }
+
+    private func generateCard() {
+        guard let snapshot = model.resultSnapshot else { return }
+        let typeID = snapshot.result.id
+        if store.isPro || model.isUnlocked(typeID) {
+            presentCard()
+            return
+        }
+        Task { @MainActor in
+            await rewardService.loadAdIfNeeded()
+            rewardService.showAd(
+                onReward: {
+                    model.unlock(typeID)
+                    presentCard()
+                },
+                onFailure: {
+                    // Grace unlock after two consecutive ad failures.
+                    model.unlock(typeID)
+                    presentCard()
+                }
+            )
+        }
+    }
+
+    private func presentCard() {
+        guard let snapshot = model.resultSnapshot else { return }
+        generatedCard = CardRenderer.render(
+            typeID: snapshot.result.id,
+            title: ContextCopy.string(snapshot.result.titleKey),
+            text: ContextCopy.string(snapshot.result.textKey),
+            context: ContextCopy.string(snapshot.context.titleKey)
+        )
+        showCard = true
+    }
+
+    private func saveCard(_ image: UIImage) {
+        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
     }
 
     @MainActor

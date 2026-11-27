@@ -73,8 +73,8 @@
 - [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型），風格／10% 安全區／文字對比／QR 預留位驗收後再批量產 16 張（2026-11-24 定案）
 - [ ] 16 張主圖（16 型各一張，單一風格）就位；同一張供 Wallet poster 與生成卡使用
 - [ ] `seed = hash + time` 選框／排序
-- [ ] Rewarded 一次解鎖一張卡；存相簿與 Add to Wallet 共用同一次解鎖
-- [ ] 存相簿用 `UIImageWriteToSavedPhotosAlbum`；不做 `UIActivityViewController`／IG 分享
+- [x] Rewarded 一次解鎖一張卡；存相簿已接
+- [x] 存相簿用 `UIImageWriteToSavedPhotosAlbum`；不做 `UIActivityViewController`／IG 分享
 - [ ] 16 張預簽 `.pkpass` + `PKAddPassesViewController`
 - [ ] 報告 `1080×1920` 存相簿
 - [ ] 圖只寫 `tmp/`，答案不落盤
@@ -82,25 +82,25 @@
 ## 6 廣告（W2）
 
 - [ ] 三組 Google 測試 ID 先跑通（App／Rewarded／Banner）
-- [ ] Banner：測驗中 + 結果頁共用 1 unit
-- [ ] Rewarded：`fastmbti_Card_Generate`，新型解鎖生成；同型解鎖後免費
-- [ ] Rewarded 連續失敗 2 次 → grace unlock（所有使用者同一規則）
-- [ ] `Info.plist`：`GADApplicationIdentifier` + `SKAdNetworkItems`
+- [x] Banner：測驗中 + 結果頁共用 1 unit（`.safeAreaInset(edge: .bottom)`；welcome/picker 不載入）
+- [x] Rewarded：`fastmbti_Card_Generate`，新型解鎖生成（目前為程式繪製的最小卡）；同型解鎖後免費
+- [x] Rewarded 連續失敗 2 次 → grace unlock（所有使用者同一規則）
+- [x] `Info.plist`：`GADApplicationIdentifier`（Debug 測試 ID／Release 正式 ID）+ `SKAdNetworkItems`（官方 50 個 ID）
 - [ ] UMP 同意（EEA/UK）+ 美國州別 opt-out
 - [ ] `MaxAdContentRating = G`；不取 IDFA、不彈 ATT
 - [ ] 獎勵回調成功後才切正式 ID（上線前切）
 
 ## 7 IAP（W2）
 
-- [ ] 本機 `.storekit` 跑通購買
-- [ ] `Restore Purchases` 按鈕
+- [x] 本機 `.storekit` 跑通購買
+- [x] `Restore Purchases` 按鈕
 - [ ] 沙盒買過 → 刪 App → 重裝 → Restore 回來
 - [ ] IAP = 去廣告 + 性格對照報告 + 全 16 型解鎖
 - [x] 本機資料：`contextResults`／`unlockedTypes`／`walletAddedTypes`／`quizVersion`；`ads_removed` 只當 cache
 - [x] `quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除；買 IAP 不清進度
 - [ ] 不存答題過程、不上傳；只存型別＋時間；widget 每脈絡各自型別
 - [ ] 無帳號：重開有記錄、刪 App 消失；報告可存圖；購買頁寫明需重測
-- [ ] StoreKit `currentEntitlements` 當 IAP 真相
+- [x] StoreKit `currentEntitlements` 當 IAP 真相
 
 ## 8 隱私（W2）
 
@@ -159,11 +159,11 @@
 - [ ] 留 v1 確認（2026-11-24）：widget 列首發，對應 `launch.md` B8，不降 v1.1
 - [ ] 三個 widget：以前／現在／別人眼中的你，各自讀 App Group `widgetType.past/.present/.social`；不做 selector
 - [ ] 玩家手動加入主畫面；App 提供三個 widget 的加入說明
-- [ ] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；`day-of-year`（1–365）+ 型別 → 固定 key（`quotes.md` §9），禁隨機
+- [ ] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「當日 + 型別」取固定句子（`quotes.md` §1），禁隨機
 - [ ] 資料：每個脈絡完成／重測只更新該脈絡型別，並重排該 widget timeline
 - [ ] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（`widget.md` §4 step 3）
 - [ ] 畫面：`small`、`rectangular`、深色、Clear／Tinted、`containerBackground`、`widgetAccentable()`；最長句不截斷、不縮成螞蟻字
-- [ ] 換句：一次交 365 天 entries、`policy = .after(第 365 天)`、啟動比對 >300 天重交；跨年到 day-of-year 1 不跳號、偽時間、跨時區、低耗電測試
+- [ ] 換句：一次交目前可用天數（v9：7 天）entries、`policy = .after(最後一天)`、啟動比對重交；接回第 1 天不跳號、偽時間、跨時區、低耗電測試
 - [ ] 通知：權限在「測驗完成、看到結果卡片之後」請求（2026-11-24 定案）；09:00 排程、內容=「現在的你」當天句、關閉開關；被拒不影響 widget
 - [ ] 合規：App Group UserDefaults 用 `1C8F.1`、extension 自己的 `PrivacyInfo.xcprivacy`、不 link `AdsManager`（`2.5.18` 零廣告）
 - [ ] 實機後續：換型後 widget 是否即時更新、飛航模式、低耗電（widget.md §9 測試矩陣）
@@ -172,22 +172,11 @@
 
 ## 14 句子庫（對照 `quotes.md`）
 
-- [x] 範圍定案（2026-11-24）：每型 365 句、`day-of-year` 定址；`en`／`zh-Hant` 各 5,840 句；`zh-Hans` 不同步擴寫
-- [ ] **A1 重寫（2026-11-25 定案寫法）**：舊 5,840 句模板草稿已作廢；按「單句內心 OS」規則重寫每型 365 句，寫入 `quotes.md` §7.1
-- [x] 批次 prompt pipeline 就位（`quotes.prompt.md`、`scripts/quotes_prompt.py`、`scripts/quotes_check.py`；單型 × ≤20 句，day/scenario 由腳本配）
-- [ ] INTJ 365 句聲音確認（已產、21 批 checker PASS；`quotes.md` §7.1）
-- [ ] INTP 365 句聲音確認（已產、21 批 checker PASS；`quotes.md` §7.1）
-- [ ] 其餘 14 型 365 句（舊示範句一併重產）；每完成一型先抽 5 句確認再繼續
-- [ ] 場景卡重建：`quotes.scenes.md` 改為 `場合 | 自我欺騙 | 荒謬角度`，每型 30 場合 × 12 角度 = 360 組合
-- [ ] `en` 5,840 條逐句跑六條驗收（2026-11-23 已跑 seed 480 的衝突／標籤／重複三種檢查並修 25 條）
-- [x] `zh-Hant` seed 480 條照場景卡重寫（2026-11-23，台灣腔 · 嗆 · 最長 22 字、零重複、零簡體詞）
-- [ ] `zh-Hant` 5,840 條逐句驗收（重寫後仍待逐句過六條驗收＋兩反應測試）
-- [ ] **硬 gate**：兩反應抽讀（`quotes.md` §12.1，每語 16 句／每型 1 句，兩語分開由不同受測者測，合計 32 句，達標率 ≥ 70%）。**未通過不得進 `xcstrings`**
-- [ ] 語氣門檻：`en`／`zh-Hant` 各抽 5 條給使用者確認
-- [x] 場景卡 480 張（`quotes.scenes.md`，16 型各 30 張，嘲點角度覆蓋已驗證，保留為 seed）
-- [ ] 場景卡改組合式（型別聲音 × 標籤動作 × 場景槽），覆蓋每型 365 句（2026-11-24 定案）
-- [ ] 每條標 `spicy`／`clean`（5,840 列全部要有值）
-- [ ] 進 `xcstrings`（`quote.<type>.<label>.<idx>`，`en`／`zh-Hant`，state `translated`；`zh-Hans` 不進）；**前置：硬 gate 必須已通過**
-- [x] `zh-Hans` 480 條已寫滿（保留不上架、不擴寫）
-- [ ] 最長／最短句各 3 條做 `small` 與鎖屏截斷測試
-- [ ] **B9 驗收**：句子庫 `en`／`zh-Hant` 各 5,840 條六條驗收＋兩反應測試通過 → 才能勾 `launch.md` B9
+- [x] 格式定案（2026-11-27）：每型 7 天，誅心 2／場景 OS 3／反常識 2；15–22 字；只產 `zh-Hant`
+- [x] prompt v9 就位（`quotes.prompt.md`）
+- [x] 舊批次庫、場景卡、舊稿與批次 JSON 已於 2026-11-27 移除
+- [x] INTJ 7 天定稿（LOCKED）
+- [ ] 其餘 15 型各 7 天
+- [ ] 每型至少 3 句給該型本人確認（看得懂／被說中）
+- [ ] 365 天排程、`en` 語版、`xcstrings` key 格式：待定
+- [ ] **B9 驗收**：每型 7 天逐句過 `quotes.md` §9；兩反應測試通過 → 才能勾 `launch.md` B9

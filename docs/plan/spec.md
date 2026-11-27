@@ -21,7 +21,7 @@
 | 主名 | `fast mbti`（已知含 `MBTI` 商標、風險自負；`Myers-Briggs`、`16Personalities` 不入名、不入 keyword） |
 | Bundle ID | `app.fastmbti.ios`（上架前定案） |
 | 最低版本 | **iOS 18.0**（不用 17；`iOS 26` 與 `iOS 27 posterGeneric` 專屬 API 只留 `@available` hook；pass 檔靠 `posterGeneric` + `generic` 雙樣式相容，不再拉高最低版本） |
-| 語言 | 上架 **`en` / `zh-Hant`** 兩語同版送審（不分批），`String Catalog .xcstrings`，`Base = en`；`zh-Hans` 保留、不同步擴寫；`ja`/`ko` 先從 shipping catalog 移除（翻譯存 sidecar），等 `en`/`zh-Hant` 完整再補 |
+| 語言 | 上架 **`en` / `zh-Hant`** 兩語同版送審（不分批），`String Catalog .xcstrings`，`Base = en`；`zh-Hans` 不做（舊 480 seed 已於 2026-11-25 移除）；`ja`/`ko` 先從 shipping catalog 移除（翻譯存 sidecar），等 `en`/`zh-Hant` 完整再補 |
 | 測驗 | 同一棵決策樹 3–6 題直出 16 型；三次脈絡（以前／現在／別人眼中的你）可任意順序、可重測；根 `你奇怪嗎？`，分支即機制，無軸分/強度 |
 | 定位 | **純娛樂玩梗**：16 型梗文案＋結果分析＋Wallet；禁寫「精準／很準／MBTI 診斷」 |
 | 結果 | 翻卡動畫→4 字母→`title`／`text`／`analysis` 段落＋免責；**無強度、無不穩/亂答標記**；不做分享卡 |
@@ -224,7 +224,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | **B6** | 2 語切換後任一畫面無截斷（`ViewThatFits` 過） | `en` 膨脹 40% 是實際會爆的地方 |
 | **B7** | 16 張 `.pkpass` 預簽成功、實機加入 Wallet；`generic` 純文字 fallback 正常；免費版是 rewarded 解鎖後加入 | Pass 簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic` |
 | **B8** | 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；`small`／`rectangular` 正常；extension 有自己的 `PrivacyInfo.xcprivacy` | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
-| **B9** | 句子庫 `en`／`zh-Hant` 各 5,840 條逐句六條驗收＋兩反應測試通過（抽 32 條）；IG 不列入 | 句子是 widget 的內容來源 |
+| **B9** | 每型 7 天句子（v9）逐句驗收＋兩反應測試通過；IG 不列入 | 句子是 widget 的內容來源 |
 
 > 前五項需要 App 與 App Store Connect 權限才能實測；`app-ads.txt` 目前仍待確認佈署。
 
@@ -241,7 +241,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | **決策樹僅 3–6 題，4.2 最小功能風險上升** | 中 | 被判模板/spam，延 2–4 週 | **不補功能，維持小 app（2026-11-21 定案）**；被退再補圖鑑／解釋頁；備註寫明決策樹 + 裝置端生成 |
 | **16 型映射是玩梗，非心理計量** | 高 | 「不準」負評 | 全站 entertainment only；禁寫「精準／很準／MBTI 診斷」；結果頁／Wallet 只給 4 字母＋梗文案＋analysis |
 | **`en`/`zh-Hant` 文案品質差** | 中 | 一星、退貨 | `zh-Hant` 人工寫；`en` 母語者校對；梗改寫不直翻 |
-| **句子庫擴到每型 365 句（11,680 句）** | 高 | 工時暴增、重複或無笑點 | 保留 480 seed + AI 批量草稿 + 組合式場景卡；分層 gate 32 條，未過不進 `xcstrings` |
+| **句子庫改 v9（每型 7 天）** | 中 | 產量少、需逐型寫 | 每型固定 2 誅心／3 場景 OS／2 反常識；LOCKED 逐字鎖定，未過 gate 不進 `xcstrings` |
 
 ## 7. 帳號、AdMob 與收款要求（單一出處）
 

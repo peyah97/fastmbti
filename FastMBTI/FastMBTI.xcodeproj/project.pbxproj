@@ -15,6 +15,14 @@
 		1A0000000000000000000022 /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000012 /* QuizView.swift */; };
 		1A0000000000000000000023 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000013 /* ResultView.swift */; };
 		1A0000000000000000000085 /* ContextPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000084 /* ContextPicker.swift */; };
+		1A0000000000000000000087 /* PurchaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000086 /* PurchaseView.swift */; };
+		1A00000000000000000000A5 /* AdBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A4 /* AdBannerView.swift */; };
+		1A00000000000000000000AA /* RewardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A7 /* RewardService.swift */; };
+		1A00000000000000000000AB /* CardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A8 /* CardRenderer.swift */; };
+		1A00000000000000000000AC /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A9 /* CardView.swift */; };
+		1A00000000000000000000A3 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000000A2 /* GoogleMobileAds */; };
+		1A0000000000000000000089 /* FastMBTI.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000088 /* FastMBTI.storekit */; };
+		1A000000000000000000008B /* StoreKitFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000000000000000000008A /* StoreKitFlowTests.swift */; };
 		1A0000000000000000000024 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000014 /* Localizable.xcstrings */; };
 		1A0000000000000000000025 /* FastMBTICore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000000000000000000051 /* FastMBTICore */; };
 		1A0000000000000000000026 /* QuizFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000015 /* QuizFlowUITests.swift */; };
@@ -49,23 +57,39 @@
 			remoteGlobalIDString = 1A0000000000000000000070;
 			remoteInfo = FastMBTIWidget;
 		};
+		1A000000000000000000009F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A0000000000000000000005;
+			remoteInfo = FastMBTI;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		1A0000000000000000000006 /* FastMBTI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FastMBTI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A0000000000000000000009 /* FastMBTIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FastMBTIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A000000000000000000008D /* FastMBTIStoreKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FastMBTIStoreKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A0000000000000000000010 /* FastMBTIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastMBTIApp.swift; sourceTree = "<group>"; };
 		1A0000000000000000000011 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000012 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000013 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000084 /* ContextPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextPicker.swift; sourceTree = "<group>"; };
+		1A0000000000000000000086 /* PurchaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseView.swift; sourceTree = "<group>"; };
+		1A0000000000000000000088 /* FastMBTI.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = FastMBTI.storekit; sourceTree = "<group>"; };
 		1A0000000000000000000014 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		1A0000000000000000000015 /* QuizFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizFlowUITests.swift; sourceTree = "<group>"; };
+		1A000000000000000000008A /* StoreKitFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitFlowTests.swift; sourceTree = "<group>"; };
 		1A0000000000000000000077 /* FastMBTIWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastMBTIWidget.swift; sourceTree = "<group>"; };
 		1A0000000000000000000078 /* FastMBTIWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FastMBTIWidget.entitlements; sourceTree = "<group>"; };
 		1A000000000000000000007A /* FastMBTIWidget.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = FastMBTIWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A000000000000000000007B /* FastMBTI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FastMBTI.entitlements; sourceTree = "<group>"; };
 		1A0000000000000000000083 /* FastMBTIWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "FastMBTIWidget-Info.plist"; sourceTree = "<group>"; };
+		1A00000000000000000000A4 /* AdBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdBannerView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1A00000000000000000000A7 /* RewardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardService.swift; sourceTree = "<group>"; };
+		1A00000000000000000000A8 /* CardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardRenderer.swift; sourceTree = "<group>"; };
+		1A00000000000000000000A9 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +98,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000000000000000000025 /* FastMBTICore in Frameworks */,
+				1A00000000000000000000A3 /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +117,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1A0000000000000000000093 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -101,6 +133,7 @@
 				1A0000000000000000000003 /* App */,
 				1A0000000000000000000082 /* Widget */,
 				1A0000000000000000000007 /* FastMBTIUITests */,
+				1A000000000000000000009D /* FastMBTIStoreKitTests */,
 				1A0000000000000000000004 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -113,6 +146,13 @@
 				1A0000000000000000000012 /* QuizView.swift */,
 				1A0000000000000000000013 /* ResultView.swift */,
 				1A0000000000000000000084 /* ContextPicker.swift */,
+				1A0000000000000000000086 /* PurchaseView.swift */,
+				1A00000000000000000000A4 /* AdBannerView.swift */,
+				1A00000000000000000000A7 /* RewardService.swift */,
+				1A00000000000000000000A8 /* CardRenderer.swift */,
+				1A00000000000000000000A9 /* CardView.swift */,
+				1A00000000000000000000A6 /* Info.plist */,
+				1A0000000000000000000088 /* FastMBTI.storekit */,
 				1A0000000000000000000014 /* Localizable.xcstrings */,
 				1A000000000000000000007B /* FastMBTI.entitlements */,
 			);
@@ -124,6 +164,7 @@
 			children = (
 				1A0000000000000000000006 /* FastMBTI.app */,
 				1A0000000000000000000009 /* FastMBTIUITests.xctest */,
+				1A000000000000000000008D /* FastMBTIStoreKitTests.xctest */,
 				1A000000000000000000007A /* FastMBTIWidget.appex */,
 			);
 			name = Products;
@@ -135,6 +176,14 @@
 				1A0000000000000000000015 /* QuizFlowUITests.swift */,
 			);
 			path = Tests/FastMBTIUITests;
+			sourceTree = "<group>";
+		};
+		1A000000000000000000009D /* FastMBTIStoreKitTests */ = {
+			isa = PBXGroup;
+			children = (
+				1A000000000000000000008A /* StoreKitFlowTests.swift */,
+			);
+			path = Tests/FastMBTIStoreKitTests;
 			sourceTree = "<group>";
 		};
 		1A0000000000000000000082 /* Widget */ = {
@@ -166,6 +215,7 @@
 			name = FastMBTI;
 			packageProductDependencies = (
 				1A0000000000000000000051 /* FastMBTICore */,
+				1A00000000000000000000A2 /* GoogleMobileAds */,
 			);
 			productName = FastMBTI;
 			productReference = 1A0000000000000000000006 /* FastMBTI.app */;
@@ -189,6 +239,26 @@
 			productName = FastMBTIUITests;
 			productReference = 1A0000000000000000000009 /* FastMBTIUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		1A000000000000000000008E /* FastMBTIStoreKitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A0000000000000000000094 /* Build configuration list for PBXNativeTarget "FastMBTIStoreKitTests" */;
+			buildPhases = (
+				1A0000000000000000000091 /* Sources */,
+				1A0000000000000000000093 /* Frameworks */,
+				1A0000000000000000000092 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1A00000000000000000000A0 /* PBXTargetDependency */,
+			);
+			name = FastMBTIStoreKitTests;
+			packageProductDependencies = (
+			);
+			productName = FastMBTIStoreKitTests;
+			productReference = 1A000000000000000000008D /* FastMBTIStoreKitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		1A0000000000000000000070 /* FastMBTIWidget */ = {
 			isa = PBXNativeTarget;
@@ -227,6 +297,10 @@
 						CreatedOnToolsVersion = 27.2;
 						TestTargetID = 1A0000000000000000000005;
 					};
+					1A000000000000000000008E = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 1A0000000000000000000005;
+					};
 					1A0000000000000000000070 = {
 						CreatedOnToolsVersion = 27.2;
 					};
@@ -244,6 +318,7 @@
 			mainGroup = 1A0000000000000000000002;
 			packageReferences = (
 				1A0000000000000000000050 /* XCLocalSwiftPackageReference "." */,
+				1A00000000000000000000A1 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
 			);
 			productRefGroup = 1A0000000000000000000004 /* Products */;
 			projectDirPath = "";
@@ -251,6 +326,7 @@
 			targets = (
 				1A0000000000000000000005 /* FastMBTI */,
 				1A0000000000000000000008 /* FastMBTIUITests */,
+				1A000000000000000000008E /* FastMBTIStoreKitTests */,
 				1A0000000000000000000070 /* FastMBTIWidget */,
 			);
 		};
@@ -272,6 +348,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1A0000000000000000000092 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000000000000000000089 /* FastMBTI.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -284,6 +368,11 @@
 				1A0000000000000000000022 /* QuizView.swift in Sources */,
 				1A0000000000000000000023 /* ResultView.swift in Sources */,
 				1A0000000000000000000085 /* ContextPicker.swift in Sources */,
+				1A0000000000000000000087 /* PurchaseView.swift in Sources */,
+				1A00000000000000000000A5 /* AdBannerView.swift in Sources */,
+				1A00000000000000000000AA /* RewardService.swift in Sources */,
+				1A00000000000000000000AB /* CardRenderer.swift in Sources */,
+				1A00000000000000000000AC /* CardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -292,6 +381,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000000000000000000026 /* QuizFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000000000000000000091 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A000000000000000000008B /* StoreKitFlowTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -315,6 +412,11 @@
 			isa = PBXTargetDependency;
 			target = 1A0000000000000000000070 /* FastMBTIWidget */;
 			targetProxy = 1A0000000000000000000080 /* PBXContainerItemProxy */;
+		};
+		1A00000000000000000000A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A0000000000000000000005 /* FastMBTI */;
+			targetProxy = 1A000000000000000000009F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -370,13 +472,9 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = AMX7659GJJ;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "fast mbti";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				GAD_APPLICATION_IDENTIFIER = "ca-app-pub-3940256099942544~1458002511";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/FastMBTI/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.fastmbti.ios;
@@ -396,13 +494,9 @@
 				PROVISIONING_PROFILE_SPECIFIER = fastmbti_AppStore;
 				CODE_SIGN_ENTITLEMENTS = App/FastMBTI/FastMBTI.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "fast mbti";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				GAD_APPLICATION_IDENTIFIER = "ca-app-pub-9603007011739375~7813231080";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/FastMBTI/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.fastmbti.ios;
@@ -443,6 +537,40 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = FastMBTI;
+			};
+			name = Release;
+		};
+		1A0000000000000000000095 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.fastmbti.ios.storekittests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FastMBTI.app/FastMBTI";
+			};
+			name = Debug;
+		};
+		1A0000000000000000000096 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.fastmbti.ios.storekittests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FastMBTI.app/FastMBTI";
 			};
 			name = Release;
 		};
@@ -512,6 +640,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		1A0000000000000000000094 /* Build configuration list for PBXNativeTarget "FastMBTIStoreKitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000000000000000000095 /* Debug */,
+				1A0000000000000000000096 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		1A0000000000000000000071 /* Build configuration list for PBXNativeTarget "FastMBTIWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -522,6 +659,17 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1A00000000000000000000A1 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCLocalSwiftPackageReference section */
 		1A0000000000000000000050 /* XCLocalSwiftPackageReference "." */ = {
@@ -534,6 +682,11 @@
 		1A0000000000000000000051 /* FastMBTICore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FastMBTICore;
+		};
+		1A00000000000000000000A2 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A00000000000000000000A1 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

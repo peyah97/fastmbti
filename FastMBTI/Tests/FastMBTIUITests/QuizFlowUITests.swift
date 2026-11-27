@@ -113,6 +113,23 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertEqual(disclaimer.label, try localized("ui.disclaimer"))
     }
 
+    func testPaywallExposesRestoreAndPrice() throws {
+        app.launch()
+        enterQuiz()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+
+        let open = app.buttons["result.openPurchase"]
+        XCTAssertTrue(open.waitForExistence(timeout: 5))
+        open.tap()
+
+        let restore = app.buttons["pro.restore"]
+        XCTAssertTrue(restore.waitForExistence(timeout: 5))
+        XCTAssertEqual(restore.label, try localized("ui.pro.restore"))
+        XCTAssertTrue(app.staticTexts["pro.price"].exists)
+    }
+
     func testContextProgressAndRetest() throws {
         app.launch()
         XCTAssertEqual(app.staticTexts["context.progress"].label, try progressText(0))

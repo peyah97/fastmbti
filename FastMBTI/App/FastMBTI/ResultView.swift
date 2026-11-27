@@ -5,8 +5,12 @@ struct ResultView: View {
     let result: ResultType
     let context: Context
     let completedCount: Int
+    let store: StoreManager
     let switchContext: () -> Void
     let retake: () -> Void
+    let openPurchase: () -> Void
+    let generateCard: () -> Void
+    let isUnlocked: Bool
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -83,6 +87,29 @@ struct ResultView: View {
 
     @ViewBuilder
     private var actionButtons: some View {
+        Button(action: generateCard) {
+            Text(ContextCopy.string(
+                (isUnlocked || store.isPro) ? "ui.card.generate" : "ui.card.generate.ad"
+            ))
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("result.generateCard")
+
+        if store.isPro {
+            Label(ContextCopy.string("ui.pro.purchased"), systemImage: "checkmark.seal.fill")
+                .font(.footnote)
+                .foregroundStyle(.green)
+                .accessibilityIdentifier("result.pro")
+        } else {
+            Button(action: openPurchase) {
+                Text(ContextCopy.string("ui.pro.short"))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("result.openPurchase")
+        }
+
         Button(action: switchContext) {
             Text(ContextCopy.string("ui.context.switch"))
                 .frame(maxWidth: .infinity)
@@ -94,7 +121,7 @@ struct ResultView: View {
             Text(ContextCopy.string("ui.context.retake"))
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.bordered)
         .accessibilityIdentifier("result.retake")
     }
 }
@@ -104,8 +131,12 @@ struct ResultView: View {
         result: try! QuizTree.load().result(id: "INTJ")!,
         context: .present,
         completedCount: 1,
+        store: StoreManager(),
         switchContext: {},
-        retake: {}
+        retake: {},
+        openPurchase: {},
+        generateCard: {},
+        isUnlocked: false
     )
     .environment(\.locale, Locale(identifier: "en"))
 }
@@ -115,8 +146,12 @@ struct ResultView: View {
         result: try! QuizTree.load().result(id: "INTJ")!,
         context: .present,
         completedCount: 1,
+        store: StoreManager(),
         switchContext: {},
-        retake: {}
+        retake: {},
+        openPurchase: {},
+        generateCard: {},
+        isUnlocked: false
     )
     .environment(\.locale, Locale(identifier: "zh-Hant"))
 }

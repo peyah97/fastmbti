@@ -104,7 +104,7 @@
 4. W3 的素材 → W4 的 Review Notes + 送審。
 5. W4 送審 → W5 等待 → W6 上線 → W7 成長。
 
-> **句子庫 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-11-24 改為每型 365 句／`day-of-year` 定址／timeline 365 entries，`en`／`zh-Hant` 各 5,840 句；與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
+> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-11-27 改為 v9：每型 7 天（誅心 2／場景 OS 3／反常識 2），只產 `zh-Hant`；365 天排程與 `en` 待定。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
 
 ## 3. 送審阻擋（B1–B9，缺一不送審）
 
@@ -118,7 +118,7 @@
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
 - [ ] **B7** 16 張 `.pkpass` 已預簽、實機加入 Wallet 成功；`generic` 純文字 fallback 顯示正確；免費版 rewarded 解鎖後加入
 - [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`
-- [ ] **B9** 句子庫 `en`／`zh-Hant` 各 5,840 條逐句六條驗收＋兩反應測試通過（抽 32 條）；IG 不列入
+- [ ] **B9** 每型 7 天句子逐句驗收（`quotes.md` §9）＋兩反應測試通過；16 型各 7 句，IG 不列入
 
 ## 4. 上線 7 天指標（M1–M6）
 

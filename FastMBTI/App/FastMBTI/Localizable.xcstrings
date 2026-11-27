@@ -2878,25 +2878,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlock everything"
+            "value": "No ads, report & all types"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "解鎖全部功能"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "すべての機能をアンロック"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 기능 잠금 해제"
+            "value": "去廣告、報告＋全 16 型"
           }
         }
       }
@@ -2907,25 +2895,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No ads · Unlimited generation"
+            "value": "One purchase, forever."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "去廣告 · 無限生成"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "広告なし · 生成無制限"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "광고 없음 · 무제한 생성"
+            "value": "一次購買，永久解鎖。"
           }
         }
       }
@@ -2936,25 +2912,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upgrade to PRO"
+            "value": "Buy"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "升級 PRO"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PROにアップグレード"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PRO로 업그레이드"
+            "value": "購買"
           }
         }
       }
@@ -2973,18 +2937,6 @@
             "state": "translated",
             "value": "恢復購買"
           }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入を復元"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구매 복원"
-          }
         }
       }
     },
@@ -3001,18 +2953,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已恢復購買"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入を復元しました"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구매를 복원했어요"
           }
         }
       }
@@ -3031,18 +2971,6 @@
             "state": "translated",
             "value": "沒有可恢復的購買"
           }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "復元できる購入がありません"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "복원할 구매가 없어요"
-          }
         }
       }
     },
@@ -3052,25 +2980,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlocked. Thanks for supporting!"
+            "value": "Unlocked — thanks for supporting!"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已解鎖，感謝支持"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アンロックしました。ご支援ありがとう！"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잠금 해제됐어요. 감사합니다!"
+            "value": "已解鎖，感謝支持！"
           }
         }
       }
@@ -3081,83 +2997,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove all ads"
+            "value": "No banner or rewarded ads"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "移除所有廣告"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "すべての広告を削除"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 광고 제거"
-          }
-        }
-      }
-    },
-    "ui.pro.feature.unlimited": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlimited generation"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無限次生成"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "生成無制限"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "무제한 생성"
-          }
-        }
-      }
-    },
-    "ui.pro.feature.wallet": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlimited Wallet saves"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無限次存入 Wallet"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Walletに無制限に保存"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wallet에 무제한 저장"
+            "value": "不再出現橫幅與獎勵廣告"
           }
         }
       }
@@ -4436,6 +4282,136 @@
             "value": "퀴즈를 불러오지 못했어."
           }
         }
+      }
+    },
+    "ui.pro.feature.report": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full three-context comparison report"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整三脈絡對照報告"
+          }
+        }
+      }
+    },
+    "ui.pro.feature.types": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 16 card designs unlocked"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全 16 型卡片解鎖"
+          }
+        }
+      }
+    },
+    "ui.pro.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring only returns your entitlement. Retake the quiz to see results again."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢復購買只會取回資格；結果請重新測驗。"
+          }
+        }
+      }
+    },
+    "ui.pro.price.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price unavailable"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法取得價格"
+          }
+        }
+      }
+    },
+    "ui.pro.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase failed. Please try again."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買失敗，請再試一次。"
+          }
+        }
+      }
+    },
+    "ui.pro.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove ads"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去廣告"
+          }
+        }
+      }
+    },
+    "ui.card.generate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Generate card" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "生成卡片" } }
+      }
+    },
+    "ui.card.generate.ad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Watch ad to generate" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "看廣告生成卡片" } }
+      }
+    },
+    "ui.card.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Your card" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "你的卡片" } }
+      }
+    },
+    "ui.card.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save to Photos" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "存到相簿" } }
       }
     }
   },

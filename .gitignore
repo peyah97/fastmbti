@@ -21,3 +21,9 @@ build/
 *.ipa
 *.dSYM
 *.dSYM.zip
+
+# 句子生成批次輸出（確認後才併入 quotes.md）
+out/
+
+# 圖片轉換工具的自動 bootstrap venv
+scripts/.venv/

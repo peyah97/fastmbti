@@ -38,6 +38,16 @@
                ReferencedContainer = "container:FastMBTI.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "1A000000000000000000008E"
+               BuildableName = "FastMBTIStoreKitTests.xctest"
+               BlueprintName = "FastMBTIStoreKitTests"
+               ReferencedContainer = "container:FastMBTI.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
@@ -60,6 +70,9 @@
             ReferencedContainer = "container:FastMBTI.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <StoreKitConfigurationFileReference
+         identifier = "../App/FastMBTI/FastMBTI.storekit">
+      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
