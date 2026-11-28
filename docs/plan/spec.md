@@ -10,7 +10,7 @@
 
 1. 首發只接 **AdMob 一家**；Banner（測驗中＋結果頁）＋ Rewarded（生成卡片）兩種格式。不要一開始上 AppLovin MAX / LevelPlay 中介。
 2. 這個 app 的終身價值約 **US$0.020–0.093 / 安裝（基準 $0.048）**。一個 US$2.99 付費用戶 ≈ 262 個免費用戶的廣告收入 → 調價與轉換率比換廣告網更值錢。
-3. **不能買量**。US CPI 約 $1–3，LTV $0.05，虧 20 倍以上。成長靠 ASO + Wallet QR；**不做 IG／Facebook 直接分享**。
+3. **不能買量**。US CPI 約 $1–3，LTV $0.05，虧 20 倍以上。成長靠 ASO + 背面 App Store／Privacy 連結（**無 Wallet QR**）；**不做 IG／Facebook 直接分享**。
 4. 上架最大兩個坑不是廣告，是 **商標**（MBTI / Myers-Briggs 不可入名、不可入 keyword）與 **4.2 / 4.3**（quiz app 被當模板 / 最小功能不足）。
 5. **2026-11-25 三脈絡＋報告**：以前／現在／別人眼中的你；2 個脈絡即可生成報告，3 個脈絡完整（同型另走同型報告）；IAP `$2.99` 去廣告＋報告＋全 16 型；三個 widget 各綁一個脈絡；只做存相簿／Add to Wallet。
 
@@ -28,8 +28,9 @@
 | 變現 | AdMob Banner（測驗中＋結果頁）＋ Rewarded 1 點（`fastmbti_Card_Generate`，新型解鎖生成）＋ StoreKit 2 `$2.99`（去廣告＋性格對照報告＋全 16 型解鎖） |
 | 廣告解鎖 | 免費版每個**新型**看一次 rewarded；同型解鎖後無限生成／存圖／加 Wallet；連續失敗 2 次顯示 grace unlock（所有使用者同一規則） |
 | 報告 | 2 個脈絡即可生成；3 個脈絡完整三視角；不以不同型數當解鎖條件，同型另走同型報告；免費看類型差距 teaser，IAP 解鎖完整矩陣／解釋／結論；`1080×1920` 可存相簿 |
-| 資料 | 三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存本機；無帳號；重開有記錄、刪 App 消失；報告可存圖；IAP `restore` 只恢復資格，不恢復結果 |
-| 圖片 | 16 張 `4:5` `1080×1350` 主圖（16 型各一張；Wallet poster 與生成卡共用）；`seed` 只換框／排序；**不另做 9:16／strip／貼文專用尺寸** |
+| 資料 | 三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存本機；無帳號；重開有記錄、刪 App 消失；報告可存圖；IAP `restore` 只恢復資格，不恢復結果。**例外：加入 Wallet 時玩家名字會傳到 Cloudflare Worker 簽章（User Content），Worker 不留檔；配方放 CloudKit private DB**。詳見 `add-to-wallet.md` §5/§11 |
+| 圖片 | **4096 張** `4:5` `1080×1350` 主圖（三脈絡 16³ combo；Wallet poster 與生成卡共用；存 CloudKit public DB）；單一 **Collage（拼貼風）**；主圖為**純背景，不含文字／字母／QR，也不留 QR 空白區**；底色紙紋乾淨延伸到四周，主體集中在中間 65–70%（10% title-safe：左右 108px、上下 135px 為外框上限），Wallet 裁左右或 App 加框只會切到邊緣底色；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350；**pass 無 QR／無條碼**，主圖不畫 QR、不留空白區；`seed` 只換框／排序；**不另做 9:16／strip／貼文專用尺寸** |
+| Wallet 架構（2026-11-26 改案） | **CloudKit public DB 存 4096 張圖＋Cloudflare Worker 即時簽章＋App 按需下載；不用 R2；一定要網路**（確保 Rewarded 曝光）；私鑰在 Worker secrets。覆蓋舊「16 張預簽打包／離線可加」，詳見 `add-to-wallet.md` §0.5／§2 |
 | 輸出 | 只做「存相簿」＋「Add to Wallet」；**不做 IG／Facebook 直接分享**，也不做 `UIActivityViewController` |
 | Widget | 三個 widget（以前／現在／別人眼中的你），各自讀該脈絡最新型；只列已測脈絡的型，未測 fallback；玩家手動加；零廣告 |
 | 平台 | **iPhone only**（不做 iPad／Catalyst／原生 macOS；Mac 另行決定） |
@@ -118,7 +119,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 
 ### 每 1,000 次安裝的終身收入
 
-假設：iOS only、**`en` + `zh-Hant` 混合**、organic + ASO／Wallet QR（**不做 IG 分享**）；每人 rewarded **1.0–1.2 次**（只有「結果頁生成卡片」一個點，基準 1.1）；IAP $2.99（去廣告＋報告＋全型）、SBP 15% → 淨 $2.54；報告提升 IAP 價值，實際轉換上線後校正。
+假設：iOS only、**`en` + `zh-Hant` 混合**、organic + ASO／背面 App Store 連結（**無 Wallet QR、不做 IG 分享**）；每人 rewarded **1.0–1.2 次**（只有「結果頁生成卡片」一個點，基準 1.1）；IAP $2.99（去廣告＋報告＋全型）、SBP 15% → 淨 $2.54；報告提升 IAP 價值，實際轉換上線後校正。
 
 語言組成（假設值，上線後用 App Store Connect 的地區報表校正）與加權 eCPM：
 
@@ -143,7 +144,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 |---|---|
 | Apple Developer | $99 |
 | 網域 + 靜態頁 | ~$12 |
-| 伺服器 | $0（全裝置端） |
+| 伺服器 | App 本身 $0（全裝置端）；**Wallet 例外**：CloudKit $0（配額內）＋Cloudflare Workers **暫用 Free $0**（冷啟動 13.77 ms 超 10 ms，失敗再改 Paid $5/月）；R2 $0 |
 | **合計** | **~$111** |
 
 - 損益兩平：**約 2,300 次安裝**（悲觀 5,550、樂觀 1,200）。
@@ -177,7 +178,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | 條號 | 你會踩什麼 | 對策 |
 |---|---|---|
 | **5.2.1** | `Myers-Briggs`、`16Personalities`、`Enneagram` 入名或 keyword → 商標侵權直接拒 | 名稱已定 `fast mbti`（風險自負）；subtitle / keywords / 描述只用描述性詞：`personality types`、`16 types`、`type quiz`，並加「not affiliated with …」 |
-| **4.3** | 心理測驗屬高度飽和類別，被判定 spam / template | 審查備註寫差異點：小光點路線動畫、3–6 題決策樹、三次脈絡、2/3 脈絡性格對照報告、三個 widget、Wallet QR、裝置端生成、無雲端；附 30 秒 demo |
+| **4.3** | 心理測驗屬高度飽和類別，被判定 spam / template | 審查備註寫差異點：小光點路線動畫、3–6 題決策樹、三次脈絡、2/3 脈絡性格對照報告、三個 widget、背面 App Store／Privacy 連結、裝置端生成；附 30 秒 demo（無 Wallet QR） |
 | **4.2** | 「3–6 題決策樹 + Wallet + 一組圖」可能被認定功能過少 | **不補雜項，維持小 app**；以三脈絡、2/3 脈絡報告、三個 widget 當差異點；被退再補 16 型圖鑑／結果解釋頁 |
 | **3.1.1** | 去廣告 / 無限生成用非 IAP 途徑（外部連結、解鎖碼） | 一律 StoreKit 2；必須有 **Restore Purchases** 按鈕；IAP 要跟版本一起送審 |
 | **5.1.1 / 5.1.2** | 隱私標籤寫「不收集」但裝了 AdMob → 與 SDK 行為不符 | 誠實勾 `Identifiers → Device ID`、`Usage Data → Advertising Data`、`Diagnostics`，用途 Third-Party Advertising；Device ID 用於防作弊與頻次控制。**不放進「Data Used to Track You」**——那等於宣告跨 app 追蹤，會和 `NSPrivacyTracking=false`／不彈 ATT 打架；以 AdMob SDK manifest 實際宣告為準（2026-11-24 定案） |
@@ -208,7 +209,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 - 結果頁 `type.<ID>.analysis` 只做「玩梗性格特寫」，不寫心理診斷、分數、百分比重；「別人眼中的你」保留標題，但不得寫成他人實際評價。
 
 > 現名 `fast mbti` **含 `MBTI` 註冊商標**（權利人 The Myers-Briggs Company）；已向使用者告知風險，使用者決定採用、不找律師、風險自負。`app-ads.txt` 待人工確認是否已佈署（網域與內容見 `ids.md` §7）。
-> **5.2.1 退件備案（2026-11-24 定案）**：Name 改 `Fast Type`，subtitle／keywords／描述／截圖同步清 `MBTI`；Bundle ID `app.fastmbti.ios` 不變，不需重建 Identifier／App ID，以版本更新送審。
+> **5.2.1 退件備案（2026-11-24 定案）**：Name 改 `Fast Type`，subtitle／keywords／描述／截圖同步清 `MBTI`；Bundle ID `app.fastmbti.ios` 不變，不需重建 Identifier／App ID，以版本更新送審。**2026-11-27 例外**：Wallet pass 的 `organizationName`／footer 用 `fastmbti`（含 `MBTI`），使用者知情接受保留，`Fast Type` 仍為商店備案名，見 `add-to-wallet.md` §0.5 決策 14／§8。
 
 ## 5. 送審阻擋條件（定義 B1–B9）
 
@@ -236,7 +237,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | 商標被申訴 | 低–中 | 下架 | 名稱已避開；關鍵字與描述也避開 |
 | 隱私標籤不符 | 中 | 退件 | 照 SDK 行為填，不寫「none」 |
 | eCPM 遠低預期（$3–5） | 高 | 收入腰斬 | 先看地區組成，再加 mediator |
-| 下載量不足（< 2k） | 高 | 打不平成本 | ASO + Wallet QR；素材可手動分享，不買量 |
+| 下載量不足（< 2k） | 高 | 打不平成本 | ASO + pass 背面 App Store 連結；素材可手動分享，不買量（無 QR） |
 | IAP 轉換 < 1%（$2.99 實測） | 中 | 少一半收入 | 付費牆時機（結果頁「生成卡片 / 去廣告」並列）；調價條件見 §2 |
 | **決策樹僅 3–6 題，4.2 最小功能風險上升** | 中 | 被判模板/spam，延 2–4 週 | **不補功能，維持小 app（2026-11-21 定案）**；被退再補圖鑑／解釋頁；備註寫明決策樹 + 裝置端生成 |
 | **16 型映射是玩梗，非心理計量** | 高 | 「不準」負評 | 全站 entertainment only；禁寫「精準／很準／MBTI 診斷」；結果頁／Wallet 只給 4 字母＋梗文案＋analysis |
@@ -270,6 +271,6 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 
 1. Apple Developer Program：個人 $99/年（立即）或公司要 D-U-N-S（多 1–2 週）；權限要 `Admin`（`Member` 建不了 Identifier）。
 2. SBP（Small Business Program）同一 Team 已申請過，Team-wide 一次性；手續費 15% 而非 30%。
-3. 網域 + 靜態落地頁（只放說明與隱私/支援，不加分析／tracker；文案只寫「測驗答案不離機」，不可寫「不收集」）+ `app-ads.txt`。
+3. 網域 + 靜態落地頁（只放說明與隱私/支援，不加分析／tracker；文案可寫「測驗答案不離機」，不可寫「不收集」；**但要補一句「加入 Wallet 時暱稱會傳給簽章服務，不求久保存」**，見 `add-to-wallet.md` §5/§11）+ `app-ads.txt`。
 4. 隱私政策頁 + 服務條款頁（2 語；含廣告、娛樂免責、裝置端生成說明）。
 5. `EU DSA` 宣告 trader / non-trader。

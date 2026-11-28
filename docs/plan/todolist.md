@@ -22,14 +22,14 @@
 
 ## 2 ID 與憑證（W0）
 
-- [x] App ID `app.fastmbti.ios`，只勾 App Groups 與 Pass Type IDs（值見 `ids.md` §7）
+- [x] App ID `app.fastmbti.ios`，勾 App Groups、Pass Type IDs 與 iCloud/CloudKit（container `iCloud.app.fastmbti.ios`，值見 `ids.md` §7）
 - [x] 簽名 + 產出 `Apple Distribution`（Release 用 `fastmbti_AppStore` profile 手動簽；Xcode 已自動產出 `Apple Development`；Archive 成功）
 - [ ] Connect 建 App：`fast mbti`、English (U.S.)、SKU `fastmbti-001`、Lifestyle/Entertainment、`13+`、不開中國區（App 記錄已建，分類／分級待補）
 - [x] 抄 10 位 `Apple ID`（見 `ids.md` §7）
 - [x] AdMob：App ID + Rewarded `fastmbti_Card_Generate` + Banner `fastmbti_Banner`（ID 見 `ids.md` §7）
 - [ ] IAP `com.fastmbti.remove_ads`（Non-Consumable、$2.99；去廣告＋報告＋全 16 型）
 - [x] `Pass Type ID` + certificate + 私鑰（值與路徑見 `ids.md` §7；憑證已入 login Keychain）
-- [ ] App entitlements 加 `com.apple.developer.pass-type-identifiers`（Wallet）
+- [x] App entitlements 加 `com.apple.developer.pass-type-identifiers` + iCloud container／CloudKit services（`FastMBTI.entitlements`，`plutil -lint` 通過；container 仍需在 Developer Portal/Xcode 確認註冊）
 - [x] 全部回填 `ids.md` §7 對帳表（2026-11-25，含網域／ASC 網址）
 
 ## 3 i18n 與 catalog（W1）
@@ -70,12 +70,12 @@
 ## 5 生成圖與 Wallet（W2）
 
 - [x] 只做 `4:5` `1080×1350`，4 字母 + 梗文案；不另做 9:16／貼文圖／Wallet strip
-- [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型），風格／10% 安全區／文字對比／QR 預留位驗收後再批量產 16 張（2026-11-24 定案）
-- [ ] 16 張主圖（16 型各一張，單一風格）就位；同一張供 Wallet poster 與生成卡使用
+- [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型，**Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區**），主體中間 65–70%／底色延伸到四周／文字對比驗收後再批量產 16 張；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350（見 `add-to-wallet.md` §3）；pass 無 QR／無條碼，App Store／Privacy 改放 backFields（目前以 `CardRenderer` 程式繪製暫代，正式主圖未就位）
+- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用
 - [ ] `seed = hash + time` 選框／排序
-- [x] Rewarded 一次解鎖一張卡；存相簿已接
+- [x] Rewarded 一次解鎖一張卡；存相簿已接；Add to Wallet 待做
 - [x] 存相簿用 `UIImageWriteToSavedPhotosAlbum`；不做 `UIActivityViewController`／IG 分享
-- [ ] 16 張預簽 `.pkpass` + `PKAddPassesViewController`
+- [ ] CloudKit records + server-to-server key + Worker `/sign`（combo + 名字）+ `PKAddPassesViewController`；一定要網路，離線給明確錯誤
 - [ ] 報告 `1080×1920` 存相簿
 - [ ] 圖只寫 `tmp/`，答案不落盤
 
@@ -105,7 +105,7 @@
 ## 8 隱私（W2）
 
 - [ ] `PrivacyInfo.xcprivacy`：一般 `UserDefaults` `CA92.1`；App Group `1C8F.1`
-- [ ] App Privacy 標籤：`Device ID` + `Advertising Data` + `Diagnostics`
+- [ ] App Privacy 標籤：`Device ID` + `Advertising Data` + `Diagnostics` + **User Content**（加入 Wallet 的名字傳 Worker；Worker 不留檔，配方放 private DB）
 - [ ] `NSPrivacyTracking = false`
 - [ ] `ITSAppUsesNonExemptEncryption = NO`
 - [ ] `NSPhotoLibraryAddUsageDescription`（僅存圖時彈）
@@ -140,7 +140,7 @@
 - [ ] `en`／`zh-Hant` 報表分開建（D1、填充、IAP 轉換）
 - [ ] 首月不改廣告頻次，先建立 baseline
 - [ ] 收款驗證當獨立里程碑（第一次出帳 2–3 個月）
-- [ ] ASO＋Wallet QR 迭代開始跑（無 IG 分享迴圈）
+- [ ] ASO＋pass 背面 App Store 連結迭代開始跑（無 Wallet QR、無 IG 分享迴圈）
 - [ ] `ja`／`ko` 評估是否開（等 en/zh-Hant 完整再補）
 
 ## 12 題庫（對照 `quiz/quiz_tree.md`）

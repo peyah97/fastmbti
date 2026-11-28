@@ -27,3 +27,7 @@ out/
 
 # 圖片轉換工具的自動 bootstrap venv
 scripts/.venv/
+
+# Worker signer 本機依賴與測試 secrets
+scripts/worker-sign/node_modules/
+scripts/worker-sign/.dev.vars

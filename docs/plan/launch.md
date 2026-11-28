@@ -68,12 +68,12 @@
 1. 在既有 `nobaggage2rome.com` 加子域 `fastmbti`，或向域名商註冊 → DNS 指向靜態託管（GitHub Pages / Cloudflare Pages 等）。
 2. 部署五個檔案：
    - `index.html`：說明頁（娛樂免責、non-affiliated 聲明）
-   - `privacy.html`：隱私政策（含廣告、裝置端生成說明；只寫「測驗答案不離機」，不寫「不收集」）
+   - `privacy.html`：隱私政策（含廣告、裝置端生成說明；可寫「測驗答案不離機」，不寫「不收集」；**另註明加入 Wallet 時暱稱會傳給 Cloudflare Worker 簽章且不保留**）
    - `terms.html`：服務條款（2 語，娛樂用途／免責／智慧財產／購買）
    - `support.html`：支援頁
    - `app-ads.txt`：放**網域根目錄**，內容見 `ids.md` §7（勿用過期 placeholder）
 3. 此網域 = App Store Connect 的 `Developer Website`（`app-ads.txt` 驗證與 `5.2.1` 一致性都看它，見 `spec.md` §7.1）。
-4. 落地頁**不加任何分析 / tracker**；文案不可寫「不收集」，只寫「測驗答案不離機」（B4，見 `spec.md` §3）。
+4. 落地頁**不加任何分析 / tracker**；文案不可寫「不收集」，可寫「測驗答案不離機」，但要補 Wallet 暱稱上雲例外（B4，見 `spec.md` §3／`add-to-wallet.md` §5）。
 5. 驗收：`https://fastmbti.nobaggage2rome.com/app-ads.txt` 瀏覽器可抓到；回填 `ids.md` §7。
 
 ### 0.4 申請完成驗收（全部回填 `ids.md` §7）
@@ -94,7 +94,7 @@
 | W4 | QA + 阻擋條件 + 送審 | TestFlight、B1–B9 全過（含 Wallet 加入、三 widget 各自型、2/3 脈絡報告） | 商標、`app-ads.txt`、Restore |
 | W5 | 審查等待 + 行銷前置 | 素材排程、落地頁就緒 | 審查 1–7 天（4.3 可能 2–4 週） |
 | W6 | 上線 + 7 天指標監控 | App Store 上架、M1–M6 | 崩潰率、填充率 |
-| W7+ | 成長 + 變現優化 | ASO、Wallet QR、Phase 2 中介（無 IG 分享迴圈） | eCPM 低預期 |
+| W7+ | 成長 + 變現優化 | ASO、pass 背面 App Store 連結（無 Wallet QR）、Phase 2 中介（無 IG 分享迴圈） | eCPM 低預期 |
 
 ## 2. 依賴關係（哪些不能並行）
 

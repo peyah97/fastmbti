@@ -25,7 +25,7 @@
 2. 左側 `Certificates, Identifiers & Profiles` → `Identifiers` → `+`。
 3. 選 `App IDs` → `App` → `Continue`。
 4. `Description` = `fast mbti`，`Bundle ID` 選 `Explicit` 貼上一步 `BundleID`。
-5. `Capabilities` 只勾 **App Groups**（`group.app.fastmbti.ios`，widget 與主 App 共用，見 `widget.md` §2）與 **Pass Type IDs**（`pass.fastmbti.result`，Wallet 用，見 `add-to-wallet.md` §4）；其餘 `Push` / `iCloud` / `Sign in with Apple` / `Associated Domains` 不勾。免費帳號無法用 App Groups，需已繳費的 Developer Program。
+5. `Capabilities` 勾 **App Groups**（`group.app.fastmbti.ios`，widget 與主 App 共用，見 `widget.md` §2）、**Pass Type IDs**（`pass.fastmbti.result`，Wallet 用）與 **iCloud / CloudKit**（含 container `iCloud.app.fastmbti.ios`，見 `add-to-wallet.md` §4；2026-11-26 改案必備）；其餘 `Push` / `Sign in with Apple` / `Associated Domains` 不勾。免費帳號無法用 App Groups，需已繳費的 Developer Program。
 6. `Continue` → `Register`。
 7. 抄下：`App ID Prefix (Team ID)` + `BundleID`。
 
