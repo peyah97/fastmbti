@@ -180,5 +180,6 @@
 - [ ] 每型至少 3 句給該型本人確認（看得懂／被說中）
 - [x] `en` 4 型 D1–365（2,000 句池）＋ 同 `(type, day)` 的 kind/scene 對齊（`check_quotes_align.py`）
 - [x] 補平衡：ENTJ D91–120 補獨處、INTJ D331–360 補交通；`check_quotes365.py` 加每塊 8 場景齊全＋en 美式拼字規則
-- [ ] 其餘 12 型 365 天、`xcstrings` key 格式
+- [x] 其餘 12 型 D11–365（`gen_<TYPE>.py` → `assemble_coverage.py`，16 型 × 365 皆就位）
+- [ ] `xcstrings` key 格式
 - [ ] **B9 驗收**：每型 7 天逐句過 `quotes.md` §9；兩反應測試通過 → 才能勾 `launch.md` B9

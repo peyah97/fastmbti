@@ -23,8 +23,12 @@ LANGS = ["zh-Hant", "en"]
 BLOCK = 30
 
 
-def near(a, b):
-    return difflib.SequenceMatcher(None, a, b).ratio()
+def near(a, b, floor=0.0):
+    """精確 ratio；floor 用 upper-bound 剪枝，結果不變。"""
+    sm = difflib.SequenceMatcher(None, a, b)
+    if sm.real_quick_ratio() < floor or sm.quick_ratio() < floor:
+        return 0.0
+    return sm.ratio()
 
 
 def load():
@@ -73,7 +77,7 @@ def check(strict=False):
         for t, rs in by_type.items():
             for i, a in enumerate(rs):
                 for b in rs[i + 1:]:
-                    ratio = near(a["text"], b["text"])
+                    ratio = near(a["text"], b["text"], thr)
                     if ratio >= thr:
                         errs.append(
                             f"{lang} {a['id']} ~ {b['id']} 相似度 {ratio:.2f}"

@@ -93,8 +93,12 @@ for lang, items in json.load(open("docs/plan/quotes.rejected.json", encoding="ut
             rejected.append(it)
 
 
-def near(a, b):
-    return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+def near(a, b, floor=0.0):
+    """精確 ratio；floor 用 upper-bound 剪枝，結果不變。"""
+    sm = difflib.SequenceMatcher(None, a.lower(), b.lower())
+    if sm.real_quick_ratio() < floor or sm.quick_ratio() < floor:
+        return 0.0
+    return sm.ratio()
 
 
 def check(path):
@@ -156,14 +160,14 @@ def check(path):
         for past in rejected:
             if past.get("fixed") == text:
                 continue
-            if near(text, past["text"]) >= 0.8:
+            if near(text, past["text"], 0.8) >= 0.8:
                 bad(r["id"], f"與退件句太像：{past['text']}")
 
     for i, a in enumerate(rows):
         for b in rows[i + 1:]:
             if a["text"] == b["text"]:
                 bad(a["id"], f"與 {b['id']} 完全相同")
-            elif near(a["text"], b["text"]) >= 0.9:
+            elif near(a["text"], b["text"], 0.9) >= 0.9:
                 bad(a["id"], f"與 {b['id']} 近似")
 
     for t in sorted({r["type"] for r in rows}):
