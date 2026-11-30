@@ -178,5 +178,6 @@
 - [x] INTJ 7 天定稿（LOCKED）
 - [ ] 其餘 15 型各 7 天
 - [ ] 每型至少 3 句給該型本人確認（看得懂／被說中）
-- [ ] 365 天排程、`en` 語版、`xcstrings` key 格式：待定
+- [x] `en` 4 型 D1–365（2,000 句池）＋ 同 `(type, day)` 的 kind/scene 對齊（`check_quotes_align.py`）
+- [ ] 其餘 12 型 365 天、`xcstrings` key 格式
 - [ ] **B9 驗收**：每型 7 天逐句過 `quotes.md` §9；兩反應測試通過 → 才能勾 `launch.md` B9

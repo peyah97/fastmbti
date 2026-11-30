@@ -1,0 +1,16 @@
+name = "fastmbti-pass-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Secrets (set with `wrangler secret put NAME`, never commit):
+# CK_CONTAINER       e.g. iCloud.app.fastmbti.ios
+# CK_ENV             production | development
+# CK_KEY_ID          CloudKit Console -> Server-to-Server Keys -> Key ID
+# CK_PRIVATE_KEY_PEM EC P-256 private key, PKCS#8 PEM
+# SIGNER_CERT_PEM    Pass Type ID certificate, PEM
+# SIGNER_KEY_PKCS8_PEM  Pass Type ID private key, PKCS#8 PEM
+# WWDR_PEM           Apple WWDR intermediate, PEM
+
+[vars]
+ICON_RECORD_NAME = "shared-icons"
+APP_STORE_URL = "https://apps.apple.com/app/id6838271103"

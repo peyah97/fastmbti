@@ -1,0 +1,30 @@
+# 365 天句子池：規則與進度
+
+> 驗收 `python3 scripts/check_quotes365.py docs/plan/quotes365.zh-Hant.json docs/plan/quotes365.en.json`
+> 對齊 `python3 scripts/check_quotes_align.py`（同一 type/day 的 kind/scene、base 與 365 D1–10、相似度 ≥0.85）
+> 4-gram：單一 4-gram 每塊 ≤6 次；整型重複率 >20% 失敗
+
+## 進度
+
+| 型 | zh | en |
+|---|---|---|
+| INTJ | 365/365 | 365/365 |
+| INTP | 365/365 | 365/365 |
+| ENTJ | 365/365 | 365/365 |
+| ENTP | 365/365 | 365/365 |
+| INFJ | 10/365 | 10/365 |
+| INFP | 10/365 | 10/365 |
+| ENFJ | 10/365 | 10/365 |
+| ENFP | 10/365 | 10/365 |
+| ISTJ | 10/365 | 10/365 |
+| ISFJ | 10/365 | 10/365 |
+| ESTJ | 10/365 | 10/365 |
+| ESFJ | 10/365 | 10/365 |
+| ISTP | 10/365 | 10/365 |
+| ISFP | 10/365 | 10/365 |
+| ESTP | 10/365 | 10/365 |
+| ESFP | 10/365 | 10/365 |
+
+> `en` 與 `zh-Hant` 同 `(type, day)` 的 `kind`／`scene` 已一致；句子仍各自撰寫，不是逐句翻譯。
+> 其餘 12 型目前只有 D1–10，等擴充。
+> 重建注意：`scripts/build_*` 是逐批產生器，重跑會用舊順序覆蓋日號；重建後必須再跑 `check_quotes_align.py`，以 JSON 為準。
