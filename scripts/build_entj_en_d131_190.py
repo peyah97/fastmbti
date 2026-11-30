@@ -6,7 +6,7 @@ ROWS = [
 # ---- block 5 補齊: D131–D150 ----
 ("B","聚會","I put the drinks in the fridge before anyone arrived."),
 ("C","自我矛盾","I hate warm drinks and turned the fridge up."),
-("B","等待","I counted six people ahead and paid at the till quickly."),
+("B","等待","I counted six people ahead and paid at the counter."),
 ("B","獨處","I laid out next week's clothes in one go."),
 ("C","自我觀察","I hate deciding daily and pick the same outfit."),
 ("B","交通","I watched the doors close and took the next one."),

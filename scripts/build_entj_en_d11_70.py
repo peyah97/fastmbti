@@ -5,7 +5,7 @@ import json, pathlib
 ROWS = [
 # ---- block 1 補齊: D11–D30 ----
 ("B","交通","I crossed on the red because the road was empty."),
-("C","自我矛盾","I save time by queueing at the slowest till."),
+("C","自我矛盾","I save time by queuing at the slowest counter."),
 ("B","吃","I ordered the set meal before sitting down."),
 ("B","買","I grabbed the usual brand without checking the price."),
 ("C","自我觀察","I compared for three seconds and chose the priciest."),
@@ -14,7 +14,7 @@ ROWS = [
 ("B","訊息","I answered every message and got two of them wrong."),
 ("C","自我觀察","I reply fastest and make the most typos."),
 ("B","聚會","I finished my meal while everyone was still ordering."),
-("B","等待","I paid at the till and lined up the trolleys."),
+("B","等待","I paid at the counter and lined up the carts."),
 ("C","自我矛盾","I pick the shortest queue and always land the slowest."),
 ("B","獨處","I cleared my list and stayed up till three."),
 ("B","交通","I answered three emails on the train and missed my stop."),

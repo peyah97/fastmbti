@@ -36,7 +36,7 @@ ROWS = [
 ("B","訊息","I sent a message and then added the address."),
 ("C","自我矛盾","I promise brief, and I write another page."),
 ("B","聚會","I set the table and ate before everyone."),
-("B","等待","I arrived early and still waited the longest."),
+("B","等待","I came early and waited by the door the whole time."),
 ("A","關係","You told me to choose, and you chose for me?"),
 ("C","自我觀察","I asked for reasons and argued with them."),
 ("B","獨處","I turned the lamp off and read anyway."),

@@ -38,7 +38,7 @@ ROWS = [
 ("B","交通","I got off at the wrong stop and walked back."),
 ("C","自我矛盾","I know the way and still take the wrong turn."),
 ("B","吃","I ordered curry and asked for it mild."),
-("C","自我觀察","I want it spicy and add chilli at the table."),
+("C","自我觀察","I want it spicy and add chili at the table."),
 ("B","買","I bought a belt and wore the old one anyway."),
 ("B","家事","I cleaned the socket and left the plug out."),
 ("A","關係","You said you'd change, or is this the change?"),

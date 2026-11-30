@@ -6,7 +6,7 @@ ROWS = [
 # ---- block 5 補齊: D131–D150 ----
 ("B","聚會","I brought a game and read the rules aloud."),
 ("C","自我矛盾","I hate rules and know them better than the host."),
-("B","等待","I waited at the till and counted the items."),
+("B","等待","I waited at the counter and counted the items."),
 ("B","獨處","I sat on the balcony and watched the street lamp."),
 ("C","自我觀察","I want quiet and play rain sounds all night."),
 ("B","交通","I followed the signs and ended up at the exit."),

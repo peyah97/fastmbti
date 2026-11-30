@@ -6,6 +6,8 @@
 - 誅心不連續、不連續 3 句同型、同場景不連續兩天、每塊每場景 ≤ 4
 - 場景 OS 必須有具體物件或地點，且不得出現工作場景
 - 語意檢查（抽象詞、物件、工作場景）只套用在 D11 之後；D1–D10 為已定稿基準
+- 每完整 30 天塊：8 個具體場景都要出現（只檢查 zh，標籤兩語共用）
+- en 統一美式拼字：英式拼字與收銀台 till 視為違規
 - 與 quotes.rejected.json（kind=meaning）相似度 ≥ 0.8 即失敗
 - 池內相同或相似度 ≥ 0.9 即失敗
 - 同型同塊：中文前 6 字、英文前 3 字開頭重複 ≤ 4
@@ -30,6 +32,12 @@ BAN = {
     "en": ["vibe", "energy", "boundary", "trauma", "therapy", "cognitive",
            "projection", "mechanism", "mbti", "myers", "journey", "inner child"],
 }
+UK_SPELL = ["colour", "flavour", "centre", "chilli", "neighbour", "memorise",
+            "organise", "realise", "recognise", "apologise", "analyse",
+            "defence", "offence", "licence", "practise", "programme",
+            "cancelled", "labelled", "travelling", "travelled", "tyre", "lorry",
+            "cheque", "kerb", "jewellery", "queueing", "trolley"]
+TILL_CHECKOUT = r"\b(?:at|for)\s+the\s+(?:slowest\s+)?till\b"
 WORK = ["工作", "電腦", "開會", "專案", "修東西", "修理",
         "work", "computer", "meeting", "project", "repair"]
 OBJECTS = {
@@ -57,8 +65,8 @@ OBJECTS = {
         tap sink chair table room balcony umbrella bill receipt lunch dinner tea
         coffee group message phone door bank clinic ticket bag cup bowl pen
         notebook desk box alley light lights sign menu dish dishes rice chicken
-        jacket plant rain arcade car cart story colour party gift lozenge pills
-        form list station till stand plate walk turn noodles chilli bus pack reply thread clock
+        jacket plant rain arcade car cart story color party gift lozenge pills
+        form list station stand plate walk turn noodles chili bus pack reply thread clock
         floor bucket curtain street stairs bread brand recycling home sauce size sheets
         sofa invite soup lamp plants windows cake shoes note seat kettle toaster oven basket
         mirror aisle drawer roof radio bin blanket towel candle hallway loaf crust ring
@@ -73,7 +81,7 @@ OBJECTS = {
         wall bee meal sponge soap taxi pear sticker limescale link
         escalator shade milk oats plumber paint gloves hair bath cat mops pots
         speaker depot plaque gutter screenshot cord opener boarding jingle plane
-        coach pie tray ash metro knife caption grill matches trolley thread context pot rack aisle board heating calendar water outfit display notices drinks lid desk file cloth stall screen glass ferry escalator timetable blanket wrapper sponge voicemail napkins stool radio garlic shelf laundry attachment host bench teapot tunnel pastry wallet bath screen reply cushion depot spoon sink link icing counter map bridge crumbs pear mop screenshot toast queue cat taxi cheese tape soap song gift step pillows road lemonade sticker curtain text paint oats milk carton
+        coach pie tray ash metro knife caption grill matches thread context pot rack aisle board heating calendar water outfit display notices drinks lid desk file cloth stall screen glass ferry escalator timetable blanket wrapper sponge voicemail napkins stool radio garlic shelf laundry attachment host bench teapot tunnel pastry wallet bath screen reply cushion depot spoon sink link icing counter map bridge crumbs pear mop screenshot toast queue cat taxi cheese tape soap song gift step pillows road lemonade sticker curtain text paint oats milk carton
     """.split()),
 }
 OBJECT_CHARS = "車站店攤桌椅杯碗袋傘盤罐盒瓶包門窗燈機單"
@@ -122,6 +130,13 @@ def check(path):
                 bad(r["id"], "你出現在非誅心")
         elif re.search(r"\byou\b|\byour\b", text.lower()) and kind != "誅心":
             bad(r["id"], "you outside 誅心")
+
+        if lang == "en":
+            for w in UK_SPELL:
+                if re.search(r"\b" + w + r"\w*\b", text, re.I):
+                    bad(r["id"], f"英美拼字 {w} → 美式")
+            if re.search(TILL_CHECKOUT, text, re.I):
+                bad(r["id"], "英美拼字 till → counter")
 
         if day > FROZEN:
             probe = text.replace("加油站", "") if lang == "zh-Hant" else text
@@ -189,6 +204,10 @@ def check(path):
             for s, cnt in sc.items():
                 if cnt > 4:
                     bad(f"{t} block@{start}", f"場景 {s} {cnt} 次")
+            if lang == "zh-Hant" and len(block) == BLOCK:
+                missing = [s for s in SCENES if sc[s] == 0]
+                if missing:
+                    bad(f"{t} block@{start}", f"場景空洞 {missing}")
             if lang == "zh-Hant":
                 allg = Counter()
                 for r in block:

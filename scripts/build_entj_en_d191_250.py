@@ -29,7 +29,7 @@ ROWS = [
 ("A","關係","You said five minutes, is five over yet?"),
 ("C","自我觀察","I hate waiting and stand right at the crossing."),
 ("B","吃","I ordered the set and sent back the soup."),
-("B","買","I took two boxes and put one back at the till."),
+("B","買","I took two boxes and put one back at the counter."),
 ("C","自我矛盾","I hate queues and take more to leave faster."),
 ("B","家事","I rinsed the tray and left the cloth in it."),
 ("C","自我觀察","I hate wet cloths and leave them in the sink."),
@@ -54,7 +54,7 @@ ROWS = [
 ("C","自我矛盾","I hate late guests and arrive an hour early."),
 ("B","等待","I walked both platforms and watched it leave."),
 ("C","自我觀察","I hate missing trains and never look at the screen."),
-("B","獨處","I laid out the clothes and the trip was cancelled."),
+("B","獨處","I laid out the clothes and the trip was canceled."),
 # ---- block 9 前 10 句: D241–D250 ----
 ("B","交通","I planned the walk and the crossing turned red."),
 ("C","自我觀察","I hate waiting and time the queue on my phone."),

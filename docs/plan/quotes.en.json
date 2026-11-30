@@ -325,7 +325,7 @@
   "day": 10,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I wait at the counter and memorise the ticket numbers.",
+  "text": "I wait at the counter and memorize the ticket numbers.",
   "chars": 54,
   "words": 10
  },
@@ -369,8 +369,8 @@
   "day": 4,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I picked between two colours for an hour, bought none.",
-  "chars": 54,
+  "text": "I picked between two colors for an hour, bought none.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -699,8 +699,8 @@
   "day": 4,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I neatened the umbrella stand while queuing for the till.",
-  "chars": 57,
+  "text": "I tidied the umbrella stand while queuing for the counter.",
+  "chars": 58,
   "words": 10
  },
  {
@@ -732,8 +732,8 @@
   "day": 7,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I washed my car and the neighbour's while I was there.",
-  "chars": 54,
+  "text": "I washed my car and the neighbor's while I was there.",
+  "chars": 53,
   "words": 11
  },
  {

@@ -35,7 +35,7 @@ INTJ_EN = [
  ("反常識","自我矛盾","I bought the best umbrella and always leave it home."),
  ("場景 OS","交通","I watched three trains leave before I checked the sign."),
  ("反常識","自我觀察","I think everything through except asking someone else."),
- ("場景 OS","吃","I added three chilli sauces to cold noodles."),
+ ("場景 OS","吃","I added three chili sauces to cold noodles."),
  ("場景 OS","買","I compared two cans of tea and took the usual one."),
  ("反常識","自我矛盾","I hate being scheduled, so I fill my own weekend first."),
  ("場景 OS","訊息","I deleted a long reply on my phone and sent okay."),

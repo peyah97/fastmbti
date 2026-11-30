@@ -61,7 +61,7 @@ ROWS = [
 ("B","吃","I ordered the fastest bowl and watched it come last."),
 ("B","買","I bought the first stall and walked past the rest."),
 ("C","自我矛盾","I skipped the walk and paid more at the closer shop."),
-("B","家事","I took the bins down and carried the neighbour's too."),
+("B","家事","I took the bins down and carried the neighbor's too."),
 ("C","自我觀察","I hate other people's mess and clear it anyway."),
 ("A","關係","You said you'd do your share, is that share here?"),
 ("B","訊息","I replied to everyone and copied the wrong group."),

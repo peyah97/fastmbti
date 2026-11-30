@@ -12,6 +12,12 @@ import sys
 
 BAN = ["mbti", "myers", "cognit", "mechanism", "projection", "boundary",
        "energy", "therapy", "trauma", "inner child", "narciss"]
+UK_SPELL = ["colour", "flavour", "centre", "chilli", "neighbour", "memorise",
+            "organise", "realise", "recognise", "apologise", "analyse",
+            "defence", "offence", "licence", "practise", "programme",
+            "cancelled", "labelled", "travelling", "travelled", "tyre", "lorry",
+            "cheque", "kerb", "jewellery", "queueing", "trolley"]
+TILL_CHECKOUT = r"\b(?:at|for)\s+the\s+(?:slowest\s+)?till\b"
 BAN_SCENE_OS = ["work", "computer", "meeting", "project", "repair", "fix"]
 SCENE_POOL = ["交通", "吃", "買", "家事", "訊息", "聚會", "等待", "獨處"]
 RATIO = {"誅心": 3, "場景 OS": 4, "反常識": 3}
@@ -47,6 +53,11 @@ for r in rows:
     for word in BAN:
         if word in low:
             bad(rid, f"banned word {word}")
+    for word in UK_SPELL:
+        if re.search(r"\b" + word + r"\w*\b", text, re.I):
+            bad(rid, f"UK spelling {word} → US")
+    if re.search(TILL_CHECKOUT, text, re.I):
+        bad(rid, "UK spelling till → counter")
     if re.search(r"\byou\b|\byour\b|\byou're\b|\byou'll\b", low) and kind != "誅心":
         bad(rid, "second person outside 誅心")
     if kind == "場景 OS":

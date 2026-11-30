@@ -60,7 +60,7 @@ ROWS = [
 ("A","交通","You named the plane, and this is the wrong gate?"),
 ("C","自我觀察","I watched mine leave and kept waiting."),
 ("B","吃","I added lemon and then added sugar."),
-("B","買","I took the snacks and paid at the till."),
+("B","買","I took the snacks and paid at the counter."),
 ("C","自我矛盾","I meant one, and I took the whole bag."),
 ("B","家事","I cleared the drain and found a ring."),
 ("C","自我觀察","I keep finding rings and putting them back."),

@@ -64,7 +64,7 @@ ROWS = [
 ("B","等待","I waited for the table and ate standing up."),
 ("A","關係","You said it's nothing, or is that the whole thing?"),
 ("C","自我觀察","I hate being alone and sit in the corner."),
-("B","獨處","I sat in the garden and heard the neighbours argue."),
+("B","獨處","I sat in the garden and heard the neighbors argue."),
 ]
 
 KIND = {"A": "誅心", "B": "場景 OS", "C": "反常識"}

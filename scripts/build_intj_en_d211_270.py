@@ -20,7 +20,7 @@ ROWS = [
 ("C","自我觀察","I close ten tabs and open three new ones."),
 ("B","獨處","I sat by the river and read the same page."),
 ("B","交通","I drove past my stop and called it a detour."),
-("C","自我矛盾","I know the price and check it again at the till."),
+("C","自我矛盾","I know the price and check it again at the counter."),
 ("B","吃","I bought a banana and ate it before the checkout."),
 ("C","自我觀察","I hate snacks and finish the whole packet."),
 ("B","買","I picked the cheaper paint and repainted it twice."),

@@ -6,7 +6,7 @@ ROWS = [
 # ---- block 9 補齊: D251–D270 ----
 ("B","聚會","I brought a bottle and read the label aloud."),
 ("C","自我矛盾","I hate wine and know every year."),
-("B","等待","I waited at the till and reread the receipt."),
+("B","等待","I waited at the counter and reread the receipt."),
 ("B","獨處","I sat on the step and counted the tiles."),
 ("C","自我觀察","I want to go in and stay by the exit."),
 ("B","交通","I read the timetable and missed the fast train."),

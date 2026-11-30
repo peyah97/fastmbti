@@ -325,7 +325,7 @@
   "day": 10,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I wait at the counter and memorise the ticket numbers.",
+  "text": "I wait at the counter and memorize the ticket numbers.",
   "chars": 54,
   "words": 10
  },
@@ -347,8 +347,8 @@
   "day": 12,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I save time by queueing at the slowest till.",
-  "chars": 44,
+  "text": "I save time by queuing at the slowest counter.",
+  "chars": 46,
   "words": 9
  },
  {
@@ -446,7 +446,7 @@
   "day": 21,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I paid at the till and lined up the trolleys.",
+  "text": "I paid at the counter and lined up the carts.",
   "chars": 45,
   "words": 10
  },
@@ -1215,10 +1215,10 @@
   "type": "ENTJ",
   "day": 91,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I counted the green light and stepped out early.",
-  "chars": 48,
-  "words": 9
+  "scene": "獨處",
+  "text": "I made tea at home and drank it by the table.",
+  "chars": 45,
+  "words": 11
  },
  {
   "id": "en.ENTJ.92",
@@ -1601,8 +1601,8 @@
   "day": 126,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I took the bins down and carried the neighbour's too.",
-  "chars": 53,
+  "text": "I took the bins down and carried the neighbor's too.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -1678,9 +1678,9 @@
   "day": 133,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I counted six people ahead and paid at the till quickly.",
-  "chars": 56,
-  "words": 11
+  "text": "I counted six people ahead and paid at the counter.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ENTJ.134",
@@ -2580,8 +2580,8 @@
   "day": 215,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I took two boxes and put one back at the till.",
-  "chars": 46,
+  "text": "I took two boxes and put one back at the counter.",
+  "chars": 49,
   "words": 11
  },
  {
@@ -4274,8 +4274,8 @@
   "day": 4,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I picked between two colours for an hour, bought none.",
-  "chars": 54,
+  "text": "I picked between two colors for an hour, bought none.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -4692,9 +4692,9 @@
   "day": 42,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I arrived early and still waited the longest.",
-  "chars": 45,
-  "words": 8
+  "text": "I came early and waited by the door the whole time.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ENTP.43",
@@ -5088,8 +5088,8 @@
   "day": 78,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I added chilli and then ordered more.",
-  "chars": 37,
+  "text": "I added chili and then ordered more.",
+  "chars": 36,
   "words": 7
  },
  {
@@ -6419,8 +6419,8 @@
   "day": 199,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I added chilli and said I was full before eating.",
-  "chars": 49,
+  "text": "I added chili and said I was full before eating.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -6925,8 +6925,8 @@
   "day": 245,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I took the snacks and paid at the till.",
-  "chars": 39,
+  "text": "I took the snacks and paid at the counter.",
+  "chars": 42,
   "words": 9
  },
  {
@@ -7585,8 +7585,8 @@
   "day": 305,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I paid at the till and kept the change.",
-  "chars": 39,
+  "text": "I paid at the counter and kept the change.",
+  "chars": 42,
   "words": 9
  },
  {
@@ -8509,8 +8509,8 @@
   "day": 4,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I neatened the umbrella stand while queuing for the till.",
-  "chars": 57,
+  "text": "I tidied the umbrella stand while queuing for the counter.",
+  "chars": 58,
   "words": 10
  },
  {
@@ -8542,8 +8542,8 @@
   "day": 7,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I washed my car and the neighbour's while I was there.",
-  "chars": 54,
+  "text": "I washed my car and the neighbor's while I was there.",
+  "chars": 53,
   "words": 11
  },
  {
@@ -9125,8 +9125,8 @@
   "day": 20,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I added three chilli sauces to cold noodles.",
-  "chars": 44,
+  "text": "I added three chili sauces to cold noodles.",
+  "chars": 43,
   "words": 8
  },
  {
@@ -9455,8 +9455,8 @@
   "day": 50,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I hate small talk and know every neighbour's dog.",
-  "chars": 49,
+  "text": "I hate small talk and know every neighbor's dog.",
+  "chars": 48,
   "words": 9
  },
  {
@@ -10203,7 +10203,7 @@
   "day": 118,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I waited half an hour and memorised the timetable.",
+  "text": "I waited half an hour and memorized the timetable.",
   "chars": 50,
   "words": 9
  },
@@ -11204,8 +11204,8 @@
   "day": 209,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I sat in the garden and heard the neighbours argue.",
-  "chars": 51,
+  "text": "I sat in the garden and heard the neighbors argue.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -11380,8 +11380,8 @@
   "day": 225,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I know the price and check it again at the till.",
-  "chars": 48,
+  "text": "I know the price and check it again at the counter.",
+  "chars": 51,
   "words": 11
  },
  {
@@ -12249,8 +12249,8 @@
   "day": 304,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I want it spicy and add chilli at the table.",
-  "chars": 44,
+  "text": "I want it spicy and add chili at the table.",
+  "chars": 43,
   "words": 10
  },
  {
@@ -12545,10 +12545,10 @@
   "type": "INTJ",
   "day": 331,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I made toast and ate the crusts first.",
-  "chars": 38,
-  "words": 8
+  "scene": "交通",
+  "text": "I got on the bus and rode the wrong way home.",
+  "chars": 45,
+  "words": 11
  },
  {
   "id": "en.INTJ.332",
@@ -13459,7 +13459,7 @@
   "day": 49,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "Every menu here is memorised; I still hate small talk.",
+  "text": "Every menu here is memorized; I still hate small talk.",
   "chars": 54,
   "words": 10
  },
@@ -14075,7 +14075,7 @@
   "day": 105,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I memorised the exit and still trailed the crowd.",
+  "text": "I memorized the exit and still trailed the crowd.",
   "chars": 49,
   "words": 9
  },
@@ -14482,8 +14482,8 @@
   "day": 142,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "At the till I counted the items twice.",
-  "chars": 38,
+  "text": "At the counter I counted the items twice.",
+  "chars": 41,
   "words": 8
  },
  {
@@ -15208,8 +15208,8 @@
   "day": 208,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "At the till I read the whole display rack.",
-  "chars": 42,
+  "text": "At the counter I read the whole display rack.",
+  "chars": 45,
   "words": 9
  },
  {

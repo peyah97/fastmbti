@@ -60,7 +60,7 @@ ROWS = [
 ("A","關係","You keep me waiting, and you call it early?"),
 ("C","自我觀察","I wait for no one, and I wait all day."),
 ("B","吃","I ordered the soup and left the bread."),
-("B","買","I paid at the till and kept the change."),
+("B","買","I paid at the counter and kept the change."),
 ("C","自我矛盾","I want one thing, and I carry three."),
 ("B","家事","I folded the towel and left it dripping."),
 ("C","自我觀察","I fold the towel dry, and it stays wet."),

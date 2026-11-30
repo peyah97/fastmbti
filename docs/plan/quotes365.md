@@ -1,7 +1,9 @@
 # 365 天句子池：規則與進度
 
 > 驗收 `python3 scripts/check_quotes365.py docs/plan/quotes365.zh-Hant.json docs/plan/quotes365.en.json`
-> 對齊 `python3 scripts/check_quotes_align.py`（同一 type/day 的 kind/scene、base 與 365 D1–10、相似度 ≥0.85）
+> 對齊 `python3 scripts/check_quotes_align.py --strict`（同一 type/day 的 kind/scene、base 與 365 D1–10、相似度 ≥0.85）
+> 每完整 30 天塊：8 個具體場景都要出現（只檢查 zh，標籤兩語共用）；同場景 ≤4
+> en 統一美式拼字：英式拼字（colour/chilli/neighbour/memorise…）與收銀台 till 視為違規
 > 4-gram：單一 4-gram 每塊 ≤6 次；整型重複率 >20% 失敗
 
 ## 進度

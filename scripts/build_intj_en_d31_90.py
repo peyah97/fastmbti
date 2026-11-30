@@ -22,7 +22,7 @@ ROWS = [
 ("C","自我矛盾","I want the truth and stop listening after one line."),
 ("B","交通","I took the stairs to skip the crowded lift."),
 ("B","吃","I bought lunch and ate the bread on the way home."),
-("C","自我觀察","I hate small talk and know every neighbour's dog."),
+("C","自我觀察","I hate small talk and know every neighbor's dog."),
 ("B","買","I picked the plain one and paid for the brand."),
 ("C","自我矛盾","I say no to plans and check my phone all night."),
 ("B","家事","I sorted the recycling and missed collection day."),
@@ -63,7 +63,7 @@ ROWS = [
 ("A","關係","You said no pressure, is that care or a test?"),
 ("C","自我觀察","I plan the trip and stay in the hotel."),
 ("B","吃","I bought a whole cake and ate the edge only."),
-("B","買","I ordered the same shoes in two colours."),
+("B","買","I ordered the same shoes in two colors."),
 ("C","自我矛盾","I crave change and sit in the same seat."),
 ]
 

@@ -11,7 +11,7 @@ ROWS = [
 ("B","獨處","I moved the cushion and sat on the floor."),
 ("B","交通","I took the metro and rode past my stop."),
 ("C","自我矛盾","I promise short, and I tell the whole story."),
-("B","吃","I added chilli and then ordered more."),
+("B","吃","I added chili and then ordered more."),
 ("C","自我觀察","I asked for quiet and kept talking."),
 ("B","買","I bought the tape and wrapped it wrong."),
 ("B","家事","I took the mop and dragged it dry."),
