@@ -176,7 +176,7 @@
 - [x] prompt v9 就位（`quotes.prompt.md`）
 - [x] 舊批次庫、場景卡、舊稿與批次 JSON 已於 2026-11-27 移除
 - [x] INTJ 7 天定稿（LOCKED）
-- [ ] 其餘 15 型各 7 天
+- [x] 其餘 15 型各 7 天（已由 365 D1–7 覆蓋，不另產；見 `quotes365.md`）
 - [ ] 每型至少 3 句給該型本人確認（看得懂／被說中）
 - [x] `en` 4 型 D1–365（2,000 句池）＋ 同 `(type, day)` 的 kind/scene 對齊（`check_quotes_align.py`）
 - [x] 補平衡：ENTJ D91–120 補獨處、INTJ D331–360 補交通；`check_quotes365.py` 加每塊 8 場景齊全＋en 美式拼字規則
