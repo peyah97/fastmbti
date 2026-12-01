@@ -3174,8 +3174,8 @@
   "day": 289,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I handed the chili sauce over, and my plate went cold.",
-  "chars": 54,
+  "text": "I passed the chili sauce twice, and ate it all cold.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -18013,8 +18013,8 @@
   "day": 178,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "At the counter, I bagged it and watched for a reaction.",
-  "chars": 55,
+  "text": "At the counter, I bagged the milk and checked the receipt.",
+  "chars": 58,
   "words": 11
  },
  {
@@ -33534,8 +33534,8 @@
   "day": 129,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I pick up his pills, and drink mine cold.",
-  "chars": 41,
+  "text": "I sort his pills nightly, and skip mine again.",
+  "chars": 46,
   "words": 9
  },
  {
@@ -52597,9 +52597,9 @@
   "day": 37,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I folded the laundry and then unfolded it just just.",
-  "chars": 52,
-  "words": 10
+  "text": "I folded the laundry, then unfolded it all again.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISFP.38",
@@ -52938,9 +52938,9 @@
   "day": 68,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I smiled fine and slumped in the mirror just just.",
-  "chars": 50,
-  "words": 10
+  "text": "I smiled okay and slumped in the mirror again.",
+  "chars": 46,
+  "words": 9
  },
  {
   "id": "en.ISFP.69",
@@ -53059,8 +53059,8 @@
   "day": 79,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I said fine and the door shut quietly quietly still.",
-  "chars": 52,
+  "text": "I said fine and the door shut quietly behind me.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -53103,9 +53103,9 @@
   "day": 83,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I heard the voicemail and typed nothing back just just.",
-  "chars": 55,
-  "words": 10
+  "text": "I heard the voicemail and deleted my reply twice.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISFP.84",
@@ -53455,9 +53455,9 @@
   "day": 115,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You say don't bother, kindness or my cup just just?",
-  "chars": 51,
-  "words": 10
+  "text": "You say don't bother, mercy or my cup?",
+  "chars": 38,
+  "words": 8
  },
  {
   "id": "en.ISFP.116",
@@ -53554,9 +53554,9 @@
   "day": 124,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I ordered soup and picked out the scallions just just.",
-  "chars": 54,
-  "words": 10
+  "text": "I ordered soup and fished out the scallions twice.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISFP.125",
@@ -53906,9 +53906,9 @@
   "day": 156,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I said anything and picked my favorite store just just.",
-  "chars": 55,
-  "words": 10
+  "text": "I said whatever and picked my favorite store again.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISFP.157",
@@ -54016,9 +54016,9 @@
   "day": 166,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I held the pole instead of taking a seat quietly quietly.",
-  "chars": 57,
-  "words": 11
+  "text": "I gripped the pole instead of taking a seat quietly.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISFP.167",
@@ -54093,9 +54093,9 @@
   "day": 173,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I heard the voicemail and typed nothing back again again.",
-  "chars": 57,
-  "words": 10
+  "text": "I heard the voicemail and left it unanswered.",
+  "chars": 45,
+  "words": 8
  },
  {
   "id": "en.ISFP.174",
@@ -54280,9 +54280,9 @@
   "day": 190,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I said no problem and gripped my phone again again.",
-  "chars": 51,
-  "words": 10
+  "text": "I said no problem and held my phone again.",
+  "chars": 42,
+  "words": 9
  },
  {
   "id": "en.ISFP.191",
@@ -54621,8 +54621,8 @@
   "day": 221,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I stepped back in the group photo again again.",
-  "chars": 46,
+  "text": "I stepped back in the group photo once more.",
+  "chars": 44,
   "words": 9
  },
  {
@@ -54654,9 +54654,9 @@
   "day": 224,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I said yes fast and stared at the clock quietly quietly.",
-  "chars": 56,
-  "words": 11
+  "text": "I said yes fast and watched the clock quietly.",
+  "chars": 46,
+  "words": 9
  },
  {
   "id": "en.ISFP.225",
@@ -54907,9 +54907,9 @@
   "day": 247,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I folded the laundry and then unfolded it again again.",
-  "chars": 54,
-  "words": 10
+  "text": "I folded the laundry and refolded it once more.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISFP.248",
@@ -54940,9 +54940,9 @@
   "day": 250,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I called the soup salty and finished the bowl still still.",
-  "chars": 58,
-  "words": 11
+  "text": "I called the soup salty yet finished the whole bowl.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISFP.251",
@@ -55160,7 +55160,7 @@
   "day": 270,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I sat on the bed and flipped my phone just just.",
+  "text": "I sat up in bed and flipped my phone over again.",
   "chars": 48,
   "words": 11
  },
@@ -55380,9 +55380,9 @@
   "day": 290,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I tried on clothes and folded them back quietly quietly.",
-  "chars": 56,
-  "words": 10
+  "text": "I tried on shirts and folded them back quietly.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISFP.291",
@@ -55688,9 +55688,9 @@
   "day": 318,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I sipped the tea and turned the cup away just just.",
-  "chars": 51,
-  "words": 11
+  "text": "I sipped the tea and slid the cup away again.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ISFP.319",
@@ -55721,9 +55721,9 @@
   "day": 321,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I swept the floor and grabbed the mop again again again.",
-  "chars": 56,
-  "words": 11
+  "text": "I swept the floor and grabbed the mop once more.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ISFP.322",
@@ -55732,9 +55732,9 @@
   "day": 322,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I said I lacked nothing and bought a box quietly quietly.",
-  "chars": 57,
-  "words": 11
+  "text": "I said I needed nothing and bought a box anyway.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ISFP.323",
@@ -55809,9 +55809,9 @@
   "day": 329,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I agreed fast and stared at the calendar just just.",
-  "chars": 51,
-  "words": 10
+  "text": "I agreed fast and checked the calendar again.",
+  "chars": 45,
+  "words": 8
  },
  {
   "id": "en.ISFP.330",
@@ -55919,9 +55919,9 @@
   "day": 339,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I typed half a reply and left a sticker again again.",
-  "chars": 52,
-  "words": 11
+  "text": "I typed half a reply and sent only a sticker.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ISFP.340",

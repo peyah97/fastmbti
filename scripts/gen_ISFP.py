@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 ZH = [
     ('反常識','自我觀察','別人一吵我就沉默，自己盯著杯子發呆。'),   # D11
-    ('場景 OS','聚會','偶爾聚餐時我又站門邊口，幫忙收傘。'),   # D12
+    ('場景 OS','聚會','偶爾聚餐時我又站門邊，幫忙收傘。'),   # D12
     ('反常識','自我觀察','我一直搶著說我來，就是想躲開客廳的爭執。'),   # D13
     ('場景 OS','訊息','群組問我偷偷意見，我回了一個小圖。'),   # D14
     ('反常識','自我矛盾','剛才我照樣說不喝，杯子沒放下。'),   # D15
     ('場景 OS','獨處','剛才我坐在沙發，把手機放一邊。'),   # D16
     ('場景 OS','交通','我順便在候車室把位子讓出，自己站直到車來。'),   # D17
     ('反常識','自我觀察','我一直答應幫忙，轉身看著窗就後悔。'),   # D18
-    ('場景 OS','聚會','剛才聚會我隨後站門口口，幫著收傘。'),   # D19
+    ('場景 OS','聚會','剛才聚會我隨後站門口，幫著收傘。'),   # D19
     ('場景 OS','訊息','我默默在群組打了好，又加一個貼圖。'),   # D20
     ('反常識','自我矛盾','我老是講不要，默默那盤卻端了過來。'),   # D21
     ('場景 OS','獨處','我過一會偷偷坐在頂樓，看燈一盞盞亮。'),   # D22
@@ -18,19 +18,19 @@ ZH = [
     ('反常識','自我矛盾','我一直嫌袋子重，順便還是拎了兩袋。'),   # D26
     ('場景 OS','家事','我隨後摺好毛巾，偷偷抖開重摺一次。'),   # D27
     ('場景 OS','交通','我在公車上讓出位子置，自己扶著桿站很久。'),   # D28
-    ('反常識','自我矛盾','我說不必送，輕輕反而是我卻跟到門邊口。'),   # D29
+    ('反常識','自我矛盾','我嘴上說不必送，卻跟到了門邊。'),   # D29
     ('場景 OS','等待','我又等外送的，偷偷先讓他進門。'),   # D30
     ('場景 OS','交通','有的時候我總是搭高鐵靠窗坐，讓位給帶小孩的。'),   # D31
     ('誅心','關係','偶爾你講不急嘛，算體諒，想我默默別按門口鈴？'),   # D32
     ('反常識','自我觀察','有時我默默說我來，真正想躲進廚房。'),   # D33
-    ('場景 OS','吃','我靜靜默默喝了一口茶，把杯子轉向別人。'),   # D34
+    ('場景 OS','吃','我靜靜抿了一口茶，把杯子轉向別人。'),   # D34
     ('場景 OS','買','我低聲在超商拿了兩個，又擺回一個。'),   # D35
     ('反常識','自我矛盾','我輕輕嘴上嫌貴，轉身卻把發票折好收著。'),   # D36
     ('場景 OS','家事','我偷偷洗好鍋子，又塞回瓦斯爐上。'),   # D37
     ('反常識','自我觀察','我又答應得很快，偷偷事後盯著日曆。'),   # D38
     ('場景 OS','訊息','我隨後看見回覆，先去顧盆栽再回。'),   # D39
     ('反常識','自我矛盾','我隨後默默嫌袋子重，或是拎了兩袋。'),   # D40
-    ('場景 OS','聚會','聚會我慢慢坐邊邊，偷偷聽別人講話。'),   # D41
+    ('場景 OS','聚會','聚會我慢慢坐門邊，偷偷聽別人講話。'),   # D41
     ('場景 OS','等待','那天我心裡等號碼牌，讓出位子給老人。'),   # D42
     ('誅心','關係','那天你丟下隨你，真的好，或是連菜單都懶得看？'),   # D43
     ('反常識','自我觀察','每次我後來笑完這才又驚覺，燈還亮著。'),   # D44
@@ -49,7 +49,7 @@ ZH = [
     ('反常識','自我矛盾','以往我當下說隨便，挑的卻是最愛那家店。'),   # D57
     ('場景 OS','等待','偶爾的時候我悄悄等車時，先讓人拿走座位。'),   # D58
     ('反常識','自我觀察','我隨後笑著站在一旁，一直手還端著傘。'),   # D59
-    ('場景 OS','獨處','我又靜靜一个人在家，电视开著不看。'),   # D60
+    ('場景 OS','獨處','我又靜靜一個人在家，電視開著不看。'),   # D60
     ('場景 OS','交通','我總是等電梯時先讓人，一直結果自己按了兩次。'),   # D61
     ('誅心','關係','你改口算了，是饒過，怕我心裡默默在門口哭？'),   # D62
     ('反常識','自我觀察','每次別人問起我急忙，我先低頭看杯。'),   # D63
@@ -79,9 +79,9 @@ ZH = [
     ('反常識','自我矛盾','從前我嘴上說沒關係，手機卻握到發燙。'),   # D87
     ('場景 OS','等待','我總是等雨停，順便傘先借人了。'),   # D88
     ('反常識','自我觀察','他問我順便好不好，後來我先說起茶還熱著。'),   # D89
-    ('場景 OS','獨處','我稍後一个人聽歌，輕輕耳機戴了又摘。'),   # D90
+    ('場景 OS','獨處','我稍後一個人聽歌，輕輕耳機戴了又摘。'),   # D90
     ('場景 OS','交通','每次我稍後在高鐵上讓了座，自己靠窗發呆。'),   # D91
-    ('誅心','關係','你講算了吧吧，是原諒，就怕我輕輕再敲門問？'),   # D92
+    ('誅心','關係','你講算了吧，是原諒，就怕我輕輕再敲門問？'),   # D92
     ('反常識','自我觀察','我點頭說好，輕輕眼睛還望著車站。'),   # D93
     ('場景 OS','吃','我急忙輕輕喝咖啡時，先把糖包推開一邊。'),   # D94
     ('場景 OS','買','我過一會在鞋店試穿完，靜靜先問價錢。'),   # D95
@@ -95,8 +95,8 @@ ZH = [
     ('誅心','關係','你說不急嘛，是貼心，就想我嘴上輕輕別按門鈴？'),   # D103
     ('反常識','自我觀察','我偏偏一直話到口頭又吞，碗還握在手中。'),   # D104
     ('場景 OS','獨處','我偷偷關燈靠在床邊，靜靜聽著雨。'),   # D105
-    ('場景 OS','交通','那天我靜靜走到車站門扉口，又改坐下一班車。'),   # D106
-    ('反常識','自我矛盾','我靜靜靜靜講不渴，那杯又見底了。'),   # D107
+    ('場景 OS','交通','那天我靜靜走到車站門口，又改坐下一班車。'),   # D106
+    ('反常識','自我矛盾','我靜靜講不渴，那杯茶又見底了。'),   # D107
     ('場景 OS','吃','我隨後吃火鍋時，一直先等別人下菜。'),   # D108
     ('反常識','自我觀察','別人一吵我偷偷就安靜，返家這才想該說的話。'),   # D109
     ('場景 OS','買','我偏偏在賣場拿了鍋子，一直放回去。'),   # D110
@@ -104,24 +104,24 @@ ZH = [
     ('反常識','自我矛盾','時不時我反而說不急，手卻按了電梯。'),   # D112
     ('場景 OS','訊息','我又回了貼文，一直又立刻刪掉。'),   # D113
     ('反常識','自我觀察','我答應得很快，一直事後盯著日曆。'),   # D114
-    ('誅心','關係','你丟下不急，真的心等我，想我在門口口放棄？'),   # D115
-    ('場景 OS','聚會','偶爾聚會裡我事後坐邊邊，聽別人講話。'),   # D116
+    ('誅心','關係','你丟下不急，真的心等我，想我在門口放棄？'),   # D115
+    ('場景 OS','聚會','偶爾聚會裡我事後坐門邊，聽別人講話。'),   # D116
     ('反常識','自我矛盾','我依舊說不累，靜靜沙發卻坐了很久。'),   # D117
     ('場景 OS','等待','每次我照樣等雨傘乾，先坐著看書。'),   # D118
     ('反常識','自我觀察','我又話在嘴頭又吞，後來碗還端在手上。'),   # D119
-    ('場景 OS','獨處','我照樣一个人在家，靜靜电视开著不看。'),   # D120
+    ('場景 OS','獨處','我照樣一個人在家，電視開著沒在看。'),   # D120
     ('場景 OS','交通','每次到隨後在河堤散步時，順便讓路給跑步的人。'),   # D121
     ('誅心','關係','你回我一句不急，是等我又，就想我別在窗口等？'),   # D122
     ('反常識','自我觀察','有時候有人問我好不好，我先說起茶還熱著。'),   # D123
     ('場景 OS','吃','聚餐時我表面上回一句都好，說完才菜單我沒看。'),   # D124
     ('場景 OS','買','我又拿了一袋，靜靜又擱回去換更小的。'),   # D125
     ('反常識','自我矛盾','每一回我急忙說不冷，窗卻關著。'),   # D126
-    ('場景 OS','家事','我收好收納盒，一直又打開来看。'),   # D127
+    ('場景 OS','家事','我收好收納盒，一直又打開來瞧。'),   # D127
     ('反常識','自我觀察','他問我隨後意見，順便我先望他的碗。'),   # D128
     ('場景 OS','訊息','我靜靜輕輕把回覆改了又刪，刪到最後沒字。'),   # D129
     ('反常識','自我矛盾','我嫌袋子重，靜靜還是拎了兩袋。'),   # D130
     ('場景 OS','聚會','聚會我總是坐於角落，一直幫忙添茶。'),   # D131
-    ('場景 OS','等待','早先我等號碼牌，站到.number被叫到。'),   # D132
+    ('場景 OS','等待','早先我等號碼牌，站到叫號才回神。'),   # D132
     ('誅心','關係','你說不趕，是體恤，唯恐我順便一直按電梯？'),   # D133
     ('反常識','自我觀察','每次我老是說好，手卻還按著門。'),   # D134
     ('場景 OS','獨處','我低聲一個人吃飯，偷偷把碗疊好。'),   # D135
@@ -135,23 +135,23 @@ ZH = [
     ('場景 OS','訊息','群組裡我晚點靜靜打了一半，又刪掉只留個好。'),   # D143
     ('反常識','自我觀察','我靜靜聽完就點頭，手裡還握著碗。'),   # D144
     ('誅心','關係','你說要不要，是問我悄悄，或是問櫃檯那個人？'),   # D145
-    ('場景 OS','聚會','聚餐我默默默默提前到，幫忙擦乾淨桌。'),   # D146
+    ('場景 OS','聚會','聚餐我默默提前到，幫忙擦乾淨桌。'),   # D146
     ('反常識','自我矛盾','有幾回我順便講不渴了，水龍頭開了又關。'),   # D147
-    ('場景 OS','等待','我反而等在門扉邊，偷偷把位置讓給人。'),   # D148
+    ('場景 OS','等待','我反而等在門邊，偷偷把位置讓給人。'),   # D148
     ('反常識','自我觀察','有人問我靜靜意見，靜靜我先瞧他的碗。'),   # D149
-    ('場景 OS','獨處','我稍後後來關在室內，把窗簾拽上。'),   # D150
-    ('場景 OS','交通','我走到車站門邊口，靜靜又改坐下一班車。'),   # D151
+    ('場景 OS','獨處','我稍後一個人關在室內，把窗簾拽上。'),   # D150
+    ('場景 OS','交通','我走到車站門邊，靜靜又改坐下一班車。'),   # D151
     ('誅心','關係','你回我一句慢來，是等我又輕輕，想我別出門？'),   # D152
     ('反常識','自我觀察','我後來順便笑完方才猛然發現，那杯早空了。'),   # D153
     ('場景 OS','吃','我照樣輕輕吃了一半，把糖包留著明天用。'),   # D154
     ('場景 OS','買','我隨後付完錢才想起，偷偷忘了拿發票。'),   # D155
-    ('反常識','自我矛盾','我又又講不渴了了，水龍頭開了又關。'),   # D156
+    ('反常識','自我矛盾','我又講不渴了，水龍頭開了又關。'),   # D156
     ('場景 OS','家事','我急忙一直晾完衣服，才發現洗衣機還在轉。'),   # D157
     ('反常識','自我觀察','我當下一直笑著回一句沒事，鏡子裡卻垮著。'),   # D158
     ('場景 OS','訊息','我偷偷滑到舊訊息，順便停在那裡很久。'),   # D159
     ('反常識','自我矛盾','嘴上說不喝那杯，杯緣卻沾了嘴。'),   # D160
-    ('場景 OS','聚會','剛才聚餐時我老是講都好，但其實實菜單我沒看。'),   # D161
-    ('場景 OS','等待','我晚點等在門扉邊，輕輕把位置讓給人。'),   # D162
+    ('場景 OS','聚會','剛才聚餐時我老是講都好，但其實菜單我沒看。'),   # D161
+    ('場景 OS','等待','我晚點等在門邊，輕輕把位置讓給人。'),   # D162
     ('誅心','關係','你改口算了，究竟是原諒，怕我一直握著杯問？'),   # D163
     ('反常識','自我觀察','那天我默默笑著贊同了一晚上，返家方才覺得累。'),   # D164
     ('場景 OS','獨處','那天我偷偷燈關了，又坐在門邊。'),   # D165
@@ -163,14 +163,14 @@ ZH = [
     ('場景 OS','家事','常常我急忙把垃圾桶拿出來，又提回去。'),   # D171
     ('反常識','自我矛盾','我總是講不渴，偷偷茶杯卻見了底。'),   # D172
     ('場景 OS','訊息','我偷偷在群組打了好，後來又加一個表情。'),   # D173
-    ('反常識','自我觀察','我後來後來笑著贊同了一晚上，返家總算覺得累。'),   # D174
+    ('反常識','自我觀察','我後來笑著贊同了一晚上，返家總算覺得累。'),   # D174
     ('誅心','關係','你講不趕，算貼心，怕我默默輕輕按電梯？'),   # D175
     ('場景 OS','聚會','聚餐我偏偏講都好，一直最後吃最少。'),   # D176
     ('反常識','自我矛盾','我慢慢說不必送，順便自己卻跟到門口。'),   # D177
     ('場景 OS','等待','某些日子我低聲等外送，先讓他進門。'),   # D178
     ('反常識','自我觀察','那天我接著說怎麼都行，其實連碗要哪個都在意。'),   # D179
     ('場景 OS','獨處','我下意識順便坐在頂樓，看燈一盞盞亮。'),   # D180
-    ('場景 OS','交通','我隨後走到車站門扉口，默默又改坐下一班車。'),   # D181
+    ('場景 OS','交通','我隨後走到車站門口，默默又改坐下一班車。'),   # D181
     ('誅心','關係','剛才你丟一句慢來，是等我偷偷，想我別出門？'),   # D182
     ('反常識','自我觀察','若干次我反而說都可以，其實連碗要哪個都在意。'),   # D183
     ('場景 OS','吃','我喝完一碗湯，又把碗疊得好好的。'),   # D184
@@ -183,9 +183,9 @@ ZH = [
     ('場景 OS','聚會','有時候聚餐到最後，我又還在幫忙收碗。'),   # D191
     ('場景 OS','等待','我心裡等車時，騰位給拿傘的人。'),   # D192
     ('誅心','關係','你又說都好，真的心的，深怕我反而輕輕翻菜單？'),   # D193
-    ('反常識','自我觀察','某天到老是說沒什麼，偷偷門扉卻關得很輕。'),   # D194
+    ('反常識','自我觀察','某天到老是說沒什麼，偷偷把門關得很輕。'),   # D194
     ('場景 OS','獨處','我又坐在書桌前，一直紙上沒有字。'),   # D195
-    ('場景 OS','交通','我默默下車時才驚覺到，默默雨傘還在車上。'),   # D196
+    ('場景 OS','交通','我默默下車時才驚覺，雨傘還在車上。'),   # D196
     ('反常識','自我矛盾','我嘴上講沒事，手機卻握到發燙。'),   # D197
     ('場景 OS','吃','偶爾我一直夾起最後一塊菜，又悄悄放回盤子裡。'),   # D198
     ('反常識','自我觀察','我靜靜說怎麼都行，一直其實連碗要哪個都在意。'),   # D199
@@ -197,7 +197,7 @@ ZH = [
     ('誅心','關係','那天你回不急，算貼心，倒想我低聲別按門鈴？'),   # D205
     ('場景 OS','聚會','偶爾聚會當下我隨後坐角落，幫忙添茶。'),   # D206
     ('反常識','自我矛盾','每次我靜靜嫌太遠，或是走到了店門口。'),   # D207
-    ('場景 OS','等待','我又後來在門邊口等他，順便把傘借給人。'),   # D208
+    ('場景 OS','等待','我又後來在門邊等他，順便把傘借給人。'),   # D208
     ('反常識','自我觀察','我話在嘴邊又忍下，順便碗還端著。'),   # D209
     ('場景 OS','獨處','我晚點一個人站著，靜靜看鏡子裡的自己。'),   # D210
     ('場景 OS','交通','我偷偷搭計程車時，讓司機自己選路。'),   # D211
@@ -226,10 +226,10 @@ ZH = [
     ('反常識','自我觀察','我靜靜笑著說我沒事，鏡子裡卻紅著眼。'),   # D234
     ('誅心','關係','每次你先說隨你，確實是好，怕我急忙嫌那碗？'),   # D235
     ('場景 OS','聚會','聚會我嘴上合影時，又往後退半步。'),   # D236
-    ('反常識','自我矛盾','我稍後後來把燈關了，又摸黑回房間看一眼。'),   # D237
+    ('反常識','自我矛盾','我稍後把燈關了，又摸黑回房間看一眼。'),   # D237
     ('場景 OS','等待','我隨後又等在門口，先讓人進電梯。'),   # D238
     ('反常識','自我觀察','我偏偏笑著說我沒事，又鏡子裡卻垮著。'),   # D239
-    ('場景 OS','獨處','每次我一个人在阳台，看樓下的人。'),   # D240
+    ('場景 OS','獨處','每次我一個人在陽台，看樓下的人。'),   # D240
     ('場景 OS','交通','我偷偷輕輕在候車室把位子讓出，換我站到車來。'),   # D241
     ('誅心','關係','你回算了，是放他一馬，怕我當下默默問到店員？'),   # D242
     ('反常識','自我觀察','那天我一直笑完總算驚覺，燈還亮著。'),   # D243
@@ -237,12 +237,12 @@ ZH = [
     ('場景 OS','買','我偷偷在超商拿了兩個，輕輕又塞回一個。'),   # D245
     ('反常識','自我矛盾','我悄悄說不追了，車門卻還看著。'),   # D246
     ('場景 OS','家事','我又洗完碗，後來把水龍頭擦乾。'),   # D247
-    ('反常識','自我觀察','我偷偷偷偷說都可以呀，其實連碗要哪個都在意。'),   # D248
+    ('反常識','自我觀察','我偷偷說都好呀，其實連碗要哪個都在意。'),   # D248
     ('場景 OS','訊息','群組裡我又偷偷打了一半，又刪掉只留個好。'),   # D249
-    ('反常識','自我矛盾','剛才又又我隨後講不渴，茶卻喝光了。'),   # D250
+    ('反常識','自我矛盾','剛才我隨後講不渴，茶卻喝光了。'),   # D250
     ('場景 OS','聚會','聚會我晚點坐門口邊，又幫忙收茶杯。'),   # D251
     ('場景 OS','等待','剛才我照樣等公車時，先讓旁邊的人上。'),   # D252
-    ('誅心','關係','你講隨你，是給我又又選，甚至連菜單都不想翻？'),   # D253
+    ('誅心','關係','你講隨你，是給我選，甚至連菜單都不想翻？'),   # D253
     ('反常識','自我觀察','我依舊笑完方這才驚覺，手機早已亮著。'),   # D254
     ('場景 OS','獨處','我又關燈坐在床沿，輕輕靜靜聽著雨。'),   # D255
     ('場景 OS','交通','我事後在候車室讓了位，後來輪到我站直到車來。'),   # D256
@@ -265,7 +265,7 @@ ZH = [
     ('反常識','自我觀察','每次到過了一會說好，靜靜手卻還按著門。'),   # D273
     ('場景 OS','吃','喝豆漿時放慢速度，我把燒餅留給別人。'),   # D274
     ('場景 OS','買','我忍不住在店裡繞一圈，後來買了本來不要的。'),   # D275
-    ('反常識','自我矛盾','我又嫌太遠，或是走到了店門扉口。'),   # D276
+    ('反常識','自我矛盾','我又嫌太遠，或是走到了店門口。'),   # D276
     ('場景 OS','家事','我擦完鏡子，默默又用袖子擦一次。'),   # D277
     ('反常識','自我觀察','有時我偷偷笑著點頭了整晚，回家總算覺得累。'),   # D278
     ('場景 OS','訊息','我靜靜滑到舊訊息，一直停在那裡很久。'),   # D279
@@ -296,10 +296,10 @@ ZH = [
     ('場景 OS','吃','我偷偷後來喝熱茶時，先把杯子吹一吹。'),   # D304
     ('場景 OS','買','時不時我當下在店裡繞一圈，買了本來不要的。'),   # D305
     ('反常識','自我矛盾','那天我心裡說不餓了，筷子先伸向那盤菜。'),   # D306
-    ('場景 OS','家事','我慢慢默默收好收納盒，又打開来看。'),   # D307
+    ('場景 OS','家事','我慢慢收好收納盒，又拿出來瞧。'),   # D307
     ('反常識','自我觀察','我笑完才又驚覺，偷偷杯緣早空了。'),   # D308
     ('場景 OS','訊息','我一直打了一段回覆，又改成一張貼圖送出。'),   # D309
-    ('反常識','自我矛盾','那天我接著說不追了，車門扉卻還看著。'),   # D310
+    ('反常識','自我矛盾','那天我接著說不追了，車門卻還看著。'),   # D310
     ('場景 OS','聚會','聚會我嘴上後來提前走，藉口門口有車。'),   # D311
     ('場景 OS','等待','我隨後等送餐的人，先讓他進門口。'),   # D312
     ('誅心','關係','有時候你丟一句隨你，真的心，怕我總是選錯菜？'),   # D313
@@ -325,27 +325,27 @@ ZH = [
     ('反常識','自我觀察','我偷偷一直答應得比誰都快，返家方總算後悔。'),   # D333
     ('場景 OS','吃','吃飯時我悄悄順便說什麼都好，其實菜單我沒看。'),   # D334
     ('場景 OS','買','每一回我在櫃檯才說不要了，後面已排了人。'),   # D335
-    ('反常識','自我矛盾','我靜靜默默嫌貴，或是把發票留下。'),   # D336
+    ('反常識','自我矛盾','我靜靜嫌貴了，或是把發票留下。'),   # D336
     ('場景 OS','家事','我靜靜擦乾杯子，又擱回架子上。'),   # D337
     ('反常識','自我觀察','從前我附和完，這才發現窗外已黑。'),   # D338
     ('場景 OS','訊息','我靜靜看了貼文，沒按讚就滑走。'),   # D339
     ('反常識','自我矛盾','我接著順便說不喝，茶杯沒放下。'),   # D340
-    ('場景 OS','聚會','每次聚會我事後坐門邊邊，幫著收杯子。'),   # D341
+    ('場景 OS','聚會','每次聚會我事後坐門邊，幫著收杯子。'),   # D341
     ('場景 OS','等待','好幾次我表面上等雨停，傘先借人了。'),   # D342
     ('誅心','關係','你講隨你，確實是心，唯恐我反而靜靜選錯菜？'),   # D343
     ('反常識','自我觀察','我忍不住笑著站在一旁，手還端著傘。'),   # D344
     ('場景 OS','獨處','每次我隨後燈關了坐於床邊，聽換我呼吸。'),   # D345
     ('場景 OS','交通','我依舊在停車場等車位，讓人先進去。'),   # D346
     ('反常識','自我矛盾','剛才我又嘴上回不要，手先接了袋子。'),   # D347
-    ('場景 OS','吃','聚餐時我隨後後來回都好，說完才菜單我沒看。'),   # D348
+    ('場景 OS','吃','聚餐時我隨後回都好，說完才菜單我沒看。'),   # D348
     ('反常識','自我觀察','每次旁人問我反而，我先看冰箱。'),   # D349
     ('場景 OS','買','我偷偷付完錢才想起，忘了拿發票。'),   # D350
-    ('場景 OS','家事','我靜靜把窗簾合上，靜靜又拉開一半。'),   # D351
+    ('場景 OS','家事','我把窗簾合上，靜靜又拉開一半。'),   # D351
     ('反常識','自我矛盾','我過了一會講不餓，後來筷子先伸向那盤菜。'),   # D352
     ('場景 OS','訊息','那天他已讀我偷偷卻不敢問，改去滑別人的限動。'),   # D353
     ('反常識','自我觀察','我一口答應下來，轉身看著門就後悔。'),   # D354
     ('誅心','關係','你回隨你，是給我一直選，抑或連發票都不想翻？'),   # D355
-    ('場景 OS','聚會','聚會我偷偷坐門扉邊邊，輕輕幫忙收那杯。'),   # D356
+    ('場景 OS','聚會','聚會我偷偷坐門邊，輕輕幫忙收那杯。'),   # D356
     ('反常識','自我矛盾','剛才我嫌湯太鹹，或是低頭喝到碗底見空。'),   # D357
     ('場景 OS','等待','我一直順便等掛號，讓了座給人。'),   # D358
     ('反常識','自我觀察','起初我笑完才發現，茶杯早空了。'),   # D359
@@ -383,7 +383,7 @@ EN = [
     ('場景 OS','吃','Quietly, I sipped the tea and turned the cup away again.'),   # D34
     ('場景 OS','買','I took the receipt and rejoined the line just.'),   # D35
     ('反常識','自我矛盾',"I said I wasn't hungry and reached for the plate."),   # D36
-    ('場景 OS','家事','I folded the laundry and then unfolded it just just.'),   # D37
+    ('場景 OS','家事','I folded the laundry, then unfolded it all again.'),   # D37
     ('反常識','自我觀察','I said okay and my hand stayed on the cup still.'),   # D38
     ('場景 OS','訊息','I saw the reply and watered the plant first again quietly.'),   # D39
     ('反常識','自我矛盾','Later, I said no drinking and the cup stayed put still.'),   # D40
@@ -414,7 +414,7 @@ EN = [
     ('場景 OS','買','I paid and realized I took the wrong bag already.'),   # D65
     ('反常識','自我矛盾','Quietly, I said no problem and gripped my phone just.'),   # D66
     ('場景 OS','家事','I washed the cup and hung the rag up.'),   # D67
-    ('反常識','自我觀察','I smiled fine and slumped in the mirror just just.'),   # D68
+    ('反常識','自我觀察','I smiled okay and slumped in the mirror again.'),   # D68
     ('場景 OS','訊息','Later, I heard the voicemail and typed nothing back.'),   # D69
     ('反常識','自我矛盾',"Quietly, I said I wasn't cold and closed the door."),   # D70
     ('場景 OS','聚會','I stood at the edge to avoid the light already.'),   # D71
@@ -425,11 +425,11 @@ EN = [
     ('場景 OS','交通','Quietly, I held the pole instead of taking a seat.'),   # D76
     ('反常識','自我矛盾',"I said I wasn't thirsty and emptied the cup just still."),   # D77
     ('場景 OS','吃','I sipped the tea and turned the cup away again quietly.'),   # D78
-    ('反常識','自我觀察','I said fine and the door shut quietly quietly still.'),   # D79
+    ('反常識','自我觀察','I said fine and the door shut quietly behind me.'),   # D79
     ('場景 OS','買','I tried on clothes and folded them back still just.'),   # D80
     ('場景 OS','家事','Quietly, I washed the bowl and hung the rag up.'),   # D81
     ('反常識','自我矛盾','I said no problem and gripped my clock.'),   # D82
-    ('場景 OS','訊息','I heard the voicemail and typed nothing back just just.'),   # D83
+    ('場景 OS','訊息','I heard the voicemail and deleted my reply twice.'),   # D83
     ('反常識','自我觀察','Again, I said fine and the cup went cold.'),   # D84
     ('誅心','關係','You say forget it, mercy or another cup just quietly?'),   # D85
     ('場景 OS','聚會','I arrived early and wiped the table still.'),   # D86
@@ -461,7 +461,7 @@ EN = [
     ('反常識','自我矛盾',"I said I wasn't tired and sat on the sofa already."),   # D112
     ('場景 OS','訊息','Again, I saw the reply and watered the plant first.'),   # D113
     ('反常識','自我觀察','They asked and I looked down at my cup still quietly.'),   # D114
-    ('誅心','關係',"You say don't bother, kindness or my cup just just?"),   # D115
+    ('誅心','關係',"You say don't bother, mercy or my cup?"),   # D115
     ('場景 OS','聚會','I arrived early and wiped the table again quietly.'),   # D116
     ('反常識','自我矛盾','I said no rush and pressed the elevator again.'),   # D117
     ('場景 OS','等待','I waited by the door and lent my umbrella still again.'),   # D118
@@ -470,7 +470,7 @@ EN = [
     ('場景 OS','交通','I let everyone into the station first.'),   # D121
     ('誅心','關係','You say no need, polite or pushing me out the door?'),   # D122
     ('反常識','自我觀察','Quietly, I swallowed my words with the bowl in hand.'),   # D123
-    ('場景 OS','吃','I ordered soup and picked out the scallions just just.'),   # D124
+    ('場景 OS','吃','I ordered soup and fished out the scallions twice.'),   # D124
     ('場景 OS','買','I took the receipt and shoved it in a drawer.'),   # D125
     ('反常識','自我矛盾','I said no drinking and the plate stayed put.'),   # D126
     ('場景 OS','家事','Still, I folded the laundry and then unfolded it.'),   # D127
@@ -502,7 +502,7 @@ EN = [
     ('反常識','自我觀察','Still, they asked and I pointed at the menu.'),   # D153
     ('場景 OS','吃','I said whatever at dinner and never read the receipt just.'),   # D154
     ('場景 OS','買','I tried on shirts and bought the first one still.'),   # D155
-    ('反常識','自我矛盾','I said anything and picked my favorite store just just.'),   # D156
+    ('反常識','自我矛盾','I said whatever and picked my favorite store again.'),   # D156
     ('場景 OS','家事','I washed the bowls and stacked them upside down just.'),   # D157
     ('反常識','自我觀察','I said fine and the bowl went cold.'),   # D158
     ('場景 OS','訊息','I typed half a reply and left a sticker already just.'),   # D159
@@ -512,14 +512,14 @@ EN = [
     ('誅心','關係','You say whatever, is that easy or a shut door?'),   # D163
     ('反常識','自我觀察','I said fine and the door shut softly already again.'),   # D164
     ('場景 OS','獨處','I put my headclocks on and took them off.'),   # D165
-    ('場景 OS','交通','I held the pole instead of taking a seat quietly quietly.'),   # D166
+    ('場景 OS','交通','I gripped the pole instead of taking a seat quietly.'),   # D166
     ('反常識','自我矛盾','I said no and took the cup anyway quietly still.'),   # D167
     ('場景 OS','吃','I ate half and saved the sugar packet still just.'),   # D168
     ('反常識','自我觀察','I went quiet when they argued and replayed it at home.'),   # D169
     ('場景 OS','買','I asked the price at the market and walked off quietly.'),   # D170
     ('場景 OS','家事','Still, I stacked the bowls and forgot to wash them.'),   # D171
     ('反常識','自我矛盾','Quietly, I said no and took the cup anyway again.'),   # D172
-    ('場景 OS','訊息','I heard the voicemail and typed nothing back again again.'),   # D173
+    ('場景 OS','訊息','I heard the voicemail and left it unanswered.'),   # D173
     ('反常識','自我觀察','I listened to the group and said nothing back.'),   # D174
     ('誅心','關係','You say up to me, trust or a silent cup?'),   # D175
     ('場景 OS','聚會','I stayed and gathered the cups once more already still.'),   # D176
@@ -536,7 +536,7 @@ EN = [
     ('場景 OS','家事','Later, I sorted the trash and sorted it again still.'),   # D187
     ('反常識','自我觀察','I agreed quickly and checked the calendar.'),   # D188
     ('場景 OS','訊息','I saw the reply and watered the plant first already still.'),   # D189
-    ('反常識','自我矛盾','I said no problem and gripped my phone again again.'),   # D190
+    ('反常識','自我矛盾','I said no problem and held my phone again.'),   # D190
     ('場景 OS','聚會','I sat in the corner and poured the tea.'),   # D191
     ('場景 OS','等待','I let everyone into the elevator first just quietly.'),   # D192
     ('誅心','關係',"You say don't bother, kindness or my bowl quietly?"),   # D193
@@ -567,10 +567,10 @@ EN = [
     ('反常識','自我觀察','Again, I swallowed my words with the bowl in hand quietly.'),   # D218
     ('場景 OS','訊息','I typed fine in the group and added a sticker.'),   # D219
     ('反常識','自我矛盾',"I said I wasn't cold and closed the door already again."),   # D220
-    ('場景 OS','聚會','I stepped back in the group photo again again.'),   # D221
+    ('場景 OS','聚會','I stepped back in the group photo once more.'),   # D221
     ('場景 OS','等待','Still, I waited by the door and lent my umbrella quietly.'),   # D222
     ('誅心','關係','You say whatever, is that calm or hiding the paper still?'),   # D223
-    ('反常識','自我觀察','I said yes fast and stared at the clock quietly quietly.'),   # D224
+    ('反常識','自我觀察','I said yes fast and watched the clock quietly.'),   # D224
     ('場景 OS','獨處','I sat on the bed and flipped my radio quietly.'),   # D225
     ('場景 OS','交通','Still, the bus came and I waited for the next one.'),   # D226
     ('反常識','自我矛盾','Again, I said no problem and gripped my phone.'),   # D227
@@ -593,10 +593,10 @@ EN = [
     ('場景 OS','吃','I ordered soup and picked out the scallions already.'),   # D244
     ('場景 OS','買','Quietly, I tried on clothes and folded them back quietly.'),   # D245
     ('反常識','自我矛盾','I called the soup bland and ate the whole bowl.'),   # D246
-    ('場景 OS','家事','I folded the laundry and then unfolded it again again.'),   # D247
+    ('場景 OS','家事','I folded the laundry and refolded it once more.'),   # D247
     ('反常識','自我觀察','I said fine and cared which cup I got.'),   # D248
     ('場景 OS','訊息','I saw the read receipt and scrolled past again.'),   # D249
-    ('反常識','自我矛盾','I called the soup salty and finished the bowl still still.'),   # D250
+    ('反常識','自我矛盾','I called the soup salty yet finished the whole bowl.'),   # D250
     ('場景 OS','聚會','I stepped back in the group photo quietly.'),   # D251
     ('場景 OS','等待','Again, I waited for a number and gave my seat away.'),   # D252
     ('誅心','關係','Quietly, you say forget it, mercy or a shut door?'),   # D253
@@ -616,7 +616,7 @@ EN = [
     ('反常識','自我矛盾','I said keep the change and held the bowl again.'),   # D267
     ('場景 OS','等待','I let the delivery guy step in first quietly.'),   # D268
     ('反常識','自我觀察','Still, I agreed fast and stared at the calendar.'),   # D269
-    ('場景 OS','獨處','I sat on the bed and flipped my phone just just.'),   # D270
+    ('場景 OS','獨處','I sat up in bed and flipped my phone over again.'),   # D270
     ('場景 OS','交通','I rode the train one stop too far.'),   # D271
     ('誅心','關係',"Later, you say don't bother, is that kindness or my plate?"),   # D272
     ('反常識','自我觀察','Later, I said fine and kept wiping the table.'),   # D273
@@ -636,7 +636,7 @@ EN = [
     ('反常識','自我矛盾',"Again, I wasn't hungry and refilled the bowl quietly."),   # D287
     ('場景 OS','吃','I had noodles and passed the greens first already quietly.'),   # D288
     ('反常識','自我觀察','They asked and I looked down at my cup already again.'),   # D289
-    ('場景 OS','買','I tried on clothes and folded them back quietly quietly.'),   # D290
+    ('場景 OS','買','I tried on shirts and folded them back quietly.'),   # D290
     ('場景 OS','家事','I stacked the plates and forgot to wash them quietly.'),   # D291
     ('反常識','自我矛盾','Quietly, I said keep the change and held the cup.'),   # D292
     ('場景 OS','訊息','I saw the read receipt and scrolled past still quietly.'),   # D293
@@ -664,18 +664,18 @@ EN = [
     ('場景 OS','獨處','I sat in the dark and listened to rain.'),   # D315
     ('場景 OS','交通','I stepped aside on the escalator still just.'),   # D316
     ('反常識','自我矛盾',"I said I wasn't thirsty and emptied the bowl again."),   # D317
-    ('場景 OS','吃','I sipped the tea and turned the cup away just just.'),   # D318
+    ('場景 OS','吃','I sipped the tea and slid the cup away again.'),   # D318
     ('反常識','自我觀察','I said fine and kept wiping the desk.'),   # D319
     ('場景 OS','買','Quietly, I felt the price tag and put the shirt back.'),   # D320
-    ('場景 OS','家事','I swept the floor and grabbed the mop again again again.'),   # D321
-    ('反常識','自我矛盾','I said I lacked nothing and bought a box quietly quietly.'),   # D322
+    ('場景 OS','家事','I swept the floor and grabbed the mop once more.'),   # D321
+    ('反常識','自我矛盾','I said I needed nothing and bought a box anyway.'),   # D322
     ('場景 OS','訊息','Quietly, I heard the voicemail and sent no reply.'),   # D323
     ('反常識','自我觀察','I said fine and the gate shut softly again.'),   # D324
     ('誅心','關係','You ask should I, for me or the counter already quietly?'),   # D325
     ('場景 OS','聚會','Quietly, I stood at the edge to avoid the light again.'),   # D326
     ('反常識','自我矛盾',"Quietly, I said I wasn't tired and sat on the sofa."),   # D327
     ('場景 OS','等待','I waited for the bag and let someone pass.'),   # D328
-    ('反常識','自我觀察','I agreed fast and stared at the calendar just just.'),   # D329
+    ('反常識','自我觀察','I agreed fast and checked the calendar again.'),   # D329
     ('場景 OS','獨處','I was alone in the room, rain on the window.'),   # D330
     ('場景 OS','交通','I shared my umbrella at the bus stop still.'),   # D331
     ('誅心','關係','You say forget it, is that mercy or the gate quietly?'),   # D332
@@ -685,7 +685,7 @@ EN = [
     ('反常識','自我矛盾',"I wasn't hungry and refilled the bowl already again."),   # D336
     ('場景 OS','家事','Later, I swept the floor and grabbed the mop.'),   # D337
     ('反常識','自我觀察','I agreed and stood by the door instead again.'),   # D338
-    ('場景 OS','訊息','I typed half a reply and left a sticker again again.'),   # D339
+    ('場景 OS','訊息','I typed half a reply and sent only a sticker.'),   # D339
     ('反常識','自我矛盾',"I said I wasn't thirsty and emptied the plate quietly."),   # D340
     ('場景 OS','聚會','Later, I arrived early and wiped the table.'),   # D341
     ('場景 OS','等待','Later, I let the delivery guy step in first.'),   # D342
