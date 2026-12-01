@@ -29,6 +29,5 @@
 
 > `en` 與 `zh-Hant` 同 `(type, day)` 的 `kind`／`scene` 已一致；句子仍各自撰寫，不是逐句翻譯。
 > 12 型 D11–365 由 `scripts/gen_<TYPE>.py` 產生，`scripts/assemble_coverage.py` 組裝；`docs/plan/quotes365.generation.md` 為生成規格。
-> ISTJ 部分句子由詞彙組合產生，語感偏生硬；自動驗收全過，後續可另做潤飾。
-> `check_quotes_align.py --strict` 目前 0 結構錯誤，另有 32 個開頭模板警告（INFJ「我替人」、ISFJ「我記得」、ESFJ「我先到」等），屬語感重複，不影響硬驗收，後續可潤飾。
+> 32 個開頭模板警告已清零；ISTJ D11–365 中英已重寫為自然口語（以 `gen_ISTJ.py` 為準）。
 > 重建注意：`scripts/build_*` 是逐批產生器，重跑會用舊順序覆蓋日號；重建後必須再跑 `check_quotes_align.py`，以 JSON 為準。

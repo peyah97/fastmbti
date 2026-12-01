@@ -56326,8 +56326,8 @@
   "day": 11,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I miss the gate again, I put the gate back.",
-  "chars": 43,
+  "text": "I sort the socks by color before closing the drawer.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -56337,9 +56337,9 @@
   "day": 12,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his pots, then I fold my text again.",
-  "chars": 47,
-  "words": 11
+  "text": "I say anything is fine, then refold the towels twice.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.13",
@@ -56348,9 +56348,9 @@
   "day": 13,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the seat down silence, so I checked the seat.",
-  "chars": 51,
-  "words": 11
+  "text": "I straighten the chairs first, then I finally leave.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ISTJ.14",
@@ -56359,8 +56359,8 @@
   "day": 14,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I mock his list, then I rewrite my own clinic.",
-  "chars": 46,
+  "text": "I mock fussy people, then I fix the crooked mat.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -56370,9 +56370,9 @@
   "day": 15,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I set the box down last, I put the box back.",
-  "chars": 44,
-  "words": 11
+  "text": "I stand on the same platform tile every morning.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.16",
@@ -56381,8 +56381,8 @@
   "day": 16,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the sticker fine, then I move the shower back.",
-  "chars": 53,
+  "text": "I say skip me, yet I sort the receipts by date.",
+  "chars": 47,
   "words": 11
  },
  {
@@ -56392,8 +56392,8 @@
   "day": 17,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the photo down one, the photo looked wrong.",
-  "chars": 49,
+  "text": "I stack the bowls first, then wipe the table clean.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -56403,8 +56403,8 @@
   "day": 18,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the sill trivial, but I save every clock.",
-  "chars": 48,
+  "text": "I tell people to relax, then I refold the napkins.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -56414,9 +56414,9 @@
   "day": 19,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I set the seat last, I did not say a word.",
-  "chars": 42,
-  "words": 11
+  "text": "I compare two brands, then buy the old one again.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.20",
@@ -56425,9 +56425,9 @@
   "day": 20,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I wait the candle right, I left it where it was.",
+  "text": "I open my drawer alone and straighten every pen.",
   "chars": 48,
-  "words": 11
+  "words": 9
  },
  {
   "id": "en.ISTJ.21",
@@ -56436,7 +56436,7 @@
   "day": 21,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I tell him to relax, then I press the dish again.",
+  "text": "I say no rush, but I reread the menu three times.",
   "chars": 49,
   "words": 11
  },
@@ -56447,8 +56447,8 @@
   "day": 22,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I mix the coffee by, so the order felt wrong.",
-  "chars": 45,
+  "text": "I wait at the clinic, reading my ticket four times.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -56458,9 +56458,9 @@
   "day": 23,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I say I do not fuss, yet I straighten the traffic.",
+  "text": "I hate slow lines, yet I join the straightest one.",
   "chars": 50,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ISTJ.24",
@@ -56469,9 +56469,9 @@
   "day": 24,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I stand the bus in and check it, nothing really changed.",
-  "chars": 56,
-  "words": 11
+  "text": "I stay in my room wiping the desk spotless.",
+  "chars": 43,
+  "words": 9
  },
  {
   "id": "en.ISTJ.25",
@@ -56480,9 +56480,9 @@
   "day": 25,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the blind, yet I keep it on the sofa.",
-  "chars": 47,
-  "words": 11
+  "text": "I say dress casual, then change my shirt three times.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.26",
@@ -56491,9 +56491,9 @@
   "day": 26,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I clear the card right, it felt like before.",
-  "chars": 44,
-  "words": 9
+  "text": "I eat my lunchbox in zones, never mixing the dishes.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.27",
@@ -56502,8 +56502,8 @@
   "day": 27,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I edit the message carefully, I counted once more.",
-  "chars": 50,
+  "text": "I draft the message thrice, then I press send.",
+  "chars": 46,
   "words": 9
  },
  {
@@ -56513,9 +56513,9 @@
   "day": 28,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the box fine, then I move the brand back.",
-  "chars": 48,
-  "words": 11
+  "text": "I tell friends to chill, then rewrite my reply twice.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.29",
@@ -56524,9 +56524,9 @@
   "day": 29,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I dry the drawer last, so the order felt wrong.",
-  "chars": 47,
-  "words": 10
+  "text": "I toast the bread golden, or breakfast feels wrong.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.30",
@@ -56535,9 +56535,9 @@
   "day": 30,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I pay the bill more, I had to start over.",
-  "chars": 41,
-  "words": 10
+  "text": "I read each group chat, logging the silent ones.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.31",
@@ -56546,9 +56546,9 @@
   "day": 31,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I clear the text right, so the order felt wrong.",
-  "chars": 48,
-  "words": 10
+  "text": "I reach the station early, checking the timetable twice.",
+  "chars": 56,
+  "words": 9
  },
  {
   "id": "en.ISTJ.32",
@@ -56557,8 +56557,8 @@
   "day": 32,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call him careless, then I polish the bag again.",
-  "chars": 49,
+  "text": "I say skip the math, then check the bill thrice.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -56568,9 +56568,9 @@
   "day": 33,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I set the towel down moment, then I did it again.",
-  "chars": 49,
-  "words": 11
+  "text": "I stack the bowls by size before eating calmly.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISTJ.34",
@@ -56579,8 +56579,8 @@
   "day": 34,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the toaster, yet I keep it on the balcony.",
-  "chars": 52,
+  "text": "I say the balcony can wait, then I mop it twice.",
+  "chars": 48,
   "words": 11
  },
  {
@@ -56590,9 +56590,9 @@
   "day": 35,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I erase the message last, the station stayed still.",
-  "chars": 51,
-  "words": 9
+  "text": "I check the price tags thrice before taking the milk.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.36",
@@ -56601,9 +56601,9 @@
   "day": 36,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You bring the game, is that neat or avoiding it?",
-  "chars": 48,
-  "words": 10
+  "text": "You hand it over, is that trust or avoiding my nagging?",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ISTJ.37",
@@ -56612,9 +56612,9 @@
   "day": 37,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I swap the store last, I straightened the store.",
-  "chars": 48,
-  "words": 9
+  "text": "I push the fridge door shut, listening for the click.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.38",
@@ -56623,9 +56623,9 @@
   "day": 38,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I set the spice down usual, the corner still looked bent.",
-  "chars": 57,
-  "words": 11
+  "text": "I save the reply as a draft, reading it twice.",
+  "chars": 46,
+  "words": 10
  },
  {
   "id": "en.ISTJ.39",
@@ -56634,9 +56634,9 @@
   "day": 39,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My leaves are neat, but the film is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I say plenty of time, yet I reach the elevator early.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ISTJ.40",
@@ -56645,9 +56645,9 @@
   "day": 40,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the coffee down one, and it was enough.",
-  "chars": 45,
-  "words": 10
+  "text": "I count the bowls first, fetching one if short.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISTJ.41",
@@ -56656,8 +56656,8 @@
   "day": 41,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the stand fine, then I move the menu back.",
-  "chars": 49,
+  "text": "I say the tap is fine, then I straighten its stream.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -56667,9 +56667,9 @@
   "day": 42,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the card down last, it felt like before.",
-  "chars": 46,
-  "words": 10
+  "text": "I take my bank number, staring at the screen.",
+  "chars": 45,
+  "words": 9
  },
  {
   "id": "en.ISTJ.43",
@@ -56678,9 +56678,9 @@
   "day": 43,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My thread are neat, but the gloves is a mess.",
-  "chars": 45,
-  "words": 10
+  "text": "I say any sheets fit, then I swap the stripes out.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ISTJ.44",
@@ -56689,9 +56689,9 @@
   "day": 44,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I add the lunch word and pour it, nothing really changed.",
-  "chars": 57,
-  "words": 11
+  "text": "I tidy my drawer alone, straightening every crooked label.",
+  "chars": 58,
+  "words": 9
  },
  {
   "id": "en.ISTJ.45",
@@ -56700,8 +56700,8 @@
   "day": 45,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the box trivial, but I save every thread.",
-  "chars": 48,
+  "text": "I say no hurry, yet I guard the buzzing washer.",
+  "chars": 47,
   "words": 10
  },
  {
@@ -56711,7 +56711,7 @@
   "day": 46,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You walk the teapot, is that kindness or control?",
+  "text": "You moved my drawer, was that help or impatience?",
   "chars": 49,
   "words": 9
  },
@@ -56722,9 +56722,9 @@
   "day": 47,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I check the market in, I counted once more.",
-  "chars": 43,
-  "words": 9
+  "text": "I wait behind the platform line until trains fully stop.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.48",
@@ -56733,8 +56733,8 @@
   "day": 48,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the hallway, yet I keep it on the hallway.",
-  "chars": 52,
+  "text": "I say the shoes can stay, then I line them up.",
+  "chars": 46,
   "words": 11
  },
  {
@@ -56744,9 +56744,9 @@
   "day": 49,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "The train was early, so I board it, before anyone noticed.",
-  "chars": 58,
-  "words": 11
+  "text": "I fold the pancake in four, keeping each piece even.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.50",
@@ -56755,9 +56755,9 @@
   "day": 50,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My checkups are neat, but the parcel is a mess.",
-  "chars": 47,
-  "words": 10
+  "text": "I say any diner fits, then I pick my usual store.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ISTJ.51",
@@ -56766,9 +56766,9 @@
   "day": 51,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I heat the spice before I pick it, nothing really changed.",
-  "chars": 58,
-  "words": 11
+  "text": "I scan the shelf thrice, taking the freshest carton.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ISTJ.52",
@@ -56777,9 +56777,9 @@
   "day": 52,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his rack, then I fold my sink again.",
-  "chars": 47,
-  "words": 11
+  "text": "I claim patience, yet I memorize the slow checkout line.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.53",
@@ -56788,8 +56788,8 @@
   "day": 53,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I check the umbrella neatly, I waited for a moment.",
-  "chars": 51,
+  "text": "I split the laundry by shade, never mixing the loads.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -56799,9 +56799,9 @@
   "day": 54,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My pie are neat, but the note is a mess.",
-  "chars": 40,
-  "words": 10
+  "text": "I mock hoarders, yet my cabinet overflows with bags.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ISTJ.55",
@@ -56810,8 +56810,8 @@
   "day": 55,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I glance the seat moment, I counted once more.",
-  "chars": 46,
+  "text": "I save each chat screenshot, stamping the date myself.",
+  "chars": 54,
   "words": 9
  },
  {
@@ -56821,8 +56821,8 @@
   "day": 56,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You asked about the sign, is that care or just habit?",
-  "chars": 53,
+  "text": "You filed my bills, was that care or dodging my nagging?",
+  "chars": 56,
   "words": 11
  },
  {
@@ -56832,8 +56832,8 @@
   "day": 57,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I miss the platform for, I kept the platform.",
-  "chars": 45,
+  "text": "I reach the shop early, confirming my table plan.",
+  "chars": 49,
   "words": 9
  },
  {
@@ -56843,9 +56843,9 @@
   "day": 58,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I take the queue one, it was the same as before.",
-  "chars": 48,
-  "words": 11
+  "text": "I sit straight in the hall, rereading the timetable board.",
+  "chars": 58,
+  "words": 10
  },
  {
   "id": "en.ISTJ.59",
@@ -56854,8 +56854,8 @@
   "day": 59,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the photo fine, then I move the limescale back.",
-  "chars": 54,
+  "text": "I say photos can scatter, yet I file them by date.",
+  "chars": 50,
   "words": 11
  },
  {
@@ -56865,9 +56865,9 @@
   "day": 60,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I dry the floor before I wipe it, before anyone noticed.",
-  "chars": 56,
-  "words": 11
+  "text": "I shut my door, polishing the mirror without streaks.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.61",
@@ -56876,9 +56876,9 @@
   "day": 61,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I sip the spice as, my hand was not steady.",
-  "chars": 43,
-  "words": 10
+  "text": "I align chopsticks first, folding napkins before eating.",
+  "chars": 56,
+  "words": 8
  },
  {
   "id": "en.ISTJ.62",
@@ -56887,9 +56887,9 @@
   "day": 62,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I say I am calm, but I tap the car twice.",
-  "chars": 41,
-  "words": 11
+  "text": "I claim easygoing calm, yet I scrub the toilet spotless.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.63",
@@ -56898,8 +56898,8 @@
   "day": 63,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I hold the table once, I counted once more.",
-  "chars": 43,
+  "text": "I bring my own bag, counting exact coins first.",
+  "chars": 47,
   "words": 9
  },
  {
@@ -56909,8 +56909,8 @@
   "day": 64,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his room, then I fold my lozenge again.",
-  "chars": 50,
+  "text": "I mock picky eaters, then I send the flawed dish back.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -56920,8 +56920,8 @@
   "day": 65,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I set the ticket down carefully, nothing really changed.",
-  "chars": 56,
+  "text": "I wring the mop bone dry, parking it straight.",
+  "chars": 46,
   "words": 9
  },
  {
@@ -56931,8 +56931,8 @@
   "day": 66,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You looked twice at the folder, is that trust or fear?",
-  "chars": 54,
+  "text": "You moved my chair, was that habit or dodging my nagging?",
+  "chars": 57,
   "words": 11
  },
  {
@@ -56942,8 +56942,8 @@
   "day": 67,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I edit the screen word, the room stayed quiet.",
-  "chars": 46,
+  "text": "I mute my phone alerts, returning each missed call.",
+  "chars": 51,
   "words": 9
  },
  {
@@ -56953,9 +56953,9 @@
   "day": 68,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the table down silence, then I did it again.",
-  "chars": 50,
-  "words": 11
+  "text": "I scan the dinner seats, skipping backs to the door.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.69",
@@ -56964,9 +56964,9 @@
   "day": 69,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I claim to be quick, yet I study the driver again.",
-  "chars": 50,
-  "words": 11
+  "text": "I say skip manuals, then I reopen page one.",
+  "chars": 43,
+  "words": 9
  },
  {
   "id": "en.ISTJ.70",
@@ -56975,7 +56975,7 @@
   "day": 70,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the table down silence, I straightened the table.",
+  "text": "I queue first at the elevator, never rushing the doors.",
   "chars": 55,
   "words": 10
  },
@@ -56986,9 +56986,9 @@
   "day": 71,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My jacket are neat, but the turn is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I mock superstition, then double-check lottery tickets.",
+  "chars": 55,
+  "words": 7
  },
  {
   "id": "en.ISTJ.72",
@@ -56997,9 +56997,9 @@
   "day": 72,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I set the dish down for, so the order felt wrong.",
-  "chars": 49,
-  "words": 11
+  "text": "I switch on my desk lamp, shelving books by height.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.73",
@@ -57008,9 +57008,9 @@
   "day": 73,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the snack trivial, but I save every phone.",
-  "chars": 49,
-  "words": 10
+  "text": "I say lateness is fine, yet I leave thirty minutes early.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ISTJ.74",
@@ -57019,9 +57019,9 @@
   "day": 74,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I queue the bank a, so I checked the bank.",
-  "chars": 42,
-  "words": 10
+  "text": "I keep my ticket in my coat pocket, touching it once.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ISTJ.75",
@@ -57030,8 +57030,8 @@
   "day": 75,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the texts, yet I keep it on the doorstep.",
-  "chars": 51,
+  "text": "I say any route fits, yet I walk my old road.",
+  "chars": 45,
   "words": 11
  },
  {
@@ -57041,8 +57041,8 @@
   "day": 76,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You wrap the text, is that trust or fear?",
-  "chars": 41,
+  "text": "You cleared my cups, kindness or calling me messy?",
+  "chars": 50,
   "words": 9
  },
  {
@@ -57052,9 +57052,9 @@
   "day": 77,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I place the plant last, I kept the plant.",
-  "chars": 41,
-  "words": 9
+  "text": "I empty my plate fully, keeping sauce inside the rim.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.78",
@@ -57063,8 +57063,8 @@
   "day": 78,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the ash, yet I keep it on the platform.",
-  "chars": 49,
+  "text": "I say bank lines are fine, yet I track each number.",
+  "chars": 51,
   "words": 11
  },
  {
@@ -57074,9 +57074,9 @@
   "day": 79,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I check the bank slowly, I kept the bank.",
-  "chars": 41,
-  "words": 9
+  "text": "I lift two soy sauce bottles, reading each label fully.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.80",
@@ -57085,9 +57085,9 @@
   "day": 80,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the display, yet I keep it on the kitchen.",
-  "chars": 52,
-  "words": 11
+  "text": "I say tilted chairs can stay, then I straighten them.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.81",
@@ -57096,9 +57096,9 @@
   "day": 81,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I read the desk early, it felt like before.",
-  "chars": 43,
-  "words": 9
+  "text": "I dump the trash downstairs, pressing the bin lid tight.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.82",
@@ -57107,8 +57107,8 @@
   "day": 82,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the door fine, then I move the notebook back.",
-  "chars": 52,
+  "text": "I say unread counts can wait, yet I clear them nightly.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -57118,9 +57118,9 @@
   "day": 83,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I find the umbrella right, the drawer stayed still.",
-  "chars": 51,
-  "words": 9
+  "text": "I draft texts at the station, sending once bars return.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.84",
@@ -57129,8 +57129,8 @@
   "day": 84,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his jingle, then I fold my fountain again.",
-  "chars": 53,
+  "text": "I say dentists can wait, yet I arrive exactly on time.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -57140,9 +57140,9 @@
   "day": 85,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I save the plate a, it was the same as before.",
-  "chars": 46,
-  "words": 11
+  "text": "I match receipts to heads, recounting when one is missing.",
+  "chars": 58,
+  "words": 10
  },
  {
   "id": "en.ISTJ.86",
@@ -57151,9 +57151,9 @@
   "day": 86,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You changed the garlic, is that kindness or control?",
-  "chars": 52,
-  "words": 9
+  "text": "You grab the dinner bill, generous or scared of owing?",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.87",
@@ -57162,9 +57162,9 @@
   "day": 87,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I check the clinic as, nothing really changed.",
-  "chars": 46,
-  "words": 8
+  "text": "I reread the clinic slip thrice, drinking nothing yet.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.88",
@@ -57173,9 +57173,9 @@
   "day": 88,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I compare the shelf more, nothing really changed.",
-  "chars": 49,
-  "words": 8
+  "text": "I dust my shelf books, straightening the leaning ones.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.89",
@@ -57184,9 +57184,9 @@
   "day": 89,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his market, then I fold my checkout again.",
-  "chars": 53,
-  "words": 11
+  "text": "I claim calm distance, yet I correct wrong announcements.",
+  "chars": 57,
+  "words": 9
  },
  {
   "id": "en.ISTJ.90",
@@ -57195,9 +57195,9 @@
   "day": 90,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I hang the cloth away, so the order felt wrong.",
-  "chars": 47,
-  "words": 10
+  "text": "I hold my paper bag by the door, watching each step.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ISTJ.91",
@@ -57206,9 +57206,9 @@
   "day": 91,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I remember the stop moment, I did not say a word.",
-  "chars": 49,
-  "words": 11
+  "text": "I heft each mop handle, swapping the awkward ones out.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.92",
@@ -57217,9 +57217,9 @@
   "day": 92,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the caption, yet I keep it on the market.",
-  "chars": 51,
-  "words": 11
+  "text": "I claim casual storage, yet I sort tools by slot.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.93",
@@ -57228,8 +57228,8 @@
   "day": 93,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I set the bowl down one, I kept the bowl.",
-  "chars": 41,
+  "text": "I wipe the sink counter down, leaving no water marks.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -57239,9 +57239,9 @@
   "day": 94,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his plumber, then I fold my plants again.",
-  "chars": 52,
-  "words": 11
+  "text": "I mock fussy neighbors, then tap buttons with my knuckle.",
+  "chars": 57,
+  "words": 10
  },
  {
   "id": "en.ISTJ.95",
@@ -57250,9 +57250,9 @@
   "day": 95,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I set the lunch down first, I had to start over.",
-  "chars": 48,
-  "words": 11
+  "text": "I queue pending texts, answering them one by one.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISTJ.96",
@@ -57261,9 +57261,9 @@
   "day": 96,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You set the tunnel down, is that help or my fuss?",
-  "chars": 49,
-  "words": 11
+  "text": "You shifted the dryer spot, help or calling it clutter?",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.97",
@@ -57272,9 +57272,9 @@
   "day": 97,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the price down habit, then I did it again.",
-  "chars": 48,
-  "words": 11
+  "text": "I count the fridge drinks first, refilling when short.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.98",
@@ -57283,8 +57283,8 @@
   "day": 98,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the voicemail down moment, I counted once more.",
-  "chars": 53,
+  "text": "I take my fixed bank seat, guarding the call screen.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -57294,9 +57294,9 @@
   "day": 99,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My dumplings are neat, but the exit is a mess.",
-  "chars": 46,
-  "words": 10
+  "text": "I say any lamp fits, yet I swap wrong color tones.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ISTJ.100",
@@ -57305,9 +57305,9 @@
   "day": 100,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I wipe the sofa neatly, I left it where it was.",
-  "chars": 47,
-  "words": 11
+  "text": "I hang the cloth straight, matching both edges evenly.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.101",
@@ -57316,8 +57316,8 @@
   "day": 101,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My kettle are neat, but the clock is a mess.",
-  "chars": 44,
+  "text": "I mock slow dishwashers, then I rewash my own bowls.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -57327,9 +57327,9 @@
   "day": 102,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I close the desk word, I turned it around.",
-  "chars": 42,
-  "words": 9
+  "text": "I read the bus stop board, never chasing missed coaches.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.103",
@@ -57338,9 +57338,9 @@
   "day": 103,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My paper are neat, but the hallway is a mess.",
-  "chars": 45,
-  "words": 10
+  "text": "I claim loose navigation, yet I loop back on missed turns.",
+  "chars": 58,
+  "words": 11
  },
  {
   "id": "en.ISTJ.104",
@@ -57349,9 +57349,9 @@
   "day": 104,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I reply the photo quietly, I had to start over.",
-  "chars": 47,
-  "words": 10
+  "text": "I eat after curtains open, switching seats for light.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.105",
@@ -57360,8 +57360,8 @@
   "day": 105,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the limescale, yet I keep it on the drawer.",
-  "chars": 53,
+  "text": "I say night markets fit, yet I align the sauce dishes.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -57371,8 +57371,8 @@
   "day": 106,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You set the plate down, is that patient or stubborn?",
-  "chars": 52,
+  "text": "You portion my pillbox weekly, care or scared I forget?",
+  "chars": 55,
   "words": 10
  },
  {
@@ -57382,8 +57382,8 @@
   "day": 107,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I open the page habit, the page looked wrong.",
-  "chars": 45,
+  "text": "I flip books to the copyright page before paying.",
+  "chars": 49,
   "words": 9
  },
  {
@@ -57393,9 +57393,9 @@
   "day": 108,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the film, yet I keep it on the clinic.",
-  "chars": 48,
-  "words": 11
+  "text": "I mock slow sippers, yet my coffee always cools first.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.109",
@@ -57404,9 +57404,9 @@
   "day": 109,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I erase the group last, I turned it around.",
-  "chars": 43,
-  "words": 9
+  "text": "I stick the fridge list on the door, filling gaps.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.110",
@@ -57415,8 +57415,8 @@
   "day": 110,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his dishes, then I fold my brand again.",
-  "chars": 50,
+  "text": "I say the freezer can wait, yet I scrape frost first.",
+  "chars": 53,
   "words": 11
  },
  {
@@ -57426,9 +57426,9 @@
   "day": 111,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I bite the dish slowly, it was the same as before.",
-  "chars": 50,
-  "words": 11
+  "text": "I wipe my hands clean, then I answer texts.",
+  "chars": 43,
+  "words": 9
  },
  {
   "id": "en.ISTJ.112",
@@ -57437,9 +57437,9 @@
   "day": 112,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the pharmacy fine, then I move the soap back.",
-  "chars": 52,
-  "words": 11
+  "text": "I mock slow counters, yet I keep three ledgers myself.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.113",
@@ -57448,9 +57448,9 @@
   "day": 113,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I serve the lunch habit, my hand finally relaxed.",
-  "chars": 49,
-  "words": 9
+  "text": "I set spare slippers by the door, handing pairs to guests.",
+  "chars": 58,
+  "words": 11
  },
  {
   "id": "en.ISTJ.114",
@@ -57459,9 +57459,9 @@
   "day": 114,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the voicemail, yet I keep it on the bank.",
-  "chars": 51,
-  "words": 11
+  "text": "I mock heavy cameras, yet I pack a spare battery.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.115",
@@ -57470,9 +57470,9 @@
   "day": 115,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "The clock was once, so I flip it, before anyone noticed.",
+  "text": "I draw my number first, rechecking the slip under light.",
   "chars": 56,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ISTJ.116",
@@ -57481,9 +57481,9 @@
   "day": 116,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You push the speaker, is that care or just habit?",
-  "chars": 49,
-  "words": 10
+  "text": "You edit group notices, kindness or dodging my nagging?",
+  "chars": 55,
+  "words": 9
  },
  {
   "id": "en.ISTJ.117",
@@ -57492,9 +57492,9 @@
   "day": 117,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "The bowl was last, so I mix it, nothing really changed.",
-  "chars": 55,
-  "words": 11
+  "text": "I sort drawer receipts by date, clipping them neatly.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.118",
@@ -57503,9 +57503,9 @@
   "day": 118,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I press the timetable by, before anyone noticed.",
-  "chars": 48,
-  "words": 8
+  "text": "I leave by the timetable, switching when trains delay.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.119",
@@ -57514,8 +57514,8 @@
   "day": 119,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his sill, then I fold my garlic again.",
-  "chars": 49,
+  "text": "I claim stalls are fine, yet I count the change twice.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -57525,8 +57525,8 @@
   "day": 120,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I read the book first, the platform stayed still.",
-  "chars": 49,
+  "text": "I stir my noodles evenly, rescuing the scattered toppings.",
+  "chars": 58,
   "words": 9
  },
  {
@@ -57536,8 +57536,8 @@
   "day": 121,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I set the desk down moment, the desk felt lighter.",
-  "chars": 50,
+  "text": "I return my health cards to their slots, zipping shut.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -57547,9 +57547,9 @@
   "day": 122,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the cards, yet I keep it on the counter.",
-  "chars": 50,
-  "words": 11
+  "text": "I say mopping is whatever, yet I chase single hairs.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.123",
@@ -57558,9 +57558,9 @@
   "day": 123,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I set the bill down word, I put the bill back.",
-  "chars": 46,
-  "words": 11
+  "text": "I play the voicemail through, noting each word first.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.124",
@@ -57569,7 +57569,7 @@
   "day": 124,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the fountain, yet I keep it on the desk.",
+  "text": "I say ticket stubs can go, yet I save the winners.",
   "chars": 50,
   "words": 11
  },
@@ -57580,9 +57580,9 @@
   "day": 125,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the table down once, I put the table back.",
-  "chars": 48,
-  "words": 11
+  "text": "I water balcony plants first, greeting guests properly.",
+  "chars": 55,
+  "words": 8
  },
  {
   "id": "en.ISTJ.126",
@@ -57591,9 +57591,9 @@
   "day": 126,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You set the light down, is that care or a dodge?",
-  "chars": 48,
-  "words": 11
+  "text": "You moved my umbrella, habit or dodging my nagging?",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.127",
@@ -57602,9 +57602,9 @@
   "day": 127,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the gift down word, I had to start over.",
-  "chars": 46,
-  "words": 11
+  "text": "I clear the table cups first, straightening each mat.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.128",
@@ -57613,9 +57613,9 @@
   "day": 128,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I mix the soup once, before anyone noticed.",
-  "chars": 43,
-  "words": 8
+  "text": "I stack my books by month, facing each cover outward.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.129",
@@ -57624,9 +57624,9 @@
   "day": 129,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the recycling trivial, but I save every cards.",
-  "chars": 53,
-  "words": 10
+  "text": "I groan at fitted sheets, yet I smooth all four corners.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ISTJ.130",
@@ -57635,9 +57635,9 @@
   "day": 130,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I find the bus moment, and it was enough.",
-  "chars": 41,
-  "words": 9
+  "text": "I buy toast before boarding, sitting once crumbs stay put.",
+  "chars": 58,
+  "words": 10
  },
  {
   "id": "en.ISTJ.131",
@@ -57646,9 +57646,9 @@
   "day": 131,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the calendar trivial, but I save every blanket.",
-  "chars": 54,
-  "words": 10
+  "text": "I mock late trains, yet I reread every timetable.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISTJ.132",
@@ -57657,9 +57657,9 @@
   "day": 132,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I miss the gate habit, the gate was still there.",
-  "chars": 48,
-  "words": 10
+  "text": "I line up the dishes before I eat lunch.",
+  "chars": 40,
+  "words": 9
  },
  {
   "id": "en.ISTJ.133",
@@ -57668,9 +57668,9 @@
   "day": 133,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the queue fine, then I move the socket back.",
-  "chars": 51,
-  "words": 11
+  "text": "I say any menu works, then I reread the menu.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ISTJ.134",
@@ -57679,9 +57679,9 @@
   "day": 134,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I turn the umbrella by, I put the umbrella back.",
-  "chars": 48,
-  "words": 10
+  "text": "I check the receipt twice before leaving the store.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.135",
@@ -57690,9 +57690,9 @@
   "day": 135,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My coach are neat, but the fish is a mess.",
-  "chars": 42,
-  "words": 10
+  "text": "I mock hoarders, but my shelf holds spare sauce.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.136",
@@ -57701,9 +57701,9 @@
   "day": 136,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You asked about the invite, is that patient or stubborn?",
-  "chars": 56,
-  "words": 10
+  "text": "You restack the bowls, is that care or control?",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISTJ.137",
@@ -57712,9 +57712,9 @@
   "day": 137,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I check the bill again, I put the bill back.",
-  "chars": 44,
-  "words": 10
+  "text": "I wring the cloth dry before hanging it outside.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.138",
@@ -57723,9 +57723,9 @@
   "day": 138,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the pen trivial, but I save every receipt.",
-  "chars": 49,
-  "words": 10
+  "text": "I claim easy standards, yet I rewash the mop.",
+  "chars": 45,
+  "words": 9
  },
  {
   "id": "en.ISTJ.139",
@@ -57734,8 +57734,8 @@
   "day": 139,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I add the spice moment, then I did it again.",
-  "chars": 44,
+  "text": "I reread the thread twice before I send a reply.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -57745,9 +57745,9 @@
   "day": 140,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the opener, yet I keep it on the yard.",
-  "chars": 48,
-  "words": 11
+  "text": "I mock bad memory, yet my door wears sticky notes.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.141",
@@ -57756,8 +57756,8 @@
   "day": 141,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I help the plant quietly, the plant felt lighter.",
-  "chars": 49,
+  "text": "I line up the mugs before I start talking.",
+  "chars": 42,
   "words": 9
  },
  {
@@ -57767,9 +57767,9 @@
   "day": 142,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My outfit are neat, but the laundry is a mess.",
-  "chars": 46,
-  "words": 10
+  "text": "I claim any seat works, yet I grab the corner chair.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ISTJ.143",
@@ -57778,9 +57778,9 @@
   "day": 143,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I miss the stop silence, so I checked the stop.",
-  "chars": 47,
-  "words": 10
+  "text": "I check the ticket four times while waiting at the bank.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ISTJ.144",
@@ -57789,9 +57789,9 @@
   "day": 144,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his folder, then I fold my toaster again.",
-  "chars": 52,
-  "words": 11
+  "text": "I mock slow lines, yet I recite the clinic timetable.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.145",
@@ -57800,9 +57800,9 @@
   "day": 145,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I let the umbrella in, the sofa stayed still.",
-  "chars": 45,
-  "words": 9
+  "text": "I shelve the books straight before I sit at home.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.146",
@@ -57811,8 +57811,8 @@
   "day": 146,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You smooth the pan, is that slow or on purpose?",
-  "chars": 47,
+  "text": "You paid the bill early, is that kindness or worry?",
+  "chars": 51,
   "words": 10
  },
  {
@@ -57822,8 +57822,8 @@
   "day": 147,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I remember the umbrella carefully, the desk stayed still.",
-  "chars": 57,
+  "text": "I reach the platform early with my ticket ready.",
+  "chars": 48,
   "words": 9
  },
  {
@@ -57833,9 +57833,9 @@
   "day": 148,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I bag the card as, I stopped at once.",
-  "chars": 37,
-  "words": 9
+  "text": "I stack the bowls neatly before ordering noodles.",
+  "chars": 49,
+  "words": 8
  },
  {
   "id": "en.ISTJ.149",
@@ -57844,9 +57844,9 @@
   "day": 149,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My curry are neat, but the glass is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I say any dish works, yet I keep one chili sauce.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ISTJ.150",
@@ -57855,9 +57855,9 @@
   "day": 150,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I count the store first, it was the same as before.",
-  "chars": 51,
-  "words": 11
+  "text": "I compare labels at the store before paying up.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISTJ.151",
@@ -57866,9 +57866,9 @@
   "day": 151,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I set the clinic down carefully, my hand was not steady.",
-  "chars": 56,
-  "words": 11
+  "text": "I draft the text twice before sending any reply.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.152",
@@ -57877,7 +57877,7 @@
   "day": 152,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the dishes trivial, but I save every board.",
+  "text": "I claim I never nag, yet I resend group reminders.",
   "chars": 50,
   "words": 10
  },
@@ -57888,9 +57888,9 @@
   "day": 153,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the album down early, I turned it around.",
-  "chars": 47,
-  "words": 10
+  "text": "I straighten the chairs before sitting down for cake.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.154",
@@ -57899,9 +57899,9 @@
   "day": 154,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the game fine, then I move the replies back.",
+  "text": "I say casual talk suffices, yet I track every seat.",
   "chars": 51,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ISTJ.155",
@@ -57910,8 +57910,8 @@
   "day": 155,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the elevator down one, the elevator looked wrong.",
-  "chars": 55,
+  "text": "I fold the ticket twice while waiting at the clinic.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -57921,9 +57921,9 @@
   "day": 156,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You asked about the pots, is that slow or on purpose?",
-  "chars": 53,
-  "words": 11
+  "text": "You washed the dishes alone, is that help or distrust?",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.157",
@@ -57932,9 +57932,9 @@
   "day": 157,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I set the card down word, I turned it around.",
+  "text": "I angle the lamp the same way before reading.",
   "chars": 45,
-  "words": 10
+  "words": 9
  },
  {
   "id": "en.ISTJ.158",
@@ -57943,9 +57943,9 @@
   "day": 158,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I reply the note silence, nothing really changed.",
-  "chars": 49,
-  "words": 8
+  "text": "I show the ticket at the bus stop daily.",
+  "chars": 40,
+  "words": 9
  },
  {
   "id": "en.ISTJ.159",
@@ -57954,8 +57954,8 @@
   "day": 159,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the pharmacy trivial, but I save every toast.",
-  "chars": 52,
+  "text": "I call myself punctual, yet I reach the station early.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -57965,9 +57965,9 @@
   "day": 160,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I rinse the floor a and fold it, nothing really changed.",
-  "chars": 56,
-  "words": 11
+  "text": "I shake the umbrella dry before entering for noodles.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.161",
@@ -57976,8 +57976,8 @@
   "day": 161,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My curtain are neat, but the cheese is a mess.",
-  "chars": 46,
+  "text": "I skip meal plans, yet my sauce jars stand sorted.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -57987,9 +57987,9 @@
   "day": 162,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I bag the box before I carry it, nothing really changed.",
-  "chars": 56,
-  "words": 11
+  "text": "I sort receipts by date before filing them away.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.163",
@@ -57998,7 +57998,7 @@
   "day": 163,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the table trivial, but I save every folder.",
+  "text": "I mock impulse buyers, yet my bags fill the shelf.",
   "chars": 50,
   "words": 10
  },
@@ -58009,9 +58009,9 @@
   "day": 164,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I hang the bin neatly, I waited for a moment.",
-  "chars": 45,
-  "words": 10
+  "text": "I sort shirts by color before loading the washer.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISTJ.165",
@@ -58020,9 +58020,9 @@
   "day": 165,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My shop are neat, but the jacket is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I shrug at drying, yet I pair socks by the washer.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ISTJ.166",
@@ -58031,9 +58031,9 @@
   "day": 166,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You asked about the driver, is that help or my fuss?",
-  "chars": 52,
-  "words": 11
+  "text": "You turned the sauce jar, is that habit or worry?",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.167",
@@ -58042,9 +58042,9 @@
   "day": 167,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I press the map early, I waited for a moment.",
-  "chars": 45,
-  "words": 10
+  "text": "I save screenshots of the chat before clearing texts.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.168",
@@ -58053,9 +58053,9 @@
   "day": 168,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his lemon, then I fold my calendar again.",
-  "chars": 52,
-  "words": 11
+  "text": "I claim I never meddle, yet I date leftover soup.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.169",
@@ -58064,9 +58064,9 @@
   "day": 169,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I fold the drawer one, the drawer was still there.",
-  "chars": 50,
-  "words": 10
+  "text": "I stack the plates evenly before serving more soup.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.170",
@@ -58075,9 +58075,9 @@
   "day": 170,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the rack, yet I keep it on the table.",
-  "chars": 47,
-  "words": 11
+  "text": "I mock fussy hosts, yet I square my own mat.",
+  "chars": 44,
+  "words": 10
  },
  {
   "id": "en.ISTJ.171",
@@ -58086,9 +58086,9 @@
   "day": 171,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I mark the photo a, so the order felt wrong.",
-  "chars": 44,
-  "words": 10
+  "text": "I watch the elevator lights cycle while I wait.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISTJ.172",
@@ -58097,9 +58097,9 @@
   "day": 172,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his lozenge, then I fold my bus again.",
-  "chars": 49,
-  "words": 11
+  "text": "I say waiting is fine, yet I memorize the timetable.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.173",
@@ -58108,8 +58108,8 @@
   "day": 173,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I unwrap the box for, the box was still there.",
-  "chars": 46,
+  "text": "I line the pens by length before closing the drawer.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -58119,8 +58119,8 @@
   "day": 174,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My laundry are neat, but the replies is a mess.",
-  "chars": 47,
+  "text": "I mock old clutter, yet my boxes keep every leaflet.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -58130,9 +58130,9 @@
   "day": 175,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I press the voicemail carefully, the room stayed quiet.",
-  "chars": 55,
-  "words": 9
+  "text": "I check the timetable first, then I board the train.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.176",
@@ -58141,9 +58141,9 @@
   "day": 176,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You asked about the file, is that care or a dodge?",
-  "chars": 50,
-  "words": 11
+  "text": "You saved me the bowls, is that trust or caution?",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.177",
@@ -58152,9 +58152,9 @@
   "day": 177,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I pick the bread as, I put the bread back.",
-  "chars": 42,
-  "words": 10
+  "text": "I set the spoons parallel before lifting the bowl.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.178",
@@ -58163,9 +58163,9 @@
   "day": 178,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I sort the curtain in, the room stayed quiet.",
-  "chars": 45,
-  "words": 9
+  "text": "I fold my bags flat before walking to the market.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.179",
@@ -58174,9 +58174,9 @@
   "day": 179,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his bucket, then I fold my elevator again.",
+  "text": "I call others rigid, yet my shoe rack stands labeled.",
   "chars": 53,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ISTJ.180",
@@ -58185,8 +58185,8 @@
   "day": 180,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I let the gate once, I kept the gate.",
-  "chars": 37,
+  "text": "I scrub the pan bright before shelving it away.",
+  "chars": 47,
   "words": 9
  },
  {
@@ -58196,9 +58196,9 @@
   "day": 181,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the counter down by, I counted once more.",
-  "chars": 47,
-  "words": 10
+  "text": "I plump the sofa cushions straight before sitting down.",
+  "chars": 55,
+  "words": 9
  },
  {
   "id": "en.ISTJ.182",
@@ -58207,9 +58207,9 @@
   "day": 182,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the color trivial, but I save every pillows.",
-  "chars": 51,
-  "words": 10
+  "text": "I claim I bend easily, yet I audit each store receipt.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ISTJ.183",
@@ -58218,8 +58218,8 @@
   "day": 183,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the chair without, it felt like before.",
-  "chars": 45,
+  "text": "I grip the ticket until boarding at the station.",
+  "chars": 48,
   "words": 9
  },
  {
@@ -58229,9 +58229,9 @@
   "day": 184,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the story fine, then I move the elevator back.",
-  "chars": 53,
-  "words": 11
+  "text": "I mock slow eaters, yet I reread the whole menu.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ISTJ.185",
@@ -58240,9 +58240,9 @@
   "day": 185,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I set the plate down twice, the room stayed quiet.",
-  "chars": 50,
-  "words": 10
+  "text": "I pull the curtain even before opening a book.",
+  "chars": 46,
+  "words": 9
  },
  {
   "id": "en.ISTJ.186",
@@ -58251,9 +58251,9 @@
   "day": 186,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You set the context down, is that slow or on purpose?",
-  "chars": 53,
-  "words": 11
+  "text": "You moved my plant pots, is that help or judgment?",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.187",
@@ -58262,9 +58262,9 @@
   "day": 187,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I set the table down word, my hand was not steady.",
-  "chars": 50,
-  "words": 11
+  "text": "I pocket the ticket upright before boarding the train.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.188",
@@ -58273,8 +58273,8 @@
   "day": 188,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I wipe the sofa carefully, I stopped at once.",
-  "chars": 45,
+  "text": "I stir the soup smooth before lifting the spoon.",
+  "chars": 48,
   "words": 9
  },
  {
@@ -58284,8 +58284,8 @@
   "day": 189,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the lemonade trivial, but I save every eggs.",
-  "chars": 51,
+  "text": "I brag about memory, yet I sort pills by weekday.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -58295,9 +58295,9 @@
   "day": 190,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I keep the story by, I did not say a word.",
-  "chars": 42,
-  "words": 11
+  "text": "I test the umbrella ribs thrice before paying for it.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.191",
@@ -58306,9 +58306,9 @@
   "day": 191,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the toaster fine, then I move the clinic back.",
-  "chars": 53,
-  "words": 11
+  "text": "I dress casually, yet I tie both shoes the same.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ISTJ.192",
@@ -58317,9 +58317,9 @@
   "day": 192,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I check the store moment, I looked at the store again.",
-  "chars": 54,
-  "words": 11
+  "text": "I clear crumbs from the sofa before lying down.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ISTJ.193",
@@ -58328,9 +58328,9 @@
   "day": 193,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his batteries, then I fold my noodles again.",
-  "chars": 55,
-  "words": 11
+  "text": "I say windows can wait, yet I rinse three cloths.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.194",
@@ -58339,9 +58339,9 @@
   "day": 194,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I sort the towel as, it felt like before.",
-  "chars": 41,
-  "words": 9
+  "text": "I drain the mug dry before answering texts.",
+  "chars": 43,
+  "words": 8
  },
  {
   "id": "en.ISTJ.195",
@@ -58350,9 +58350,9 @@
   "day": 195,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My market are neat, but the voicemail is a mess.",
-  "chars": 48,
-  "words": 10
+  "text": "I say late replies are fine, yet I unmute every ring.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ISTJ.196",
@@ -58361,9 +58361,9 @@
   "day": 196,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You changed the pills, is that care or a dodge?",
+  "text": "You rewashed the plates, is that help or worry?",
   "chars": 47,
-  "words": 10
+  "words": 9
  },
  {
   "id": "en.ISTJ.197",
@@ -58372,8 +58372,8 @@
   "day": 197,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I open the curtain word, it felt like before.",
-  "chars": 45,
+  "text": "I straighten the gift bag before entering the party.",
+  "chars": 52,
   "words": 9
  },
  {
@@ -58383,8 +58383,8 @@
   "day": 198,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My cards are neat, but the photo is a mess.",
-  "chars": 43,
+  "text": "I claim I forget faces, yet I recall every seat.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -58394,8 +58394,8 @@
   "day": 199,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I take the ticket moment, my hand finally relaxed.",
-  "chars": 50,
+  "text": "I fold the clinic form twice before pocketing it.",
+  "chars": 49,
   "words": 9
  },
  {
@@ -58405,8 +58405,8 @@
   "day": 200,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My sandwich are neat, but the plug is a mess.",
-  "chars": 45,
+  "text": "I say my wardrobe suffices, yet I crowd the rack.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -58416,9 +58416,9 @@
   "day": 201,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I choose the coffee a, the corner still looked bent.",
-  "chars": 52,
-  "words": 10
+  "text": "I smooth the blanket corners before turning off lights.",
+  "chars": 55,
+  "words": 9
  },
  {
   "id": "en.ISTJ.202",
@@ -58427,9 +58427,9 @@
   "day": 202,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the notebook, yet I keep it on the room.",
-  "chars": 50,
-  "words": 11
+  "text": "I mock bag hoarders, yet my drawer overflows with paper.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.203",
@@ -58438,9 +58438,9 @@
   "day": 203,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "The gift was in, so I clear it, nothing really changed.",
-  "chars": 55,
-  "words": 11
+  "text": "I reach the bus stop ten minutes before departure.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.204",
@@ -58449,8 +58449,8 @@
   "day": 204,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My walk are neat, but the snacks is a mess.",
-  "chars": 43,
+  "text": "I say texts can wait, yet I memorize train departures.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -58460,8 +58460,8 @@
   "day": 205,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I press the platform first, the room stayed quiet.",
-  "chars": 50,
+  "text": "I halve the eggs neatly before starting my lunch.",
+  "chars": 49,
   "words": 9
  },
  {
@@ -58471,8 +58471,8 @@
   "day": 206,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You set the oven down, is that trust or fear?",
-  "chars": 45,
+  "text": "You touched my filed receipts, is that help or worry?",
+  "chars": 53,
   "words": 10
  },
  {
@@ -58482,9 +58482,9 @@
   "day": 207,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I queue the queue last, it felt like before.",
-  "chars": 44,
-  "words": 9
+  "text": "I ready my card for the counter before queuing up.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.208",
@@ -58493,9 +58493,9 @@
   "day": 208,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I watch the seat neatly, I looked at the seat again.",
-  "chars": 52,
-  "words": 11
+  "text": "I wipe the sink dry before stacking bowls upside down.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.209",
@@ -58504,8 +58504,8 @@
   "day": 209,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My cord are neat, but the limescale is a mess.",
-  "chars": 46,
+  "text": "I claim I never lecture, yet I sort recycling thrice.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -58515,8 +58515,8 @@
   "day": 210,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I open the headphones twice, it felt like before.",
-  "chars": 49,
+  "text": "I set the washer timer before answering group texts.",
+  "chars": 52,
   "words": 9
  },
  {
@@ -58526,9 +58526,9 @@
   "day": 211,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I set the plate down in, the plate was still there.",
-  "chars": 51,
-  "words": 11
+  "text": "I clutch my phone under the arcade until rain stops.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.212",
@@ -58537,8 +58537,8 @@
   "day": 212,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the story trivial, but I save every outfit.",
-  "chars": 50,
+  "text": "I shrug at greasy pans, yet I polish every lid.",
+  "chars": 47,
   "words": 10
  },
  {
@@ -58548,8 +58548,8 @@
   "day": 213,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I set the corner down slowly, before anyone noticed.",
-  "chars": 52,
+  "text": "I turn the calendar page before tearing off yesterday.",
+  "chars": 54,
   "words": 9
  },
  {
@@ -58559,9 +58559,9 @@
   "day": 214,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the eggs trivial, but I save every napkins.",
-  "chars": 50,
-  "words": 10
+  "text": "I claim any stall works, yet I pick one snack stall.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ISTJ.215",
@@ -58570,9 +58570,9 @@
   "day": 215,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I set the card down away, the sofa stayed still.",
+  "text": "I pocket the ticket snug before closing my eyes.",
   "chars": 48,
-  "words": 10
+  "words": 9
  },
  {
   "id": "en.ISTJ.216",
@@ -58581,9 +58581,9 @@
   "day": 216,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You set the texts down, is that neat or avoiding it?",
-  "chars": 52,
-  "words": 11
+  "text": "You wiped the table twice, is that care or worry?",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.217",
@@ -58592,9 +58592,9 @@
   "day": 217,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I set the card down usual, nothing really changed.",
-  "chars": 50,
-  "words": 9
+  "text": "I stir the soy milk smooth before drinking it down.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.218",
@@ -58603,9 +58603,9 @@
   "day": 218,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I move the table habit, I put the table back.",
-  "chars": 45,
-  "words": 10
+  "text": "I compare prices at the stall before buying water.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.219",
@@ -58614,9 +58614,9 @@
   "day": 219,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the ash fine, then I move the hallway back.",
-  "chars": 50,
-  "words": 11
+  "text": "I mock tight budgets, yet I log every bill.",
+  "chars": 43,
+  "words": 9
  },
  {
   "id": "en.ISTJ.220",
@@ -58625,9 +58625,9 @@
   "day": 220,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I offer the seat for, the corner still looked bent.",
-  "chars": 51,
-  "words": 10
+  "text": "I restock paper towels before heading to the market.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ISTJ.221",
@@ -58636,8 +58636,8 @@
   "day": 221,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the form trivial, but I save every checkups.",
-  "chars": 51,
+  "text": "I mock neat lists, yet my notes fill the drawer.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -58647,9 +58647,9 @@
   "day": 222,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I fill the seat before I flip it, nothing really changed.",
+  "text": "I set the washer humming before answering group messages.",
   "chars": 57,
-  "words": 11
+  "words": 9
  },
  {
   "id": "en.ISTJ.223",
@@ -58658,8 +58658,8 @@
   "day": 223,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My display are neat, but the map is a mess.",
-  "chars": 43,
+  "text": "I mock late sleepers, yet I rewatch old photos nightly.",
+  "chars": 55,
   "words": 10
  },
  {
@@ -58669,9 +58669,9 @@
   "day": 224,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I wipe the drawer away, before anyone noticed.",
-  "chars": 46,
-  "words": 8
+  "text": "I settle by the room chart before ordering dishes.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.225",
@@ -58680,9 +58680,9 @@
   "day": 225,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My elevator are neat, but the boats is a mess.",
-  "chars": 46,
-  "words": 10
+  "text": "I mock long phone calls, yet I audit my own bill.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ISTJ.226",
@@ -58691,8 +58691,8 @@
   "day": 226,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You loosen the invite, is that care or a dodge?",
-  "chars": 47,
+  "text": "You filed my queue ticket, is that habit or worry?",
+  "chars": 50,
   "words": 10
  },
  {
@@ -58702,9 +58702,9 @@
   "day": 227,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I add the plate right, I put the plate back.",
-  "chars": 44,
-  "words": 10
+  "text": "I study the station board for ten patient minutes.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.228",
@@ -58713,9 +58713,9 @@
   "day": 228,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My opener are neat, but the recycling is a mess.",
-  "chars": 48,
-  "words": 10
+  "text": "I say loose laces are fine, yet I knot shoes evenly.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ISTJ.229",
@@ -58724,9 +58724,9 @@
   "day": 229,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I pick the dish before I pour it, nothing really changed.",
-  "chars": 57,
-  "words": 11
+  "text": "I clear stale tickets from the drawer nightly.",
+  "chars": 46,
+  "words": 8
  },
  {
   "id": "en.ISTJ.230",
@@ -58735,8 +58735,8 @@
   "day": 230,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My pharmacy are neat, but the bowl is a mess.",
-  "chars": 45,
+  "text": "I mock slow counters, yet I count my coins slowly.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -58746,9 +58746,9 @@
   "day": 231,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I place the chair word, so I checked the chair.",
-  "chars": 47,
-  "words": 10
+  "text": "I ride past my stop to sit in one train car.",
+  "chars": 44,
+  "words": 11
  },
  {
   "id": "en.ISTJ.232",
@@ -58757,9 +58757,9 @@
   "day": 232,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My lunch are neat, but the floor is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I say any cinema seat works, yet I file ticket stubs.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ISTJ.233",
@@ -58768,8 +58768,8 @@
   "day": 233,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I walk the gate first, the gate looked wrong.",
-  "chars": 45,
+  "text": "I cross three dishes off the menu before ordering.",
+  "chars": 50,
   "words": 9
  },
  {
@@ -58779,9 +58779,9 @@
   "day": 234,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My caption are neat, but the plumber is a mess.",
-  "chars": 47,
-  "words": 10
+  "text": "I mock windy paths, yet I stroll the river bridge daily.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ISTJ.235",
@@ -58790,9 +58790,9 @@
   "day": 235,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I remember the timetable silence, nothing really changed.",
-  "chars": 57,
-  "words": 8
+  "text": "I sniff the towel twice before dropping it in the cart.",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ISTJ.236",
@@ -58801,9 +58801,9 @@
   "day": 236,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You close the voicemail, is that neat or avoiding it?",
-  "chars": 53,
-  "words": 10
+  "text": "You lined the sauce jars straight, is that help or habit?",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ISTJ.237",
@@ -58812,9 +58812,9 @@
   "day": 237,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I raise the ticket slowly, I put the ticket back.",
+  "text": "I wipe the sauce bottle clean before shelving it.",
   "chars": 49,
-  "words": 10
+  "words": 9
  },
  {
   "id": "en.ISTJ.238",
@@ -58823,8 +58823,8 @@
   "day": 238,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I mop the bin moment, the bank stayed still.",
-  "chars": 44,
+  "text": "I clear unread texts to zero before sleeping nightly.",
+  "chars": 53,
   "words": 9
  },
  {
@@ -58834,9 +58834,9 @@
   "day": 239,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My desk are neat, but the balcony is a mess.",
-  "chars": 44,
-  "words": 10
+  "text": "I mock crumb chaos, yet I double-line the table.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.240",
@@ -58845,9 +58845,9 @@
   "day": 240,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I leave the spice quietly, I stopped at once.",
-  "chars": 45,
-  "words": 9
+  "text": "I hang the jackets neatly before sitting down to chat.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.241",
@@ -58856,9 +58856,9 @@
   "day": 241,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I set the bread down carefully, so I checked the bread.",
-  "chars": 55,
-  "words": 11
+  "text": "I close the photo album before dimming the lamp.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ISTJ.242",
@@ -58867,9 +58867,9 @@
   "day": 242,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the plant trivial, but I save every matches.",
-  "chars": 51,
-  "words": 10
+  "text": "I say any snack stall works, yet I queue at one.",
+  "chars": 48,
+  "words": 11
  },
  {
   "id": "en.ISTJ.243",
@@ -58878,9 +58878,9 @@
   "day": 243,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I set the bag down by, the bag felt lighter.",
-  "chars": 44,
-  "words": 10
+  "text": "I hold my ticket behind the platform line waiting.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.244",
@@ -58889,8 +58889,8 @@
   "day": 244,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My pillows are neat, but the crossing is a mess.",
-  "chars": 48,
+  "text": "I tell others to dawdle, yet I catch early trains.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -58900,9 +58900,9 @@
   "day": 245,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I set the cake down by, I put the cake back.",
-  "chars": 44,
-  "words": 11
+  "text": "I clear the table first before sitting down to eat.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.246",
@@ -58911,8 +58911,8 @@
   "day": 246,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You changed the list, is that neat or avoiding it?",
-  "chars": 50,
+  "text": "You shifted my porch shoes, is that care or judgment?",
+  "chars": 53,
   "words": 10
  },
  {
@@ -58922,9 +58922,9 @@
   "day": 247,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I set the tile down without, I stopped at once.",
-  "chars": 47,
-  "words": 10
+  "text": "I sniff the coffee beans thrice before buying some.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.248",
@@ -58933,8 +58933,8 @@
   "day": 248,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I pull the photo habit, I stopped at once.",
-  "chars": 42,
+  "text": "I sort closet shirts by season before resting awhile.",
+  "chars": 53,
   "words": 9
  },
  {
@@ -58944,9 +58944,9 @@
   "day": 249,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the gift trivial, but I save every elevator.",
-  "chars": 51,
-  "words": 10
+  "text": "I mock full toolboxes, yet mine overflows with batteries.",
+  "chars": 57,
+  "words": 9
  },
  {
   "id": "en.ISTJ.250",
@@ -58955,8 +58955,8 @@
   "day": 250,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I stand the elevator twice, I straightened the elevator.",
-  "chars": 56,
+  "text": "I count station ads before answering texts on foot.",
+  "chars": 51,
   "words": 9
  },
  {
@@ -58966,9 +58966,9 @@
   "day": 251,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I dislike the queue, yet I keep it on the station.",
-  "chars": 50,
-  "words": 11
+  "text": "I said loose laces work, yet I tied them twice.",
+  "chars": 47,
+  "words": 10
  },
  {
   "id": "en.ISTJ.252",
@@ -58977,8 +58977,8 @@
   "day": 252,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I save the bowl a, so I checked the bowl.",
-  "chars": 41,
+  "text": "I lined up the chairs twice before anyone sat down.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -58988,9 +58988,9 @@
   "day": 253,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his garden, then I fold my notebook again.",
-  "chars": 53,
-  "words": 11
+  "text": "I said anything goes, yet I ranked the menu first.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.254",
@@ -58999,9 +58999,9 @@
   "day": 254,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I fold the bag habit, I put the bag back.",
-  "chars": 41,
-  "words": 10
+  "text": "I held my ticket tightly until the platform cleared.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ISTJ.255",
@@ -59010,9 +59010,9 @@
   "day": 255,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his display, then I fold my dishes again.",
-  "chars": 52,
-  "words": 11
+  "text": "I teased long queues, yet I caught the first bus.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ISTJ.256",
@@ -59021,9 +59021,9 @@
   "day": 256,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You changed the fish, is that help or my fuss?",
-  "chars": 46,
-  "words": 10
+  "text": "You copied the list so neat, is that care or worry?",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ISTJ.257",
@@ -59032,9 +59032,9 @@
   "day": 257,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I pass the card habit, I had to start over.",
-  "chars": 43,
-  "words": 10
+  "text": "I straightened my wall calendar before I slept.",
+  "chars": 47,
+  "words": 8
  },
  {
   "id": "en.ISTJ.258",
@@ -59043,9 +59043,9 @@
   "day": 258,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My irons are neat, but the pills is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I mocked fussy forms, yet I printed three copies.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISTJ.259",
@@ -59054,9 +59054,9 @@
   "day": 259,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I press the reply twice, the room stayed quiet.",
-  "chars": 47,
-  "words": 9
+  "text": "I checked the platform signs twice before boarding.",
+  "chars": 51,
+  "words": 8
  },
  {
   "id": "en.ISTJ.260",
@@ -59065,8 +59065,8 @@
   "day": 260,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My carton are neat, but the clinic is a mess.",
-  "chars": 45,
+  "text": "I said toss receipts anywhere, yet I sort each bill.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -59076,9 +59076,9 @@
   "day": 261,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I press the chat first, before anyone noticed.",
-  "chars": 46,
-  "words": 8
+  "text": "I read the menu three times before ordering noodles.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ISTJ.262",
@@ -59087,8 +59087,8 @@
   "day": 262,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his banana, then I fold my windows again.",
-  "chars": 52,
+  "text": "I claim to stay out, yet I keep group notes tidy.",
+  "chars": 49,
   "words": 11
  },
  {
@@ -59098,9 +59098,9 @@
   "day": 263,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I scroll the photo a, I had to start over.",
-  "chars": 42,
-  "words": 10
+  "text": "I matched the receipt lines twice before leaving checkout.",
+  "chars": 58,
+  "words": 9
  },
  {
   "id": "en.ISTJ.264",
@@ -59109,9 +59109,9 @@
   "day": 264,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My notebook are neat, but the crust is a mess.",
-  "chars": 46,
-  "words": 10
+  "text": "I said any shop works, yet I picked the same noodles.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ISTJ.265",
@@ -59120,9 +59120,9 @@
   "day": 265,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I circle the lamp first, I waited for a moment.",
-  "chars": 47,
-  "words": 10
+  "text": "I sorted the towels by color before going inside.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ISTJ.266",
@@ -59131,8 +59131,8 @@
   "day": 266,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You changed the coach, is that careful or a test?",
-  "chars": 49,
+  "text": "You cleared the bowls fast, is that kindness or habit?",
+  "chars": 54,
   "words": 10
  },
  {
@@ -59142,9 +59142,9 @@
   "day": 267,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I miss the stop silence, it felt like before.",
-  "chars": 45,
-  "words": 9
+  "text": "I read the group thread twice before sending one text.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.268",
@@ -59153,8 +59153,8 @@
   "day": 268,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I sort the lamp as, I counted once more.",
-  "chars": 40,
+  "text": "I stacked the bowls by size before touching dinner.",
+  "chars": 51,
   "words": 9
  },
  {
@@ -59164,9 +59164,9 @@
   "day": 269,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My jingle are neat, but the hair is a mess.",
-  "chars": 43,
-  "words": 10
+  "text": "I said do not wait up, yet I logged late texts.",
+  "chars": 47,
+  "words": 11
  },
  {
   "id": "en.ISTJ.270",
@@ -59175,9 +59175,9 @@
   "day": 270,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I arrange the book once, the book looked wrong.",
-  "chars": 47,
-  "words": 9
+  "text": "I reached the elevator early and waited for two rounds.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.271",
@@ -59186,9 +59186,9 @@
   "day": 271,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I set the magazine down right, before anyone noticed.",
-  "chars": 53,
-  "words": 9
+  "text": "I waited one extra bus so the queue felt right.",
+  "chars": 47,
+  "words": 10
  },
  {
   "id": "en.ISTJ.272",
@@ -59197,8 +59197,8 @@
   "day": 272,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the depot trivial, but I save every limescale.",
-  "chars": 53,
+  "text": "I laughed at strict charts, yet I follow each timetable.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -59208,8 +59208,8 @@
   "day": 273,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I set the drawer down moment, the drawer stayed still.",
-  "chars": 54,
+  "text": "I ate the side dishes first and saved the rice.",
+  "chars": 47,
   "words": 10
  },
  {
@@ -59219,9 +59219,9 @@
   "day": 274,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the heating trivial, but I save every wrapper.",
-  "chars": 53,
-  "words": 10
+  "text": "I said old coats last, yet I bought a spare belt.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ISTJ.275",
@@ -59230,9 +59230,9 @@
   "day": 275,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I set the desk down as, so I checked the desk.",
-  "chars": 46,
-  "words": 11
+  "text": "I picked the best bread loaf before heading to checkout.",
+  "chars": 56,
+  "words": 10
  },
  {
   "id": "en.ISTJ.276",
@@ -59241,9 +59241,9 @@
   "day": 276,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You set the mirror down, is that care or just habit?",
-  "chars": 52,
-  "words": 11
+  "text": "You sorted receipts by date, is that habit or fear?",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.277",
@@ -59252,8 +59252,8 @@
   "day": 277,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I set the bread down early, I counted once more.",
-  "chars": 48,
+  "text": "I lined the sauce jars tall to short before closing.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -59263,8 +59263,8 @@
   "day": 278,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I clear the screen for, then I did it again.",
-  "chars": 44,
+  "text": "I backed up the photos twice before deleting one shot.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -59274,8 +59274,8 @@
   "day": 279,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My plumber are neat, but the wrapper is a mess.",
-  "chars": 47,
+  "text": "I said sit anywhere, yet I skip seats near doors.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -59285,9 +59285,9 @@
   "day": 280,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I stand the train away, I did not say a word.",
-  "chars": 45,
-  "words": 11
+  "text": "I patted every cushion flat before guests sat down.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.281",
@@ -59296,9 +59296,9 @@
   "day": 281,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the ferry trivial, but I save every speaker.",
+  "text": "I said no need for notes, yet I filed each receipt.",
   "chars": 51,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ISTJ.282",
@@ -59307,8 +59307,8 @@
   "day": 282,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I stack the curtain silence, I kept the curtain.",
-  "chars": 48,
+  "text": "I checked my ticket number five times before sitting.",
+  "chars": 53,
   "words": 9
  },
  {
@@ -59318,8 +59318,8 @@
   "day": 283,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My store are neat, but the curry is a mess.",
-  "chars": 43,
+  "text": "I call myself easygoing, yet my shoe racks stand perfect.",
+  "chars": 57,
   "words": 10
  },
  {
@@ -59329,9 +59329,9 @@
   "day": 284,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I keep the chat word, I counted once more.",
-  "chars": 42,
-  "words": 9
+  "text": "I lined up the pens straight before opening a book.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.285",
@@ -59340,9 +59340,9 @@
   "day": 285,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his boarding, then I fold my screen again.",
-  "chars": 53,
-  "words": 11
+  "text": "I tease fussy habits, yet I redid the paint twice.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.286",
@@ -59351,9 +59351,9 @@
   "day": 286,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You serve the fountain, is that trust or fear?",
-  "chars": 46,
-  "words": 9
+  "text": "You split the snacks evenly, is that care or control?",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.287",
@@ -59362,8 +59362,8 @@
   "day": 287,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I fold the receipt in, the receipt felt lighter.",
-  "chars": 48,
+  "text": "I stood behind the platform line until trains passed.",
+  "chars": 53,
   "words": 9
  },
  {
@@ -59373,8 +59373,8 @@
   "day": 288,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I dislike the driver, yet I keep it on the home.",
-  "chars": 48,
+  "text": "I said replies can wait, yet I cleared every red badge.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -59384,9 +59384,9 @@
   "day": 289,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I board the bus as, and it was enough.",
-  "chars": 38,
-  "words": 9
+  "text": "I cut the toast slices even before pouring the soup.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.290",
@@ -59395,8 +59395,8 @@
   "day": 290,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My cushion are neat, but the drain is a mess.",
-  "chars": 45,
+  "text": "I said old shirts last, yet I sorted each drawer.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -59406,9 +59406,9 @@
   "day": 291,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I return the coins again, I had to start over.",
-  "chars": 46,
-  "words": 10
+  "text": "I shook the coats smooth three times before paying.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.292",
@@ -59417,8 +59417,8 @@
   "day": 292,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My grill are neat, but the dishes is a mess.",
-  "chars": 44,
+  "text": "I said skip the minutes, yet my notes run longest.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -59428,9 +59428,9 @@
   "day": 293,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I remember the elevator in, the elevator was still there.",
-  "chars": 57,
-  "words": 10
+  "text": "I shook each shirt out before hanging the laundry.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.294",
@@ -59439,8 +59439,8 @@
   "day": 294,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My cup are neat, but the sandwich is a mess.",
-  "chars": 44,
+  "text": "I mock paper calendars, yet I track each solar term.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -59450,8 +59450,8 @@
   "day": 295,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I leave the spice word, I turned it around.",
-  "chars": 43,
+  "text": "I cleared every text thread before going to sleep.",
+  "chars": 50,
   "words": 9
  },
  {
@@ -59461,8 +59461,8 @@
   "day": 296,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You changed the form, is that slow or on purpose?",
-  "chars": 49,
+  "text": "You kept old texts intact, is that memory or backup?",
+  "chars": 52,
   "words": 10
  },
  {
@@ -59472,9 +59472,9 @@
   "day": 297,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I save the story a, I had to start over.",
-  "chars": 40,
-  "words": 10
+  "text": "I straightened the candles twice before taking photos.",
+  "chars": 54,
+  "words": 8
  },
  {
   "id": "en.ISTJ.298",
@@ -59483,8 +59483,8 @@
   "day": 298,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I watch the magazine quietly, the sofa stayed still.",
-  "chars": 52,
+  "text": "I let two elevator rounds pass before going up.",
+  "chars": 47,
   "words": 9
  },
  {
@@ -59494,8 +59494,8 @@
   "day": 299,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My photo are neat, but the windows is a mess.",
-  "chars": 45,
+  "text": "I said skip counting coins, yet my drawer balances flat.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -59505,9 +59505,9 @@
   "day": 300,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I sit the clock silence, the clock was still there.",
-  "chars": 51,
-  "words": 10
+  "text": "I turned the garden pots halfway before watering them.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.301",
@@ -59516,9 +59516,9 @@
   "day": 301,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I set the gate down moment, nothing really changed.",
-  "chars": 51,
-  "words": 9
+  "text": "I tore the bread crust off before spreading the cheese.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.302",
@@ -59527,7 +59527,7 @@
   "day": 302,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the wrapper trivial, but I save every sign.",
+  "text": "I claim no nostalgia, yet I keep old ticket stubs.",
   "chars": 50,
   "words": 10
  },
@@ -59538,8 +59538,8 @@
   "day": 303,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I set the spice down away, I kept the spice.",
-  "chars": 44,
+  "text": "I picked the whole eggs first before bagging the snacks.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -59549,9 +59549,9 @@
   "day": 304,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the lights fine, then I move the checkups back.",
-  "chars": 54,
-  "words": 11
+  "text": "I forgive late arrivals, yet my own clock runs fast.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.305",
@@ -59560,9 +59560,9 @@
   "day": 305,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I ask the seat moment, I stopped at once.",
-  "chars": 41,
-  "words": 9
+  "text": "I rolled the socks to one size before closing drawers.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.306",
@@ -59571,9 +59571,9 @@
   "day": 306,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You set the sponge down, is that kindness or control?",
-  "chars": 53,
-  "words": 10
+  "text": "You lined the fridge jars up, is that kindness or order?",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ISTJ.307",
@@ -59582,9 +59582,9 @@
   "day": 307,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I set the host down quietly, I put the host back.",
-  "chars": 49,
-  "words": 11
+  "text": "I cleared unread texts to zero before setting down phones.",
+  "chars": 58,
+  "words": 10
  },
  {
   "id": "en.ISTJ.308",
@@ -59593,9 +59593,9 @@
   "day": 308,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the desk down carefully, my hand finally relaxed.",
-  "chars": 55,
-  "words": 10
+  "text": "I counted the mugs twice neatly before pouring tea.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.309",
@@ -59604,9 +59604,9 @@
   "day": 309,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the timetable fine, then I move the filter back.",
+  "text": "I praise tidy shelves loudly, yet I keep magazine sets.",
   "chars": 55,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ISTJ.310",
@@ -59615,9 +59615,9 @@
   "day": 310,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I hold the cake usual, I straightened the cake.",
-  "chars": 47,
-  "words": 9
+  "text": "I sat straight on the bench until my stop arrived.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.311",
@@ -59626,8 +59626,8 @@
   "day": 311,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the voicemail trivial, but I save every snacks.",
-  "chars": 54,
+  "text": "I laugh at stockpilers, yet my batteries fill three boxes.",
+  "chars": 58,
   "words": 10
  },
  {
@@ -59637,8 +59637,8 @@
   "day": 312,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I ask the card without, the card felt lighter.",
-  "chars": 46,
+  "text": "I pulled the curtains even before lying on blankets.",
+  "chars": 52,
   "words": 9
  },
  {
@@ -59648,8 +59648,8 @@
   "day": 313,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My boarding are neat, but the bench is a mess.",
-  "chars": 46,
+  "text": "I mock printing papers, yet I keep two copies filed.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -59659,9 +59659,9 @@
   "day": 314,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I wait the cup last and clear it, nothing really changed.",
-  "chars": 57,
-  "words": 11
+  "text": "I filed the ticket stubs away before feeling calm.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTJ.315",
@@ -59670,9 +59670,9 @@
   "day": 315,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I laugh at his icing, then I fold my mirror again.",
-  "chars": 50,
-  "words": 11
+  "text": "I call steps a guide, yet I miss zero moves.",
+  "chars": 44,
+  "words": 10
  },
  {
   "id": "en.ISTJ.316",
@@ -59681,8 +59681,8 @@
   "day": 316,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You edit the counter, is that help or my fuss?",
-  "chars": 46,
+  "text": "You packed pill boxes early, is that care or doubt?",
+  "chars": 51,
   "words": 10
  },
  {
@@ -59692,9 +59692,9 @@
   "day": 317,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "The form was more, so I stand it, before anyone noticed.",
-  "chars": 56,
-  "words": 11
+  "text": "I checked the bill lines one by one before paying.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ISTJ.318",
@@ -59703,9 +59703,9 @@
   "day": 318,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his street, then I fold my form again.",
-  "chars": 49,
-  "words": 11
+  "text": "I claim no superstitions, yet I check receipts thrice.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.319",
@@ -59714,9 +59714,9 @@
   "day": 319,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I walk the bus word, it was the same as before.",
-  "chars": 47,
-  "words": 11
+  "text": "I pressed the label flat before mailing parcels.",
+  "chars": 48,
+  "words": 8
  },
  {
   "id": "en.ISTJ.320",
@@ -59725,7 +59725,7 @@
   "day": 320,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My notices are neat, but the napkins is a mess.",
+  "text": "I said socks never match, yet I pair each sock.",
   "chars": 47,
   "words": 10
  },
@@ -59736,9 +59736,9 @@
   "day": 321,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I save the phone word and save it, before anyone noticed.",
-  "chars": 57,
-  "words": 11
+  "text": "I scrubbed the pan bright before hanging it to dry.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.322",
@@ -59747,8 +59747,8 @@
   "day": 322,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My driver are neat, but the market is a mess.",
-  "chars": 45,
+  "text": "I said skip loyalty cards, yet I grab each point.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -59758,9 +59758,9 @@
   "day": 323,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I erase the voicemail again, before anyone noticed.",
+  "text": "I rewrote the text lines twice before hitting send.",
   "chars": 51,
-  "words": 8
+  "words": 9
  },
  {
   "id": "en.ISTJ.324",
@@ -59769,8 +59769,8 @@
   "day": 324,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My timetable are neat, but the rice is a mess.",
-  "chars": 46,
+  "text": "I scold penny pinchers, yet I drained my soup bowl.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -59780,9 +59780,9 @@
   "day": 325,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I save the tea a, I left it where it was.",
-  "chars": 41,
-  "words": 11
+  "text": "I passed the menu around once before ordering dishes.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.326",
@@ -59791,8 +59791,8 @@
   "day": 326,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You scrub the arcade, is that care or a dodge?",
-  "chars": 46,
+  "text": "You folded towels into squares, is that rule or worry?",
+  "chars": 54,
   "words": 10
  },
  {
@@ -59802,9 +59802,9 @@
   "day": 327,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I seat the card a, my hand finally relaxed.",
-  "chars": 43,
-  "words": 9
+  "text": "I reached the bank counter early before taking a seat.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.328",
@@ -59813,8 +59813,8 @@
   "day": 328,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I check the bank twice, the bank was still there.",
-  "chars": 49,
+  "text": "I walked the deck loop once before heading back down.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -59824,8 +59824,8 @@
   "day": 329,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My context are neat, but the deck is a mess.",
-  "chars": 44,
+  "text": "I said dentists can wait, yet my cards sit packed.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -59835,9 +59835,9 @@
   "day": 330,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I unwrap the shelf again, I put the shelf back.",
-  "chars": 47,
-  "words": 10
+  "text": "I stepped back from metro doors before boarding.",
+  "chars": 48,
+  "words": 8
  },
  {
   "id": "en.ISTJ.331",
@@ -59846,9 +59846,9 @@
   "day": 331,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I set the candle down last, and it was enough.",
-  "chars": 46,
-  "words": 10
+  "text": "I checked the loyalty cards first before using checkout.",
+  "chars": 56,
+  "words": 9
  },
  {
   "id": "en.ISTJ.332",
@@ -59857,9 +59857,9 @@
   "day": 332,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the dumplings fine, then I move the tape back.",
+  "text": "I stay lenient with people, yet I enforce game rules.",
   "chars": 53,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ISTJ.333",
@@ -59868,9 +59868,9 @@
   "day": 333,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I set the bill down more, so I checked the bill.",
+  "text": "I lined shoes tall to short before leaving home.",
   "chars": 48,
-  "words": 11
+  "words": 9
  },
  {
   "id": "en.ISTJ.334",
@@ -59879,8 +59879,8 @@
   "day": 334,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I call the recycling fine, then I move the speaker back.",
-  "chars": 56,
+  "text": "I shrug at alley gossip, yet my pill boxes stand ready.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -59890,9 +59890,9 @@
   "day": 335,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I set the group down without, and it was enough.",
-  "chars": 48,
-  "words": 10
+  "text": "I picked the safest sticker set before sending replies.",
+  "chars": 55,
+  "words": 9
  },
  {
   "id": "en.ISTJ.336",
@@ -59901,9 +59901,9 @@
   "day": 336,
   "kind": "誅心",
   "scene": "自我矛盾",
-  "text": "You circle the rack, is that trust or fear?",
-  "chars": 43,
-  "words": 9
+  "text": "You drained the rack tray fully, is that habit or fear?",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ISTJ.337",
@@ -59912,9 +59912,9 @@
   "day": 337,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I set the bus down silence, the lane stayed still.",
-  "chars": 50,
-  "words": 10
+  "text": "I split the chicken plates evenly before starting dinner.",
+  "chars": 57,
+  "words": 9
  },
  {
   "id": "en.ISTJ.338",
@@ -59923,9 +59923,9 @@
   "day": 338,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "The coat was for, so I place it, before anyone noticed.",
-  "chars": 55,
-  "words": 11
+  "text": "I checked the timetable twice before choosing a bench.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ISTJ.339",
@@ -59934,9 +59934,9 @@
   "day": 339,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My recycling are neat, but the loaf is a mess.",
-  "chars": 46,
-  "words": 10
+  "text": "I tell others to relax, yet I scrubbed the pan shiny.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ISTJ.340",
@@ -59945,9 +59945,9 @@
   "day": 340,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I turn the curtain usual, it was the same as before.",
-  "chars": 52,
-  "words": 11
+  "text": "I dimmed the lamp two clicks before going to sleep.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ISTJ.341",
@@ -59956,8 +59956,8 @@
   "day": 341,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My road are neat, but the thread is a mess.",
-  "chars": 43,
+  "text": "I tease picky musicians, yet I tune my strings sharp.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -59967,9 +59967,9 @@
   "day": 342,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I ask the cup early, the room stayed still.",
-  "chars": 43,
-  "words": 9
+  "text": "I waved at the bus early so the driver saw me.",
+  "chars": 46,
+  "words": 11
  },
  {
   "id": "en.ISTJ.343",
@@ -59978,9 +59978,9 @@
   "day": 343,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his caption, then I fold my boarding again.",
-  "chars": 54,
-  "words": 11
+  "text": "I said loose laces pass, yet I retied them downtown.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ISTJ.344",
@@ -59989,9 +59989,9 @@
   "day": 344,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I save the reply as, I straightened the reply.",
-  "chars": 46,
-  "words": 9
+  "text": "I tore the wrapper along the line before eating bread.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ISTJ.345",
@@ -60000,8 +60000,8 @@
   "day": 345,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My noodles are neat, but the rubber is a mess.",
-  "chars": 46,
+  "text": "I ignore calendar apps, yet I track each bill date.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -60011,9 +60011,9 @@
   "day": 346,
   "kind": "誅心",
   "scene": "自我觀察",
-  "text": "You return the song, is that slow or on purpose?",
-  "chars": 48,
-  "words": 10
+  "text": "You gave your seat to drivers, is that grace or dodge?",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ISTJ.347",
@@ -60022,9 +60022,9 @@
   "day": 347,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I ask the shelf quietly, before anyone noticed.",
-  "chars": 47,
-  "words": 8
+  "text": "I counted the coins twice before dropping them in jars.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.348",
@@ -60033,9 +60033,9 @@
   "day": 348,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I call the notebook trivial, but I save every jingle.",
+  "text": "I tell others to unwind, yet I square each seat card.",
   "chars": 53,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ISTJ.349",
@@ -60044,9 +60044,9 @@
   "day": 349,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I find the elevator carefully, I left it where it was.",
-  "chars": 54,
-  "words": 11
+  "text": "I stacked the dishes by size before calling it night.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ISTJ.350",
@@ -60055,9 +60055,9 @@
   "day": 350,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My lights are neat, but the screen is a mess.",
-  "chars": 45,
-  "words": 10
+  "text": "I griped about pricey lunch boxes, yet I bought one early.",
+  "chars": 58,
+  "words": 11
  },
  {
   "id": "en.ISTJ.351",
@@ -60066,8 +60066,8 @@
   "day": 351,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I fold the album neatly, the sofa stayed still.",
-  "chars": 47,
+  "text": "I checked each photo twice before posting the album.",
+  "chars": 52,
   "words": 9
  },
  {
@@ -60077,8 +60077,8 @@
   "day": 352,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "My ferry are neat, but the chicken is a mess.",
-  "chars": 45,
+  "text": "I mocked long bakery queues, yet I arrived early anyway.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -60088,7 +60088,7 @@
   "day": 353,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I walk the station away, my hand was not steady.",
+  "text": "I stood at the back row for group photos calmly.",
   "chars": 48,
   "words": 10
  },
@@ -60099,8 +60099,8 @@
   "day": 354,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My voicemail are neat, but the walk is a mess.",
-  "chars": 46,
+  "text": "I tease fussy brewers, yet I measure my water first.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -60110,8 +60110,8 @@
   "day": 355,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I wash the drawer habit, and it was enough.",
-  "chars": 43,
+  "text": "I heard two garbage truck jingles before carrying bins.",
+  "chars": 55,
   "words": 9
  },
  {
@@ -60121,9 +60121,9 @@
   "day": 356,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You asked about the balcony, is that kindness or control?",
+  "text": "You stocked the rack shelves full, is that duty or image?",
   "chars": 57,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ISTJ.357",
@@ -60132,8 +60132,8 @@
   "day": 357,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I sit the umbrella by, my hand finally relaxed.",
-  "chars": 47,
+  "text": "I folded seasonal coats neatly before going to sleep.",
+  "chars": 53,
   "words": 9
  },
  {
@@ -60143,8 +60143,8 @@
   "day": 358,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I sit the umbrella twice, so the order felt wrong.",
-  "chars": 50,
+  "text": "I previewed the map route once before starting the taxi.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -60154,8 +60154,8 @@
   "day": 359,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his umbrella, then I fold my recycling again.",
-  "chars": 56,
+  "text": "I tell others to delete screenshots, yet I save each link.",
+  "chars": 58,
   "words": 11
  },
  {
@@ -60165,9 +60165,9 @@
   "day": 360,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I leave the bowl word, I had to start over.",
-  "chars": 43,
-  "words": 10
+  "text": "I sipped hot soup twice before adding chili garlic.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ISTJ.361",
@@ -60176,9 +60176,9 @@
   "day": 361,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I set the chat down last, my hand was not steady.",
-  "chars": 49,
-  "words": 11
+  "text": "I copied the stop timetable down before feeling calm.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ISTJ.362",
@@ -60187,9 +60187,9 @@
   "day": 362,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I laugh at his notebook, then I fold my map again.",
-  "chars": 50,
-  "words": 11
+  "text": "I said bus delays pass, yet I checked timetables first.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ISTJ.363",
@@ -60198,8 +60198,8 @@
   "day": 363,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I set the lamp down last, the lamp looked wrong.",
-  "chars": 48,
+  "text": "I wiped the mat stains twice before setting down mugs.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -60209,8 +60209,8 @@
   "day": 364,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "My plane are neat, but the escalator is a mess.",
-  "chars": 47,
+  "text": "I laughed at shelf patrols, yet I walked each aisle.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -60220,9 +60220,9 @@
   "day": 365,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I set the card down habit, the room stayed quiet.",
-  "chars": 49,
-  "words": 10
+  "text": "I sorted old cards by date before closing drawers.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ISTP.01",
