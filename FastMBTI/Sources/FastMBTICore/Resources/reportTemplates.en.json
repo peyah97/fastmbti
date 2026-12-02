@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "version": "1.2.0",
+    "axesOrder": ["EI", "SN", "TF", "JP"],
+    "priorityOrderForMultiShift": ["TF", "EI", "JP", "SN"],
+    "axisLabels": {
+      "EI": "How you get your energy",
+      "SN": "How you take in information",
+      "TF": "How you make decisions",
+      "JP": "How you organize your life"
+    },
+    "placeholders": {
+      "past": "Your 16-type code back then (e.g. INFP)",
+      "present": "Your 16-type code now (e.g. INTJ)",
+      "others": "The 16-type code others see (e.g. ENTJ)",
+      "remainingLabels": "English names of the remaining axes when 3-4 dimensions changed"
+    }
+  },
+  "zeroChange": {
+    "badgeText": "Same core · 0 dimensions changed",
+    "templates": [
+      {
+        "id": "zero_core_stability",
+        "angle": "A steady core",
+        "text": "From {past} back then to {present} now, none of your four core dimensions changed. Probably the years didn't overturn your original nature - they just made you more certain about the way you want to live."
+      },
+      {
+        "id": "zero_maturity_upgrade",
+        "angle": "Maturity, not change",
+        "text": "On paper the four letters are exactly the same, but you now use this personality with more ease. The cautious testing of before has become a deliberate choice: you know what you want and how to protect it."
+      },
+      {
+        "id": "zero_anti_drift",
+        "angle": "Hard to knock off course",
+        "text": "After going around in circles, your core rhythm is still steady at {present}. The world around you may have changed a lot, but you've held on to your own standards and haven't let yourself be swept along."
+      }
+    ]
+  },
+  "multiShift": {
+    "maxDetailedAxes": 2,
+    "badgeText": {
+      "3": "3 of 4 dimensions shifted",
+      "4": "All 4 dimensions shifted"
+    },
+    "summaryTemplates": {
+      "3": [
+        {
+          "id": "multi3_reshuffle",
+          "angle": "A full reshuffle",
+          "text": "From {past} back then to {present} now, you've almost completely reshuffled the way you operate. Probably a big life change or a new chapter pushed you toward a way of living that fits better."
+        },
+        {
+          "id": "multi3_iteration",
+          "angle": "A major iteration",
+          "text": "A big turn - 3 of your 4 dimensions changed. Maybe the old pattern stopped working at some point, so you broke the old habits and grew into who you are now."
+        },
+        {
+          "id": "multi3_contrast",
+          "angle": "A sharp contrast",
+          "text": "Put your past and present selves side by side and they almost look like two different frequencies. You haven't become unrecognizable; life simply pushed a side of you that used to stay hidden into the open."
+        }
+      ],
+      "4": [
+        {
+          "id": "multi4_reshuffle",
+          "angle": "A full reshuffle",
+          "text": "From {past} back then to {present} now, you've almost completely reshuffled the way you operate. Probably a big life change or a new chapter pushed you toward a way of living that fits better."
+        },
+        {
+          "id": "multi4_iteration",
+          "angle": "A major iteration",
+          "text": "A big turn - all 4 of your dimensions changed. Maybe the old pattern stopped working at some point, so you broke the old habits and grew into who you are now."
+        },
+        {
+          "id": "multi4_contrast",
+          "angle": "A sharp contrast",
+          "text": "Put your past and present selves side by side and they almost look like two different frequencies. You haven't become unrecognizable; life simply pushed a side of you that used to stay hidden into the open."
+        }
+      ]
+    },
+    "trailingTemplates": {
+      "1": {
+        "id": "trail_one_left",
+        "text": "Along with that, {remainingLabels} shifted too - the whole routine snapped back into place."
+      },
+      "2": {
+        "id": "trail_two_left",
+        "text": "On top of that, {remainingLabels} shifted too - the whole routine got rewired."
+      }
+    }
+  },
+  "perspectiveSection": {
+    "zeroDiffText": "You think others see you as {others}, exactly matching who you are now as {present}. That suggests the way you show up is genuine - what people see is pretty close to what you feel.",
+    "closingQuotes": [
+      {
+        "id": "quote_stage_vs_backstage",
+        "text": "Others see the you in front of the camera, but the cards and the rhythm behind it are still yours to hold."
+      },
+      {
+        "id": "quote_impression_vs_truth",
+        "text": "People tend to remember your automatic reactions. The person you're trying to become is something only you really know."
+      },
+      {
+        "id": "quote_quiet_choice",
+        "text": "You don't have to act out every inner thought for everyone. Getting along in a way that feels comfortable is enough."
+      }
+    ]
+  },
+  "axisTransitions": {
+    "E_TO_I": {
+      "axis": "EI", "from": "E", "to": "I",
+      "headline": "From outward energy to quieter time alone",
+      "timeShiftTemplates": [
+        { "id": "ei_to_i_1", "angle": "Social battery", "text": "You used to be the one everyone expected at every gathering; now you'd rather have a quiet space to yourself. Probably because socializing costs more energy than it used to, and you've started saving it for yourself." },
+        { "id": "ei_to_i_2", "angle": "Daily rhythm", "text": "Going out with friends used to be the default; now a day off is better spent recharging alone. Maybe after a busy stretch you realized that uninterrupted quiet is what actually refills you." },
+        { "id": "ei_to_i_3", "angle": "Social filtering", "text": "You used to say yes to almost any plan; now you'd rather keep a small circle of people who feel easy to be around. After enough experience, you stopped spending energy on small talk and polite obligations." }
+      ],
+      "perspectiveDiffText": "Others may see you as quieter and more inward than you realize, but you can still turn on the sociable side when you need to - you just prefer to save that energy for a few people."
+    },
+    "I_TO_E": {
+      "axis": "EI", "from": "I", "to": "E",
+      "headline": "From reserved to more openly expressive",
+      "timeShiftTemplates": [
+        { "id": "i_to_e_1", "angle": "Willingness to speak up", "text": "You used to keep most thoughts to yourself; now you're more willing to speak up and reach out. Maybe you found a group that feels like your frequency, or learned the hard way that not saying something means missing it." },
+        { "id": "i_to_e_2", "angle": "Comfort in a crowd", "text": "You used to shrink a bit in crowded rooms; now you can naturally jump into a conversation and take part. Probably because your confidence and familiarity grew, and being around people no longer feels so tense." },
+        { "id": "i_to_e_3", "angle": "Taking the initiative", "text": "You used to wait for others to come to you; now you'll occasionally be the one who reaches out and shares what's going on. Maybe you've let a few worries go - if you like or miss someone, you just say it." }
+      ],
+      "perspectiveDiffText": "Others may see you as more talkative and sociable than you think, because you've learned to hold the floor naturally when communication or momentum is needed."
+    },
+    "S_TO_N": {
+      "axis": "SN", "from": "S", "to": "N",
+      "headline": "From concrete details to the bigger picture",
+      "timeShiftTemplates": [
+        { "id": "s_to_n_1", "angle": "Long-range thinking", "text": "You used to focus on what was right in front of you; now you look at the overall direction and what could happen next. With more experience, you've started asking where this is going instead of only what the next step is." },
+        { "id": "s_to_n_2", "angle": "Stepping outside the frame", "text": "You used to follow the existing recipe step by step; now you're quicker to imagine another route or a new way to play it. Maybe meeting more different approaches made you wonder whether another angle would work better." },
+        { "id": "s_to_n_3", "angle": "Shift of focus", "text": "You used to care about getting every small detail exactly right; now you grasp the big picture first and decide what deserves a closer look. Probably because time feels more precious, and you've learned to see the whole board before making a move." }
+      ],
+      "perspectiveDiffText": "Others may see you as someone full of ideas and long-term thinking, even though you still care deep down about whether things actually land."
+    },
+    "N_TO_S": {
+      "axis": "SN", "from": "N", "to": "S",
+      "headline": "From big ideas to grounded results",
+      "timeShiftTemplates": [
+        { "id": "n_to_s_1", "angle": "Real-world landing", "text": "Your head used to be full of leaps and what-ifs; now you care more about what's actually workable and visible. Maybe real life taught you a few lessons - even the best idea only counts once it's been put into practice." },
+        { "id": "n_to_s_2", "angle": "Execution details", "text": "You used to enjoy imagining possibilities; now you're more focused on budget, timing, and whether the steps actually work. Probably after one too many great-idea-but-stuck-in-execution moments, you've become more down-to-earth." },
+        { "id": "n_to_s_3", "angle": "Everyday choices", "text": "You used to be drawn to fresh concepts; now you judge things by usefulness and durability. Maybe with more life experience, you've come to prefer the solid feeling of something that holds up in daily use." }
+      ],
+      "perspectiveDiffText": "Others may see you as very practical and dependable, while a wildly imaginative thought still crosses your mind now and then."
+    },
+    "T_TO_F": {
+      "axis": "TF", "from": "T", "to": "F",
+      "headline": "From logic and efficiency to human warmth",
+      "timeShiftTemplates": [
+        { "id": "t_to_f_1", "angle": "Warmth in relationships", "text": "You used to judge by right or wrong, efficiency and logic; now you account for people's feelings and the temperature of the relationship first. Probably after a won-the-argument-but-hurt-the-person moment, you started counting trust and atmosphere as real costs." },
+        { "id": "t_to_f_2", "angle": "Tact in conversation", "text": "You used to say whatever came to mind; now you pause and consider how it will land. Maybe maturity taught you that words people can actually hear tend to move things forward more smoothly." },
+        { "id": "t_to_f_3", "angle": "Different priorities", "text": "You used to think the important thing was getting the facts straight; now you'll give a little ground to keep the rapport and the peace. Maybe you've realized some relationships and states of mind are worth more than winning the moment." }
+      ],
+      "perspectiveDiffText": "Others may see you as gentler and more considerate than you realize, because when you care about someone's feelings you've already softened the way you speak."
+    },
+    "F_TO_T": {
+      "axis": "TF", "from": "F", "to": "T",
+      "headline": "From atmosphere to reason and workability",
+      "timeShiftTemplates": [
+        { "id": "f_to_t_1", "angle": "Real results", "text": "You used to put feelings and atmosphere first; now you look at logic, trade-offs, and whether a plan can actually work. Maybe after a few felt-everything-but-got-nothing experiences, or just real pressure, you learned to make the thing work first." },
+        { "id": "f_to_t_2", "angle": "Stepping back from emotion", "text": "You used to get carried along by other people's moods; now you coolly break the problem down before responding. Probably after a few rounds of emotional drain, you've learned to keep one rational buffer for yourself." },
+        { "id": "f_to_t_3", "angle": "Decision rules", "text": "You used to let your soft side lead; now you weigh rules, costs, and what pays off in the long run. Maybe with more responsibility on your shoulders, does-it-work now comes before does-it-feel-good." }
+      ],
+      "perspectiveDiffText": "Others may see you as calm, reasonable, even a bit detached - but there is still emotion underneath; you just sort it out before you speak."
+    },
+    "J_TO_P": {
+      "axis": "JP", "from": "J", "to": "P",
+      "headline": "From structure to flexibility",
+      "timeShiftTemplates": [
+        { "id": "j_to_p_1", "angle": "Room to flex", "text": "You used to line everything up and follow the plan; now you're more comfortable with blank space and adjusting as you go. Probably after seeing plans fail often enough, you've learned not to let a fixed schedule box you in." },
+        { "id": "j_to_p_2", "angle": "Managing pressure", "text": "You used to get anxious when things slipped off schedule; now you can slow down or change your mind without too much stress. Maybe you've realized life isn't an exam - giving yourself some slack actually keeps you steadier." },
+        { "id": "j_to_p_3", "angle": "Catching opportunities", "text": "You used to nail down every detail in advance; now you'd rather take things as they come and catch new turns. Maybe you've noticed the most interesting opportunities are the ones that show up unplanned." }
+      ],
+      "perspectiveDiffText": "Others may see you as more easygoing than you expect, but you still like having a rough rhythm - you're just less attached to following it to the letter."
+    },
+    "P_TO_J": {
+      "axis": "JP", "from": "P", "to": "J",
+      "headline": "From spontaneity to structure",
+      "timeShiftTemplates": [
+        { "id": "p_to_j_1", "angle": "No more firefighting", "text": "You used to leave room and improvise; now you set a direction and move through it step by step. Maybe you got tired of putting out fires, or you simply know more clearly what result you want." },
+        { "id": "p_to_j_2", "angle": "A sense of control", "text": "Taking it one step at a time used to feel free; now, when life gets busy, you want lists and a clear order. Probably because once there's more to juggle, arranging things ahead keeps the panic down." },
+        { "id": "p_to_j_3", "angle": "Steady progress", "text": "You used to leave everything to the last-minute sprint; now you break big goals into small daily steps. Maybe after tasting the calm of steady progress, you found a rhythm actually saves energy." }
+      ],
+      "perspectiveDiffText": "Others may see you as organized and on top of things, but you know some of that order was built because you hate chaos and costly surprises."
+    }
+  }
+}
