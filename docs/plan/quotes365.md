@@ -30,4 +30,5 @@
 > `en` 與 `zh-Hant` 同 `(type, day)` 的 `kind`／`scene` 已一致；句子仍各自撰寫，不是逐句翻譯。
 > 12 型 D11–365 由 `scripts/gen_<TYPE>.py` 產生，`scripts/assemble_coverage.py` 組裝；`docs/plan/quotes365.generation.md` 為生成規格。
 > 32 個開頭模板警告已清零；ISTJ D11–365 中英已重寫為自然口語（以 `gen_ISTJ.py` 為準）。
+> ESFP D11–365 於 2026-12-02 整批重寫（模板句驗收未過後改手寫）：每 30 天塊 8 場景各 2 次、整型 4-gram 重複率 7%；其餘 15 型未動。
 > 重建注意：`scripts/build_*` 是逐批產生器，重跑會用舊順序覆蓋日號；重建後必須再跑 `check_quotes_align.py`，以 JSON 為準。

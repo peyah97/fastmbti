@@ -20190,10 +20190,10 @@
   "type": "ESFP",
   "day": 11,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, bag close, no reply, want asked.",
-  "chars": 54,
-  "words": 11
+  "scene": "家事",
+  "text": "The washer stops, I hug warm clothes on the balcony.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ESFP.12",
@@ -20201,10 +20201,10 @@
   "type": "ESFP",
   "day": 12,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I sat by the window, facing door, one more, want more.",
-  "chars": 54,
-  "words": 11
+  "scene": "自我觀察",
+  "text": "The TV is loud, but I scroll behind the sofa.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ESFP.13",
@@ -20212,20 +20212,20 @@
   "type": "ESFP",
   "day": 13,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, step aside, counted heads, say yes.",
-  "chars": 54,
-  "words": 9
+  "scene": "獨處",
+  "text": "Home alone, I turn on every light before the shower.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ESFP.14",
   "lang": "en",
   "type": "ESFP",
   "day": 14,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I stood by the washer, on feet, looked away, too loud.",
-  "chars": 54,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I invite a full table, then I am first to leave.",
+  "chars": 48,
   "words": 11
  },
  {
@@ -20235,9 +20235,9 @@
   "day": 15,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I waited at the stall, one sip, felt quiet, stay late.",
-  "chars": 54,
-  "words": 11
+  "text": "Any notification rings, and I answer unknown numbers.",
+  "chars": 53,
+  "words": 8
  },
  {
   "id": "en.ESFP.16",
@@ -20245,10 +20245,10 @@
   "type": "ESFP",
   "day": 16,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I stared at my phone, one sip, sat down, laugh anyway.",
-  "chars": 54,
-  "words": 11
+  "scene": "家事",
+  "text": "Hanging laundry, I line the hangers into a smile.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.17",
@@ -20257,8 +20257,8 @@
   "day": 17,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I ordered noodles, in line, moved over, feel alone.",
-  "chars": 51,
+  "text": "I know every birthday, not who called me last.",
+  "chars": 46,
   "words": 9
  },
  {
@@ -20267,10 +20267,10 @@
   "type": "ESFP",
   "day": 18,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, after sip, checked phone, want asked.",
-  "chars": 55,
-  "words": 10
+  "scene": "獨處",
+  "text": "Too quiet, I open the fridge just to hear it hum.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.19",
@@ -20278,10 +20278,10 @@
   "type": "ESFP",
   "day": 19,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, door open, passed plate, just smile.",
-  "chars": 56,
-  "words": 10
+  "scene": "訊息",
+  "text": "The group goes quiet, so I send a sticker.",
+  "chars": 42,
+  "words": 9
  },
  {
   "id": "en.ESFP.20",
@@ -20290,8 +20290,8 @@
   "day": 20,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I ate half my lunch, near lamp, checked time, never ask.",
-  "chars": 56,
+  "text": "I dread dead air, then pretend not to see my neighbor.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -20300,9 +20300,9 @@
   "type": "ESFP",
   "day": 21,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, one sip, turned back, never ask.",
-  "chars": 54,
+  "scene": "獨處",
+  "text": "Eating hot pot alone, I tell the TV it tastes good.",
+  "chars": 51,
   "words": 11
  },
  {
@@ -20310,21 +20310,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 22,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I checked the menu, on bench, held still, keep noise.",
-  "chars": 53,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Halfway through mopping, I sing into the mop handle.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ESFP.23",
   "lang": "en",
   "type": "ESFP",
   "day": 23,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I grabbed a receipt, quick laugh, moved over, just smile.",
-  "chars": 57,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fill the weekend with dinners, then watch the clock.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -20333,10 +20333,10 @@
   "type": "ESFP",
   "day": 24,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I hung the sheets, with nod, stood still, too quiet.",
-  "chars": 52,
-  "words": 10
+  "scene": "交通",
+  "text": "I miss three stops and claim I meant to come here.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ESFP.25",
@@ -20345,8 +20345,8 @@
   "day": 25,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I grabbed a receipt, with smile, sat down, watch door.",
-  "chars": 54,
+  "text": "I laugh loudest, then wear headphones on the walk home.",
+  "chars": 55,
   "words": 10
  },
  {
@@ -20355,31 +20355,31 @@
   "type": "ESFP",
   "day": 26,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I typed a message, in line, stood up, seek crowd.",
-  "chars": 49,
-  "words": 10
+  "scene": "交通",
+  "text": "Someone sings on the bus, and I join the next line.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.27",
   "lang": "en",
   "type": "ESFP",
   "day": 27,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I compared prices, by counter, stood up, laugh anyway.",
-  "chars": 54,
-  "words": 9
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A story is about to expire, so I comment fast.",
+  "chars": 46,
+  "words": 10
  },
  {
   "id": "en.ESFP.28",
   "lang": "en",
   "type": "ESFP",
   "day": 28,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I waited by the door, with phone, waved once, say yes.",
-  "chars": 54,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I am fine alone, then let the radio run.",
+  "chars": 46,
   "words": 11
  },
  {
@@ -20388,21 +20388,21 @@
   "type": "ESFP",
   "day": 29,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, crowd gone, dimmed light, wait more.",
-  "chars": 50,
-  "words": 10
+  "scene": "訊息",
+  "text": "One flat text, and I add three lines on my phone.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.30",
   "lang": "en",
   "type": "ESFP",
   "day": 30,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I asked the clerk, looking round, walked out, seek crowd.",
-  "chars": 57,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "Before the train stops, I have told my whole life story.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ESFP.31",
@@ -20410,10 +20410,10 @@
   "type": "ESFP",
   "day": 31,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, past crowd, checked time, wait more.",
-  "chars": 55,
-  "words": 9
+  "scene": "交通",
+  "text": "The last bus leaves, I run and board the wrong way.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.32",
@@ -20421,9 +20421,9 @@
   "type": "ESFP",
   "day": 32,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I stood by the washer, step aside, waved once, avoid home.",
-  "chars": 58,
+  "scene": "自我矛盾",
+  "text": "I complain the train is loud, then max out my headphones.",
+  "chars": 57,
   "words": 11
  },
  {
@@ -20432,9 +20432,9 @@
   "type": "ESFP",
   "day": 33,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I washed the dishes, phone lit, smiled back, not ready.",
-  "chars": 55,
+  "scene": "聚會",
+  "text": "Karaoke room, I grab the mic for my two songs.",
+  "chars": 46,
   "words": 10
  },
  {
@@ -20442,9 +20442,9 @@
   "lang": "en",
   "type": "ESFP",
   "day": 34,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, near lamp, walked out, avoid home.",
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I order a full table, then spend dinner serving others.",
   "chars": 55,
   "words": 10
  },
@@ -20453,22 +20453,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 35,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I hung the sheets, with coat, said nothing, light dim.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A red badge on the chat, I open and back out.",
+  "chars": 45,
+  "words": 11
  },
  {
   "id": "en.ESFP.36",
   "lang": "en",
   "type": "ESFP",
   "day": 36,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You liked the photo, is that seeing or not staying?",
-  "chars": 51,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I stare at my phone all day with the ringer off.",
+  "chars": 48,
+  "words": 11
  },
  {
   "id": "en.ESFP.37",
@@ -20477,19 +20477,19 @@
   "day": 37,
   "kind": "場景 OS",
   "scene": "聚會",
-  "text": "I picked a song, two bags, folded receipt, want more.",
-  "chars": 53,
-  "words": 10
+  "text": "I push to the front for photos, then stack chairs alone.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ESFP.38",
   "lang": "en",
   "type": "ESFP",
   "day": 38,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I washed the dishes, at door, kept smiling, no one.",
-  "chars": 51,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "Three samples later, I buy the smallest pack of cookies.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -20497,11 +20497,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 39,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I watched the clock, in corner, kept smiling, look busy.",
-  "chars": 56,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I need quiet, then agree to the second party.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.40",
@@ -20509,9 +20509,9 @@
   "type": "ESFP",
   "day": 40,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I held a pillow, seat taken, turned lamp, stay longer.",
-  "chars": 54,
+  "scene": "等待",
+  "text": "Waiting outside, I read the menu from top to bottom.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -20520,20 +20520,20 @@
   "type": "ESFP",
   "day": 41,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I mopped the floor, after sip, waited more, felt alone.",
-  "chars": 55,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "Two hundred group photos live on my phone, none of me.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.42",
   "lang": "en",
   "type": "ESFP",
   "day": 42,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, in line, sat down, keep noise.",
-  "chars": 52,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You invite me, is it me or just company at dinner?",
+  "chars": 50,
   "words": 11
  },
  {
@@ -20541,11 +20541,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 43,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I stared at my phone, in queue, typed again, too loud.",
-  "chars": 54,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Midway through dishes, I start a video call with friends.",
+  "chars": 57,
+  "words": 10
  },
  {
   "id": "en.ESFP.44",
@@ -20554,9 +20554,9 @@
   "day": 44,
   "kind": "場景 OS",
   "scene": "吃",
-  "text": "I ate half my lunch, with coat, moved closer, show up.",
-  "chars": 54,
-  "words": 11
+  "text": "In the night market line, I start chatting with strangers.",
+  "chars": 58,
+  "words": 10
  },
  {
   "id": "en.ESFP.45",
@@ -20564,31 +20564,31 @@
   "type": "ESFP",
   "day": 45,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I typed a message, on chair, ordered more, too quiet.",
-  "chars": 53,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I fear quiet, yet zone out where the crowd is loudest.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.46",
   "lang": "en",
   "type": "ESFP",
   "day": 46,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You smiled at the door, is that happy or not thinking?",
-  "chars": 54,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "On the balcony I wish a neighbor downstairs good night.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ESFP.47",
   "lang": "en",
   "type": "ESFP",
   "day": 47,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, with phone, held still, leave early.",
-  "chars": 55,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You laugh that loud, joy or fear of dead air?",
+  "chars": 45,
   "words": 10
  },
  {
@@ -20596,22 +20596,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 48,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I replayed the note, with receipt, took photos, not ready.",
-  "chars": 58,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "Someone says hi, I bury the chat in stickers.",
+  "chars": 45,
+  "words": 9
  },
  {
   "id": "en.ESFP.49",
   "lang": "en",
   "type": "ESFP",
   "day": 49,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I mopped the floor, door open, sipped once, don't leave.",
-  "chars": 56,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I hate being left on read, yet I peek and leave.",
+  "chars": 48,
+  "words": 11
  },
  {
   "id": "en.ESFP.50",
@@ -20619,9 +20619,9 @@
   "type": "ESFP",
   "day": 50,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replied in the chat, near lamp, waited more, no one.",
-  "chars": 54,
+  "scene": "交通",
+  "text": "The quiet taxi driver makes me fill the ride with talk.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -20629,22 +20629,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 51,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I clinked my cup, by window, held cup, fake laugh.",
-  "chars": 50,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "In the waiting room I memorize the loudspeaker.",
+  "chars": 47,
+  "words": 8
  },
  {
   "id": "en.ESFP.52",
   "lang": "en",
   "type": "ESFP",
   "day": 52,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, in queue, raised cup, stay late.",
-  "chars": 48,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I carry two umbrellas, give one away, then walk home wet.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ESFP.53",
@@ -20652,10 +20652,10 @@
   "type": "ESFP",
   "day": 53,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I picked a song, under light, watched door, hide alone.",
-  "chars": 55,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I remember who hates cilantro, not what I ordered.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ESFP.54",
@@ -20663,20 +20663,20 @@
   "type": "ESFP",
   "day": 54,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I read the menu, with bag, waited more, not go.",
-  "chars": 47,
-  "words": 10
+  "scene": "買",
+  "text": "One sticker short, I buy a drink I will never open.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.55",
   "lang": "en",
   "type": "ESFP",
   "day": 55,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I took a photo, quick laugh, counted heads, want out.",
-  "chars": 53,
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "I open two hot pots alone, and the waiter stares.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -20684,21 +20684,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 56,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You set two plates, is that kind or fear of quiet?",
-  "chars": 50,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I book the party downstairs, then arrive early.",
+  "chars": 47,
+  "words": 8
  },
  {
   "id": "en.ESFP.57",
   "lang": "en",
   "type": "ESFP",
   "day": 57,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, seat taken, then laughed, feel empty.",
-  "chars": 57,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say anything works, then flip the menu three times.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -20706,10 +20706,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 58,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited by the door, past crowd, moved closer, one more.",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Singing alone at home, I stop to check for an echo.",
+  "chars": 51,
   "words": 11
  },
  {
@@ -20717,10 +20717,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 59,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I sat by the window, near lamp, stood up, want crowd.",
-  "chars": 53,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask my weekend plans, is it me or empty hours?",
+  "chars": 50,
   "words": 11
  },
  {
@@ -20729,10 +20729,10 @@
   "type": "ESFP",
   "day": 60,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I checked the menu, at door, spoke first, look busy.",
+  "scene": "獨處",
+  "text": "Lights out, I get up again to switch on the hallway.",
   "chars": 52,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ESFP.61",
@@ -20740,32 +20740,32 @@
   "type": "ESFP",
   "day": 61,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I stood by the washer, door open, raised cup, hide alone.",
-  "chars": 57,
-  "words": 11
+  "scene": "訊息",
+  "text": "Friends fight in the chat, I post a joke.",
+  "chars": 41,
+  "words": 9
  },
  {
   "id": "en.ESFP.62",
   "lang": "en",
   "type": "ESFP",
   "day": 62,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I pressed the button, with phone, spoke first, no answer.",
-  "chars": 57,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Alone with the screen, I talk back to characters.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.63",
   "lang": "en",
   "type": "ESFP",
   "day": 63,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I stared at my phone, on bench, swiped left, felt alone.",
-  "chars": 56,
-  "words": 11
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You reply fast, are you free or scared I stop?",
+  "chars": 46,
+  "words": 10
  },
  {
   "id": "en.ESFP.64",
@@ -20773,31 +20773,31 @@
   "type": "ESFP",
   "day": 64,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, on chair, found a seat, keep noise.",
-  "chars": 53,
-  "words": 11
+  "scene": "等待",
+  "text": "My number passes at the clinic, I avoid the counter.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ESFP.65",
   "lang": "en",
   "type": "ESFP",
   "day": 65,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I watched the clock, to side, looked away, just smile.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Folding laundry, I pair socks and talk to them.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ESFP.66",
   "lang": "en",
   "type": "ESFP",
   "day": 66,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You rewrote the reply, is that company or being company?",
-  "chars": 56,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "My phone is loud and I still miss every call.",
+  "chars": 45,
   "words": 10
  },
  {
@@ -20806,9 +20806,9 @@
   "type": "ESFP",
   "day": 67,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I waited by the door, with bag, took photos, end alone.",
-  "chars": 55,
+  "scene": "吃",
+  "text": "A free egg at the noodle shop, I thank the room.",
+  "chars": 48,
   "words": 11
  },
  {
@@ -20816,21 +20816,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 68,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I read the menu, in corner, stood still, wait more.",
-  "chars": 51,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "Someone sneezes on the train, I hand tissues down the row.",
+  "chars": 58,
+  "words": 11
  },
  {
   "id": "en.ESFP.69",
   "lang": "en",
   "type": "ESFP",
   "day": 69,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, hand raised, no reply, want noise.",
-  "chars": 48,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "Silent all day, I send thirty voice notes at night.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -20839,20 +20839,20 @@
   "type": "ESFP",
   "day": 70,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, on bench, waited more, seek crowd.",
-  "chars": 56,
-  "words": 11
+  "scene": "吃",
+  "text": "Two egg rolls on the plate, one for a friend.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ESFP.71",
   "lang": "en",
   "type": "ESFP",
   "day": 71,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I faced the mirror, with bag, smiled back, leave early.",
-  "chars": 55,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You sit by me, my talk or the empty chair?",
+  "chars": 42,
   "words": 10
  },
  {
@@ -20861,10 +20861,10 @@
   "type": "ESFP",
   "day": 72,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I waited at the stall, at door, sipped once, join in.",
-  "chars": 53,
-  "words": 11
+  "scene": "聚會",
+  "text": "At the hot pot I refill every bowl.",
+  "chars": 35,
+  "words": 8
  },
  {
   "id": "en.ESFP.73",
@@ -20872,9 +20872,9 @@
   "type": "ESFP",
   "day": 73,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I lay in bed, toward exit, sipped once, stay longer.",
-  "chars": 52,
+  "scene": "自我矛盾",
+  "text": "I say I am tired, then talk by the door.",
+  "chars": 40,
   "words": 10
  },
  {
@@ -20882,10 +20882,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 74,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I tried on five jackets, with phone, walked out, go home.",
-  "chars": 57,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "My day is packed, yet I hope the train runs late.",
+  "chars": 49,
   "words": 11
  },
  {
@@ -20893,22 +20893,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 75,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I turned on the lamp, past chairs, held ticket, go home.",
-  "chars": 56,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "I wipe windows in the rain and let it play.",
+  "chars": 43,
+  "words": 10
  },
  {
   "id": "en.ESFP.76",
   "lang": "en",
   "type": "ESFP",
   "day": 76,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You cleared the plates, is that generous or not refusing?",
-  "chars": 57,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I bring a camera and never press the button.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.77",
@@ -20916,53 +20916,53 @@
   "type": "ESFP",
   "day": 77,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I hung the sheets, crowd gone, passed plate, want out.",
-  "chars": 54,
-  "words": 10
+  "scene": "買",
+  "text": "The market vendor adds a pear, I hand back a drink.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.78",
   "lang": "en",
   "type": "ESFP",
   "day": 78,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I held a pillow, with scarf, checked phone, feel empty.",
-  "chars": 55,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "At the birthday I lead the song after the mic dies.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.79",
   "lang": "en",
   "type": "ESFP",
   "day": 79,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I typed a message, holding cup, typed again, want company.",
-  "chars": 58,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I know every neighbor's dog, not one neighbor's name.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ESFP.80",
   "lang": "en",
   "type": "ESFP",
   "day": 80,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, with receipt, kept quiet, want crowd.",
-  "chars": 54,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I sleep with the TV on, then hunt for the remote.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.81",
   "lang": "en",
   "type": "ESFP",
   "day": 81,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited at the stall, on bench, walked out, watch door.",
-  "chars": 56,
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "At the bus stop I check the schedule for a stranger.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -20970,22 +20970,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 82,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I watched the clock, past chairs, held cup, dread home.",
-  "chars": 55,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I claim I hate photos, my phone is full of others.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ESFP.83",
   "lang": "en",
   "type": "ESFP",
   "day": 83,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I ordered noodles, holding cup, waved once, laugh anyway.",
-  "chars": 57,
-  "words": 9
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Horror movie on the sofa, I lower the volume and jump.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.84",
@@ -20993,10 +20993,10 @@
   "type": "ESFP",
   "day": 84,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I turned on the lamp, phone out, one more, avoid quiet.",
-  "chars": 55,
-  "words": 11
+  "scene": "買",
+  "text": "At the counter I buy the clerk's bright shirt.",
+  "chars": 46,
+  "words": 9
  },
  {
   "id": "en.ESFP.85",
@@ -21005,53 +21005,53 @@
   "day": 85,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I ate half my lunch, with smile, said nothing, seek crowd.",
-  "chars": 58,
-  "words": 11
+  "text": "I know every lyric, and forget what I ate yesterday.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ESFP.86",
   "lang": "en",
   "type": "ESFP",
   "day": 86,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You turned the radio up, is that easy or no opinion?",
-  "chars": 52,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear eating alone, yet I leave the table last.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.87",
   "lang": "en",
   "type": "ESFP",
   "day": 87,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I sat by the window, with smile, typed again, light dim.",
-  "chars": 56,
-  "words": 11
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You count me in, is it me or the noise?",
+  "chars": 39,
+  "words": 10
  },
  {
   "id": "en.ESFP.88",
   "lang": "en",
   "type": "ESFP",
   "day": 88,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I checked the menu, by counter, kept smiling, avoid home.",
-  "chars": 57,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "At midnight I see a sad story and send five replies.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.89",
   "lang": "en",
   "type": "ESFP",
   "day": 89,
-  "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, after sip, held ticket, end alone.",
-  "chars": 53,
-  "words": 9
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I mute the group chat, then check it every five minutes.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ESFP.90",
@@ -21059,10 +21059,10 @@
   "type": "ESFP",
   "day": 90,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I grabbed a receipt, to side, waved once, feel empty.",
-  "chars": 53,
-  "words": 10
+  "scene": "交通",
+  "text": "The train runs late, so I share peanuts with a stranger.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ESFP.91",
@@ -21070,32 +21070,32 @@
   "type": "ESFP",
   "day": 91,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, with smile, ordered more, too loud.",
-  "chars": 56,
-  "words": 10
+  "scene": "買",
+  "text": "Buying bulbs, I ask the clerk for a plumber.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.92",
   "lang": "en",
   "type": "ESFP",
   "day": 92,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I grabbed a receipt, step aside, swiped left, no one.",
-  "chars": 53,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A friend texts a breakup, I send voice notes.",
+  "chars": 45,
+  "words": 9
  },
  {
   "id": "en.ESFP.93",
   "lang": "en",
   "type": "ESFP",
   "day": 93,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, holding menu, then looked, watch door.",
-  "chars": 54,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "The loudest laugh ends with me missing my stop.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ESFP.94",
@@ -21103,9 +21103,9 @@
   "type": "ESFP",
   "day": 94,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I read the menu, with scarf, watched door, fear quiet.",
-  "chars": 54,
+  "scene": "吃",
+  "text": "I grill for friends, my plate holds one toast slice.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -21114,9 +21114,9 @@
   "type": "ESFP",
   "day": 95,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I compared prices, with coat, typed again, felt alone.",
-  "chars": 54,
+  "scene": "自我觀察",
+  "text": "Every notification is on, just so someone finds me.",
+  "chars": 51,
   "words": 9
  },
  {
@@ -21124,10 +21124,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 96,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You posted a story, is that hosting or not alone?",
-  "chars": 49,
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Cleaning alone, I move the speaker to the bathroom door.",
+  "chars": 56,
   "words": 10
  },
  {
@@ -21136,10 +21136,10 @@
   "type": "ESFP",
   "day": 97,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, humming low, turned back, look busy.",
-  "chars": 56,
-  "words": 10
+  "scene": "買",
+  "text": "At the store I pick the coldest bottle.",
+  "chars": 39,
+  "words": 8
  },
  {
   "id": "en.ESFP.98",
@@ -21148,8 +21148,8 @@
   "day": 98,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I asked the clerk, at door, ordered more, want company.",
-  "chars": 55,
+  "text": "I comfort everyone, and cannot say one word about me.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -21157,10 +21157,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 99,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I sat by the window, step aside, moved closer, too quiet.",
-  "chars": 57,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I know who fears the dark, and leave my light on.",
+  "chars": 49,
   "words": 11
  },
  {
@@ -21169,10 +21169,10 @@
   "type": "ESFP",
   "day": 100,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ate half my lunch, two bags, checked phone, stay put.",
-  "chars": 55,
-  "words": 11
+  "scene": "訊息",
+  "text": "First to say yes, and first to reach the room.",
+  "chars": 46,
+  "words": 10
  },
  {
   "id": "en.ESFP.101",
@@ -21180,9 +21180,9 @@
   "type": "ESFP",
   "day": 101,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I stood by the washer, after sip, took photos, too loud.",
-  "chars": 56,
+  "scene": "自我觀察",
+  "text": "I fear being forgotten, so I tag everyone in every photo.",
+  "chars": 57,
   "words": 11
  },
  {
@@ -21191,10 +21191,10 @@
   "type": "ESFP",
   "day": 102,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, in corner, said nothing, want noise.",
-  "chars": 55,
-  "words": 9
+  "scene": "吃",
+  "text": "The noodle stand asks about chili, I ask for the hottest.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ESFP.103",
@@ -21203,8 +21203,8 @@
   "day": 103,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I hung the sheets, two bags, changed seats, too quiet.",
-  "chars": 54,
+  "text": "I complain about the line, then chat past my turn.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -21212,10 +21212,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 104,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I washed the dishes, lights low, dimmed light, one more.",
-  "chars": 56,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask how I am, truth or just my smile?",
+  "chars": 41,
   "words": 10
  },
  {
@@ -21223,10 +21223,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 105,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I washed the dishes, in queue, held cup, not ready.",
-  "chars": 51,
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "Ten minutes before the movie, I chat up the row.",
+  "chars": 48,
   "words": 10
  },
  {
@@ -21236,9 +21236,9 @@
   "day": 106,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You filled the calendar, is that replying or fearing read?",
-  "chars": 58,
-  "words": 10
+  "text": "You invite me to a film, the movie or the company?",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ESFP.107",
@@ -21246,8 +21246,8 @@
   "type": "ESFP",
   "day": 107,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, step aside, spoke first, hide alone.",
+  "scene": "家事",
+  "text": "Sweeping under the sofa, I find coins and start counting.",
   "chars": 57,
   "words": 10
  },
@@ -21256,21 +21256,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 108,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I mopped the floor, on chair, watched door, don't leave.",
-  "chars": 56,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "At the bank I chat until she lets me go first.",
+  "chars": 46,
+  "words": 11
  },
  {
   "id": "en.ESFP.109",
   "lang": "en",
   "type": "ESFP",
   "day": 109,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, by window, moved over, avoid home.",
-  "chars": 52,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I set a group photo as wallpaper, and nobody notices.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -21279,19 +21279,19 @@
   "type": "ESFP",
   "day": 110,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I waited by the door, with scarf, looked away, want more.",
-  "chars": 57,
-  "words": 11
+  "scene": "獨處",
+  "text": "Instant noodles alone, I video call a friend to watch.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ESFP.111",
   "lang": "en",
   "type": "ESFP",
   "day": 111,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I typed a message, by window, spoke first, want out.",
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Taking out the trash, I talk until the truck leaves.",
   "chars": 52,
   "words": 10
  },
@@ -21300,11 +21300,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 112,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, bag close, sat down, not go.",
-  "chars": 42,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "The loudest I sing is in an empty stairwell.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.113",
@@ -21312,10 +21312,10 @@
   "type": "ESFP",
   "day": 113,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I replayed the note, under light, looked away, one more.",
-  "chars": 56,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I rehearse jokes perfectly for people I just met.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.114",
@@ -21323,9 +21323,9 @@
   "type": "ESFP",
   "day": 114,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, with coat, sipped once, fake laugh.",
-  "chars": 57,
+  "scene": "聚會",
+  "text": "At the reunion I warm the room, then stack the cups.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -21333,22 +21333,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 115,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I clinked my cup, past crowd, smiled back, just smile.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "I meet a friend and ride past my stop.",
+  "chars": 38,
+  "words": 9
  },
  {
   "id": "en.ESFP.116",
   "lang": "en",
   "type": "ESFP",
   "day": 116,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You toasted with a cup, is that posting or not seen?",
-  "chars": 52,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I need quiet, then turn on the TV.",
+  "chars": 40,
+  "words": 10
  },
  {
   "id": "en.ESFP.117",
@@ -21356,20 +21356,20 @@
   "type": "ESFP",
   "day": 117,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I checked the menu, in queue, folded receipt, dread home.",
-  "chars": 57,
-  "words": 10
+  "scene": "聚會",
+  "text": "The last board game ends, I lose and gather the cards.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.118",
   "lang": "en",
   "type": "ESFP",
   "day": 118,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I picked a song, with phone, sipped once, wait more.",
-  "chars": 52,
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "I give directions all the way home until he learns.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -21377,22 +21377,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 119,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, with bag, kept smiling, avoid quiet.",
-  "chars": 55,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You text before bed, can't sleep or want company?",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.120",
   "lang": "en",
   "type": "ESFP",
   "day": 120,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I mopped the floor, seat taken, closed door, no answer.",
-  "chars": 55,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear a dead phone and still wait for one percent.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.121",
@@ -21400,10 +21400,10 @@
   "type": "ESFP",
   "day": 121,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, under light, checked time, light dim.",
-  "chars": 54,
-  "words": 10
+  "scene": "吃",
+  "text": "My lips burn, and I ask for more chili.",
+  "chars": 39,
+  "words": 9
  },
  {
   "id": "en.ESFP.122",
@@ -21412,7 +21412,7 @@
   "day": 122,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I took a photo, to side, held ticket, leave early.",
+  "text": "I say I am full, then finish every leftover plate.",
   "chars": 50,
   "words": 10
  },
@@ -21422,64 +21422,64 @@
   "type": "ESFP",
   "day": 123,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I watched the clock, on feet, smiled back, feel alone.",
-  "chars": 54,
-  "words": 10
+  "scene": "獨處",
+  "text": "Alone on the sofa, I argue with the referee.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.124",
   "lang": "en",
   "type": "ESFP",
   "day": 124,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I turned on the lamp, facing door, stood up, join in.",
-  "chars": 53,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I hate sales talk, then chat with the clerk.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.125",
   "lang": "en",
   "type": "ESFP",
   "day": 125,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I pressed the button, with bag, folded receipt, go home.",
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask about a drink order, thirsty or wanting to talk?",
   "chars": 56,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ESFP.126",
   "lang": "en",
   "type": "ESFP",
   "day": 126,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You stood in the market, is that ordering or not wasting?",
-  "chars": 57,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "The bus door closes, I lean out to keep talking.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.127",
   "lang": "en",
   "type": "ESFP",
   "day": 127,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, at door, held ticket, hide alone.",
-  "chars": 55,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I will sleep in, then set the alarm.",
+  "chars": 42,
+  "words": 10
  },
  {
   "id": "en.ESFP.128",
   "lang": "en",
   "type": "ESFP",
   "day": 128,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I watched the clock, toward exit, raised cup, feel empty.",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Cleaning my room alone, I read old photos out loud.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -21487,11 +21487,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 129,
-  "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I waited at the stall, in queue, closed door, want asked.",
-  "chars": 57,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "My flat is small, yet full of friends' things.",
+  "chars": 46,
+  "words": 9
  },
  {
   "id": "en.ESFP.130",
@@ -21500,8 +21500,8 @@
   "day": 130,
   "kind": "場景 OS",
   "scene": "買",
-  "text": "I tried on five jackets, with bag, ordered more, show up.",
-  "chars": 57,
+  "text": "Shoes tried until my feet ache, I buy the loudest pair.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -21509,10 +21509,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 131,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I read the menu, past chairs, passed plate, want noise.",
-  "chars": 55,
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "At the buffet I fill every plate but my own.",
+  "chars": 44,
   "words": 10
  },
  {
@@ -21520,10 +21520,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 132,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I stood by the washer, seat taken, then looked, wait more.",
-  "chars": 58,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I joke that I am not hungry, my chopsticks never rest.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -21533,8 +21533,8 @@
   "day": 133,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I faced the mirror, with scarf, dimmed light, avoid quiet.",
-  "chars": 58,
+  "text": "Every group is pinned, and my phone still feels quiet.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -21543,20 +21543,20 @@
   "type": "ESFP",
   "day": 134,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replied in the chat, step aside, sipped once, one more.",
-  "chars": 57,
-  "words": 11
+  "scene": "買",
+  "text": "I miss the ring toss, then buy every doll.",
+  "chars": 42,
+  "words": 9
  },
  {
   "id": "en.ESFP.135",
   "lang": "en",
   "type": "ESFP",
   "day": 135,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I lay in bed, beside plate, closed door, say yes.",
-  "chars": 49,
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "The group debates dinner, so I call each place myself.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -21564,10 +21564,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 136,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You kept your jacket on, is that toasting or not refusing?",
-  "chars": 58,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear phone calls, then leave a ten minute voice note.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -21576,9 +21576,9 @@
   "type": "ESFP",
   "day": 137,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, quick laugh, held still, no one.",
-  "chars": 48,
+  "scene": "家事",
+  "text": "Rinsing rice, I turn the kitchen into a radio show.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -21586,32 +21586,32 @@
   "lang": "en",
   "type": "ESFP",
   "day": 138,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I turned on the lamp, on feet, turned lamp, show up.",
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "My phone says they are typing, and I stop breathing.",
   "chars": 52,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ESFP.139",
   "lang": "en",
   "type": "ESFP",
   "day": 139,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I read the menu, with nod, sipped once, never ask.",
-  "chars": 50,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "A midnight sticker, sleepless or checking I am here?",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ESFP.140",
   "lang": "en",
   "type": "ESFP",
   "day": 140,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I held a pillow, one sip, walked out, end alone.",
-  "chars": 48,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I list my friends' likes and forget my own pills.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -21619,11 +21619,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 141,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I held a pillow, with nod, found a seat, look busy.",
-  "chars": 51,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Watering plants, I drip downstairs and chat an apology.",
+  "chars": 55,
+  "words": 9
  },
  {
   "id": "en.ESFP.142",
@@ -21632,8 +21632,8 @@
   "day": 142,
   "kind": "場景 OS",
   "scene": "交通",
-  "text": "I sat by the window, after sip, checked phone, want out.",
-  "chars": 56,
+  "text": "At the red light I chat with the rider beside me.",
+  "chars": 49,
   "words": 11
  },
  {
@@ -21642,10 +21642,10 @@
   "type": "ESFP",
   "day": 143,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited at the stall, by counter, ordered more, no one.",
-  "chars": 56,
-  "words": 11
+  "scene": "自我矛盾",
+  "text": "I say the street is noisy, then open every window.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ESFP.144",
@@ -21653,21 +21653,21 @@
   "type": "ESFP",
   "day": 144,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, on chair, turned lamp, want more.",
-  "chars": 52,
-  "words": 9
+  "scene": "聚會",
+  "text": "After the birthday song I stay and help clear the tables.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ESFP.145",
   "lang": "en",
   "type": "ESFP",
   "day": 145,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I ordered noodles, looking round, took photos, felt alone.",
-  "chars": 58,
-  "words": 9
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "In the clinic I talk until the nurse calls twice.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ESFP.146",
@@ -21676,8 +21676,8 @@
   "day": 146,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You answered every text, is that chatting or not quiet?",
-  "chars": 55,
+  "text": "You ask me to shop, company or fear of alone?",
+  "chars": 45,
   "words": 10
  },
  {
@@ -21685,10 +21685,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 147,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I grabbed a receipt, toward exit, took photos, look busy.",
-  "chars": 57,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I scroll up the chat to see who spoke first.",
+  "chars": 44,
   "words": 10
  },
  {
@@ -21696,11 +21696,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 148,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I checked the menu, with coat, held cup, too loud.",
-  "chars": 50,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "In the lottery line I discuss numbers with everyone.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ESFP.149",
@@ -21708,32 +21708,32 @@
   "type": "ESFP",
   "day": 149,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I hung the sheets, hand raised, then laughed, leave early.",
-  "chars": 58,
-  "words": 10
+  "scene": "聚會",
+  "text": "Game night, I explain the rules until everyone laughs.",
+  "chars": 54,
+  "words": 9
  },
  {
   "id": "en.ESFP.150",
   "lang": "en",
   "type": "ESFP",
   "day": 150,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I stared at my phone, with coat, held ticket, no answer.",
-  "chars": 56,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I save jokes on my phone in case of silence.",
+  "chars": 44,
+  "words": 10
  },
  {
   "id": "en.ESFP.151",
   "lang": "en",
   "type": "ESFP",
   "day": 151,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I waited by the door, with nod, raised cup, want crowd.",
-  "chars": 55,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I dread being alone, and rent the top floor corner.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ESFP.152",
@@ -21741,10 +21741,10 @@
   "type": "ESFP",
   "day": 152,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I tried on five jackets, at door, watched door, too quiet.",
-  "chars": 58,
-  "words": 11
+  "scene": "自我矛盾",
+  "text": "I complain about the noise, then play music all night.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ESFP.153",
@@ -21752,10 +21752,10 @@
   "type": "ESFP",
   "day": 153,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, one sip, waited more, dread home.",
+  "scene": "訊息",
+  "text": "Someone is down in the group, I send ten funny clips.",
   "chars": 53,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ESFP.154",
@@ -21763,9 +21763,9 @@
   "type": "ESFP",
   "day": 154,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, two bags, closed door, just smile.",
-  "chars": 56,
+  "scene": "吃",
+  "text": "At the hot pot I ask the waiter for a photo.",
+  "chars": 44,
   "words": 11
  },
  {
@@ -21775,19 +21775,19 @@
   "day": 155,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I grabbed a receipt, after sip, counted heads, not ready.",
-  "chars": 57,
-  "words": 10
+  "text": "I say I am on a diet, then order fried snacks.",
+  "chars": 46,
+  "words": 11
  },
  {
   "id": "en.ESFP.156",
   "lang": "en",
   "type": "ESFP",
   "day": 156,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You bought two tickets, is that smiling or not arguing?",
-  "chars": 55,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I know what scares my friends, not what scares me.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -21796,10 +21796,10 @@
   "type": "ESFP",
   "day": 157,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I checked the menu, holding menu, kept quiet, feel alone.",
-  "chars": 57,
-  "words": 10
+  "scene": "交通",
+  "text": "At a red light a delivery rider gives me extra sauce.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ESFP.158",
@@ -21808,9 +21808,9 @@
   "day": 158,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I compared prices, two bags, moved closer, don't leave.",
-  "chars": 55,
-  "words": 9
+  "text": "My ringtone is the loudest, and I still miss it.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.159",
@@ -21818,9 +21818,9 @@
   "type": "ESFP",
   "day": 159,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, past chairs, changed seats, not go.",
-  "chars": 54,
+  "scene": "等待",
+  "text": "Waiting for a friend, I chat with the doorman.",
+  "chars": 46,
   "words": 9
  },
  {
@@ -21828,22 +21828,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 160,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I washed the dishes, phone out, no reply, stay longer.",
-  "chars": 54,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask me over, me or the empty room?",
+  "chars": 38,
+  "words": 9
  },
  {
   "id": "en.ESFP.161",
   "lang": "en",
   "type": "ESFP",
   "day": 161,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I asked the clerk, in queue, spoke first, fake laugh.",
-  "chars": 53,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "I tend the grill and talk through the smoke.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.162",
@@ -21852,9 +21852,9 @@
   "day": 162,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I typed a message, at door, checked phone, just smile.",
-  "chars": 54,
-  "words": 10
+  "text": "A friend says good night by voice, I sing my reply.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.163",
@@ -21863,8 +21863,8 @@
   "day": 163,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I stood by the washer, on chair, looked away, hide alone.",
-  "chars": 57,
+  "text": "I say the chat is too busy, then open every alert.",
+  "chars": 50,
   "words": 11
  },
  {
@@ -21873,32 +21873,32 @@
   "type": "ESFP",
   "day": 164,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, past crowd, waved once, too loud.",
-  "chars": 51,
-  "words": 10
+  "scene": "交通",
+  "text": "The taxi takes the long way, I tip for the chat.",
+  "chars": 48,
+  "words": 11
  },
  {
   "id": "en.ESFP.165",
   "lang": "en",
   "type": "ESFP",
   "day": 165,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I hung the sheets, with receipt, stood still, want out.",
-  "chars": 55,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "I refill my soy milk until the owner knows my name.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.166",
   "lang": "en",
   "type": "ESFP",
   "day": 166,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You sent the photo, is that paying or not owing?",
-  "chars": 48,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I dread being called on, then raise my hand.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.167",
@@ -21906,10 +21906,10 @@
   "type": "ESFP",
   "day": 167,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I pressed the button, phone lit, passed plate, watch door.",
-  "chars": 58,
-  "words": 10
+  "scene": "獨處",
+  "text": "Singing alone, I only stop when the neighbor knocks.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ESFP.168",
@@ -21918,9 +21918,9 @@
   "day": 168,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I washed the dishes, holding menu, smiled back, one more.",
-  "chars": 57,
-  "words": 10
+  "text": "I take care of everyone and rarely say what I want.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.169",
@@ -21929,8 +21929,8 @@
   "day": 169,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I lay in bed, in line, swiped left, fear quiet.",
-  "chars": 47,
+  "text": "Lunch alone, I let the news anchor keep me company.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -21939,9 +21939,9 @@
   "type": "ESFP",
   "day": 170,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, in queue, turned lamp, wait more.",
-  "chars": 55,
+  "scene": "家事",
+  "text": "Washing the car, I trade wax with the man next door.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -21949,11 +21949,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 171,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I mopped the floor, by window, sipped once, no answer.",
-  "chars": 54,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask if I am around, me or your last option?",
+  "chars": 47,
+  "words": 11
  },
  {
   "id": "en.ESFP.172",
@@ -21961,20 +21961,20 @@
   "type": "ESFP",
   "day": 172,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I waited at the stall, holding menu, one more, keep noise.",
-  "chars": 58,
-  "words": 11
+  "scene": "等待",
+  "text": "It rains while I wait, so I share my umbrella.",
+  "chars": 46,
+  "words": 10
  },
  {
   "id": "en.ESFP.173",
   "lang": "en",
   "type": "ESFP",
   "day": 173,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I replayed the note, with phone, raised cup, stay longer.",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Halfway through the sheets, I wrap myself up and stay.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -21982,21 +21982,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 174,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, with scarf, held cup, join in.",
-  "chars": 49,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear sleeping alone, then switch off every light.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ESFP.175",
   "lang": "en",
   "type": "ESFP",
   "day": 175,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I clinked my cup, in corner, dimmed light, feel empty.",
-  "chars": 54,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "I see a cup I like and buy six more.",
+  "chars": 36,
   "words": 10
  },
  {
@@ -22004,11 +22004,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 176,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You left the lamp on, is that joking or not serious?",
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I claim I dislike crowds, then chat with a stranger.",
   "chars": 52,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ESFP.177",
@@ -22016,9 +22016,9 @@
   "type": "ESFP",
   "day": 177,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I mopped the floor, humming low, one more, go home.",
-  "chars": 51,
+  "scene": "聚會",
+  "text": "I order for the table and everything suits everyone else.",
+  "chars": 57,
   "words": 10
  },
  {
@@ -22026,33 +22026,33 @@
   "lang": "en",
   "type": "ESFP",
   "day": 178,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I picked a song, with bag, closed door, want noise.",
-  "chars": 51,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "At the market I help the vendor call out her greens.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.179",
   "lang": "en",
   "type": "ESFP",
   "day": 179,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, after sip, folded receipt, wait more.",
-  "chars": 58,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "Friends' birthdays fill my calendar, mine slips past.",
+  "chars": 53,
+  "words": 8
  },
  {
   "id": "en.ESFP.180",
   "lang": "en",
   "type": "ESFP",
   "day": 180,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, with phone, said nothing, too quiet.",
-  "chars": 53,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You come to me when sad, trust or knowing I answer?",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.181",
@@ -22061,9 +22061,9 @@
   "day": 181,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I turned on the lamp, near lamp, typed again, want asked.",
-  "chars": 57,
-  "words": 11
+  "text": "Movie on the screen, I read the subtitles out loud.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ESFP.182",
@@ -22072,8 +22072,8 @@
   "day": 182,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I took a photo, toward exit, turned lamp, avoid quiet.",
-  "chars": 54,
+  "text": "I say I need time alone, then keep alerts on.",
+  "chars": 45,
   "words": 10
  },
  {
@@ -22081,10 +22081,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 183,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I waited at the platform, on chair, no reply, go home.",
-  "chars": 54,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I sleep in the loudest shop, then lie awake at home.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -22093,21 +22093,21 @@
   "type": "ESFP",
   "day": 184,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, by window, felt quiet, want crowd.",
-  "chars": 53,
-  "words": 9
+  "scene": "家事",
+  "text": "Scrubbing a corner, I find a receipt from last year.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ESFP.185",
   "lang": "en",
   "type": "ESFP",
   "day": 185,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I pressed the button, with scarf, kept quiet, show up.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "At game night I bring snacks and give them all away.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.186",
@@ -22116,8 +22116,8 @@
   "day": 186,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You changed the menu, is that dimming or not seen?",
-  "chars": 50,
+  "text": "You ask me to watch, me or a drink runner?",
+  "chars": 42,
   "words": 10
  },
  {
@@ -22125,21 +22125,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 187,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, on feet, stood still, fear quiet.",
-  "chars": 52,
-  "words": 9
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I replay a voice note in case I miss a cry.",
+  "chars": 43,
+  "words": 11
  },
  {
   "id": "en.ESFP.188",
   "lang": "en",
   "type": "ESFP",
   "day": 188,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I watched the clock, beside plate, then looked, look busy.",
-  "chars": 58,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "At the flower shop I ask which plant looks happiest.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -22147,11 +22147,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 189,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I hung the sheets, bag close, turned back, avoid quiet.",
-  "chars": 55,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask me to pick a gift, my taste or company?",
+  "chars": 47,
+  "words": 11
  },
  {
   "id": "en.ESFP.190",
@@ -22159,9 +22159,9 @@
   "type": "ESFP",
   "day": 190,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I stared at my phone, two bags, turned lamp, go home.",
-  "chars": 53,
+  "scene": "交通",
+  "text": "I play with a baby on the train until my stop.",
+  "chars": 46,
   "words": 11
  },
  {
@@ -22169,21 +22169,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 191,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I read the menu, on feet, then laughed, not go.",
-  "chars": 47,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Hanging laundry, I trade waves with the woman downstairs.",
+  "chars": 57,
+  "words": 9
  },
  {
   "id": "en.ESFP.192",
   "lang": "en",
   "type": "ESFP",
   "day": 192,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, to side, kept smiling, not ready.",
-  "chars": 49,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "My phone album is all other people's smiles, rarely mine.",
+  "chars": 57,
   "words": 10
  },
  {
@@ -22191,22 +22191,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 193,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I faced the mirror, with nod, no reply, join in.",
-  "chars": 48,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A friend says good night, I send jokes to the phone.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.194",
   "lang": "en",
   "type": "ESFP",
   "day": 194,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I read the menu, crowd gone, closed door, seek crowd.",
-  "chars": 53,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You call and say nothing, my voice or fear of quiet?",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.195",
@@ -22215,97 +22215,97 @@
   "day": 195,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I lay in bed, phone lit, one more, end alone.",
-  "chars": 45,
-  "words": 10
+  "text": "I save every group photo, and almost never look.",
+  "chars": 48,
+  "words": 9
  },
  {
   "id": "en.ESFP.196",
   "lang": "en",
   "type": "ESFP",
   "day": 196,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You reopened your phone, is that seeing or not staying?",
-  "chars": 55,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "At the noodle shop I ask for extra garlic on top.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.197",
   "lang": "en",
   "type": "ESFP",
   "day": 197,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I held a pillow, on bench, ordered more, want more.",
-  "chars": 51,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I order fast, then debate dessert for ten minutes.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ESFP.198",
   "lang": "en",
   "type": "ESFP",
   "day": 198,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I turned on the lamp, door open, felt quiet, stay put.",
-  "chars": 54,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Comedy alone at home, I laugh until the doorbell rings.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ESFP.199",
   "lang": "en",
   "type": "ESFP",
   "day": 199,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, with receipt, one more, feel empty.",
-  "chars": 57,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear doorbells, then rehearse my knock three times.",
+  "chars": 53,
+  "words": 9
  },
  {
   "id": "en.ESFP.200",
   "lang": "en",
   "type": "ESFP",
   "day": 200,
-  "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ate half my lunch, under light, moved over, watch door.",
-  "chars": 57,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I know my friends' voices, and not my own recording.",
+  "chars": 52,
+  "words": 10
  },
  {
   "id": "en.ESFP.201",
   "lang": "en",
   "type": "ESFP",
   "day": 201,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I held a pillow, crowd gone, moved over, dread home.",
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "At the dumpling party, every wrapper bears my shape.",
   "chars": 52,
-  "words": 10
+  "words": 9
  },
  {
   "id": "en.ESFP.202",
   "lang": "en",
   "type": "ESFP",
   "day": 202,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I grabbed a receipt, phone lit, raised cup, feel alone.",
-  "chars": 55,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say the dumplings are small, then eat thirty.",
+  "chars": 47,
+  "words": 9
  },
  {
   "id": "en.ESFP.203",
   "lang": "en",
   "type": "ESFP",
   "day": 203,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited at the stall, with coat, spoke first, not ready.",
-  "chars": 57,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "The group votes on dinner, so I call every restaurant.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ESFP.204",
@@ -22313,10 +22313,10 @@
   "type": "ESFP",
   "day": 204,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I washed the dishes, facing door, sat down, say yes.",
-  "chars": 52,
-  "words": 10
+  "scene": "等待",
+  "text": "Waiting at the station, I help the clerk pick up trash.",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ESFP.205",
@@ -22325,19 +22325,19 @@
   "day": 205,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I ordered noodles, at door, looked away, don't leave.",
+  "text": "I know every clerk on the street, not my own mailman.",
   "chars": 53,
-  "words": 9
+  "words": 11
  },
  {
   "id": "en.ESFP.206",
   "lang": "en",
   "type": "ESFP",
   "day": 206,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You rewrote the reply, is that a habit or not stopping?",
-  "chars": 55,
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "I see someone with luggage and hold the bus door open.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -22346,10 +22346,10 @@
   "type": "ESFP",
   "day": 207,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I typed a message, in queue, found a seat, feel empty.",
-  "chars": 54,
-  "words": 11
+  "scene": "吃",
+  "text": "The owner remembers me, so I order soup and chat.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ESFP.208",
@@ -22357,8 +22357,8 @@
   "type": "ESFP",
   "day": 208,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I ate half my lunch, after sip, stood still, fake laugh.",
+  "scene": "自我觀察",
+  "text": "I watch fireworks clips ten times and never go see them.",
   "chars": 56,
   "words": 11
  },
@@ -22368,9 +22368,9 @@
   "type": "ESFP",
   "day": 209,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, in corner, took photos, hide alone.",
-  "chars": 53,
+  "scene": "等待",
+  "text": "In the sample line, I trade tips with a stranger.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -22379,19 +22379,19 @@
   "type": "ESFP",
   "day": 210,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I waited by the door, crowd gone, then looked, light dim.",
-  "chars": 57,
-  "words": 11
+  "scene": "買",
+  "text": "I come for shoes and leave talking about his dog.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ESFP.211",
   "lang": "en",
   "type": "ESFP",
   "day": 211,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I waited at the platform, by window, sat down, show up.",
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I hate shopping, then stay until the shop closes.",
   "chars": 55,
   "words": 11
  },
@@ -22400,11 +22400,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 212,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I checked the menu, two bags, smiled back, hide alone.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "A game replay alone, I yell at the screen.",
+  "chars": 42,
+  "words": 9
  },
  {
   "id": "en.ESFP.213",
@@ -22412,9 +22412,9 @@
   "type": "ESFP",
   "day": 213,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I waited at the stall, quick laugh, stood up, avoid home.",
-  "chars": 57,
+  "scene": "等待",
+  "text": "I fall asleep on the clinic chair until the nurse calls.",
+  "chars": 56,
   "words": 11
  },
  {
@@ -22422,21 +22422,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 214,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, door open, passed plate, never ask.",
-  "chars": 54,
-  "words": 9
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You type and delete, do you want to talk or hide?",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.215",
   "lang": "en",
   "type": "ESFP",
   "day": 215,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I tried on five jackets, in queue, sipped once, want out.",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A friend feels low, I send five songs to keep company.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -22444,32 +22444,32 @@
   "lang": "en",
   "type": "ESFP",
   "day": 216,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You cleared the plates, is that easy or no opinion?",
-  "chars": 51,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Fixing my bike alone, I turn the radio up.",
+  "chars": 42,
+  "words": 9
  },
  {
   "id": "en.ESFP.217",
   "lang": "en",
   "type": "ESFP",
   "day": 217,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I mopped the floor, one sip, stood up, show up.",
-  "chars": 47,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I memorize friends' likes and misread my own shift.",
+  "chars": 51,
+  "words": 9
  },
  {
   "id": "en.ESFP.218",
   "lang": "en",
   "type": "ESFP",
   "day": 218,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I grabbed a receipt, on chair, held ticket, one more.",
-  "chars": 53,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask if I ate, care or just an opener?",
+  "chars": 41,
   "words": 10
  },
  {
@@ -22477,9 +22477,9 @@
   "lang": "en",
   "type": "ESFP",
   "day": 219,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, on chair, kept quiet, want noise.",
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear rejection, then hand people a reason to cancel.",
   "chars": 54,
   "words": 10
  },
@@ -22489,10 +22489,10 @@
   "type": "ESFP",
   "day": 220,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, with bag, changed seats, want out.",
-  "chars": 51,
-  "words": 10
+  "scene": "交通",
+  "text": "I stand and chat with the old man all the way.",
+  "chars": 46,
+  "words": 11
  },
  {
   "id": "en.ESFP.221",
@@ -22500,10 +22500,10 @@
   "type": "ESFP",
   "day": 221,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I compared prices, with receipt, checked phone, no answer.",
-  "chars": 58,
-  "words": 9
+  "scene": "自我觀察",
+  "text": "My ringtone is a laugh, so the room is never quiet.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.222",
@@ -22511,32 +22511,32 @@
   "type": "ESFP",
   "day": 222,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I pressed the button, lights low, then laughed, no one.",
+  "scene": "吃",
+  "text": "My plate of snacks piled high, the owner asks how many.",
   "chars": 55,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ESFP.223",
   "lang": "en",
   "type": "ESFP",
   "day": 223,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I stood by the washer, by window, raised cup, wait more.",
-  "chars": 56,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "I give away the biggest slice then sneak a bite.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.224",
   "lang": "en",
   "type": "ESFP",
   "day": 224,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, on bench, watched door, feel alone.",
-  "chars": 55,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I lead the whole party, then say nothing in the car.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.225",
@@ -22544,9 +22544,9 @@
   "type": "ESFP",
   "day": 225,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I hung the sheets, under light, passed plate, leave early.",
-  "chars": 58,
+  "scene": "自我觀察",
+  "text": "I know everyone's allergies, and forget my own to shrimp.",
+  "chars": 57,
   "words": 10
  },
  {
@@ -22554,22 +22554,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 226,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You ordered at the table, is that fun or filling gaps?",
-  "chars": 54,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "In line for cakes, I save the spot behind me.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ESFP.227",
   "lang": "en",
   "type": "ESFP",
   "day": 227,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, under light, stood up, look busy.",
-  "chars": 55,
-  "words": 11
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask after the party, me or someone to clean?",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.228",
@@ -22577,9 +22577,9 @@
   "type": "ESFP",
   "day": 228,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I mopped the floor, past crowd, closed door, go home.",
-  "chars": 53,
+  "scene": "自我矛盾",
+  "text": "I say I will sleep early, then scroll until three.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -22588,32 +22588,32 @@
   "type": "ESFP",
   "day": 229,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, past crowd, walked out, light dim.",
-  "chars": 53,
-  "words": 9
+  "scene": "訊息",
+  "text": "Someone asks for directions, I draw a map in the chat.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.230",
   "lang": "en",
   "type": "ESFP",
   "day": 230,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, crowd gone, dimmed light, keep noise.",
-  "chars": 56,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "Friends fill my wallpaper, and I rarely call them.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ESFP.231",
   "lang": "en",
   "type": "ESFP",
   "day": 231,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I typed a message, in corner, kept quiet, avoid quiet.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "My buffet plate overflows, and I still grab soup.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.232",
@@ -22622,9 +22622,9 @@
   "day": 232,
   "kind": "場景 OS",
   "scene": "家事",
-  "text": "I stood by the washer, one sip, kept smiling, not go.",
+  "text": "I scrub the bathroom tiles and call everyone to look.",
   "chars": 53,
-  "words": 11
+  "words": 10
  },
  {
   "id": "en.ESFP.233",
@@ -22633,9 +22633,9 @@
   "day": 233,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I replayed the note, with bag, then looked, say yes.",
-  "chars": 52,
-  "words": 10
+  "text": "I complain the house is messy, then keep every paper bag.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ESFP.234",
@@ -22643,32 +22643,32 @@
   "type": "ESFP",
   "day": 234,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replied in the chat, on chair, one more, say yes.",
-  "chars": 51,
-  "words": 11
+  "scene": "交通",
+  "text": "On the bus home I chat until we trade numbers.",
+  "chars": 46,
+  "words": 10
  },
  {
   "id": "en.ESFP.235",
   "lang": "en",
   "type": "ESFP",
   "day": 235,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I clinked my cup, past chairs, no reply, look busy.",
-  "chars": 51,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "I lose at mahjong and order snacks for the whole table.",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ESFP.236",
   "lang": "en",
   "type": "ESFP",
   "day": 236,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You posted a story, is that replying or fearing read?",
-  "chars": 53,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I film every party, then avoid opening the photos.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ESFP.237",
@@ -22676,10 +22676,10 @@
   "type": "ESFP",
   "day": 237,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, toward exit, held cup, one more.",
-  "chars": 48,
-  "words": 10
+  "scene": "買",
+  "text": "I find a book I love and buy three as gifts.",
+  "chars": 44,
+  "words": 11
  },
  {
   "id": "en.ESFP.238",
@@ -22687,9 +22687,9 @@
   "type": "ESFP",
   "day": 238,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I picked a song, with scarf, one more, not go.",
-  "chars": 46,
+  "scene": "自我矛盾",
+  "text": "I fear crowds, then talk to a vendor until closing.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -22698,9 +22698,9 @@
   "type": "ESFP",
   "day": 239,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I watched the clock, seat taken, no reply, felt alone.",
-  "chars": 54,
+  "scene": "家事",
+  "text": "Washing dishes, I call a friend so we scrub together.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -22709,9 +22709,9 @@
   "type": "ESFP",
   "day": 240,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, holding cup, counted heads, never ask.",
-  "chars": 52,
+  "scene": "買",
+  "text": "I pay for the coffee of the man behind me.",
+  "chars": 42,
   "words": 10
  },
  {
@@ -22720,20 +22720,20 @@
   "type": "ESFP",
   "day": 241,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ate half my lunch, with phone, waved once, no one.",
-  "chars": 52,
-  "words": 11
+  "scene": "聚會",
+  "text": "Card night at a friend's, I deal until everyone laughs.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ESFP.242",
   "lang": "en",
   "type": "ESFP",
   "day": 242,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I took a photo, beside plate, felt quiet, join in.",
-  "chars": 50,
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "I photograph old sauce in the fridge for my family.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -22741,32 +22741,32 @@
   "lang": "en",
   "type": "ESFP",
   "day": 243,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, seat taken, then laughed, seek crowd.",
-  "chars": 56,
-  "words": 9
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You drag me into cards, to win or fill the table?",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.244",
   "lang": "en",
   "type": "ESFP",
   "day": 244,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I hung the sheets, in line, waited more, join in.",
-  "chars": 49,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I lose every hand and still ask for one more round.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.245",
   "lang": "en",
   "type": "ESFP",
   "day": 245,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited by the door, on feet, moved over, end alone.",
-  "chars": 53,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You lose and keep laughing, easy going or fear of quiet?",
+  "chars": 56,
   "words": 11
  },
  {
@@ -22774,10 +22774,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 246,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You filled the calendar, is that posting or not seen?",
-  "chars": 53,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "At the store I restock the freezer while buying ice.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -22787,9 +22787,9 @@
   "day": 247,
   "kind": "場景 OS",
   "scene": "訊息",
-  "text": "I stared at my phone, with receipt, felt quiet, show up.",
-  "chars": 56,
-  "words": 11
+  "text": "A friend is nearby, I text them to my door.",
+  "chars": 43,
+  "words": 10
  },
  {
   "id": "en.ESFP.248",
@@ -22797,10 +22797,10 @@
   "type": "ESFP",
   "day": 248,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I watched the clock, phone lit, held still, dread home.",
-  "chars": 55,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I turn on their location alerts and rarely visit.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.249",
@@ -22808,41 +22808,41 @@
   "type": "ESFP",
   "day": 249,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, past chairs, looked away, wait more.",
-  "chars": 54,
-  "words": 10
+  "scene": "交通",
+  "text": "The train stops in the tunnel, I chat with the car.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.250",
   "lang": "en",
   "type": "ESFP",
   "day": 250,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I read the menu, hand raised, one more, want company.",
-  "chars": 53,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear the dark, then tell ghost stories in a blackout.",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ESFP.251",
   "lang": "en",
   "type": "ESFP",
   "day": 251,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I read the menu, door open, turned back, fear quiet.",
-  "chars": 52,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Halfway through mopping, I live stream the floor.",
+  "chars": 49,
+  "words": 8
  },
  {
   "id": "en.ESFP.252",
   "lang": "en",
   "type": "ESFP",
   "day": 252,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I held a pillow, by counter, spoke first, want crowd.",
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I fear eating alone, then send my dinner to everyone.",
   "chars": 53,
   "words": 10
  },
@@ -22851,10 +22851,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 253,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I faced the mirror, crowd gone, sat down, want asked.",
-  "chars": 53,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "At the fish stall I ask which fish is alive.",
+  "chars": 44,
   "words": 10
  },
  {
@@ -22863,10 +22863,10 @@
   "type": "ESFP",
   "day": 254,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, quick laugh, walked out, not go.",
-  "chars": 54,
-  "words": 11
+  "scene": "等待",
+  "text": "Waiting for the trash truck, I pass snacks around.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ESFP.255",
@@ -22875,8 +22875,8 @@
   "day": 255,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I lay in bed, lights low, stood up, want more.",
-  "chars": 46,
+  "text": "Every friend has a ringtone, and my phone stays quiet.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -22884,21 +22884,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 256,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You sent the photo, is that early or not late?",
-  "chars": 46,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "I meet someone from home and stand to talk.",
+  "chars": 43,
+  "words": 9
  },
  {
   "id": "en.ESFP.257",
   "lang": "en",
   "type": "ESFP",
   "day": 257,
-  "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I checked the menu, to side, said nothing, felt alone.",
-  "chars": 54,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I fear the wrong train, then miss my stop anyway.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -22906,11 +22906,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 258,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I turned on the lamp, seat taken, walked out, stay late.",
-  "chars": 56,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Candles lit at home, I sing myself the birthday song.",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ESFP.259",
@@ -22918,20 +22918,20 @@
   "type": "ESFP",
   "day": 259,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, hand raised, no reply, avoid home.",
-  "chars": 53,
-  "words": 10
+  "scene": "聚會",
+  "text": "At the hot pot I keep adding food until it spills.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ESFP.260",
   "lang": "en",
   "type": "ESFP",
   "day": 260,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I washed the dishes, near lamp, swiped left, end alone.",
-  "chars": 55,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I am stuffed, then keep the last meat.",
+  "chars": 44,
   "words": 10
  },
  {
@@ -22939,21 +22939,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 261,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited at the stall, two bags, folded receipt, one more.",
-  "chars": 58,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "The group shares old photos, I add my oldest.",
+  "chars": 45,
+  "words": 9
  },
  {
   "id": "en.ESFP.262",
   "lang": "en",
   "type": "ESFP",
   "day": 262,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I typed a message, holding menu, moved over, look busy.",
-  "chars": 55,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I recall the day of a photo, not yesterday's fight.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -22963,9 +22963,9 @@
   "day": 263,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I ordered noodles, in queue, raised cup, no answer.",
-  "chars": 51,
-  "words": 9
+  "text": "I keep every conversation in mind, then say nothing first.",
+  "chars": 58,
+  "words": 10
  },
  {
   "id": "en.ESFP.264",
@@ -22973,10 +22973,10 @@
   "type": "ESFP",
   "day": 264,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, with scarf, stood still, leave early.",
-  "chars": 54,
-  "words": 10
+  "scene": "等待",
+  "text": "Waiting for the grill, I share a skewer with a stranger.",
+  "chars": 56,
+  "words": 11
  },
  {
   "id": "en.ESFP.265",
@@ -22985,19 +22985,19 @@
   "day": 265,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I ate half my lunch, on chair, passed plate, just smile.",
-  "chars": 56,
-  "words": 11
+  "text": "I set reminders for friends' birthdays and turn mine off.",
+  "chars": 57,
+  "words": 10
  },
  {
   "id": "en.ESFP.266",
   "lang": "en",
   "type": "ESFP",
   "day": 266,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You bought the bright jacket, is that easy or no opinion?",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "In the breakfast line I order for the student behind me.",
+  "chars": 56,
   "words": 11
  },
  {
@@ -23005,22 +23005,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 267,
-  "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I waited by the door, hand raised, held still, too quiet.",
-  "chars": 57,
-  "words": 11
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You always wait for me to start, listening or scared?",
+  "chars": 53,
+  "words": 10
  },
  {
   "id": "en.ESFP.268",
   "lang": "en",
   "type": "ESFP",
   "day": 268,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I checked the menu, with receipt, dimmed light, wait more.",
-  "chars": 58,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "Halfway through noodles, I wipe the next table for a kid.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ESFP.269",
@@ -23029,20 +23029,20 @@
   "day": 269,
   "kind": "場景 OS",
   "scene": "獨處",
-  "text": "I faced the mirror, by counter, sipped once, laugh anyway.",
-  "chars": 58,
-  "words": 10
+  "text": "Singing alone, I prop up my phone and clap for myself.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.270",
   "lang": "en",
   "type": "ESFP",
   "day": 270,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, with phone, typed again, dread home.",
-  "chars": 58,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear singing off key, then grab the first microphone.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ESFP.271",
@@ -23050,9 +23050,9 @@
   "type": "ESFP",
   "day": 271,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I grabbed a receipt, phone out, held still, felt alone.",
-  "chars": 55,
+  "scene": "等待",
+  "text": "I fill the clinic form for the woman beside me.",
+  "chars": 47,
   "words": 10
  },
  {
@@ -23060,10 +23060,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 272,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I grabbed a receipt, by window, turned lamp, stay longer.",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Beating the quilt, I make sure the whole alley hears.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -23071,11 +23071,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 273,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I mopped the floor, on bench, typed again, stay put.",
-  "chars": 52,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I need a break, then fill it visiting everyone.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ESFP.274",
@@ -23083,20 +23083,20 @@
   "type": "ESFP",
   "day": 274,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, by window, checked time, not go.",
-  "chars": 53,
-  "words": 10
+  "scene": "家事",
+  "text": "I shine my shoes and photograph them for friends.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.275",
   "lang": "en",
   "type": "ESFP",
   "day": 275,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I compared prices, under light, found a seat, go home.",
-  "chars": 54,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "At the fruit stand I tap three melons and listen.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -23104,21 +23104,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 276,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You turned the radio up, is that fun or filling gaps?",
-  "chars": 53,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear the sun, then sit outside talking all afternoon.",
+  "chars": 55,
+  "words": 10
  },
  {
   "id": "en.ESFP.277",
   "lang": "en",
   "type": "ESFP",
   "day": 277,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, beside plate, smiled back, stay longer.",
-  "chars": 55,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask me out, fun or fear of staying home?",
+  "chars": 44,
   "words": 10
  },
  {
@@ -23127,10 +23127,10 @@
   "type": "ESFP",
   "day": 278,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I hung the sheets, with phone, then laughed, avoid quiet.",
-  "chars": 57,
-  "words": 10
+  "scene": "自我矛盾",
+  "text": "I hate the sun, then pull every curtain open at home.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ESFP.279",
@@ -23138,10 +23138,10 @@
   "type": "ESFP",
   "day": 279,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I pressed the button, phone out, turned back, not ready.",
-  "chars": 56,
-  "words": 10
+  "scene": "交通",
+  "text": "I run into a classmate and ride six stops past mine.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.280",
@@ -23149,10 +23149,10 @@
   "type": "ESFP",
   "day": 280,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, looking round, held ticket, seek crowd.",
-  "chars": 53,
-  "words": 10
+  "scene": "吃",
+  "text": "I order extra noodles until the owner asks if I ate.",
+  "chars": 52,
+  "words": 11
  },
  {
   "id": "en.ESFP.281",
@@ -23160,31 +23160,31 @@
   "type": "ESFP",
   "day": 281,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I washed the dishes, to side, no reply, say yes.",
-  "chars": 48,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I know my friends' laughs and forget the sound of mine.",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ESFP.282",
   "lang": "en",
   "type": "ESFP",
   "day": 282,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, to side, ordered more, fear quiet.",
-  "chars": 56,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I plan every party, and dread the one I host.",
+  "chars": 45,
+  "words": 10
  },
  {
   "id": "en.ESFP.283",
   "lang": "en",
   "type": "ESFP",
   "day": 283,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I mopped the floor, in corner, one more, show up.",
-  "chars": 49,
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Changing a bulb alone, I explain each step out loud.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -23193,10 +23193,10 @@
   "type": "ESFP",
   "day": 284,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I waited at the stall, to side, typed again, too loud.",
-  "chars": 54,
-  "words": 11
+  "scene": "買",
+  "text": "At the hardware store we pour out every screw.",
+  "chars": 46,
+  "words": 9
  },
  {
   "id": "en.ESFP.285",
@@ -23204,10 +23204,10 @@
   "type": "ESFP",
   "day": 285,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I replied in the chat, with bag, felt quiet, look busy.",
-  "chars": 55,
-  "words": 11
+  "scene": "自我觀察",
+  "text": "I know every clerk's shift and never ate with one.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ESFP.286",
@@ -23216,8 +23216,8 @@
   "day": 286,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You ordered at the table, is that hosting or not alone?",
-  "chars": 55,
+  "text": "You ask before every purchase, my taste or fear of regret?",
+  "chars": 58,
   "words": 11
  },
  {
@@ -23226,32 +23226,32 @@
   "type": "ESFP",
   "day": 287,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, humming low, turned back, want company.",
-  "chars": 58,
-  "words": 9
+  "scene": "吃",
+  "text": "At the buffet I still fetch dessert for the table.",
+  "chars": 50,
+  "words": 10
  },
  {
   "id": "en.ESFP.288",
   "lang": "en",
   "type": "ESFP",
   "day": 288,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I stared at my phone, toward exit, moved over, not go.",
-  "chars": 54,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "At karaoke I mouth the words off the screen.",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.289",
   "lang": "en",
   "type": "ESFP",
   "day": 289,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I stood by the washer, on bench, held cup, fear quiet.",
-  "chars": 54,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I fear my own singing, then pick the first song.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.290",
@@ -23259,9 +23259,9 @@
   "type": "ESFP",
   "day": 290,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replied in the chat, by window, stood up, end alone.",
-  "chars": 54,
+  "scene": "等待",
+  "text": "Before the movie I take ten photos for the couple nearby.",
+  "chars": 57,
   "words": 11
  },
  {
@@ -23271,9 +23271,9 @@
   "day": 291,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I typed a message, past chairs, checked time, join in.",
-  "chars": 54,
-  "words": 10
+  "text": "I fear seeing a movie alone, then book the corner seat.",
+  "chars": 55,
+  "words": 11
  },
  {
   "id": "en.ESFP.292",
@@ -23281,10 +23281,10 @@
   "type": "ESFP",
   "day": 292,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, on feet, raised cup, want noise.",
-  "chars": 50,
-  "words": 10
+  "scene": "交通",
+  "text": "A child cries, I hand out snacks until the bus quiets.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.293",
@@ -23292,9 +23292,9 @@
   "type": "ESFP",
   "day": 293,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I replayed the note, with scarf, held still, end alone.",
-  "chars": 55,
+  "scene": "自我觀察",
+  "text": "I dread long rides, then talk until the last stop.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -23303,10 +23303,10 @@
   "type": "ESFP",
   "day": 294,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I watched the clock, humming low, sat down, don't leave.",
-  "chars": 56,
-  "words": 10
+  "scene": "獨處",
+  "text": "Cooking alone, I plate every dish and photograph it.",
+  "chars": 52,
+  "words": 9
  },
  {
   "id": "en.ESFP.295",
@@ -23315,19 +23315,19 @@
   "day": 295,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I clinked my cup, on feet, sat down, dread home.",
-  "chars": 48,
-  "words": 10
+  "text": "I say I am not hungry, then open the fridge twice.",
+  "chars": 50,
+  "words": 11
  },
  {
   "id": "en.ESFP.296",
   "lang": "en",
   "type": "ESFP",
   "day": 296,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You stood in the market, is that chatting or not quiet?",
-  "chars": 55,
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A bad joke arrives, I text ten better to his phone.",
+  "chars": 51,
   "words": 11
  },
  {
@@ -23335,10 +23335,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 297,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I held a pillow, with coat, folded receipt, light dim.",
-  "chars": 54,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You send a joke, to make me laugh or answer?",
+  "chars": 44,
   "words": 10
  },
  {
@@ -23348,9 +23348,9 @@
   "day": 298,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I picked a song, with nod, stood up, fear quiet.",
-  "chars": 48,
-  "words": 10
+  "text": "I remember every joke and forget how often I told it.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ESFP.299",
@@ -23358,10 +23358,10 @@
   "type": "ESFP",
   "day": 299,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I sat by the window, in corner, took photos, want asked.",
-  "chars": 56,
-  "words": 11
+  "scene": "聚會",
+  "text": "The last song ends, I insist on one more encore.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.300",
@@ -23369,43 +23369,43 @@
   "type": "ESFP",
   "day": 300,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, in corner, ordered more, too quiet.",
-  "chars": 54,
-  "words": 9
+  "scene": "訊息",
+  "text": "The chat is silent for days, I send a cat photo.",
+  "chars": 48,
+  "words": 11
  },
  {
   "id": "en.ESFP.301",
   "lang": "en",
   "type": "ESFP",
   "day": 301,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I hung the sheets, holding cup, watched door, want asked.",
-  "chars": 57,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I am saving, then buy out the whole stall.",
+  "chars": 48,
+  "words": 11
  },
  {
   "id": "en.ESFP.302",
   "lang": "en",
   "type": "ESFP",
   "day": 302,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I took a photo, phone lit, walked out, want asked.",
-  "chars": 50,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "I buy ten rings, the owner says I paid for fun.",
+  "chars": 47,
+  "words": 11
  },
  {
   "id": "en.ESFP.303",
   "lang": "en",
   "type": "ESFP",
   "day": 303,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I stared at my phone, under light, walked out, stay put.",
-  "chars": 56,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear waste, then fill the fridge until it rots.",
+  "chars": 49,
+  "words": 10
  },
  {
   "id": "en.ESFP.304",
@@ -23413,8 +23413,8 @@
   "type": "ESFP",
   "day": 304,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, with nod, passed plate, avoid quiet.",
+  "scene": "訊息",
+  "text": "The group plans karaoke, I send a voice note singing.",
   "chars": 53,
   "words": 10
  },
@@ -23423,11 +23423,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 305,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I waited by the door, door open, waved once, want more.",
-  "chars": 55,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "Someone is shy by the speaker, I sing with him.",
+  "chars": 47,
+  "words": 10
  },
  {
   "id": "en.ESFP.306",
@@ -23436,8 +23436,8 @@
   "day": 306,
   "kind": "誅心",
   "scene": "關係",
-  "text": "You bought two tickets, is that early or not late?",
-  "chars": 50,
+  "text": "You check the song, duet or fear I sit out?",
+  "chars": 43,
   "words": 10
  },
  {
@@ -23446,20 +23446,20 @@
   "type": "ESFP",
   "day": 307,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I read the menu, bag close, stood up, fake laugh.",
-  "chars": 49,
-  "words": 10
+  "scene": "買",
+  "text": "I find an old record and hum it to the owner.",
+  "chars": 45,
+  "words": 11
  },
  {
   "id": "en.ESFP.308",
   "lang": "en",
   "type": "ESFP",
   "day": 308,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I watched the clock, lights low, kept smiling, feel alone.",
-  "chars": 58,
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "Karaoke ends at dawn, I walk everyone to the door.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -23467,10 +23467,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 309,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, with coat, closed door, felt alone.",
-  "chars": 55,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "Every wallpaper is a group shot, none of me alone.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -23478,22 +23478,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 310,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I stood in the train, with bag, moved closer, feel alone.",
-  "chars": 57,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I dislike noise, then turn on the TV.",
+  "chars": 43,
+  "words": 10
  },
  {
   "id": "en.ESFP.311",
   "lang": "en",
   "type": "ESFP",
   "day": 311,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I read the menu, seat taken, waited more, never ask.",
-  "chars": 52,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Home alone, I set chairs in a circle for a crowd.",
+  "chars": 49,
+  "words": 11
  },
  {
   "id": "en.ESFP.312",
@@ -23501,10 +23501,10 @@
   "type": "ESFP",
   "day": 312,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ate half my lunch, with bag, took photos, not ready.",
-  "chars": 54,
-  "words": 11
+  "scene": "家事",
+  "text": "Cleaning the mirror, I catch myself and smile.",
+  "chars": 46,
+  "words": 8
  },
  {
   "id": "en.ESFP.313",
@@ -23512,20 +23512,20 @@
   "type": "ESFP",
   "day": 313,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I faced the mirror, hand raised, swiped left, keep noise.",
-  "chars": 57,
-  "words": 10
+  "scene": "自我矛盾",
+  "text": "I fear being seen, then post every photo to my story.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ESFP.314",
   "lang": "en",
   "type": "ESFP",
   "day": 314,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, bag close, sat down, too loud.",
-  "chars": 49,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I call friends clingy, then text after one quiet day.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -23533,10 +23533,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 315,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I lay in bed, phone out, typed again, want crowd.",
-  "chars": 49,
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "The group shares morning pictures, I send one I made.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -23544,10 +23544,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 316,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You left the lamp on, is that complaining or not failing?",
-  "chars": 57,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I know every sticker, and miss when a friend is sad.",
+  "chars": 52,
   "words": 11
  },
  {
@@ -23556,9 +23556,9 @@
   "type": "ESFP",
   "day": 317,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I washed the dishes, with smile, counted heads, want more.",
-  "chars": 58,
+  "scene": "吃",
+  "text": "The soup burns my tongue, I finish the bowl anyway.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -23567,10 +23567,10 @@
   "type": "ESFP",
   "day": 318,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I held a pillow, bag close, took photos, laugh anyway.",
-  "chars": 54,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I fear hot food, then grab the bowl first.",
+  "chars": 42,
+  "words": 9
  },
  {
   "id": "en.ESFP.319",
@@ -23578,9 +23578,9 @@
   "type": "ESFP",
   "day": 319,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I typed a message, quick laugh, waved once, dread home.",
-  "chars": 55,
+  "scene": "交通",
+  "text": "I see rain and remind the bus to bring umbrellas.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -23588,10 +23588,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 320,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, phone lit, dimmed light, say yes.",
-  "chars": 49,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I lend my umbrella away and get soaked going home.",
+  "chars": 50,
   "words": 10
  },
  {
@@ -23599,11 +23599,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 321,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I ordered noodles, holding menu, then looked, go home.",
-  "chars": 54,
-  "words": 9
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Washing dishes, I drum on a bowl for the family.",
+  "chars": 48,
+  "words": 10
  },
  {
   "id": "en.ESFP.322",
@@ -23612,9 +23612,9 @@
   "day": 322,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I waited by the door, bag close, kept smiling, want out.",
-  "chars": 56,
-  "words": 11
+  "text": "Waiting for delivery, I chat with the guard.",
+  "chars": 44,
+  "words": 8
  },
  {
   "id": "en.ESFP.323",
@@ -23622,9 +23622,9 @@
   "type": "ESFP",
   "day": 323,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I ate half my lunch, by window, then laughed, feel empty.",
-  "chars": 57,
+  "scene": "自我矛盾",
+  "text": "I fear waiting alone, then tell the driver to leave it.",
+  "chars": 55,
   "words": 11
  },
  {
@@ -23632,21 +23632,21 @@
   "lang": "en",
   "type": "ESFP",
   "day": 324,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, at door, turned lamp, want company.",
-  "chars": 49,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask about ordering in, split the fee or see me?",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.325",
   "lang": "en",
   "type": "ESFP",
   "day": 325,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I checked the menu, under light, no reply, want noise.",
-  "chars": 54,
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "The plate is full, I still order more fried food.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -23654,10 +23654,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 326,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You changed the menu, is that happy or not thinking?",
-  "chars": 52,
+  "kind": "場景 OS",
+  "scene": "等待",
+  "text": "My friend is late, I count tiles by the door.",
+  "chars": 45,
   "words": 10
  },
  {
@@ -23665,10 +23665,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 327,
-  "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I paced the bus stop, toward exit, spoke first, never ask.",
-  "chars": 58,
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask me out, company or a second pair of hands?",
+  "chars": 50,
   "words": 11
  },
  {
@@ -23676,22 +23676,22 @@
   "lang": "en",
   "type": "ESFP",
   "day": 328,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I grabbed a receipt, past crowd, felt quiet, say yes.",
-  "chars": 53,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "獨處",
+  "text": "Late snack alone, I leave the door open for hallway noise.",
+  "chars": 58,
+  "words": 11
  },
  {
   "id": "en.ESFP.329",
   "lang": "en",
   "type": "ESFP",
   "day": 329,
-  "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ordered noodles, past chairs, spoke first, want out.",
-  "chars": 54,
-  "words": 9
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear noise, then sleep with the TV and lights on.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.330",
@@ -23699,9 +23699,9 @@
   "type": "ESFP",
   "day": 330,
   "kind": "場景 OS",
-  "scene": "買",
-  "text": "I compared prices, one sip, waited more, fake laugh.",
-  "chars": 52,
+  "scene": "交通",
+  "text": "Alone on the last train, I thank the announcement.",
+  "chars": 50,
   "words": 9
  },
  {
@@ -23710,21 +23710,21 @@
   "type": "ESFP",
   "day": 331,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replayed the note, past crowd, said nothing, fear quiet.",
-  "chars": 58,
-  "words": 10
+  "scene": "交通",
+  "text": "The taxi plays old songs, and we sing to the address.",
+  "chars": 53,
+  "words": 11
  },
  {
   "id": "en.ESFP.332",
   "lang": "en",
   "type": "ESFP",
   "day": 332,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I compared prices, with phone, moved over, show up.",
-  "chars": 51,
-  "words": 9
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You sit by me, to talk or avoid the back row?",
+  "chars": 45,
+  "words": 11
  },
  {
   "id": "en.ESFP.333",
@@ -23732,10 +23732,10 @@
   "type": "ESFP",
   "day": 333,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I clinked my cup, door open, then looked, not go.",
-  "chars": 49,
-  "words": 10
+  "scene": "買",
+  "text": "At the store I start the coffee for the man behind.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.334",
@@ -23743,9 +23743,9 @@
   "type": "ESFP",
   "day": 334,
   "kind": "場景 OS",
-  "scene": "等待",
-  "text": "I pressed the button, facing door, waited more, one more.",
-  "chars": 57,
+  "scene": "聚會",
+  "text": "Game night, I lose and still pack the rulebook away.",
+  "chars": 52,
   "words": 10
  },
  {
@@ -23754,9 +23754,9 @@
   "type": "ESFP",
   "day": 335,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I asked the clerk, to side, checked time, look busy.",
-  "chars": 52,
+  "scene": "自我觀察",
+  "text": "I know the rules best and am always first out.",
+  "chars": 46,
   "words": 10
  },
  {
@@ -23764,10 +23764,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 336,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You reopened your phone, is that kind or fear of quiet?",
-  "chars": 55,
+  "kind": "場景 OS",
+  "scene": "買",
+  "text": "I love a book's cover and pay without reading a page.",
+  "chars": 53,
   "words": 11
  },
  {
@@ -23775,10 +23775,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 337,
-  "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I held a pillow, two bags, kept quiet, too quiet.",
-  "chars": 49,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "My books pile up, and I only open the covers.",
+  "chars": 45,
   "words": 10
  },
  {
@@ -23786,11 +23786,11 @@
   "lang": "en",
   "type": "ESFP",
   "day": 338,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I stood by the washer, in corner, held still, not go.",
-  "chars": 53,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "聚會",
+  "text": "At the party I pour drinks for all but me.",
+  "chars": 42,
+  "words": 10
  },
  {
   "id": "en.ESFP.339",
@@ -23798,9 +23798,9 @@
   "type": "ESFP",
   "day": 339,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I sat by the window, past chairs, looked away, keep noise.",
-  "chars": 58,
+  "scene": "獨處",
+  "text": "An old movie on the screen, I clap at the end.",
+  "chars": 46,
   "words": 11
  },
  {
@@ -23808,54 +23808,54 @@
   "lang": "en",
   "type": "ESFP",
   "day": 340,
-  "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I ate half my lunch, with scarf, looked away, one more.",
-  "chars": 55,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear endings, then rewatch the film knowing the end.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ESFP.341",
   "lang": "en",
   "type": "ESFP",
   "day": 341,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I hung the sheets, with bag, turned back, join in.",
-  "chars": 50,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "Twenty dumplings, and I still ask for extra soup.",
+  "chars": 49,
+  "words": 9
  },
  {
   "id": "en.ESFP.342",
   "lang": "en",
   "type": "ESFP",
   "day": 342,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I asked the clerk, in line, swiped left, hide alone.",
-  "chars": 52,
-  "words": 10
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I say I cannot finish, then eat my friend's share too.",
+  "chars": 54,
+  "words": 11
  },
  {
   "id": "en.ESFP.343",
   "lang": "en",
   "type": "ESFP",
   "day": 343,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I washed the dishes, toward exit, sat down, end alone.",
-  "chars": 54,
-  "words": 10
+  "kind": "場景 OS",
+  "scene": "交通",
+  "text": "I run into a neighbor and almost ride past my stop.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.344",
   "lang": "en",
   "type": "ESFP",
   "day": 344,
-  "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I mopped the floor, by counter, moved closer, stay late.",
-  "chars": 56,
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear missing my stop, then talk past every station.",
+  "chars": 53,
   "words": 10
  },
  {
@@ -23864,54 +23864,54 @@
   "type": "ESFP",
   "day": 345,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I mopped the floor, past chairs, stood up, stay put.",
-  "chars": 52,
-  "words": 10
+  "scene": "自我觀察",
+  "text": "I know every shop from the window, not my own stop.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.346",
   "lang": "en",
   "type": "ESFP",
   "day": 346,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You liked the photo, is that warm or fear of silence?",
-  "chars": 53,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "訊息",
+  "text": "A friend vents, I send three hug stickers.",
+  "chars": 42,
+  "words": 8
  },
  {
   "id": "en.ESFP.347",
   "lang": "en",
   "type": "ESFP",
   "day": 347,
-  "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I replied in the chat, past crowd, typed again, want more.",
-  "chars": 58,
-  "words": 11
+  "kind": "反常識",
+  "scene": "自我矛盾",
+  "text": "I fear silence, then answer a long text with stickers.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ESFP.348",
   "lang": "en",
   "type": "ESFP",
   "day": 348,
-  "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I replied in the chat, with scarf, walked out, dread home.",
-  "chars": 58,
-  "words": 11
+  "kind": "場景 OS",
+  "scene": "家事",
+  "text": "Doing laundry, I dance to the rhythm of the washer.",
+  "chars": 51,
+  "words": 10
  },
  {
   "id": "en.ESFP.349",
   "lang": "en",
   "type": "ESFP",
   "day": 349,
-  "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I picked a song, crowd gone, then laughed, join in.",
-  "chars": 51,
-  "words": 10
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You ask if anyone is home, polite or scared?",
+  "chars": 44,
+  "words": 9
  },
  {
   "id": "en.ESFP.350",
@@ -23920,9 +23920,9 @@
   "day": 350,
   "kind": "場景 OS",
   "scene": "等待",
-  "text": "I watched the clock, one sip, swiped left, no answer.",
-  "chars": 53,
-  "words": 10
+  "text": "Waiting for delivery, I play scissors on the step.",
+  "chars": 50,
+  "words": 9
  },
  {
   "id": "en.ESFP.351",
@@ -23930,9 +23930,9 @@
   "type": "ESFP",
   "day": 351,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I typed a message, on feet, said nothing, want asked.",
-  "chars": 53,
+  "scene": "自我觀察",
+  "text": "I know every delivery driver's name and never met one.",
+  "chars": 54,
   "words": 10
  },
  {
@@ -23941,21 +23941,21 @@
   "type": "ESFP",
   "day": 352,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I faced the mirror, two bags, one more, don't leave.",
-  "chars": 52,
-  "words": 10
+  "scene": "等待",
+  "text": "In the bathroom line I talk until I forget my turn.",
+  "chars": 51,
+  "words": 11
  },
  {
   "id": "en.ESFP.353",
   "lang": "en",
   "type": "ESFP",
   "day": 353,
-  "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I replayed the note, with nod, kept smiling, want more.",
+  "kind": "誅心",
+  "scene": "關係",
+  "text": "You stare at your phone in line, busy or avoiding talk?",
   "chars": 55,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ESFP.354",
@@ -23963,10 +23963,10 @@
   "type": "ESFP",
   "day": 354,
   "kind": "場景 OS",
-  "scene": "交通",
-  "text": "I sat by the window, on feet, raised cup, avoid home.",
-  "chars": 53,
-  "words": 11
+  "scene": "訊息",
+  "text": "A friend says they miss me, I call their phone.",
+  "chars": 47,
+  "words": 10
  },
  {
   "id": "en.ESFP.355",
@@ -23974,20 +23974,20 @@
   "type": "ESFP",
   "day": 355,
   "kind": "反常識",
-  "scene": "自我矛盾",
-  "text": "I clinked my cup, door open, swiped left, feel alone.",
+  "scene": "自我觀察",
+  "text": "I fear video calls, then point the camera at my room.",
   "chars": 53,
-  "words": 10
+  "words": 11
  },
  {
   "id": "en.ESFP.356",
   "lang": "en",
   "type": "ESFP",
   "day": 356,
-  "kind": "誅心",
-  "scene": "關係",
-  "text": "You sent the photo, is that changing topics or not asked?",
-  "chars": 57,
+  "kind": "場景 OS",
+  "scene": "吃",
+  "text": "Eating alone, I take a photo for the couple next door.",
+  "chars": 54,
   "words": 11
  },
  {
@@ -23996,9 +23996,9 @@
   "type": "ESFP",
   "day": 357,
   "kind": "場景 OS",
-  "scene": "吃",
-  "text": "I checked the menu, beside plate, stood still, no answer.",
-  "chars": 57,
+  "scene": "家事",
+  "text": "Cleaning the rack, I photograph old shoes to give away.",
+  "chars": 55,
   "words": 10
  },
  {
@@ -24007,9 +24007,9 @@
   "type": "ESFP",
   "day": 358,
   "kind": "反常識",
-  "scene": "自我觀察",
-  "text": "I picked a song, crowd gone, typed again, never ask.",
-  "chars": 52,
+  "scene": "自我矛盾",
+  "text": "I hate imposing, then ask someone to carry my bags.",
+  "chars": 51,
   "words": 10
  },
  {
@@ -24017,10 +24017,10 @@
   "lang": "en",
   "type": "ESFP",
   "day": 359,
-  "kind": "場景 OS",
-  "scene": "買",
-  "text": "I tried on five jackets, in line, changed seats, one more.",
-  "chars": 58,
+  "kind": "反常識",
+  "scene": "自我觀察",
+  "text": "I know my friends' shoe sizes and buy my own wrong.",
+  "chars": 51,
   "words": 11
  },
  {
@@ -24029,10 +24029,10 @@
   "type": "ESFP",
   "day": 360,
   "kind": "場景 OS",
-  "scene": "家事",
-  "text": "I stood by the washer, by counter, smiled back, never ask.",
-  "chars": 58,
-  "words": 11
+  "scene": "獨處",
+  "text": "Sorting photos alone, I laugh and knock over my water.",
+  "chars": 54,
+  "words": 10
  },
  {
   "id": "en.ESFP.361",
@@ -24040,10 +24040,10 @@
   "type": "ESFP",
   "day": 361,
   "kind": "場景 OS",
-  "scene": "獨處",
-  "text": "I lay in bed, in queue, felt quiet, fake laugh.",
-  "chars": 47,
-  "words": 10
+  "scene": "等待",
+  "text": "Waiting for the countdown, I shout until I lose my voice.",
+  "chars": 57,
+  "words": 11
  },
  {
   "id": "en.ESFP.362",
@@ -24052,8 +24052,8 @@
   "day": 362,
   "kind": "反常識",
   "scene": "自我觀察",
-  "text": "I took a photo, lights low, ordered more, keep noise.",
-  "chars": 53,
+  "text": "I fear the quiet after the countdown, so I shout.",
+  "chars": 49,
   "words": 10
  },
  {
@@ -24062,10 +24062,10 @@
   "type": "ESFP",
   "day": 363,
   "kind": "場景 OS",
-  "scene": "訊息",
-  "text": "I stared at my phone, with phone, ordered more, stay late.",
-  "chars": 58,
-  "words": 11
+  "scene": "吃",
+  "text": "At the hot pot I give away the last slice.",
+  "chars": 42,
+  "words": 10
  },
  {
   "id": "en.ESFP.364",
@@ -24074,8 +24074,8 @@
   "day": 364,
   "kind": "反常識",
   "scene": "自我矛盾",
-  "text": "I waited by the door, seat taken, took photos, want crowd.",
-  "chars": 58,
+  "text": "I say I should go, then stay and clear the table.",
+  "chars": 49,
   "words": 11
  },
  {
@@ -24084,9 +24084,9 @@
   "type": "ESFP",
   "day": 365,
   "kind": "場景 OS",
-  "scene": "聚會",
-  "text": "I took a photo, lights low, no reply, end alone.",
-  "chars": 48,
+  "scene": "訊息",
+  "text": "New Year greetings flood the chat, I sticker each one.",
+  "chars": 54,
   "words": 10
  },
  {
