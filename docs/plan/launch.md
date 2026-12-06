@@ -106,7 +106,7 @@
 |---|---|---|---|---|
 | 1 | W0 第一天（半天） | 帳號與 ID 收尾：Connect App 補分類／SKU／不開中國區、10 位 Apple ID 已抄勾選、Sandbox tester 實測登入、IAP 商品 `com.fastmbti.remove_ads` 建立 | 無 | `todolist.md` §2 全勾；B3 前置 |
 | 2 | W1 起先行，與 1 並行 | 圖片：1 張 `4:5` 主圖示範 → 16 型 → `16³ = 4096` combo → CloudKit public DB + `shared-icons` | 1 的 Team ID／CloudKit container | B7 前置；示範圖對比度先驗收 |
-| 3 | W1–W2，與 2 並行 | widget prompt 句子：其餘 15 型 × 7 天（`quotes.prompt.md` v9，只產 `zh-Hant`） | catalog key | B9 → B8 |
+| 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天已定稿（見 `quotes.v10.md`） | catalog key | B9 → B8 |
 | 4 | W1–W2，與 2/3 並行 | i18n：16 段 analysis → 169 key、`ja`／`ko` 移除、`CFBundleLocalizations`、膨脹測試、en 母語校對 | W1 catalog | B6 |
 | 5 | W1 起畫面、W2–W3 定稿 | app 頁面：`ContextPicker`→`QuizView`→`ResultView`→`GenerateView`→`ReportView`、翻卡動畫、Reduce Motion、三個 widget 畫面 | 4 的 catalog | 2 語截圖／Review Notes 來源 |
 | 6 | W2（2 完成後） | Wallet 後端：CloudKit 2 record type + server-to-server key + 4096 records 上傳、Worker secrets／`/bench`、真憑證 `/sign` 實機、private DB 配方、決定 Free/Paid | 1、2 | B7 |
@@ -142,7 +142,7 @@
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
 - [ ] **B7** 16 張 `.pkpass` 已預簽、實機加入 Wallet 成功；`generic` 純文字 fallback 顯示正確；免費版 rewarded 解鎖後加入
 - [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`
-- [ ] **B9** 每型 7 天句子逐句驗收（`quotes.md` §9）＋兩反應測試通過；16 型各 7 句，IG 不列入
+- [ ] **B9** 每型 90 句盲測＋人工驗收（`quotes.v10.md` §3）＋兩反應測試通過；16 型各 90 句，IG 不列入
 
 ## 4. 上線 7 天指標（M1–M6）
 

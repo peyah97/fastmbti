@@ -1,7 +1,7 @@
 # fast mbti — 進度勾選
 
 > **本檔唯一職責：進度。** 只有勾選框與一行動作，不寫規則、不寫數字、不寫理由。
-> 規則與決策 → `spec.md`；時間軸與 B1–B9／M1–M6 的數字 → `launch.md`；題庫 → `quiz/quiz_tree.md`；widget → `widget.md`；句子庫 → `quotes.md`；Wallet → `add-to-wallet.md`；ID 對帳 → `ids.md`。
+> 規則與決策 → `spec.md`；時間軸與 B1–B9／M1–M6 的數字 → `launch.md`；題庫 → `quiz/quiz_tree.md`；widget → `widget.md`；句子庫 → `quotes.v10.md`；Wallet → `add-to-wallet.md`；ID 對帳 → `ids.md`。
 > 勾選代表「做完」，改規則要去改對應的規格檔，不是改這裡。
 
 ## 1 帳號與法務（W0）
@@ -159,7 +159,7 @@
 - [ ] 留 v1 確認（2026-11-24）：widget 列首發，對應 `launch.md` B8，不降 v1.1
 - [ ] 三個 widget：以前／現在／別人眼中的你，各自讀 App Group `widgetType.past/.present/.social`；不做 selector
 - [ ] 玩家手動加入主畫面；App 提供三個 widget 的加入說明
-- [ ] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「當日 + 型別」取固定句子（`quotes.md` §1），禁隨機
+- [ ] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「當日 + 型別」取固定句子（`quotes.v10.md` §3，90 天循環），禁隨機
 - [ ] 資料：每個脈絡完成／重測只更新該脈絡型別，並重排該 widget timeline
 - [ ] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（`widget.md` §4 step 3）
 - [ ] 畫面：`small`、`rectangular`、深色、Clear／Tinted、`containerBackground`、`widgetAccentable()`；最長句不截斷、不縮成螞蟻字
@@ -170,7 +170,7 @@
 - [ ] 送審：測試矩陣、截圖、TestFlight
 - [ ] **B8 驗收**：三個 widget 各自脈絡的型＋`small`／`rectangular` 正常＋extension manifest 齊 → 才能勾 `launch.md` B8
 
-## 14 句子庫（對照 `quotes.md`）
+## 14 句子庫（對照 `quotes.v10.md`；v9 檔案已於 2026-12-06 移除，以下 [x] 為歷史紀錄）
 
 - [x] 格式定案（2026-11-27）：每型 7 天，誅心 2／場景 OS 3／反常識 2；15–22 字；只產 `zh-Hant`
 - [x] prompt v9 就位（`quotes.prompt.md`）

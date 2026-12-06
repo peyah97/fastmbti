@@ -1,6 +1,6 @@
 # quiz_tree — 決策樹題庫、文案與 key（zh-Hant／en 上架，ja／ko 保留）
 
-> 本檔唯一職責：**題庫**（node 結構、16 型梗文案、String Catalog key）。上架規則見 `spec.md`；進度勾選見 `todolist.md`；句子庫見 `quotes.md`。
+> 本檔唯一職責：**題庫**（node 結構、16 型梗文案、String Catalog key）。上架規則見 `spec.md`；進度勾選見 `todolist.md`；句子庫見 `quotes.v10.md`。
 > 2026-11-22 合併：原本的「題庫」「多語對照」「key 清單」三檔合一，**結構與文案不再重複**——node 表只有拓樸，文字只在 §5 出現一次。2026-11-25：三次脈絡共用同一棵樹；加 16 段 `type.<ID>.analysis`。
 > 依據：沿用原梗圖的骨架與短句風格，**文案全部重寫**，不整張圖商用（版權）。
 > 上線 2 語 `en`/`zh-Hant`；`ja`/`ko` 先從 shipping catalog 移除（翻譯存 sidecar），等 en/zh-Hant 完整再補。

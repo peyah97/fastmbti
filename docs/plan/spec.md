@@ -3,7 +3,7 @@
 > 2026-11 版；2026-11-25 更新：三脈絡＋2/3 脈絡報告＋三個 widget；移除 IG／Facebook 分享；IAP 改「去廣告＋報告＋全 16 型」。eCPM 為公開 benchmark 區間（估算，非報價）；實際以 AdMob 後台為準。
 >
 > **本檔唯一職責：產品與變現決策、上架法規、風險。** 它是**唯一規格來源**，其他檔只准引用、不准重述。
-> 分工：時間軸與門檻勾選在 `launch.md`，進度與步驟在 `todolist.md`，題庫在 `quiz/quiz_tree.md`，Wallet 在 `add-to-wallet.md`，widget 在 `widget.md`，句子庫在 `quotes.md`，憑證與 ID 在 `ids.md`。
+> 分工：時間軸與門檻勾選在 `launch.md`，進度與步驟在 `todolist.md`，題庫在 `quiz/quiz_tree.md`，Wallet 在 `add-to-wallet.md`，widget 在 `widget.md`，句子庫在 `quotes.v10.md`，憑證與 ID 在 `ids.md`。
 > 衝突時**以本檔為準**，並直接修訂本檔。
 
 ## 0. 結論
