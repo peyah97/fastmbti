@@ -43,7 +43,7 @@ ROWS = [
  ("B11","訊息","He asked how, I sent a photo of the fix."),
  ("B11","吃","He ate wrong, I showed him the right grip."),
  ("B12","家事","I promised to fix it, I finished it today."),
- ("B12","交通","I promised to pick him up, I was there on time."),
+ ("B12","交通","I promised to pick him up, I arrived on time."),
  ("B12","買","I promised to fix it, I delivered it repaired."),
 ]
 
