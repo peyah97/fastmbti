@@ -36,14 +36,14 @@ ROWS = [
  ("B08","獨處","Looking at old photos, I smiled at our trip memories."),
  ("B08","聚會","At the party, I told stories from years ago."),
  ("B09","訊息","After an argument, I apologized first to keep peace."),
- ("B09","家事","After a spat at home, I tidied up to ease tension."),
+ ("B09","家事","When moods felt tense at home, I tidied up quietly."),
  ("B10","交通","Before leaving, I checked everyone had their keys."),
- ("B10","吃","Before heading out, I checked that everyone had snacks."),
- ("B10","買","At market exit, I verified everyone's bags were packed."),
+ ("B10","吃","Before heading out, I packed extra water for everyone."),
+ ("B10","買","At the market exit, I checked everyone had their bags."),
  ("B11","訊息","He mentioned wanting cake, so I brought some next time."),
  ("B11","家事","She liked fresh sheets, so I put clean ones on."),
  ("B12","交通","He needed a ride, so I drove despite being busy."),
- ("B12","等待","She was nervous alone, so I stayed and waited together."),
+ ("B12","等待","She felt nervous waiting alone, so I stayed right there."),
  ("B12","獨處","Idle afternoon, I felt restless and anxious."),
 ]
 
