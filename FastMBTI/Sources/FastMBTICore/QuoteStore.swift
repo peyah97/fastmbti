@@ -61,12 +61,13 @@ public struct QuoteStore: Sendable {
     }
 }
 
-/// 90 天循環錨點：App 於測驗完成時寫入 App Group，Widget 讀取計算當日句。
-/// 同型別重複完成不重置；型別變更才重置 anchor 至當日。
+/// 90 天循環錨點：App 於測驗完成時依脈絡（present/past/social）寫入 App Group，
+/// 對應三個 widget 各自讀取。同脈絡同型別重複完成不重置；該脈絡型別變更才重置 anchor。
 public enum QuoteCycle {
     public static let appGroupID = "group.app.fastmbti.ios"
-    public static let typeKey = "quoteTypeID"
-    public static let startKey = "quoteCycleStartDate"
+
+    public static func typeKey(for context: Context) -> String { "quoteTypeID.\(context.rawValue)" }
+    public static func startKey(for context: Context) -> String { "quoteCycleStartDate.\(context.rawValue)" }
 
     public static func sharedDefaults() -> UserDefaults {
         UserDefaults(suiteName: appGroupID) ?? .standard
@@ -74,18 +75,19 @@ public enum QuoteCycle {
 
     public static func record(
         typeID: String,
+        context: Context,
         defaults: UserDefaults,
         now: Date = Date(),
         calendar: Calendar = .current
     ) {
-        guard defaults.string(forKey: typeKey) != typeID else { return }
-        defaults.set(typeID, forKey: typeKey)
-        defaults.set(calendar.startOfDay(for: now), forKey: startKey)
+        guard defaults.string(forKey: typeKey(for: context)) != typeID else { return }
+        defaults.set(typeID, forKey: typeKey(for: context))
+        defaults.set(calendar.startOfDay(for: now), forKey: startKey(for: context))
     }
 
-    public static func current(in defaults: UserDefaults) -> (typeID: String, startDate: Date)? {
-        guard let typeID = defaults.string(forKey: typeKey),
-              let startDate = defaults.object(forKey: startKey) as? Date else {
+    public static func current(in defaults: UserDefaults, context: Context) -> (typeID: String, startDate: Date)? {
+        guard let typeID = defaults.string(forKey: typeKey(for: context)),
+              let startDate = defaults.object(forKey: startKey(for: context)) as? Date else {
             return nil
         }
         return (typeID, startDate)

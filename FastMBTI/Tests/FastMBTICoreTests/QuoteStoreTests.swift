@@ -6,13 +6,18 @@ final class QuoteStoreTests: XCTestCase {
 
     override func setUpWithError() throws {
         store = try QuoteStore.load()
-        UserDefaults.standard.removeObject(forKey: QuoteCycle.typeKey)
-        UserDefaults.standard.removeObject(forKey: QuoteCycle.startKey)
+        clearCycleKeys()
     }
 
     override func tearDownWithError() throws {
-        UserDefaults.standard.removeObject(forKey: QuoteCycle.typeKey)
-        UserDefaults.standard.removeObject(forKey: QuoteCycle.startKey)
+        clearCycleKeys()
+    }
+
+    private func clearCycleKeys() {
+        for context in Context.allCases {
+            UserDefaults.standard.removeObject(forKey: QuoteCycle.typeKey(for: context))
+            UserDefaults.standard.removeObject(forKey: QuoteCycle.startKey(for: context))
+        }
     }
 
     private var utcCalendar: Calendar {
@@ -84,18 +89,24 @@ final class QuoteStoreTests: XCTestCase {
         )
     }
 
-    func testRecordResetsAnchorOnlyOnTypeChange() {
+    func testRecordResetsAnchorOnlyOnTypeChangePerContext() {
         let defaults = UserDefaults.standard
         let cal = utcCalendar
-        QuoteCycle.record(typeID: "INTJ", defaults: defaults, now: date(2026, 1, 1, 18), calendar: cal)
-        XCTAssertEqual(QuoteCycle.current(in: defaults)?.typeID, "INTJ")
-        XCTAssertEqual(QuoteCycle.current(in: defaults)?.startDate, cal.startOfDay(for: date(2026, 1, 1)))
+        QuoteCycle.record(typeID: "INTJ", context: .present, defaults: defaults, now: date(2026, 1, 1, 18), calendar: cal)
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.typeID, "INTJ")
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.startDate, cal.startOfDay(for: date(2026, 1, 1)))
+        XCTAssertNil(QuoteCycle.current(in: defaults, context: .past))
 
-        QuoteCycle.record(typeID: "INTJ", defaults: defaults, now: date(2026, 1, 11, 9), calendar: cal)
-        XCTAssertEqual(QuoteCycle.current(in: defaults)?.startDate, cal.startOfDay(for: date(2026, 1, 1)))
+        QuoteCycle.record(typeID: "INTJ", context: .present, defaults: defaults, now: date(2026, 1, 11, 9), calendar: cal)
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.startDate, cal.startOfDay(for: date(2026, 1, 1)))
 
-        QuoteCycle.record(typeID: "ENFP", defaults: defaults, now: date(2026, 2, 1, 9), calendar: cal)
-        XCTAssertEqual(QuoteCycle.current(in: defaults)?.typeID, "ENFP")
-        XCTAssertEqual(QuoteCycle.current(in: defaults)?.startDate, cal.startOfDay(for: date(2026, 2, 1)))
+        QuoteCycle.record(typeID: "ENFP", context: .present, defaults: defaults, now: date(2026, 2, 1, 9), calendar: cal)
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.typeID, "ENFP")
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.startDate, cal.startOfDay(for: date(2026, 2, 1)))
+
+        // 脈絡隔離：past 寫入不影響 present 錨點。
+        QuoteCycle.record(typeID: "ISTJ", context: .past, defaults: defaults, now: date(2026, 2, 3, 9), calendar: cal)
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .past)?.startDate, cal.startOfDay(for: date(2026, 2, 3)))
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.startDate, cal.startOfDay(for: date(2026, 2, 1)))
     }
 }

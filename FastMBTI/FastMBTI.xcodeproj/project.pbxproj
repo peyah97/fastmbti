@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1A0000000000000000000079 /* FastMBTIWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000077 /* FastMBTIWidget.swift */; };
+		FF00000000000000000000A1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FF00000000000000000000A2 /* PrivacyInfo.xcprivacy */; };
 		1A000000000000000000007D /* FastMBTICore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000000000000000000051 /* FastMBTICore */; };
 		1A000000000000000000007F /* FastMBTIWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1A000000000000000000007A /* FastMBTIWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1A0000000000000000000020 /* FastMBTIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000010 /* FastMBTIApp.swift */; };
@@ -81,6 +82,7 @@
 		1A0000000000000000000015 /* QuizFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizFlowUITests.swift; sourceTree = "<group>"; };
 		1A000000000000000000008A /* StoreKitFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitFlowTests.swift; sourceTree = "<group>"; };
 		1A0000000000000000000077 /* FastMBTIWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastMBTIWidget.swift; sourceTree = "<group>"; };
+		FF00000000000000000000A2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1A0000000000000000000078 /* FastMBTIWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FastMBTIWidget.entitlements; sourceTree = "<group>"; };
 		1A000000000000000000007A /* FastMBTIWidget.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = FastMBTIWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A000000000000000000007B /* FastMBTI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FastMBTI.entitlements; sourceTree = "<group>"; };
@@ -191,6 +193,7 @@
 			children = (
 				1A0000000000000000000077 /* FastMBTIWidget.swift */,
 				1A0000000000000000000078 /* FastMBTIWidget.entitlements */,
+				FF00000000000000000000A2 /* PrivacyInfo.xcprivacy */,
 				1A0000000000000000000083 /* FastMBTIWidget-Info.plist */,
 			);
 			path = Widget;
@@ -345,6 +348,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FF00000000000000000000A1 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

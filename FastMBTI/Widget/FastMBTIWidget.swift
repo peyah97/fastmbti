@@ -9,8 +9,10 @@ struct FastMBTIWidgetEntry: TimelineEntry {
 }
 
 struct FastMBTIWidgetProvider: TimelineProvider {
+    let context: FastMBTICore.Context
+
     private func entry(for date: Date) -> FastMBTIWidgetEntry {
-        guard let current = QuoteCycle.current(in: QuoteCycle.sharedDefaults()) else {
+        guard let current = QuoteCycle.current(in: QuoteCycle.sharedDefaults(), context: context) else {
             let en = Locale.current.identifier.hasPrefix("en")
             return FastMBTIWidgetEntry(
                 date: date,
@@ -70,22 +72,42 @@ struct FastMBTIWidgetView: View {
     }
 }
 
-struct FastMBTIWidget: Widget {
-    let kind: String = "FastMBTIWidget"
+private func widgetConfiguration(
+    kind: String,
+    displayName: LocalizedStringKey,
+    context: FastMBTICore.Context
+) -> some WidgetConfiguration {
+    StaticConfiguration(kind: kind, provider: FastMBTIWidgetProvider(context: context)) { entry in
+        FastMBTIWidgetView(entry: entry)
+    }
+    .configurationDisplayName(displayName)
+    .description("每天一句，陪你認識自己的型。")
+    .supportedFamilies([.systemSmall, .accessoryRectangular])
+}
 
+struct FastMBTIWidgetPast: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: FastMBTIWidgetProvider()) { entry in
-            FastMBTIWidgetView(entry: entry)
-        }
-        .configurationDisplayName("today's meme")
-        .description("每天一句，陪你認識自己的型。")
-        .supportedFamilies([.systemSmall, .accessoryRectangular])
+        widgetConfiguration(kind: "FastMBTIWidgetPast", displayName: "以前的你", context: .past)
+    }
+}
+
+struct FastMBTIWidgetPresent: Widget {
+    var body: some WidgetConfiguration {
+        widgetConfiguration(kind: "FastMBTIWidgetPresent", displayName: "現在的你", context: .present)
+    }
+}
+
+struct FastMBTIWidgetSocial: Widget {
+    var body: some WidgetConfiguration {
+        widgetConfiguration(kind: "FastMBTIWidgetSocial", displayName: "別人眼中的你", context: .social)
     }
 }
 
 @main
 struct FastMBTIWidgetBundle: WidgetBundle {
     var body: some Widget {
-        FastMBTIWidget()
+        FastMBTIWidgetPast()
+        FastMBTIWidgetPresent()
+        FastMBTIWidgetSocial()
     }
 }
