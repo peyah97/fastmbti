@@ -8,11 +8,14 @@ struct PurchaseView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var restoreMessage: String?
 
-    private let features = [
-        "ui.pro.feature.no_ads",
-        "ui.pro.feature.report",
-        "ui.pro.feature.types"
-    ]
+    private var features: [String] {
+        var result = ["ui.pro.feature.no_ads"]
+        if AppModel.reportEnabledLocales.contains(Bundle.main.preferredLocalizations.first ?? "") {
+            result.append("ui.pro.feature.report")
+        }
+        result.append("ui.pro.feature.types")
+        return result
+    }
 
     var body: some View {
         NavigationStack {

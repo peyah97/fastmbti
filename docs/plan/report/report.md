@@ -300,3 +300,71 @@
 1. 導入 v1.2 JSON＋`ReportEngine`，跑測試矩陣與文案 id parity 檢查。
 2. 改 enum 順序與順序門檻，接報告入口、IAP 閘道、維度聯動、4×3 時間軸，並接上語系旗標。
 3. 完成匯出圖片（動態高度）、重測提示、UI／快照測試；再補 EN（`reportTemplates.en.json`、en blurb、語系旗標與雙語 parity）；ja/ko 上線後補。
+
+## 十一、AI 報告服務（Cloudflare Workers AI）
+
+### 11.1 模型與成本
+- 主力模型：`@cf/zai-org/glm-4.7-flash`（多語言、Function calling、Reasoning、Zero data retention）。
+- 不切換模型；品質不足時先優化 Prompt，不切換。
+- 免費額度：10,000 neurons/天（全帳號共享）。
+- 額度用完：顯示「服務器繁忙，明天再試」，不重試。
+- 呼叫參數（2026-12-10 REST 實測）：`chat_template_kwargs: { enable_thinking: false }`、`temperature: 0.7`、`max_tokens: 6000`。未關閉 thinking 時 reasoning 暴增（completion 3900–5000 tokens、平均 169 neurons/份，`max_tokens < 6000` 會截斷至 content 為空）；`reasoning_effort: minimal` 與 `thinking: { type: disabled }` 經 REST 實測無效。Worker binding 經 remote dev 實測可透傳（`scripts/worker-ai-report`）。
+- 實測單份報告：REST 僅 §1 實驗關閉 thinking 平均 ~40 neurons（`ai-report/results-v2.json`）；Worker 完整 prompt（§1＋§4＋§4.1＋§5）雙語 regression 實測 zh-Hant 平均約 69 neurons（Input ~3370 tokens、單次 56–82，含偶發 retry 攤提）、en 平均約 42 neurons（Input ~2640 tokens）（`ai-report/results-worker-v1.json`，14 cases全過）；未關閉 thinking 時 ~169 neurons/份（`results-v1.json`），不可上線。
+- 免費日產量：zh 約 145 份/天、en 約 235 份/天（完整 prompt 實測推估，混語系介於其間）。
+
+### 11.2 服務架構
+- iOS → Cloudflare Worker → LLM → Worker → iOS。
+- Worker 職責：IAP 驗證、限流、輸入清洗、Prompt 組裝、LLM 调用、JSON schema 驗證、postprocess 確定性覆寫、錯誤處理。
+- Postprocess（以 `scripts/worker-ai-report/src/index.js` 為準；LLM 輸出僅第一線，覆寫為準；實測 `disclaimer` 自創、`advice` 前綴與缺資料固定句皆系統性不遵守）：輸入驗證先行（`past/present/others` 符合 `^[EI][SN][TF][JP]$`、`jobSatisfaction` 1–5、自由文本各 ≤200 字，不符回 400）→ strip code fence 與尾隨多餘字元、取首個完整 JSON → 驗證 9 keys 與陣列 3–5 條，失敗 retry 1 次（降 temperature 並附中文修正指令）；`disclaimer` 由 Worker 常數覆寫（常數經 `gen-system-prompt.py` 從 prompt §6 產生，模型填空字串）；`others` 缺失時 `perspectiveGap` 整欄覆寫固定句、`advice` 末條覆寫固定句；職位／滿意度／轉職考量任一缺時 `jobFitAnalysis` 強制核心句開頭＋僅已提供欄位的模板過渡，三項皆提供時若模型誤寫核心句則 strip；`advice` 前綴 strip 後依位置重組（首條 `今天：`、其餘 `中期：`，恰好一條「今天」）；結尾短箋缺第二人稱收尾時自動補範本句（`others` 缺失時補在 `migrationNarrative` 結尾，否則補在 `perspectiveGap` 結尾）；功能代碼與輸入鍵名以中文詞替換；雞湯詞與確切歲數斷言掃描命中 → retry。
+- API key 存於 Worker Secret，iOS 不接觸。
+
+### 11.3 輸入與 Prompt
+- 生成前填寫窗口：全部下拉單選、全部 optional（不選也能生成，窗口須註明「提供越多，報告越能引用你的職涯與生活情境、越個人化」）；每欄另有不提供空缺省，不選即走 prompt §4.1 缺資料規則：
+  - `jobTitle` 職位/行業：學生 / 一般上班族 / 工程師・資訊 / 產品・設計 / 教育 / 醫療・照護 / 業務・行銷・客服 / 創業・自營 / 自由接案 / 退休 / 其他
+  - `ageRange` 年齡範圍：18 歲以下 / 18–24 / 25–34 / 35–44 / 45–54 / 55 歲以上（只送區間代碼 `under-18`/`18-24`/`25-34`/`35-44`/`45-54`/`55+`，不送確切年齡；Worker 白名單驗證，不符回 400）
+  - `lifeStatus` 生活狀態：剛搬到新城市 / 最近換工作或新工作不久 / 生活穩定 / 工作忙碌 / 照顧家人 / 正在求職 / 退休生活 / 其他
+  - `interests` 興趣/愛好（單選一個）：閱讀 / 健行・戶外 / 寫作 / 程式・科技 / 運動 / 音樂・藝術 / 旅行 / 烹飪 / 遊戲 / 其他
+  - `jobSatisfaction` 工作滿意度：1 很不滿意 / 2 不太滿意 / 3 普通 / 4 滿意 / 5 很滿意（送出整數 1–5）
+  - `consideringJobChange` 是否考慮換工作：是 / 否 / 不確定（送出 `yes`/`no`/`unsure`）
+  - 下拉顯示文字依 locale；`jobTitle`/`ageRange`/`lifeStatus`/`interests` 送出目前語系顯示標籤，不另建代碼表。
+- Prompt 包含：MBTI 代碼（past/present/others）、用戶填寫內容、語言。
+- Prompt 組裝：system = prompt 的 §1＋§4＋§4.1＋§5（不得只送 §1：2026-12-10 實驗 harness 僅送 §1＋§2＋§3 時，§4 的前綴、能量對照、短箋規則全數不遵守）；user = §2 模板填值＋§3 schema。依 `locale` 選 zh 版（`prompt-v1.1.md`）或 en 版（`prompt-v1.1.en.md`），其他語系回 400。§6 免責聲明不送模型，經 gen 脚本產生 Worker 常數覆寫。
+- AI 生成：遷移敘事、當前傾向、工作匹配分析、他人視角、優勢、缺點/成長邊界、建議、免責聲明。
+
+### 11.4 限流與請求條件
+- IAP 用戶：每日 3 次、每月 20 次。
+- 只在完成 **≥2 個脈絡**（past + present）後才可請求；完成第 3 個（others）後報告多一層。
+- 報告生成後不可重新生成：同一個已生成 type 組合（`past/present/others`）只能生成一次，之後再按生成、或更改選填欄位都不重新生成（回傳既有報告或提示已生成）；輸入 hash 僅供同次請求防重，不作解鎖條件。
+- 例外：任一脈絡重測拿到與生成時不同的 `typeID`，才解鎖重新生成一次；重測拿到相同 `typeID` 不解鎖。改選填欄位（hash 不同）不解鎖。
+- 第 3 脈絡首次完成後為既有報告長出第三層（perspective 段），不算重新生成、不另計次數，長出後仍受上兩條約束。
+- 超額或服務繁忙：顯示「服務器繁忙，明天再試」，不重試。
+
+### 11.5 錯誤處理
+- 超時：30 秒。
+- 失敗重試 1 次。
+- 若收到 429/餘額不足，不重試，直接顯示「服務器繁忙，明天再試」。
+- 其他錯誤：顯示重試按鈕。
+
+### 11.6 隱私與同意
+- 首次生成前弹窗：
+  > 為了生成個人化報告，我們會將你的 MBTI 結果與你填寫的職位、興趣等內容傳送至 Cloudflare Workers AI（第三方 AI 服務）進行處理。我們不會傳送姓名、公司名稱、精確年齡等個人身份資訊。這些資料僅用於生成報告，不會用於其他目的。繼續即表示你同意。
+- App Store 隐私标签：声明数据发送给第三方 AI 服务。
+
+### 11.7 Prompt 版本（僅後端/Git，不回傳給客戶端）
+- Prompt 模板存於 Git，每次修改 bump 版本號（例如 `prompt-v1.1`，檔名 `prompt-v1.1.md` 與版號一致）。
+- 版本號僅用於後端日誌與除錯，不回傳給客戶端，用戶無感知。
+- 用途：追蹤 Prompt 迭代、排查品質問題、A/B 測試。
+
+### 11.8 服務契約（API）
+- `POST /v1/report/generate`
+- Request: `{ past, present, others, jobTitle, ageRange, lifeStatus, interests, jobSatisfaction, consideringJobChange, locale, clientVersion }`
+- Response: `{ reportId, title, migrationNarrative, currentTendencies, jobFitAnalysis, perspectiveGap, strengths, growthEdges, advice, disclaimer, generatedAt }`
+- 錯誤碼：400（輸入不合法）、401（IAP 驗證失敗）、429（超限）、500（服務失敗）、503（服務維護）。"
+
+## 十二、產品定位與 MVP 決策（2026-12-09）
+
+1. 免費：裝置端「軌跡總覽」（4×3 時間軸 + 基礎遷移句）作為 teaser。
+2. IAP $2.99：解鎖 AI 個人化報告配額（每日 3 次 / 每月 20 次）+ 去廣告 + 全 16 型。
+3. AI 報告聚焦：自我變化（past→present）+ 視角落差（present vs others），非單一 MBTI 分析。
+4. MVP：先完成 AI Prompt + Schema + Worker，再接 iOS；裝置端報告保留為免費 teaser。
+5. 成本：免費額度 10,000 neurons/天 ≈ zh 145 份/en 235 份（完整 prompt 實測 zh ~69、en ~42 neurons/份、關閉 thinking，見 §11.1）；超額顯示「服務器繁忙，明天再試」。

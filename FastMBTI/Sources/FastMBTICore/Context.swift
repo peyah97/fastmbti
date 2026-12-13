@@ -2,8 +2,8 @@ import Foundation
 
 /// One of the three lenses the same quiz is played through.
 public enum Context: String, CaseIterable, Codable, Hashable, Sendable, Identifiable {
-    case past
     case present
+    case past
     case social
 
     public var id: String { rawValue }

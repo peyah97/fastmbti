@@ -29,6 +29,8 @@ enum DotStage: Equatable {
 @MainActor
 @Observable
 final class AppModel {
+    static let reportEnabledLocales: Set<String> = ["zh-Hant"]
+
     let tree: QuizTree?
     private let store: LocalDataStore
     var loadError: String?
@@ -41,6 +43,16 @@ final class AppModel {
         didSet {
             UserDefaults.standard.set(hasPlayedIntro, forKey: LocalDataStore.Key.contextIntroPlayed)
         }
+    }
+
+    var hasViewedReport: Bool {
+        get { store.loadHasViewedReport() }
+        set { store.saveHasViewedReport(newValue) }
+    }
+
+    var isReportEnabled: Bool {
+        guard let locale = Bundle.main.preferredLocalizations.first else { return false }
+        return Self.reportEnabledLocales.contains(locale)
     }
 
     init() {

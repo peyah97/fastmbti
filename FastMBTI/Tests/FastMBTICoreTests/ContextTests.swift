@@ -3,7 +3,7 @@ import XCTest
 
 final class ContextTests: XCTestCase {
     func testContextRawValuesMatchWidgetKeys() {
-        XCTAssertEqual(Context.allCases.map(\.rawValue), ["past", "present", "social"])
+        XCTAssertEqual(Context.allCases.map(\.rawValue), ["present", "past", "social"])
     }
 
     func testContextResultsKeepLatestResultPerContext() {
