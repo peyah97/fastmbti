@@ -32,3 +32,4 @@ scripts/.venv/
 scripts/worker-sign/node_modules/
 scripts/worker-sign/.wrangler/
 scripts/worker-sign/.dev.vars
+node_modules/
