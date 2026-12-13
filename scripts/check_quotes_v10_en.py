@@ -48,9 +48,13 @@ def main(argv):
     from collections import Counter
     if len(rows) == 30:
         blocks = [rows]
+    elif len(rows) == 60:
+        blocks = [rows[i:i+30] for i in (0,30)]
     else:
         blocks = [rows[i:i+30] for i in (0,30,60)]
     for bi, chunk in enumerate(blocks,1):
+        if not chunk:
+            continue
         sc = Counter(s for _, s, _ in chunk)
         bh = Counter(b for b, _, _ in chunk)
         if len(chunk) != 30:
