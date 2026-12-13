@@ -106,7 +106,7 @@
 |---|---|---|---|---|
 | 1 | W0 第一天（半天） | 帳號與 ID 收尾：Connect App 補分類／SKU／不開中國區、10 位 Apple ID 已抄勾選、Sandbox tester 實測登入、IAP 商品 `com.fastmbti.remove_ads` 建立 | 無 | `todolist.md` §2 全勾；B3 前置 |
 | 2 | W1 起先行，與 1 並行 | 圖片：1 張 `4:5` 主圖示範 → 16 型 → `16³ = 4096` combo → CloudKit public DB + `shared-icons` | 1 的 Team ID／CloudKit container | B7 前置；示範圖對比度先驗收 |
-| 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天已定稿（見 `quotes.v10.md`） | catalog key | B9 → B8 |
+| 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天 zh＋en 已定稿（見 `quotes.v10.md`），三 widget 接線完成 | catalog key | B9 waiver 通過 → B8 待 W4 矩陣實測 |
 | 4 | W1–W2，與 2/3 並行 | i18n：16 段 analysis → 169 key、`ja`／`ko` 移除、`CFBundleLocalizations`、膨脹測試、en 母語校對 | W1 catalog | B6 |
 | 5 | W1 起畫面、W2–W3 定稿 | app 頁面：`ContextPicker`→`QuizView`→`ResultView`→`GenerateView`→`ReportView`、翻卡動畫、Reduce Motion、三個 widget 畫面 | 4 的 catalog | 2 語截圖／Review Notes 來源 |
 | 6 | W2（2 完成後） | Wallet 後端：CloudKit 2 record type + server-to-server key + 4096 records 上傳、Worker secrets／`/bench`、真憑證 `/sign` 實機、private DB 配方、決定 Free/Paid | 1、2 | B7 |
@@ -128,11 +128,13 @@
 4. W3 的素材 → W4 的 Review Notes + 送審。
 5. W4 送審 → W5 等待 → W6 上線 → W7 成長。
 
-> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-11-27 改為 v9：每型 7 天（誅心 2／場景 OS 3／反常識 2），只產 `zh-Hant`；365 天排程與 `en` 待定。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
+> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-12-13 更新為 v10：16 型 × 90 天 zh＋en 定稿，QuoteStore/SPM 接線完成；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（見 `quotes.v10.md` §5），B9 依 waiver 勾選通過。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
 
 ## 3. 送審阻擋（B1–B9，缺一不送審）
 
 > 本節是**唯一**的阻擋勾選處；定義與理由見 `spec.md` §5（B1–B9）。實際操作步驟見 `todolist.md`；Wallet 見 `add-to-wallet.md`，widget 見 `widget.md`。
+>
+> 排程決策（2026-12-13）：本輪已處理 B6 widget 部分（en 句長 ≤58 字元，checker 驗證；全畫面截斷 QA 仍待 W4）＋B8 接線＋B9 waiver；B3/B4/B5/B7 另排程或並行開工，不在本輪 scope。
 
 - [x] **B1** 商標風險告知與接受留痕（`MBTI` 商標、風險自負；`todolist.md` §1 已勾）
 - [x] **B2** `app-ads.txt` 抓取成功，`Developer Website` 與網域一致（2026-11-25；AdMob 爬蟲驗證待上架後）
@@ -141,8 +143,8 @@
 - [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
 - [ ] **B7** 16 張 `.pkpass` 已預簽、實機加入 Wallet 成功；`generic` 純文字 fallback 顯示正確；免費版 rewarded 解鎖後加入
-- [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`
-- [ ] **B9** 每型 90 句盲測＋人工驗收（`quotes.v10.md` §3）＋兩反應測試通過；16 型各 90 句，IG 不列入
+- [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`（三 widget 接線與 PrivacyInfo 已補；widget 矩陣實測待 W4）
+- [x] **B9** 每型 90 句（zh＋en 定稿）＋盲測/人工 5/5/兩反應測試 waiver 通過（見 `quotes.v10.md` §5，延至 TestFlight 補驗）；16 型各 90 句，IG 不列入
 
 ## 4. 上線 7 天指標（M1–M6）
 

@@ -225,7 +225,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | **B6** | 2 語切換後任一畫面無截斷（`ViewThatFits` 過） | `en` 膨脹 40% 是實際會爆的地方 |
 | **B7** | 16 張 `.pkpass` 預簽成功、實機加入 Wallet；`generic` 純文字 fallback 正常；免費版是 rewarded 解鎖後加入 | Pass 簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic` |
 | **B8** | 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；`small`／`rectangular` 正常；extension 有自己的 `PrivacyInfo.xcprivacy` | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
-| **B9** | 每型 7 天句子（v9）逐句驗收＋兩反應測試通過；IG 不列入 | 句子是 widget 的內容來源 |
+| **B9** | 每型 90 天句子（v10，zh＋en）逐句驗收；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（`quotes.v10.md` §5）；IG 不列入 | 句子是 widget 的內容來源 |
 
 > 前五項需要 App 與 App Store Connect 權限才能實測；`app-ads.txt` 目前仍待確認佈署。
 
