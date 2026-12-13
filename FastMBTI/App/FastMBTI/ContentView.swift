@@ -148,6 +148,7 @@ final class AppModel {
         if active.engine.isFinished, let result = active.engine.currentResult {
             results.record(result.id, for: active.context)
             store.saveContextResults(results)
+            QuoteCycle.record(typeID: result.id, defaults: QuoteCycle.sharedDefaults())
             store.clearQuizProgress()
             resultSnapshot = ResultSnapshot(
                 context: active.context,

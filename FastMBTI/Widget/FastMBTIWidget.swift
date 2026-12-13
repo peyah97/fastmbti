@@ -1,7 +1,7 @@
 import WidgetKit
 import SwiftUI
+import FastMBTICore
 
-// 暫用寫死句子驗證骨架；§4 之後改讀 App Group + 句子庫
 struct FastMBTIWidgetEntry: TimelineEntry {
     let date: Date
     let text: String
@@ -9,16 +9,41 @@ struct FastMBTIWidgetEntry: TimelineEntry {
 }
 
 struct FastMBTIWidgetProvider: TimelineProvider {
-    func placeholder(in context: Context) -> FastMBTIWidgetEntry {
+    private func entry(for date: Date) -> FastMBTIWidgetEntry {
+        guard let current = QuoteCycle.current(in: QuoteCycle.sharedDefaults()) else {
+            let en = Locale.current.identifier.hasPrefix("en")
+            return FastMBTIWidgetEntry(
+                date: date,
+                text: en ? "Finish the quiz for a quote a day." : "完成測驗後，每天一句等你。",
+                type: ""
+            )
+        }
+        let store = (try? QuoteStore.load()) ?? .empty
+        return FastMBTIWidgetEntry(
+            date: date,
+            text: store.quote(
+                typeID: current.typeID,
+                localeIdentifier: Locale.current.identifier,
+                date: date,
+                cycleStart: current.startDate
+            ),
+            type: current.typeID
+        )
+    }
+
+    func placeholder(in context: WidgetKit.TimelineProviderContext) -> FastMBTIWidgetEntry {
         FastMBTIWidgetEntry(date: Date(), text: "今天先不要當好人。", type: "INTJ")
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (FastMBTIWidgetEntry) -> Void) {
-        completion(placeholder(in: context))
+    func getSnapshot(in context: WidgetKit.TimelineProviderContext, completion: @escaping (FastMBTIWidgetEntry) -> Void) {
+        completion(entry(for: Date()))
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<FastMBTIWidgetEntry>) -> Void) {
-        completion(Timeline(entries: [placeholder(in: context)], policy: .atEnd))
+    func getTimeline(in context: WidgetKit.TimelineProviderContext, completion: @escaping (Timeline<FastMBTIWidgetEntry>) -> Void) {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        let entries = (0..<8).map { entry(for: cal.date(byAdding: .day, value: $0, to: today) ?? today) }
+        completion(Timeline(entries: entries, policy: .atEnd))
     }
 }
 

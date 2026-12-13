@@ -10,7 +10,7 @@ let package = Package(
     targets: [
         .target(
             name: "FastMBTICore",
-            resources: [.copy("Resources/quizTree.json")]
+            resources: [.copy("Resources/quizTree.json"), .copy("Resources/quotes.json")]
         ),
         .testTarget(
             name: "FastMBTICoreTests",
