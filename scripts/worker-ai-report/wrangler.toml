@@ -1,6 +1,7 @@
 name = "fastmbti-ai-report"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+account_id = "71bd008bd37eba4da1321f1885b85319"
 
 [[rules]]
 type = "Text"
@@ -10,3 +11,12 @@ fallthrough = false
 [ai]
 binding = "AI"
 remote = true
+
+[[kv_namespaces]]
+binding = "REPORT_KV"
+id = "e81e9e74add841aabac782bd1845dd44"
+preview_id = "1ac98cc9d166408fb40053e0979e7035"
+
+[vars]
+APPLE_BUNDLE_ID = "app.fastmbti.ios"
+APPLE_PRODUCT_ID = "com.fastmbti.remove_ads"

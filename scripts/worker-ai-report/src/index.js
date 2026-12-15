@@ -1,7 +1,9 @@
-// Cloudflare Worker: MBTI AI report (minimal experiment build).
-// Scope: AI binding (zh-Hant + en prompt routing) + deterministic postprocess.
-// NOT yet implemented: IAP verification, rate limiting, input-hash cache,
-// server-side regeneration unlock (see docs/plan/report/report.md §11.4).
+// Cloudflare Worker: MBTI AI report.
+// Scope: AI binding (zh-Hant + en prompt routing) + deterministic postprocess
+// + App Store Server API IAP verification (fail-closed) + KV quota/cache
+// (see docs/plan/report/report.md §11.4, §11.8).
+// Local dev / tests may bypass IAP only via the AI_REPORT_DEV_KEY header;
+// that secret must never be set in production.
 
 import systemPromptZh from './system-prompt.txt';
 import systemPromptEn from './system-prompt.en.txt';
@@ -75,6 +77,7 @@ const LOCALES = {
     fallbackNotComplete: '未完成',
     sendLabel: '請生成 JSON，欄位如下：',
     busyError: '伺服器繁忙，明天再試',
+    unauthorized: 'IAP 驗證失敗',
   },
   en: {
     promptVersion: 'prompt-v1.2-en',
@@ -112,6 +115,7 @@ const LOCALES = {
     fallbackNotComplete: 'not complete',
     sendLabel: 'Generate JSON with the following fields:',
     busyError: 'Server busy, please try again tomorrow',
+    unauthorized: 'IAP verification failed',
   },
 };
 
@@ -368,6 +372,102 @@ async function callModel(input, attempt, env, hint, localeKey) {
   return content;
 }
 
+// --- IAP verification (App Store Server API) + KV quota/cache (§11.4) ---
+const DAY_LIMIT = 3;
+const MONTH_LIMIT = 20;
+const DAY_TTL = 2 * 24 * 3600;
+const MONTH_TTL = 62 * 24 * 3600;
+
+function b64url(bytes) {
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlJson(obj) {
+  return b64url(new TextEncoder().encode(JSON.stringify(obj)));
+}
+function decodeJwtPayload(jwt) {
+  const part = String(jwt).split('.')[1];
+  const b64 = part.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (part.length % 4)) % 4);
+  return JSON.parse(atob(b64));
+}
+
+async function signAppleJwt(env) {
+  const header = b64urlJson({ alg: 'ES256', kid: env.APPLE_KEY_ID, typ: 'JWT' });
+  const now = Math.floor(Date.now() / 1000);
+  const payload = b64urlJson({ iss: env.APPLE_ISSUER_ID, iat: now, exp: now + 300, aud: 'appstoreconnect-v1', bid: env.APPLE_BUNDLE_ID });
+  const input = `${header}.${payload}`;
+  const pem = String(env.APPLE_PRIVATE_KEY).replace(/\\n/g, '\n');
+  const der = Uint8Array.from(
+    atob(pem.replace(/-----BEGIN PRIVATE KEY-----/, '').replace(/-----END PRIVATE KEY-----/, '').replace(/\s+/g, '')),
+    (c) => c.charCodeAt(0),
+  );
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(input));
+  return `${input}.${b64url(new Uint8Array(sig))}`;
+}
+
+// The JWT's payload is trusted because it arrives over TLS from Apple in
+// response to our authenticated request; no local chain validation needed.
+async function fetchAppleTransaction(transactionId, env) {
+  const jwt = await signAppleJwt(env);
+  for (const host of ['api.storekit.itunes.apple.com', 'api.storekit-sandbox.itunes.apple.com']) {
+    const res = await fetch(`https://${host}/inApps/v1/transactions/${encodeURIComponent(transactionId)}`, {
+      headers: { Authorization: `Bearer ${jwt}` },
+    });
+    if (res.status === 404) continue;
+    if (!res.ok) throw new Error(`apple api http ${res.status}`);
+    const body = await res.json();
+    if (!body.signedTransactionInfo) throw new Error('apple api: signedTransactionInfo missing');
+    return decodeJwtPayload(body.signedTransactionInfo);
+  }
+  throw new Error('apple api: transaction not found');
+}
+
+// Returns { subject } on success, or { status } (401 bad/missing transaction,
+// 503 Apple credentials not configured) — fail-closed either way.
+async function authenticate(request, input, env) {
+  const devKey = env.AI_REPORT_DEV_KEY;
+  if (devKey && request.headers.get('x-ai-report-dev-key') === devKey) {
+    return { subject: request.headers.get('x-ai-report-subject') || 'dev-user' };
+  }
+  if (!env.APPLE_ISSUER_ID || !env.APPLE_KEY_ID || !env.APPLE_PRIVATE_KEY || !env.APPLE_BUNDLE_ID) {
+    return { status: 503 };
+  }
+  const tid = input.transactionId;
+  if (isMissing(tid) || (typeof tid !== 'string' && typeof tid !== 'number')) return { status: 401 };
+  let payload;
+  try {
+    payload = await fetchAppleTransaction(String(tid), env);
+  } catch (e) {
+    console.error('iap verification failed', String(e?.message || e));
+    return { status: 401 };
+  }
+  if (!payload || payload.bundleId !== env.APPLE_BUNDLE_ID || payload.productId !== env.APPLE_PRODUCT_ID || payload.revocationDate) {
+    return { status: 401 };
+  }
+  return { subject: String(payload.originalTransactionId || tid) };
+}
+
+function quotaKeys(subject, now = new Date()) {
+  return {
+    dayKey: `quota:${subject}:${now.toISOString().slice(0, 10)}`,
+    monthKey: `quota:${subject}:${now.toISOString().slice(0, 7)}`,
+  };
+}
+async function readQuota(env, subject) {
+  const { dayKey, monthKey } = quotaKeys(subject);
+  const [d, m] = await Promise.all([env.REPORT_KV.get(dayKey), env.REPORT_KV.get(monthKey)]);
+  return { day: parseInt(d || '0', 10) || 0, month: parseInt(m || '0', 10) || 0, dayKey, monthKey };
+}
+// KV is eventually consistent and read-modify-write is not atomic; races can
+// undercount quota slightly. Acceptable for the MVP quota (see §11.4).
+async function bumpQuota(env, subject) {
+  const q = await readQuota(env, subject);
+  await Promise.all([
+    env.REPORT_KV.put(q.dayKey, String(q.day + 1), { expirationTtl: DAY_TTL }),
+    env.REPORT_KV.put(q.monthKey, String(q.month + 1), { expirationTtl: MONTH_TTL }),
+  ]);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -420,6 +520,41 @@ export default {
       return Response.json({ error: 'invalid consideringJobChange' }, { status: 400 });
     }
 
+    if (!env.REPORT_KV) return Response.json({ error: 'storage binding missing' }, { status: 500 });
+    const auth = await authenticate(request, input, env);
+    if (!auth.subject) {
+      return auth.status === 503
+        ? Response.json({ error: 'IAP verification not configured' }, { status: 503 })
+        : Response.json({ error: L.unauthorized }, { status: 401 });
+    }
+    const subject = auth.subject;
+    const trimMbti = (v) => (isMissing(v) ? null : String(v).trim());
+    const reqOthers = trimMbti(input.others);
+    let stored = null;
+    try {
+      stored = await env.REPORT_KV.get(`report:${subject}`, 'json');
+    } catch (e) {
+      console.error('kv read failed', String(e?.message || e));
+    }
+    // One generated report per subject (§11.4): same past+present returns the
+    // stored report; adding `others` for the first time grows only the
+    // perspective layer and does not count against quota; any changed type
+    // (retest) is a new generation and counts once.
+    let mode = 'generate';
+    if (stored && stored.report && stored.past === trimMbti(input.past) && stored.present === trimMbti(input.present) && stored.locale === localeKey) {
+      if (!reqOthers || (stored.others && stored.others === reqOthers)) mode = 'cached';
+      else if (!stored.others) mode = 'grow';
+    }
+    if (mode === 'cached') {
+      return Response.json({ ...stored.report, cached: true });
+    }
+    if (mode === 'generate') {
+      const q = await readQuota(env, subject);
+      if (q.day >= DAY_LIMIT || q.month >= MONTH_LIMIT) {
+        return Response.json({ error: L.busyError }, { status: 429 });
+      }
+    }
+
     let lastError = null;
     let quotaExceeded = false;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -430,7 +565,27 @@ export default {
         );
         const parsed = JSON.parse(extractJson(content));
         const report = postprocess(parsed, input, localeKey);
-        return Response.json({ reportId: crypto.randomUUID(), ...report, generatedAt: new Date().toISOString() });
+        if (mode === 'grow') {
+          // Third context completed: keep the stored report, grow only the
+          // perspective layer (+ final advice item). No quota charge (§11.4).
+          const merged = {
+            ...stored.report,
+            perspectiveGap: report.perspectiveGap,
+            advice: [...stored.report.advice.slice(0, -1), report.advice[report.advice.length - 1]],
+          };
+          await env.REPORT_KV.put(`report:${subject}`, JSON.stringify({
+            past: trimMbti(input.past), present: trimMbti(input.present), others: reqOthers,
+            locale: localeKey, report: merged, updatedAt: new Date().toISOString(),
+          }));
+          return Response.json({ ...merged, cached: false });
+        }
+        const full = { reportId: crypto.randomUUID(), ...report, generatedAt: new Date().toISOString() };
+        await env.REPORT_KV.put(`report:${subject}`, JSON.stringify({
+          past: trimMbti(input.past), present: trimMbti(input.present), others: reqOthers,
+          locale: localeKey, report: full, updatedAt: full.generatedAt,
+        }));
+        await bumpQuota(env, subject);
+        return Response.json({ ...full, cached: false });
       } catch (e) {
         lastError = e;
         console.error(`attempt ${attempt} failed`, String(e?.message || e));

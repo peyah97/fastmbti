@@ -25,7 +25,7 @@ const missing = (x) => x === null || x === undefined || x === '';
 
 function check(c, report) {
   const fails = [];
-  const keys = Object.keys(report).filter((k) => k !== 'generatedAt' && k !== 'reportId');
+  const keys = Object.keys(report).filter((k) => k !== 'generatedAt' && k !== 'reportId' && k !== 'cached');
   if (JSON.stringify(keys) !== JSON.stringify(KEYS)) fails.push(`keys=${keys.join(',')}`);
   if (typeof report.reportId !== 'string' || !report.reportId) fails.push('reportId missing');
   if (report.disclaimer !== DISCLAIMER) fails.push('disclaimer not overwritten');
@@ -74,9 +74,16 @@ for (let round = 1; round <= ROUNDS; round++) {
     const label = `round${round} ${c.name} [en]`;
     process.stdout.write(`${label} ... `);
     try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (process.env.AI_REPORT_DEV_KEY) {
+        headers['x-ai-report-dev-key'] = process.env.AI_REPORT_DEV_KEY;
+        // Unique subject per round+case: same subject+combo would return the
+        // cached report instead of a fresh generation to measure.
+        headers['x-ai-report-subject'] = `stability-r${round}-${c.name}`;
+      }
       const res = await fetch(`${base}/v1/report/generate`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ ...c, locale: 'en' }),
         signal: AbortSignal.timeout(240000),
       });

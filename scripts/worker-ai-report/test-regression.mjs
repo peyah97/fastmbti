@@ -43,7 +43,7 @@ const missing = (x) => x === null || x === undefined || x === '';
 
 function check(c, report, L) {
   const fails = [];
-  const keys = Object.keys(report).filter((k) => k !== 'generatedAt' && k !== 'reportId');
+  const keys = Object.keys(report).filter((k) => k !== 'generatedAt' && k !== 'reportId' && k !== 'cached');
   if (JSON.stringify(keys) !== JSON.stringify(KEYS)) fails.push(`keys=${keys.join(',')}`);
   if (typeof report.reportId !== 'string' || !report.reportId) fails.push('reportId missing');
   if (report.disclaimer !== L.disclaimer) fails.push('disclaimer not overwritten');
@@ -118,9 +118,16 @@ for (const localeKey of Object.keys(LOCALES)) {
     const label = `${c.name} [${localeKey}]`;
     process.stdout.write(`${label} ... `);
     try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (process.env.AI_REPORT_DEV_KEY) {
+        headers['x-ai-report-dev-key'] = process.env.AI_REPORT_DEV_KEY;
+        // Unique subject per case+locale: each generation counts against the
+        // per-subject quota, and a repeated subject would return the cache.
+        headers['x-ai-report-subject'] = `regression-${c.name}-${localeKey}`;
+      }
       const res = await fetch(`${base}/v1/report/generate`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ ...c, locale: localeKey }),
         signal: AbortSignal.timeout(240000),
       });

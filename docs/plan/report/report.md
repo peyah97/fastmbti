@@ -310,7 +310,7 @@
 - 免費額度：10,000 neurons/天（全帳號共享）。
 - 額度用完：顯示「服務器繁忙，明天再試」，不重試。
 - 呼叫參數（2026-12-10 REST 實測）：`chat_template_kwargs: { enable_thinking: false }`、`temperature: 0.7`、`max_tokens: 6000`。未關閉 thinking 時 reasoning 暴增（completion 3900–5000 tokens、平均 169 neurons/份，`max_tokens < 6000` 會截斷至 content 為空）；`reasoning_effort: minimal` 與 `thinking: { type: disabled }` 經 REST 實測無效。Worker binding 經 remote dev 實測可透傳（`scripts/worker-ai-report`）。
-- 實測單份報告：REST 僅 §1 實驗關閉 thinking 平均 ~40 neurons（`ai-report/results-v2.json`）；Worker 完整 prompt（§1＋§4＋§4.1＋§5）雙語 regression 實測 zh-Hant 平均約 77 neurons/call（Input ~3840 tokens）、en 平均約 44 neurons/call（Input ~3010 tokens），retry 約 15% 另計（`ai-report/results-worker-v1.json`，14 cases全過）；未關閉 thinking 時 ~169 neurons/份（`results-v1.json`），不可上線。
+- 實測單份報告：REST 僅 §1 實驗關閉 thinking 平均 ~40 neurons（`ai-report/results-v2.json`）；Worker 完整 prompt（§1＋§4＋§4.1＋§5）雙語 regression 實測 zh-Hant 平均約 77 neurons/call（Input ~3840 tokens）、en 平均約 44 neurons/call（Input ~3010 tokens），retry 約 15% 另計（`ai-report/results-worker-v1.json` committed 版為額度用罄那次 `allPass=false`、16×503，下方數字來自更早的全過 run，待 quota 重置後重跑 regression 確認）；未關閉 thinking 時 ~169 neurons/份（`results-v1.json`），不可上線。
 - 免費日產量：zh 約 115–130 份/天、en 約 200–225 份/天（單次 call 均值推估，未含 retry 攤提）。
 
 ### 11.2 服務架構
@@ -358,14 +358,14 @@
 
 ### 11.8 服務契約（API）
 - `POST /v1/report/generate`
-- Request: `{ past, present, others, jobTitle, ageRange, lifeStatus, interests, jobSatisfaction, consideringJobChange, locale, clientVersion }`
-- Response: `{ reportId, title, migrationNarrative, currentTendencies, jobFitAnalysis, perspectiveGap, strengths, growthEdges, advice, disclaimer, generatedAt }`
-- 錯誤碼：400（輸入不合法）、401（IAP 驗證失敗）、429（超限）、500（服務失敗）、503（服務維護）。"
+- Request: `{ past, present, others, jobTitle, ageRange, lifeStatus, interests, jobSatisfaction, consideringJobChange, locale, clientVersion, transactionId }`（`transactionId` = StoreKit 2 transaction id，供 App Store Server API 驗證；iOS 尚未接線）
+- Response: `{ reportId, title, migrationNarrative, currentTendencies, jobFitAnalysis, perspectiveGap, strengths, growthEdges, advice, disclaimer, generatedAt, cached }`（§11.4 實作：KV 以 `originalTransactionId` 為主體存一份目前報告，同組合回既有（`cached:true`）、首次補 `others` 只長 `perspectiveGap`＋`advice` 末條不計次、任一型別不同計 1 次（日 3／月 20）；IAP 憑證未設定回 503 fail-closed）
+- 錯誤碼：400（輸入不合法）、401（IAP 驗證失敗）、429（超限）、500（服務失敗）、503（服務維護／IAP 未設定）。"
 
 ## 十二、產品定位與 MVP 決策（2026-12-09）
 
 1. 裝置報告（廣告變現）：4×3 時間軸＋摘要句免費預覽，逐維講解看獎勵廣告解鎖（以 `past+present` 組合永久紀錄）；買斷免廣告。此份不是 AI 報告。
 2. IAP $2.99：解鎖 AI 個人化報告配額（每日 3 次 / 每月 20 次）+ 裝置報告免廣告 + 去廣告 + 全 16 型。
 3. AI 報告聚焦：自我變化（past→present）+ 視角落差（present vs others），非單一 MBTI 分析；純文字段落，不含 4×3 圖。
-4. MVP 順序：先交付裝置報告（`ReportEngine` 已完成，UI 接線中）；AI 報告第二階段（Prompt + Schema + Worker 本機已完成，待 deploy＋IAP 驗證＋限流後再接 iOS）。
+4. MVP 順序：先交付裝置報告（`ReportEngine`＋UI＋匯出已完成，`746f979`）；AI 報告第二階段（Prompt + Schema + Worker 已完成並部署，IAP 驗證＋KV 限流已實作，見 §11.8 實作註；正式環境 Apple secret 未設定前回 503 fail-closed，待設定後接 iOS）。
 5. 成本：免費額度 10,000 neurons/天 ≈ zh 115–130 份/en 200–225 份（完整 prompt 實測 zh ~77、en ~44 neurons/call、關閉 thinking，未含 retry，見 §11.1）；超額顯示「服務器繁忙，明天再試」。
