@@ -2,7 +2,7 @@
 
 ## 〇、相對 v1.1 的變更與衝突修正
 1. 遊玩順序改為 `現在 → 以前 → 別人`，改 enum 順序＋`start(_:)` 門檻；免費與買斷都能完成三測。
-2. 報告是 Pro 功能，一律手動按「看報告」才進；購買成功回到原畫面，不自動進報告，玩家再按一次。
+2. 雙軌報告，一律手動按「看報告」才進：裝置報告免費看廣告解鎖（買斷免廣告）＋ AI 報告需 IAP 配額（§12）；購買成功回到原畫面，不自動進報告，玩家再按一次。
 3. 報告入口兩處：完成第 2／3 步的結果頁、picker（已完成 ≥2 時）。
 4. 同一份報告在完成第 3 步後長出第三層，不保留舊版、不做版本切換。
 5. 視覺從「3 行 × 4 列膠囊」改為「4 軸 × 3 時間點」時間軸。
@@ -10,17 +10,17 @@
 7. 模板抽取改為固定種子；重測前提示存檔。
 8. JSON 全修：繁體化、修正兩句錯向文案、修正 `trailingTemplates["2"]`、補徽章字串。
 9. 閱讀節奏放寬為 60–90 秒，無計時器。
-10. 語系分階段：目前只做 zh-Hant；EN 階段補 en；ja/ko 上線後才補。未在清單中的語系隱藏報告入口與付費牆的報告條目。
+10. 語系分階段：目前開放 zh-Hant、en；ja/ko 上線後才補。未在清單中的語系隱藏報告入口與付費牆的報告條目。
 11. 衝突修正：不持久化報告快取；時間段與視角段用不同種子；匯出維持有上限的單張圖，不自動分頁。
 12. 卡片改漸進式揭露：picker 依完成進度逐一出現；hero 加三步說明，保留路線點。
-13. 三階段結果頁按鈕依免費／買斷定義，三階段都有「生成卡片」。
-14. 重測提示只在買斷且曾看過報告時出現；報告頁常駐存照片按鈕與小字提醒，離開時不彈提示。
+13. 三階段結果頁按鈕依階段定義（免費／買斷差異只在生成卡片與報告頁內鎖定），三階段都有「生成卡片」。
+14. 重測提示只在（買斷或該報告組合已看廣告解鎖）且曾看過報告時出現；報告頁解鎖後常駐存照片按鈕與小字提醒，離開時不彈提示。
 15. 語系判斷改用 `Bundle.main.preferredLocalizations.first`。
 16. 2 步報告檔名不含 `{others}`；收尾金句沿用視角段種子；報告用 sheet；`Info.plist` 文案不改。
 17. 連接詞依語系：zh-Hant 用 `、`／`和`，英文用 `, `／` and `。
 18. `hasViewedReport` 存 `UserDefaults`（`LocalDataStore.Key`），重開 App 後提示仍有效。
 19. 重測提示：存檔成功或拒絕權限都繼續重測，其他寫入失敗才取消；`直接重測` 略過存檔。
-20. ResultView 移除「切換」，最多 5 個按鈕（生成卡片、重測、繼續、購買／已購買、看報告／🔒）。
+20. ResultView 移除「切換」，最多 5 個按鈕（生成卡片、重測、繼續、購買／已購買、看報告；免費點看報告進預覽、頁內看廣告解鎖）。
 21. 英文軸標籤首字大寫；en JSON 與 zh-Hant 版做 id parity 檢查。
 
 ## 一、核心玩法與順序
@@ -29,27 +29,28 @@
 3. `start(_:)` 保留門檻作為安全網；已完成的仍可重測。IAP 不影響能否測試。
 4. 完成第 1 步才能開第 2 步，完成第 2 步才能開第 3 步。第 2 步完成後報告入口出現。
 5. 進入「以前的你」前顯示時間錨點輕引導；「別人眼中的你」文案明確為自我代入外界視角，不冒充第三方填答。
-6. `ui.context.social.blurb` 目前 en/ja/ko 都寫成第三方視角，與上述定位衝突；本階段**只改 zh-Hant**，EN 階段補 en；ja/ko 等上線後再做。
+6. `ui.context.social.blurb` en 已改為自我代入外界視角（`Which type do you think others see in you?`）並隨 EN 開放；ja/ko 等上線後再做。
 7. 卡片採漸進式揭露：picker 一開始只顯示「現在的你」，完成第 1 步後出現「以前的你」，完成第 2 步後出現「別人眼中的你」與「看報告」。上方保留 3 個路線點當進度圖，未完成的點不亮；hero 標題下加三步說明「現在的你 → 以前的你 → 別人眼中的你，完成一段才解鎖下一段」。
 
 ## 二、報告入口與 IAP
-1. 按鈕文案：免費 `🔒 解鎖完整報告`＋小字 `需買斷 IAP 才能查看`；已買斷 `看報告`。
-2. 點擊時才讀 `store.isPro`，不靠快取值。免費 → `PurchaseView`；取消或購買完成 → 回到原畫面，不自動進報告，玩家再按一次。
-3. `PurchaseView` 已有恢復購買流程，`dismiss: () -> Void` 不用改；`features` 中的 `ui.pro.feature.report` 依第 5 點的語系旗標決定是否加入。
+1. 按鈕文案：免費與買斷皆為 `看報告`。免費進入裝置報告預覽（4×3 圖可看；有摘要句時可讀、無摘要的 1–2 維變化不顯示首段逐維句，逐維講解與視角段鎖定，頁內按「看廣告解鎖完整講解」）；已買斷進入完整裝置報告（免廣告）。AI 報告入口與配額見 §12，不在本節。
+2. 點擊時才讀 `store.isPro`，不靠快取值。免費點擊 `看報告` 進預覽 sheet，不導 `PurchaseView`；廣告解鎖完成後停留在報告頁直接顯示完整內容。購買完成回到原畫面，不自動進報告，玩家再按一次。
+3. `PurchaseView` 已有恢復購買流程，`dismiss: () -> Void` 不用改；`features` 中的 `ui.pro.feature.report`（文案：免廣告看完整報告）依第 5 點的語系旗標決定是否加入。
 4. 按鈕放在完成第 2／3 步的 `ResultView`，以及 picker 已完成 ≥2 時。
-5. 報告語系用單一旗標控管，例如 `AppModel.reportEnabledLocales: Set<String> = ["zh-Hant"]`；實際判斷用 `Bundle.main.preferredLocalizations.first`，不要用 `Locale.current.language.languageCode`（繁中會回傳 `zh`）。EN 完成後改為 `["zh-Hant", "en"]`；ja/ko 上線後再全開。報告入口與 `PurchaseView.features` 都讀同一旗標；未列入的語系看不到入口，付費牆也不顯示 `ui.pro.feature.report`，避免廣告一個看不到的功能。
+5. 報告語系用單一旗標控管，現值 `AppModel.reportEnabledLocales: Set<String> = ["zh-Hant", "en"]`；實際判斷用 `Bundle.main.preferredLocalizations.first`，不要用 `Locale.current.language.languageCode`（繁中會回傳 `zh`）。ja/ko 上線後再全開。報告入口與 `PurchaseView.features` 都讀同一旗標；未列入的語系看不到入口，付費牆也不顯示 `ui.pro.feature.report`，避免廣告一個看不到的功能。
 6. 報告本文不存 `UserDefaults`，只存三個 typeID；報告即時重算，明天再開內容相同（種子固定）。報告不會自己消失，只有重測拿到不同型別才讓舊報告算不出來。
-   - 報告畫面常駐「存照片」按鈕，底部一行小字「重測會更新報告，想留著請先存照片」；離開報告時不彈提示。
-   - 重測前提示只在 `store.isPro == true` 且玩家曾按過「看報告」（`hasViewedReport`，存於 `UserDefaults`）時出現；重測任一已完成脈絡都提示（事先無法知道新結果是否不同）。按鈕：`先存照片`、`直接重測`、`取消`。
+   - 報告畫面解鎖後常駐「存照片」按鈕（鎖定預覽不顯示），底部一行小字「重測會更新報告，想留著請先存照片」；離開報告時不彈提示。匯出圖以同一鎖定狀態守衛：鎖定時只畫圖＋摘要段（`renderReport(report:isUnlocked:)`）。
+   - 重測前提示只在（`store.isPro == true` 或該 `past+present` 組合已看廣告解鎖）且玩家曾按過「看報告」（`hasViewedReport`，存於 `UserDefaults`）時出現；重測任一已完成脈絡都提示（事先無法知道新結果是否不同）。按鈕：`先存照片`、`直接重測`、`取消`。
    - 提示後的行為：`先存照片` → 存檔成功或使用者拒絕權限都繼續重測；其他寫入失敗才取消重測。`直接重測` 略過存檔直接重測；`取消` 不重測。
-   - 開始第 3 步前不提示；免費玩家看不到報告，永遠不提示。
+   - 存照片流程定案：靜默寫入相簿，不秀 `CardView`（使用者已看過報告，額外一頁只擋重測）；權限被拒彈提示（含「去設定」鈕開啟系統設定，文案 `ui.report.photoDenied`），dismiss 後仍繼續重測；其他寫入失敗取消重測並提示（`ui.report.photoFailed`）。
+   - 開始第 3 步前不提示；未解鎖且非買斷玩家永遠不提示。裝置報告解鎖鍵以 `past+present` 組合永久紀錄（仿 `unlockedTypes`），完成第 3 步長出視角層不重看廣告。
 7. 結果頁按鈕（三階段都有「生成卡片」）：
 
    | 階段 | 免費玩家 | 買斷玩家 |
    | --- | --- | --- |
    | 現在的你 | 生成卡片／繼續：以前的你／重測 | 相同 |
-   | 以前的你 | 生成卡片／繼續：別人眼中的你／🔒解鎖完整報告／重測 | 生成卡片／繼續：別人眼中的你／看報告／重測 |
-   | 別人眼中的你 | 生成卡片／🔒解鎖完整報告／重測 | 生成卡片／看報告／重測 |
+   | 以前的你 | 生成卡片／繼續：別人眼中的你／看報告（頁內看廣告解鎖）／重測 | 生成卡片／繼續：別人眼中的你／看報告／重測 |
+   | 別人眼中的你 | 生成卡片／看報告（頁內看廣告解鎖）／重測 | 生成卡片／看報告／重測 |
 
    「生成卡片」沿用既有規則：免費看廣告或已解鎖該型別，買斷直接生成。第 1 步沒有報告入口，第 2／3 步才有。「切換」按鈕移除，改由 picker 切換；ResultView 最多 5 個按鈕。
 8. picker 與結果頁都顯示各脈絡最新的 typeID，免費與買斷皆然（存於 `ContextResults`，與 IAP 無關）。`unlockedTypes` 是「已解鎖可生成卡片的型別」權限紀錄，不是結果歷史；重測不會移除其中 ID，但也不會列出三次結果。舊結果想保留只能靠已存的照片或報告。
@@ -67,7 +68,7 @@
 3. 連線：以前→現在有變用黃色實線；現在→別人有落差用藍色虛線；不變用細灰線。
 4. 標記：0 變顯示 `zeroChange.badgeText`；3／4 維顯示 `multiShift.badgeText["3"]`／`["4"]`。
 5. 鎖定提示在表格下方「解鎖第 3 脈絡，看別人眼中的你」，可點擊直接開第 3 測（報告只在 ≥2 步後出現，因此此時條件必定成立）。
-6. 深色模式用 Asset Catalog Color Set；VoiceOver 讀「以前，內向」；支援 Dynamic Type 與 reduceMotion。
+6. 深色模式用 Asset Catalog Color Set；VoiceOver 讀列名＋字母（如「以前 I, EI」），不另加中文字名（決策：字母含義使用者已知，免維護對照表）；支援 Dynamic Type 與 reduceMotion。
 7. 匯出圖片與畫面共用同一套繪製常數與顏色，避免畫面與匯出不一致。
 
 ## 五、演算法與拼接
@@ -82,8 +83,8 @@
 ## 六、匯出圖片
 1. `CardRenderer` 新增報告繪製：寬 1080，先以 `NSString.boundingRect(with: .usesLineFragmentOrigin)` 量每段，再算總高，動態建立 `UIGraphicsImageRenderer`。
 2. 高度上限約 4000px；若超額，縮小字級重繪，**始終輸出單張圖片**，不自動分頁（分頁會變成多張照片，與「存照片」流程衝突）。以 190–390 字實務上碰不到上限。量測與繪製用同一字型參數，避免低估裁字。
-3. 存照片用既有 `UIImageWriteToSavedPhotosAlbum`；`Info.plist` 已有 `NSPhotoLibraryAddUsageDescription`，文案維持不變，不需新增 key；拒絕權限時提示去設定開啟。
-4. 檔名：2 步（`others` 未完成）用 `fastmbti-{past}-{present}.png`，例如 `fastmbti-INTJ-ENTP.png`；3 步用 `fastmbti-{past}-{present}-{others}.png`，例如 `fastmbti-INTJ-ENFP-ENTJ.png`。因模板種子固定，型別組合可唯一識別報告內容。
+3. 存照片用 `PHPhotoLibrary.performChanges`（取代無完成回呼的 `UIImageWriteToSavedPhotosAlbum`，以便執行 §2.6 三分流：存檔成功／拒絕權限／其他失敗）；流程為請求授權 → 寫入原圖 → 以 completion 結果分流。`Info.plist` 已有 `NSPhotoLibraryAddUsageDescription`，文案維持不變，不需新增 key；拒絕權限時彈提示（文案 `ui.report.photoDenied`，含「去設定」鈕開啟系統設定）；其他寫入失敗提示 `ui.report.photoFailed` 並取消進行中的重測。
+4. 檔名：2 步（`others` 未完成）用 `fastmbti-{past}-{present}.png`，例如 `fastmbti-INTJ-ENTP.png`；3 步用 `fastmbti-{past}-{present}-{others}.png`，例如 `fastmbti-INTJ-ENFP-ENTJ.png`。因模板種子固定，型別組合可唯一識別報告內容。以 `UIImage` 建立的相簿 asset 不帶自訂檔名（iOS 照片 App 亦不顯示檔名），故檔名規範適用於暫存／匯出檔案，相簿存檔不保證 asset 檔名。
 5. 型別卡維持原 1080×1350 與原有廣告／Pro 解鎖，不改。
 
 ## 七、完整 JSON 文案庫（`reportTemplates.json` v1.2）
@@ -285,16 +286,16 @@
 ## 八、實作位置與本地化
 1. JSON 放 `FastMBTI/Sources/FastMBTICore/Resources/reportTemplates.json`，`Package.swift` 加 `.copy(...)`，`Bundle.module` 載入；EN 階段另加同目錄 `reportTemplates.en.json`，id／placeholder 與 zh-Hant 版一致，`axisLabels` 與 `{remainingLabels}` 用首字大寫的英文片語（如 `How you get your energy`）。
 2. 比對／拼接引擎放 `FastMBTICore`，新增 `ReportEngine.swift`、`ReportInput.swift`；4×3 時間軸放 `FastMBTI/App/FastMBTI/TimelineComparisonView.swift`。
-3. 匯出繪製放 `CardRenderer.swift` 擴充；既有 `CardView` 可直接複用（傳入報告圖片與存檔 closure），不用另開 view；報告畫面本身用 sheet 呈現（與既有卡片一致），不用 push。
-4. 新增 key 進 `Localizable.xcstrings`：`ui.report.view`、`ui.report.unlock`、`ui.report.unlockHint`、`ui.report.paywall.title`、`ui.report.savePhoto`、`ui.report.retakeWarning`。`xcstrings` 的 sourceLanguage 是 en，所以每個 key 都要填 en 值（EN 階段直接沿用）；zh-Hant 為本階段實際顯示語系，ja/ko 先留空，上線後再補。
+3. 匯出繪製放 `CardRenderer.swift` 擴充；存檔走靜默寫入相簿（§2.6 定案，不秀 `CardView`），`CardView` 僅型別卡使用；報告畫面本身用 sheet 呈現（`DeviceReportView`，與既有卡片一致），不用 push。
+4. 新增 key 進 `Localizable.xcstrings`：`ui.report.view`、`ui.report.lockedDetail`、`ui.report.unlockAd`、`ui.report.unlockHint`、`ui.report.savePhoto`、`ui.report.retakeWarning`、`ui.report.retakeSave`、`ui.report.retakeDirect`、`ui.report.retakeNote`、`ui.report.photoDenied`、`ui.report.photoFailed`、`ui.report.openSettings`、`ui.report.unlockOthers`、`ui.report.col.past`／`present`／`others`，及 `ui.result.continueNext`（不再用 `ui.report.unlock`／`ui.report.paywall.title`）。`xcstrings` 的 sourceLanguage 是 en，每個 key 都要填 en 值並附 zh-Hant；ja/ko 先留空，上線後再補。
 5. `StoreManager` 的 `isPro` 為付款狀態來源，不新增快取。`hasViewedReport` 加進 `LocalDataStore.Key`，以 `UserDefaults` 持久化。
-6. 新增 en 與 zh-Hant JSON 的 id／template key parity 檢查（沿用 `scripts/check_quotes*.py` 模式），確保雙語模板一一對應。
+6. en 與 zh-Hant JSON 的 id／template key parity 由 `ReportEngineTests`（XCTest）覆蓋，確保雙語模板一一對應。
 
 ## 九、測試與驗收
 1. 引擎單元測試：0／1／2／3／4 維、優先序前 2 維、`{remainingLabels}` 代入與雙語連接詞、8 個 directionKey、視角 0 差異與 ≥1 差異、缺模板回退、固定種子一致性、雙語 id parity，以及「完成第 3 步後時間段文案不變」。
-2. 狀態測試：順序門檻與漸進式揭露、三結果頁按鈕矩陣（無「切換」，最多 5 個）、免費／買斷都能完成三測、報告按鈕文案、付費牆與取消、重測提示（`isPro`＋持久化的 `hasViewedReport`）三種結果（存檔成功／拒絕權限／其他失敗）、重測重算（分 past／others）、語系旗標（`Bundle.main.preferredLocalizations.first`）控制入口與付費牆條目。
+2. 狀態測試：順序門檻與漸進式揭露、三結果頁按鈕矩陣（無「切換」，最多 5 個）、免費／買斷都能完成三測、報告按鈕文案（免費／買斷同為「看報告」，免費頁內廣告解鎖）、付費牆與取消、重測提示（（`isPro` 或廣告解鎖組合）＋持久化的 `hasViewedReport`）三種結果（存檔成功／拒絕權限／其他失敗）、重測重算（分 past／others）、語系旗標（`Bundle.main.preferredLocalizations.first`）控制入口與付費牆條目。
 3. UI 測試：三種視覺狀態、維度聯動捲動、鎖定提示點擊跳轉、hero 三步說明與路線點、Dynamic Type、VoiceOver identifier、匯出圖無裁切、2 步／3 步檔名正確。
-4. 驗收：三測完成＋買斷後可手動進報告；第 3 步完成後第三層長出且時間段不變；報告可存照片；重測前提示只對看過報告的買斷玩家；目前只有 zh-Hant 看得到報告入口與付費牆報告條目，en 於 EN 階段開放，ja/ko 上線後開放。
+4. 驗收：完成 ≥2 步後可手動進報告（免費預覽、看廣告或買斷解鎖全文）；第 3 步完成後第三層長出且時間段不變；報告可存照片；重測前提示只對看過報告且（買斷或已廣告解鎖）的玩家；目前 zh-Hant、en 看得到報告入口與付費牆報告條目，ja/ko 上線後開放。
 
 ## 十、建議執行順序
 1. 導入 v1.2 JSON＋`ReportEngine`，跑測試矩陣與文案 id parity 檢查。
@@ -309,13 +310,13 @@
 - 免費額度：10,000 neurons/天（全帳號共享）。
 - 額度用完：顯示「服務器繁忙，明天再試」，不重試。
 - 呼叫參數（2026-12-10 REST 實測）：`chat_template_kwargs: { enable_thinking: false }`、`temperature: 0.7`、`max_tokens: 6000`。未關閉 thinking 時 reasoning 暴增（completion 3900–5000 tokens、平均 169 neurons/份，`max_tokens < 6000` 會截斷至 content 為空）；`reasoning_effort: minimal` 與 `thinking: { type: disabled }` 經 REST 實測無效。Worker binding 經 remote dev 實測可透傳（`scripts/worker-ai-report`）。
-- 實測單份報告：REST 僅 §1 實驗關閉 thinking 平均 ~40 neurons（`ai-report/results-v2.json`）；Worker 完整 prompt（§1＋§4＋§4.1＋§5）雙語 regression 實測 zh-Hant 平均約 69 neurons（Input ~3370 tokens、單次 56–82，含偶發 retry 攤提）、en 平均約 42 neurons（Input ~2640 tokens）（`ai-report/results-worker-v1.json`，14 cases全過）；未關閉 thinking 時 ~169 neurons/份（`results-v1.json`），不可上線。
-- 免費日產量：zh 約 145 份/天、en 約 235 份/天（完整 prompt 實測推估，混語系介於其間）。
+- 實測單份報告：REST 僅 §1 實驗關閉 thinking 平均 ~40 neurons（`ai-report/results-v2.json`）；Worker 完整 prompt（§1＋§4＋§4.1＋§5）雙語 regression 實測 zh-Hant 平均約 77 neurons/call（Input ~3840 tokens）、en 平均約 44 neurons/call（Input ~3010 tokens），retry 約 15% 另計（`ai-report/results-worker-v1.json`，14 cases全過）；未關閉 thinking 時 ~169 neurons/份（`results-v1.json`），不可上線。
+- 免費日產量：zh 約 115–130 份/天、en 約 200–225 份/天（單次 call 均值推估，未含 retry 攤提）。
 
 ### 11.2 服務架構
 - iOS → Cloudflare Worker → LLM → Worker → iOS。
 - Worker 職責：IAP 驗證、限流、輸入清洗、Prompt 組裝、LLM 调用、JSON schema 驗證、postprocess 確定性覆寫、錯誤處理。
-- Postprocess（以 `scripts/worker-ai-report/src/index.js` 為準；LLM 輸出僅第一線，覆寫為準；實測 `disclaimer` 自創、`advice` 前綴與缺資料固定句皆系統性不遵守）：輸入驗證先行（`past/present/others` 符合 `^[EI][SN][TF][JP]$`、`jobSatisfaction` 1–5、自由文本各 ≤200 字，不符回 400）→ strip code fence 與尾隨多餘字元、取首個完整 JSON → 驗證 9 keys 與陣列 3–5 條，失敗 retry 1 次（降 temperature 並附中文修正指令）；`disclaimer` 由 Worker 常數覆寫（常數經 `gen-system-prompt.py` 從 prompt §6 產生，模型填空字串）；`others` 缺失時 `perspectiveGap` 整欄覆寫固定句、`advice` 末條覆寫固定句；職位／滿意度／轉職考量任一缺時 `jobFitAnalysis` 強制核心句開頭＋僅已提供欄位的模板過渡，三項皆提供時若模型誤寫核心句則 strip；`advice` 前綴 strip 後依位置重組（首條 `今天：`、其餘 `中期：`，恰好一條「今天」）；結尾短箋缺第二人稱收尾時自動補範本句（`others` 缺失時補在 `migrationNarrative` 結尾，否則補在 `perspectiveGap` 結尾）；功能代碼與輸入鍵名以中文詞替換；雞湯詞與確切歲數斷言掃描命中 → retry。
+- Postprocess（以 `scripts/worker-ai-report/src/index.js` 為準；LLM 輸出僅第一線，覆寫為準；實測 `disclaimer` 自創、`advice` 前綴與缺資料固定句皆系統性不遵守）：輸入驗證先行（`past/present/others` 符合 `^[EI][SN][TF][JP]$`、`jobSatisfaction` 1–5、自由文本各 ≤200 字，不符回 400）→ strip code fence 與尾隨多餘字元、取首個完整 JSON → 驗證 9 keys 與陣列 3–5 條，失敗 retry 1 次（降 temperature 並附中文修正指令）；`disclaimer` 由 Worker 常數覆寫（常數經 `gen-system-prompt.py` 從 prompt §6 產生，模型填空字串）；`others` 缺失時 `perspectiveGap` 整欄覆寫固定句、`advice` 末條覆寫固定句；職位／滿意度／轉職考量任一缺時 `jobFitAnalysis` 強制核心句開頭（未照寫以核心句＋模板過渡保底；照寫則保留偏好維度分析，但點名/推薦具體職位產業的措辭命中即 retry），三項皆提供時若模型誤寫核心句則 strip；`advice` 前綴 strip 後依位置重組（首條 `今天：`、其餘 `中期：`，恰好一條「今天」）；結尾短箋缺第二人稱收尾時自動補範本句（`others` 缺失時補在 `migrationNarrative` 結尾，否則補在 `perspectiveGap` 結尾）；功能代碼與輸入鍵名以中文詞替換；雞湯詞與確切歲數斷言掃描命中 → retry。
 - API key 存於 Worker Secret，iOS 不接觸。
 
 ### 11.3 輸入與 Prompt
@@ -328,7 +329,7 @@
   - `consideringJobChange` 是否考慮換工作：是 / 否 / 不確定（送出 `yes`/`no`/`unsure`）
   - 下拉顯示文字依 locale；`jobTitle`/`ageRange`/`lifeStatus`/`interests` 送出目前語系顯示標籤，不另建代碼表。
 - Prompt 包含：MBTI 代碼（past/present/others）、用戶填寫內容、語言。
-- Prompt 組裝：system = prompt 的 §1＋§4＋§4.1＋§5（不得只送 §1：2026-12-10 實驗 harness 僅送 §1＋§2＋§3 時，§4 的前綴、能量對照、短箋規則全數不遵守）；user = §2 模板填值＋§3 schema。依 `locale` 選 zh 版（`prompt-v1.1.md`）或 en 版（`prompt-v1.1.en.md`），其他語系回 400。§6 免責聲明不送模型，經 gen 脚本產生 Worker 常數覆寫。
+- Prompt 組裝：system = prompt 的 §1＋§4＋§4.1＋§5（不得只送 §1：2026-12-10 實驗 harness 僅送 §1＋§2＋§3 時，§4 的前綴、能量對照、短箋規則全數不遵守）；user = §2 模板填值＋§3 schema。依 `locale` 選 zh 版（`prompt-v1.2.md`）或 en 版（`prompt-v1.2.en.md`），其他語系回 400。§6 免責聲明不送模型，經 gen 脚本產生 Worker 常數覆寫。
 - AI 生成：遷移敘事、當前傾向、工作匹配分析、他人視角、優勢、缺點/成長邊界、建議、免責聲明。
 
 ### 11.4 限流與請求條件
@@ -351,7 +352,7 @@
 - App Store 隐私标签：声明数据发送给第三方 AI 服务。
 
 ### 11.7 Prompt 版本（僅後端/Git，不回傳給客戶端）
-- Prompt 模板存於 Git，每次修改 bump 版本號（例如 `prompt-v1.1`，檔名 `prompt-v1.1.md` 與版號一致）。
+- Prompt 模板存於 Git，每次修改 bump 版本號（例如 `prompt-v1.2`，檔名 `prompt-v1.2.md` 與版號一致）。
 - 版本號僅用於後端日誌與除錯，不回傳給客戶端，用戶無感知。
 - 用途：追蹤 Prompt 迭代、排查品質問題、A/B 測試。
 
@@ -363,8 +364,8 @@
 
 ## 十二、產品定位與 MVP 決策（2026-12-09）
 
-1. 免費：裝置端「軌跡總覽」（4×3 時間軸 + 基礎遷移句）作為 teaser。
-2. IAP $2.99：解鎖 AI 個人化報告配額（每日 3 次 / 每月 20 次）+ 去廣告 + 全 16 型。
-3. AI 報告聚焦：自我變化（past→present）+ 視角落差（present vs others），非單一 MBTI 分析。
-4. MVP：先完成 AI Prompt + Schema + Worker，再接 iOS；裝置端報告保留為免費 teaser。
-5. 成本：免費額度 10,000 neurons/天 ≈ zh 145 份/en 235 份（完整 prompt 實測 zh ~69、en ~42 neurons/份、關閉 thinking，見 §11.1）；超額顯示「服務器繁忙，明天再試」。
+1. 裝置報告（廣告變現）：4×3 時間軸＋摘要句免費預覽，逐維講解看獎勵廣告解鎖（以 `past+present` 組合永久紀錄）；買斷免廣告。此份不是 AI 報告。
+2. IAP $2.99：解鎖 AI 個人化報告配額（每日 3 次 / 每月 20 次）+ 裝置報告免廣告 + 去廣告 + 全 16 型。
+3. AI 報告聚焦：自我變化（past→present）+ 視角落差（present vs others），非單一 MBTI 分析；純文字段落，不含 4×3 圖。
+4. MVP 順序：先交付裝置報告（`ReportEngine` 已完成，UI 接線中）；AI 報告第二階段（Prompt + Schema + Worker 本機已完成，待 deploy＋IAP 驗證＋限流後再接 iOS）。
+5. 成本：免費額度 10,000 neurons/天 ≈ zh 115–130 份/en 200–225 份（完整 prompt 實測 zh ~77、en ~44 neurons/call、關閉 thinking，未含 retry，見 §11.1）；超額顯示「服務器繁忙，明天再試」。

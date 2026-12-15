@@ -91,18 +91,26 @@ final class LocalDataStoreTests: XCTestCase {
         XCTAssertTrue(store.loadAdsRemovedCache())
     }
 
+    func testUnlockedReportsRoundTripByPairKey() {
+        store.saveUnlockedReports(["INTJ-ENFP"])
+
+        XCTAssertEqual(store.loadUnlockedReports(), ["INTJ-ENFP"])
+    }
+
     func testResetAllRemovesLocalData() {
         var results = ContextResults()
         results.record("INTJ", for: .present)
         store.saveContextResults(results)
         store.saveQuizProgress(QuizProgress(context: .present, currentID: "social"))
         store.saveUnlockedTypes(["INTJ"])
+        store.saveUnlockedReports(["INTJ-ENFP"])
 
         store.resetAll()
 
         XCTAssertEqual(store.loadContextResults(), ContextResults())
         XCTAssertNil(store.loadQuizProgress())
         XCTAssertEqual(store.loadUnlockedTypes(), [])
+        XCTAssertEqual(store.loadUnlockedReports(), [])
         XCTAssertEqual(store.loadQuizVersion(), 0)
     }
 }

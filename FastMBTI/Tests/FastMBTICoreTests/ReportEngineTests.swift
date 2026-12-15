@@ -83,4 +83,64 @@ final class ReportEngineTests: XCTestCase {
         let three = try ReportEngine.generate(past: "INTJ", present: "ENFP", others: "ENTJ", localeIdentifier: "zh-Hant")
         XCTAssertEqual(two.time, three.time)
     }
+
+    func testAllEightTimeDirectionsProduceSentences() throws {
+        // Each pair differs on exactly one axis, covering all 8 directionKeys.
+        let pairs: [(past: String, present: String)] = [
+            ("ENTJ", "INTJ"), ("INTJ", "ENTJ"), // EI both ways
+            ("ISTJ", "INTJ"), ("INTJ", "ISTJ"), // SN both ways
+            ("INFJ", "INTJ"), ("INTJ", "INFJ"), // TF both ways
+            ("INTP", "INTJ"), ("INTJ", "INTP")  // JP both ways
+        ]
+        for pair in pairs {
+            let report = try ReportEngine.generate(past: pair.past, present: pair.present, localeIdentifier: "zh-Hant")
+            XCTAssertEqual(report.time.axisSentences.count, 1, "\(pair.past)->\(pair.present)")
+            XCTAssertFalse(report.time.axisSentences.first?.isEmpty ?? true, "\(pair.past)->\(pair.present) empty sentence")
+        }
+    }
+
+    func testPerspectiveReverseDirectionsProduceSentences() throws {
+        let forward = try ReportEngine.generate(past: "INTJ", present: "ENTJ", others: "INTJ", localeIdentifier: "zh-Hant")
+        XCTAssertFalse(forward.perspective!.diffSentences.isEmpty)
+        XCTAssertTrue(forward.perspective!.diffSentences.allSatisfy { !$0.isEmpty })
+        let reverse = try ReportEngine.generate(past: "ENTJ", present: "INTJ", others: "ENTJ", localeIdentifier: "en")
+        XCTAssertFalse(reverse.perspective!.diffSentences.isEmpty)
+        XCTAssertTrue(reverse.perspective!.diffSentences.allSatisfy { !$0.isEmpty })
+    }
+
+    func testMissingTransitionFallsBackToFirstTemplate() throws {
+        let zh = try ReportEngine.loadTemplates(localeIdentifier: "zh-Hant")
+        var transitions = zh.axisTransitions
+        transitions.removeValue(forKey: "I_TO_E")
+        let damaged = ReportTemplates(
+            meta: zh.meta,
+            zeroChange: zh.zeroChange,
+            multiShift: zh.multiShift,
+            perspectiveSection: zh.perspectiveSection,
+            axisTransitions: transitions
+        )
+        let report = try ReportEngine.generate(
+            input: ReportInput(past: "INTJ", present: "ENTJ", localeIdentifier: "zh-Hant"),
+            templates: damaged
+        )
+        XCTAssertEqual(report.time.axisSentences.count, 1)
+        XCTAssertFalse(report.time.axisSentences.first?.isEmpty ?? true)
+    }
+
+    func testZeroChangeWithEmptyTemplatesDoesNotCrash() throws {
+        let zh = try ReportEngine.loadTemplates(localeIdentifier: "zh-Hant")
+        let damaged = ReportTemplates(
+            meta: zh.meta,
+            zeroChange: ReportZeroChange(badgeText: zh.zeroChange.badgeText, templates: []),
+            multiShift: zh.multiShift,
+            perspectiveSection: zh.perspectiveSection,
+            axisTransitions: zh.axisTransitions
+        )
+        let report = try ReportEngine.generate(
+            input: ReportInput(past: "INTJ", present: "INTJ", others: "ENTJ", localeIdentifier: "zh-Hant"),
+            templates: damaged
+        )
+        XCTAssertTrue(report.time.narrative.contains("INTJ"))
+        XCTAssertFalse(report.perspective!.diffSentences.isEmpty)
+    }
 }

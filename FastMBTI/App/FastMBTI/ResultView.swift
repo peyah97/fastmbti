@@ -6,7 +6,10 @@ struct ResultView: View {
     let context: Context
     let completedCount: Int
     let store: StoreManager
-    let switchContext: () -> Void
+    var nextContext: Context?
+    var onContinue: (() -> Void)?
+    var showsReport: Bool = false
+    var onViewReport: (() -> Void)?
     let retake: () -> Void
     let openPurchase: () -> Void
     let generateCard: () -> Void
@@ -110,12 +113,28 @@ struct ResultView: View {
             .accessibilityIdentifier("result.openPurchase")
         }
 
-        Button(action: switchContext) {
-            Text(ContextCopy.string("ui.context.switch"))
+        if let nextContext, let onContinue {
+            Button(action: onContinue) {
+                Text(
+                    String(
+                        format: ContextCopy.string("ui.result.continueNext"),
+                        ContextCopy.string(nextContext.titleKey)
+                    )
+                )
                 .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("result.continueNext")
         }
-        .buttonStyle(.bordered)
-        .accessibilityIdentifier("result.switchContext")
+
+        if showsReport, let onViewReport {
+            Button(action: onViewReport) {
+                Text(ContextCopy.string("ui.report.view"))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("result.viewReport")
+        }
 
         Button(action: retake) {
             Text(ContextCopy.string("ui.context.retake"))
@@ -132,7 +151,6 @@ struct ResultView: View {
         context: .present,
         completedCount: 1,
         store: StoreManager(),
-        switchContext: {},
         retake: {},
         openPurchase: {},
         generateCard: {},
@@ -147,7 +165,6 @@ struct ResultView: View {
         context: .present,
         completedCount: 1,
         store: StoreManager(),
-        switchContext: {},
         retake: {},
         openPurchase: {},
         generateCard: {},

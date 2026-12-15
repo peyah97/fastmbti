@@ -20,6 +20,7 @@ public final class LocalDataStore {
         public static let walletAddedTypes = "walletAddedTypes"
         public static let adsRemoved = "ads_removed"
         public static let hasViewedReport = "hasViewedReport"
+        public static let unlockedReports = "unlockedReports"
     }
 
     public static let currentQuizVersion = 1
@@ -84,6 +85,16 @@ public final class LocalDataStore {
         defaults.set(value, forKey: Key.adsRemoved)
     }
 
+    /// Keys are `past-present` type pairs: unlocking the pair also covers the
+    /// perspective layer that appears after the third context completes.
+    public func loadUnlockedReports() -> Set<String> {
+        Set(defaults.stringArray(forKey: Key.unlockedReports) ?? [])
+    }
+
+    public func saveUnlockedReports(_ keys: Set<String>) {
+        defaults.set(keys.sorted(), forKey: Key.unlockedReports)
+    }
+
     public func loadHasViewedReport() -> Bool {
         defaults.bool(forKey: Key.hasViewedReport)
     }
@@ -116,7 +127,8 @@ public final class LocalDataStore {
             Key.unlockedTypes,
             Key.walletAddedTypes,
             Key.adsRemoved,
-            Key.hasViewedReport
+            Key.hasViewedReport,
+            Key.unlockedReports
         ]
         for key in keys {
             defaults.removeObject(forKey: key)

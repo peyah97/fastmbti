@@ -97,6 +97,7 @@
 - `App Group` = `group.app.fastmbti.ios`（已註冊並指派給 App ID 與 widget App ID）
 - 主 App ID capabilities：App Groups ✓、In-App Purchase ✓、Wallet ✓（2026-11-23 於 Developer Portal 補勾）
 - `Pass Type ID` = `pass.fastmbti.result`；Pass certificate `fast mbti Pass`（到期 2027-12-23）已匯入 login Keychain；私鑰／`.p12` 在 `~/.keys/fastmbti-pass/`（不進 repo），`.p12` 密碼存 Keychain item `fastmbti-pass-p12`
+- CloudKit server-to-server Key ID（Production）= `326c061d164e59426ec5cf686c8de712212ab51cac1887412be395de7bc83491`（container `iCloud.app.fastmbti.ios`，Worker secret `CK_KEY_ID`；Development 另有 `4a64fd3db5081ec22699cd4667aa359c8c92c13f6315358eed7769b848de893c`；私鑰在 `~/.keys/fastmbti-cloudkit/eckey8.pem`，不進 repo。Key 依環境分開建立）
 - `Team ID` / `App ID Prefix` = `AMX7659GJJ`（個人帳號 `Account Holder`）
 - 簽名：Release 用 `fastmbti_AppStore` provisioning profile + `Apple Distribution` 手動簽（Xcode 已另產 `Apple Development`）；Archive 成功於 `FastMBTI/build/FastMBTI.xcarchive`
 - `Apple ID (數字)` = `6838271103`

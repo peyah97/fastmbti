@@ -22,7 +22,9 @@ final class RewardService: NSObject, ObservableObject {
             ad.fullScreenContentDelegate = self
             rewardedAd = ad
         } catch {
-            noteFailure()
+            // Do not count here: showAd() runs right after loadAdIfNeeded()
+            // in the same user tap and counts the missing ad once. Counting
+            // both places made a single offline tap trigger the grace unlock.
         }
     }
 
@@ -68,6 +70,7 @@ extension RewardService: FullScreenContentDelegate {
         didFailToPresentFullScreenContentWithError error: Error
     ) {
         Task { @MainActor in
+            self.rewardedAd = nil
             self.noteFailure()
             self.triggerFailureIfNeeded()
         }

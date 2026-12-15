@@ -86,6 +86,12 @@ public enum ReportEngine {
 
     public static func generate(input: ReportInput) throws -> Report {
         let templates = try loadTemplates(localeIdentifier: input.localeIdentifier)
+        return try generate(input: input, templates: templates)
+    }
+
+    /// Internal overload so tests can inject damaged templates and verify
+    /// the missing-template fallback instead of only the bundled JSON.
+    static func generate(input: ReportInput, templates: ReportTemplates) throws -> Report {
         let meta = templates.meta
         let axesOrder = meta.axesOrder
         let past = input.past.uppercased()
@@ -146,8 +152,12 @@ public enum ReportEngine {
         let count = changed.count
 
         if count == 0 {
-            let template = templates.zeroChange.templates[Int(seed % UInt64(templates.zeroChange.templates.count))]
-            let text = applyPlaceholders(template.text, values: ["past": past, "present": present])
+            let templateText = templates.zeroChange.templates.first.map { _ in
+                templates.zeroChange.templates[Int(seed % UInt64(templates.zeroChange.templates.count))].text
+            } ?? (localeIdentifier.hasPrefix("en")
+                ? "From {past} back then to {present} now, none of your four core dimensions changed."
+                : "從以前的 {past} 到現在的 {present}，你的 4 個核心維度一個都沒變。")
+            let text = applyPlaceholders(templateText, values: ["past": past, "present": present])
             return ReportTimeSection(
                 badgeText: templates.zeroChange.badgeText,
                 summary: nil,
@@ -209,11 +219,20 @@ public enum ReportEngine {
         guard let from = letter(past, axis: axis),
               let to = letter(present, axis: axis) else { return "" }
         let key = "\(from)_TO_\(to)"
-        guard let transition = templates.axisTransitions[key] else { return "" }
-        let list = transition.timeShiftTemplates
+        // Missing-template fallback (spec §五.6): first template of this
+        // transition, else of the first transition in sorted-key order,
+        // else the zero-change template, else empty.
+        let list = templates.axisTransitions[key]?.timeShiftTemplates
+            ?? templates.axisTransitions[templates.axisTransitions.keys.sorted().first ?? ""]?.timeShiftTemplates
+            ?? templates.zeroChange.templates
         guard !list.isEmpty else { return "" }
         let index = Int(stableHash(String(seed) + axis) % UInt64(list.count))
         return list[index].text
+    }
+
+    private static func fallbackPerspectiveText(templates: ReportTemplates) -> String {
+        templates.axisTransitions[templates.axisTransitions.keys.sorted().first ?? ""]?.perspectiveDiffText
+            ?? templates.perspectiveSection.zeroDiffText
     }
 
     // MARK: - Perspective
@@ -237,7 +256,8 @@ public enum ReportEngine {
                 guard let from = letter(present, axis: axis),
                       let to = letter(others, axis: axis) else { return "" }
                 let key = "\(from)_TO_\(to)"
-                return templates.axisTransitions[key]?.perspectiveDiffText ?? ""
+                return templates.axisTransitions[key]?.perspectiveDiffText
+                    ?? fallbackPerspectiveText(templates: templates)
             }
         }
 

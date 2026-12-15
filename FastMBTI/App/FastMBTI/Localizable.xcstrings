@@ -3594,25 +3594,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Who you were, who you are now, and how other people see you. Same 3–6 questions, three times. See how far the answers drift."
+            "value": "You now → past you → how others see you. Finish one part to unlock the next. Same 3–6 questions, three times — see how far the answers drift."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "以前的你、現在的你、別人眼中的你。同一組 3–6 題，各玩一次，看看三個答案差多少。"
+            "value": "現在的你 → 以前的你 → 別人眼中的你，完成一段才解鎖下一段。同一組 3–6 題，各玩一次，看看三個答案差多少。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "昔のあなた、今のあなた、周りから見たあなた。同じ3–6問を3回。答えがどれだけズレるか見てみよう。"
+            "value": "今のあなた → 昔のあなた → 周りから見たあなた。1つ終わるごとに次が解放されます。同じ3–6問を3回。答えがどれだけズレるか見てみよう。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "예전의 너, 지금의 너, 다른 사람이 보는 너. 같은 3–6문항을 세 번. 답이 얼마나 달라지는지 보자."
+            "value": "지금의 너 → 예전의 너 → 다른 사람이 보는 너. 하나를 마치면 다음이 열립니다. 같은 3–6문항을 세 번. 답이 얼마나 달라지는지 보자."
           }
         }
       }
@@ -3768,7 +3768,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Which type do people see?"
+            "value": "Which type do you think others see in you?"
           }
         },
         "zh-Hant": {
@@ -4290,13 +4290,302 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Full three-context comparison report"
+            "value": "Full report without ads"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "完整三脈絡對照報告"
+            "value": "免廣告看完整報告"
+          }
+        }
+      }
+    },
+    "ui.report.col.others": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Others"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別人"
+          }
+        }
+      }
+    },
+    "ui.report.col.past": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以前"
+          }
+        }
+      }
+    },
+    "ui.report.col.present": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在"
+          }
+        }
+      }
+    },
+    "ui.report.lockedDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The per-letter explanation is locked"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逐字母講解已鎖定"
+          }
+        }
+      }
+    },
+    "ui.report.openSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去設定"
+          }
+        }
+      }
+    },
+    "ui.report.photoDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please enable photo access in Settings so photos can be saved."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請至設定開啟相簿權限，照片才能儲存。"
+          }
+        }
+      }
+    },
+    "ui.report.photoFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to save the photo. Please try again."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片儲存失敗，請再試一次。"
+          }
+        }
+      }
+    },
+    "ui.report.retakeDirect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retake now"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接重測"
+          }
+        }
+      }
+    },
+    "ui.report.retakeNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retaking updates this report. Save a photo to keep it."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重測會更新報告，想留著請先存照片"
+          }
+        }
+      }
+    },
+    "ui.report.retakeSave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save photo first"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先存照片"
+          }
+        }
+      }
+    },
+    "ui.report.retakeWarning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retaking will update your report. Save a photo first if you want to keep this one?"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重測會更新報告，想留著這份請先存照片？"
+          }
+        }
+      }
+    },
+    "ui.report.savePhoto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save photo"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存照片"
+          }
+        }
+      }
+    },
+    "ui.report.unlockAd": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch ad to unlock full explanation"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告解鎖完整講解"
+          }
+        }
+      }
+    },
+    "ui.report.unlockHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One ad unlocks this report permanently. Pro removes ads."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一支廣告永久解鎖這份報告，買斷免廣告"
+          }
+        }
+      }
+    },
+    "ui.report.unlockOthers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock the 3rd context to see how others see you"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解鎖第 3 脈絡，看別人眼中的你"
+          }
+        }
+      }
+    },
+    "ui.report.view": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View report"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看報告"
+          }
+        }
+      }
+    },
+    "ui.result.continueNext": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue: %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續：%@"
           }
         }
       }

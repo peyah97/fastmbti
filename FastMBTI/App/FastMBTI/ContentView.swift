@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import Photos
 import FastMBTICore
 
 enum Screen: Equatable {
@@ -29,7 +30,7 @@ enum DotStage: Equatable {
 @MainActor
 @Observable
 final class AppModel {
-    static let reportEnabledLocales: Set<String> = ["zh-Hant"]
+    static let reportEnabledLocales: Set<String> = ["zh-Hant", "en"]
 
     let tree: QuizTree?
     private let store: LocalDataStore
@@ -63,6 +64,9 @@ final class AppModel {
         if ProcessInfo.processInfo.arguments.contains("-uiTestResetLocalData") {
             store.resetAll()
             hasPlayedIntro = false
+        }
+        if ProcessInfo.processInfo.arguments.contains("-uiTestUnlockAllReports") {
+            store.saveUnlockedReports(["*"])
         }
         #endif
         store.prepareForLaunch()
@@ -125,8 +129,18 @@ final class AppModel {
             return false
         }
 
+        guard canStart(context) else { return false }
+
         begin(context)
         return true
+    }
+
+    /// Sequential gate: an unfinished context opens only after every earlier
+    /// context in `allCases` order is completed. Retakes always allowed.
+    func canStart(_ context: Context) -> Bool {
+        guard results[context] == nil else { return true }
+        guard let index = Context.allCases.firstIndex(of: context) else { return false }
+        return Context.allCases[..<index].allSatisfy { results[$0] != nil }
     }
 
     func resume() {
@@ -182,6 +196,22 @@ final class AppModel {
         store.loadUnlockedTypes().contains(typeID)
     }
 
+    static func reportUnlockKey(past: String, present: String) -> String {
+        "\(past.uppercased())-\(present.uppercased())"
+    }
+
+    func isReportUnlocked(past: String, present: String) -> Bool {
+        let keys = store.loadUnlockedReports()
+        // "*" is a UI-test-only wildcard (see DEBUG launch args in init).
+        return keys.contains("*") || keys.contains(Self.reportUnlockKey(past: past, present: present))
+    }
+
+    func unlockReport(past: String, present: String) {
+        var keys = store.loadUnlockedReports()
+        keys.insert(Self.reportUnlockKey(past: past, present: present))
+        store.saveUnlockedReports(keys)
+    }
+
     /// One unlocked type covers every output path (save / Wallet).
     func unlock(_ typeID: String) {
         var types = store.loadUnlockedTypes()
@@ -230,10 +260,29 @@ final class AppModel {
 struct ContentView: View {
     @State private var model = AppModel()
     @State private var store = StoreManager()
-    @State private var showPurchase = false
     @State private var rewardService = RewardService()
-    @State private var generatedCard: UIImage?
-    @State private var showCard = false
+
+    // Single sheet slot: stacking multiple .sheet modifiers on one view is
+    // unreliable in SwiftUI (only one presents, selection is undefined).
+    private enum PresentedSheet: Identifiable {
+        case purchase
+        case card(UIImage)
+        case report(Report)
+        var id: String {
+            switch self {
+            case .purchase: return "purchase"
+            case .card: return "card"
+            case .report: return "report"
+            }
+        }
+    }
+
+    @State private var presentedSheet: PresentedSheet?
+    @State private var reportUnlockTick = 0
+    @State private var pendingRetake: Context?
+    @State private var showPhotoDeniedAlert = false
+    @State private var showPhotoFailedAlert = false
+    @State private var photoAlertContinuation: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var dotStage: DotStage = .hidden
@@ -309,17 +358,110 @@ struct ContentView: View {
             }
         }
         .task { await store.start() }
-        .sheet(isPresented: $showPurchase) {
-            PurchaseView(store: store) { showPurchase = false }
-        }
-        .sheet(isPresented: $showCard) {
-            if let image = generatedCard {
+        .sheet(item: $presentedSheet) { sheet in
+            switch sheet {
+            case .purchase:
+                PurchaseView(store: store) { presentedSheet = nil }
+            case .card(let image):
                 CardView(
                     image: image,
                     onSave: { saveCard(image) },
-                    onClose: { showCard = false }
+                    onClose: { presentedSheet = nil }
                 )
+            case .report(let report):
+                    DeviceReportView(
+                        report: report,
+                        isUnlocked: store.isPro || model.isReportUnlocked(past: report.past, present: report.present),
+                        onUnlockAd: { unlockReportViaAd() },
+                        onSavePhoto: { saveReportPhoto() },
+                        onClose: { presentedSheet = nil },
+                        onStartOthers: {
+                            presentedSheet = nil
+                            _ = model.start(.social)
+                        }
+                    )
+                    // Photo alerts must attach inside the sheet: an alert on
+                    // the covered root view does not present over the sheet.
+                    .reportPhotoAlerts(
+                        denied: sheetPhotoDeniedAlertBinding,
+                        failed: sheetPhotoFailedAlertBinding
+                    )
+                    .id(reportUnlockTick)
             }
+        }
+        .alert(
+            Text(ContextCopy.string("ui.report.retakeWarning")),
+            isPresented: retakeAlertBinding,
+            presenting: pendingRetake
+        ) { context in
+            Button(ContextCopy.string("ui.report.retakeSave")) {
+                pendingRetake = nil
+                saveReportPhoto(retakeContext: context)
+            }
+            Button(ContextCopy.string("ui.report.retakeDirect"), role: .destructive) {
+                pendingRetake = nil
+                model.retake(context)
+            }
+            Button(ContextCopy.string("ui.context.discard.cancel"), role: .cancel) {
+                pendingRetake = nil
+            }
+        }
+        .reportPhotoAlerts(
+            denied: photoDeniedAlertBinding,
+            failed: photoFailedAlertBinding
+        )
+        .onChange(of: showPhotoDeniedAlert) { _, presented in
+            guard !presented else { return }
+            let continuation = photoAlertContinuation
+            photoAlertContinuation = nil
+            continuation?()
+        }
+    }
+
+    private var retakeAlertBinding: Binding<Bool> {
+        Binding(
+            get: { pendingRetake != nil },
+            set: { isPresented in
+                if !isPresented { pendingRetake = nil }
+            }
+        )
+    }
+
+    private var sheetIsReport: Bool {
+        if case .report = presentedSheet { return true }
+        return false
+    }
+
+    // Root bindings are gated off while the report sheet is up (the sheet's
+    // own copies present instead), and vice versa.
+    private var photoDeniedAlertBinding: Binding<Bool> {
+        Binding(get: { showPhotoDeniedAlert && !sheetIsReport }, set: { showPhotoDeniedAlert = $0 })
+    }
+
+    private var photoFailedAlertBinding: Binding<Bool> {
+        Binding(get: { showPhotoFailedAlert && !sheetIsReport }, set: { showPhotoFailedAlert = $0 })
+    }
+
+    private var sheetPhotoDeniedAlertBinding: Binding<Bool> {
+        Binding(get: { showPhotoDeniedAlert && sheetIsReport }, set: { showPhotoDeniedAlert = $0 })
+    }
+
+    private var sheetPhotoFailedAlertBinding: Binding<Bool> {
+        Binding(get: { showPhotoFailedAlert && sheetIsReport }, set: { showPhotoFailedAlert = $0 })
+    }
+
+    /// Delay photo alerts that follow the retake alert so the second alert
+    /// is not presented while the first is still dismissing (SwiftUI drops it).
+    private func presentPhotoAlert(denied: Bool, delayedForRetake: Bool) {
+        if delayedForRetake {
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 450_000_000)
+                if denied { self.showPhotoDeniedAlert = true } else { self.showPhotoFailedAlert = true }
+            }
+        } else if denied {
+            showPhotoDeniedAlert = true
+        } else {
+            showPhotoFailedAlert = true
         }
     }
 
@@ -371,7 +513,10 @@ struct ContentView: View {
                         model.showResult(for: context)
                     },
                     onRetake: { context in
-                        model.retake(context)
+                        requestRetake(context)
+                    },
+                    onViewReport: {
+                        openDeviceReport()
                     }
                 )
 
@@ -397,14 +542,21 @@ struct ContentView: View {
                         context: snapshot.context,
                         completedCount: snapshot.completedCount,
                         store: store,
-                        switchContext: {
-                            model.switchContext()
+                        nextContext: nextIncomplete(after: snapshot.context),
+                        onContinue: {
+                            if let next = nextIncomplete(after: snapshot.context) {
+                                _ = model.start(next)
+                            }
+                        },
+                        showsReport: snapshot.completedCount >= 2 && model.isReportEnabled,
+                        onViewReport: {
+                            openDeviceReport()
                         },
                         retake: {
-                            model.retake(snapshot.context)
+                            requestRetake(snapshot.context)
                         },
                         openPurchase: {
-                            showPurchase = true
+                            presentedSheet = .purchase
                         },
                         generateCard: {
                             generateCard()
@@ -466,17 +618,117 @@ struct ContentView: View {
 
     private func presentCard() {
         guard let snapshot = model.resultSnapshot else { return }
-        generatedCard = CardRenderer.render(
+        let image = CardRenderer.render(
             typeID: snapshot.result.id,
             title: ContextCopy.string(snapshot.result.titleKey),
             text: ContextCopy.string(snapshot.result.textKey),
             context: ContextCopy.string(snapshot.context.titleKey)
         )
-        showCard = true
+        presentedSheet = .card(image)
     }
 
     private func saveCard(_ image: UIImage) {
         UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+    }
+
+    private func nextIncomplete(after context: Context) -> Context? {
+        guard let index = Context.allCases.firstIndex(of: context) else { return nil }
+        return Context.allCases[(index + 1)...].first { model.results[$0] == nil }
+    }
+
+    private func currentReport() -> Report? {
+        guard let past = model.results[.past]?.typeID,
+              let present = model.results[.present]?.typeID else { return nil }
+        let others = model.results[.social]?.typeID
+        let locale = Bundle.main.preferredLocalizations.first ?? "zh-Hant"
+        return try? ReportEngine.generate(past: past, present: present, others: others, localeIdentifier: locale)
+    }
+
+    private func openDeviceReport() {
+        guard model.isReportEnabled, let report = currentReport() else { return }
+        model.hasViewedReport = true
+        // Yield one runloop turn so the sheet presentation is not coalesced
+        // with the result-screen dot animation transaction (which dropped
+        // presentations when tapped inside that window).
+        Task { @MainActor in
+            await Task.yield()
+            presentedSheet = .report(report)
+        }
+    }
+
+    private func unlockReportViaAd() {
+        guard case .report(let report) = presentedSheet else { return }
+        if store.isPro {
+            reportUnlockTick += 1
+            return
+        }
+        Task { @MainActor in
+            await rewardService.loadAdIfNeeded()
+            rewardService.showAd(
+                onReward: {
+                    model.unlockReport(past: report.past, present: report.present)
+                    reportUnlockTick += 1
+                },
+                onFailure: {
+                    // Grace unlock after two consecutive ad failures.
+                    model.unlockReport(past: report.past, present: report.present)
+                    reportUnlockTick += 1
+                }
+            )
+        }
+    }
+
+    /// Silent save (no CardView interstitial): success or permission denial
+    /// continues a pending retake; other write failures cancel it.
+    private func saveReportPhoto(retakeContext: Context? = nil) {
+        guard let report = currentReport() else { return }
+        let image = CardRenderer.renderReport(
+            report: report,
+            isUnlocked: store.isPro || model.isReportUnlocked(past: report.past, present: report.present)
+        )
+        // PHAsset creation from UIImage ignores any file name, so no temp
+        // file is written (the previous write leaked one file per save).
+
+        PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
+            Task { @MainActor in
+                switch status {
+                case .authorized, .limited:
+                    PHPhotoLibrary.shared().performChanges({
+                        PHAssetChangeRequest.creationRequestForAsset(from: image)
+                    }) { success, _ in
+                        Task { @MainActor in
+                            if success {
+                                if let retakeContext { model.retake(retakeContext) }
+                            } else {
+                                photoAlertContinuation = nil
+                                presentPhotoAlert(denied: false, delayedForRetake: retakeContext != nil)
+                            }
+                        }
+                    }
+                default:
+                    photoAlertContinuation = retakeContext.map { context in
+                        { [model] in model.retake(context) }
+                    }
+                    presentPhotoAlert(denied: true, delayedForRetake: retakeContext != nil)
+                }
+            }
+        }
+    }
+
+    private func requestRetake(_ context: Context) {
+        let pairUnlocked: Bool = {
+            guard let past = model.results[.past]?.typeID,
+                  let present = model.results[.present]?.typeID else { return false }
+            return model.isReportUnlocked(past: past, present: present)
+        }()
+        guard model.hasViewedReport,
+              store.isPro || pairUnlocked,
+              model.results[context] != nil,
+              model.completedCount >= 2 else {
+            model.retake(context)
+            return
+        }
+        pendingRetake = context
     }
 
     @MainActor
@@ -606,6 +858,35 @@ struct ContentView: View {
             }
             return CGPoint(x: size.width / 2, y: size.height * 0.24)
         }
+    }
+}
+
+private extension View {
+    /// Photo denied/failed alerts shared by the root view and the report
+    /// sheet (bindings are gated so only one copy presents at a time).
+    func reportPhotoAlerts(denied: Binding<Bool>, failed: Binding<Bool>) -> some View {
+        self
+            .alert(
+                Text(ContextCopy.string("ui.report.savePhoto")),
+                isPresented: denied
+            ) {
+                Button(ContextCopy.string("ui.report.openSettings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button(ContextCopy.string("ui.close"), role: .cancel) {}
+            } message: {
+                Text(ContextCopy.string("ui.report.photoDenied"))
+            }
+            .alert(
+                Text(ContextCopy.string("ui.report.savePhoto")),
+                isPresented: failed
+            ) {
+                Button(ContextCopy.string("ui.close"), role: .cancel) {}
+            } message: {
+                Text(ContextCopy.string("ui.report.photoFailed"))
+            }
     }
 }
 

@@ -41,6 +41,7 @@ struct ContextPicker: View {
     let onRestart: (Context) -> Void
     let onViewResult: (Context) -> Void
     let onRetake: (Context) -> Void
+    var onViewReport: (() -> Void)? = nil
 
     var body: some View {
         ScrollView {
@@ -49,9 +50,18 @@ struct ContextPicker: View {
                 ContextRoute(results: model.results, active: model.active?.context)
 
                 VStack(spacing: 12) {
-                    ForEach(Context.allCases) { context in
+                    ForEach(visibleContexts) { context in
                         contextCard(context)
                     }
+                }
+
+                if model.completedCount >= 2, model.isReportEnabled, let onViewReport {
+                    Button(action: onViewReport) {
+                        Text(ContextCopy.string("ui.report.view"))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("context.viewReport")
                 }
 
                 footer
@@ -65,6 +75,17 @@ struct ContextPicker: View {
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
         .accessibilityIdentifier("context.picker")
+    }
+
+    /// Progressive reveal: a context card appears only once every earlier
+    /// context in `allCases` order is completed (present always visible).
+    private var visibleContexts: [Context] {
+        Context.allCases.filter { context in
+            guard let index = Context.allCases.firstIndex(of: context) else { return false }
+            return Context.allCases[..<index].allSatisfy { model.results[$0] != nil }
+                || model.results[context] != nil
+                || model.active?.context == context
+        }
     }
 
     private var hero: some View {

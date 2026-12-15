@@ -145,7 +145,9 @@ final class QuizFlowUITests: XCTestCase {
         }
         XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(1))
 
-        app.buttons["result.switchContext"].tap()
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLocalData" }
+        app.launch()
         XCTAssertEqual(app.staticTexts["context.progress"].label, try progressText(1))
         XCTAssertTrue(app.staticTexts["context.present.type"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["context.present.type"].label, "INTJ")
@@ -174,27 +176,51 @@ final class QuizFlowUITests: XCTestCase {
             try localized("ui.context.continue")
         )
 
+        // Past card stays hidden until present completes (progressive reveal),
+        // so finish present via resume + restart first.
+        app.buttons["context.present.primary"].tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+        XCTAssertEqual(
+            app.staticTexts["quiz.contextStep"].label,
+            String(format: try localized("ui.context.step"), Int64(1))
+        )
+        app.buttons["quiz.back"].tap()
+        app.buttons["context.present.secondary"].tap()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(1))
+
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLocalData" }
+        app.launch()
+        XCTAssertEqual(app.staticTexts["context.progress"].label, try progressText(1))
+
+        // Start past, pause it, then retake present: discard prompt must name past.
         app.buttons["context.past.primary"].tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+        app.buttons["option.0"].tap()
+        app.buttons["quiz.back"].tap()
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertEqual(
+            app.buttons["context.past.primary"].label,
+            try localized("ui.context.continue")
+        )
+
+        app.buttons["context.present.secondary"].tap()
         let alert = app.alerts.firstMatch
         XCTAssertTrue(alert.waitForExistence(timeout: 5))
         let discardMessage = String(
             format: try localized("ui.context.discard.message"),
-            try localized("ui.context.present.title")
+            try localized("ui.context.past.title")
         )
         XCTAssertTrue(alert.staticTexts[discardMessage].exists, "alert names the wrong unfinished context")
         alert.buttons[try localized("ui.context.discard.cancel")].tap()
 
         XCTAssertTrue(progress.waitForExistence(timeout: 5))
         XCTAssertEqual(
-            app.buttons["context.present.primary"].label,
+            app.buttons["context.past.primary"].label,
             try localized("ui.context.continue")
-        )
-
-        app.buttons["context.present.primary"].tap()
-        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
-        XCTAssertEqual(
-            app.staticTexts["quiz.contextStep"].label,
-            String(format: try localized("ui.context.step"), Int64(1))
         )
     }
 
@@ -402,6 +428,169 @@ final class QuizFlowUITests: XCTestCase {
             )
             expanded.terminate()
         }
+    }
+
+    // MARK: - Report flow
+
+    private func anyElement(_ identifier: String, in target: XCUIApplication? = nil) -> XCUIElement {
+        (target ?? app!).descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    private func completeCurrentQuiz(_ type: String) throws {
+        for index in try XCTUnwrap(tree.path(to: type), "no path to \(type)") {
+            let option = app.buttons["option.\(index)"]
+            XCTAssertTrue(option.waitForExistence(timeout: 5), "option \(index) missing")
+            option.tap()
+        }
+    }
+
+    private func completePresentAndPast() throws {
+        app.launch()
+        enterQuiz()
+        try completeCurrentQuiz("INTJ")
+        let continueNext = app.buttons["result.continueNext"]
+        XCTAssertTrue(continueNext.waitForExistence(timeout: 5), "continue to past missing")
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "past quiz did not start")
+        try completeCurrentQuiz("ENTJ")
+        XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(2))
+    }
+
+    /// Taps a report entry button, letting the dot-stage animation settle
+    /// first (taps during that window can drop the sheet presentation),
+    /// and retries once if the sheet did not appear.
+    private func tapReportEntry(_ button: XCUIElement, signal: String) {
+        Thread.sleep(forTimeInterval: 1.5)
+        button.tap()
+        if !anyElement(signal).waitForExistence(timeout: 4) {
+            button.tap()
+            if !anyElement(signal).waitForExistence(timeout: 10) {
+                XCTFail("report sheet did not present after retry")
+            }
+        }
+    }
+
+    private func scrollReportUp(times: Int = 3) {
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<times {
+            if scroll.exists {
+                scroll.swipeUp()
+            } else {
+                app.swipeUp()
+            }
+        }
+    }
+
+    private func relaunchWithoutReset() {
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLocalData" }
+        app.launch()
+    }
+
+    func testReportEntryLockedPreviewAfterTwoContexts() throws {
+        try completePresentAndPast()
+
+        XCTAssertFalse(app.buttons["result.switchContext"].exists, "switch button must be removed")
+        let viewReport = app.buttons["result.viewReport"]
+        XCTAssertTrue(viewReport.waitForExistence(timeout: 5), "report entry missing on result")
+        XCTAssertEqual(viewReport.label, try localized("ui.report.view"))
+        tapReportEntry(viewReport, signal: "report.unlockAd")
+        // Locked rows have no detail section to scroll to, so they are not buttons.
+        XCTAssertTrue(anyElement("timeline.axis.EI").waitForExistence(timeout: 15), "timeline missing")
+        XCTAssertFalse(app.buttons["timeline.axis.EI"].exists, "locked timeline row must not be a button")
+        let unlockAd = app.buttons["report.unlockAd"]
+        XCTAssertTrue(unlockAd.waitForExistence(timeout: 5), "unlock ad button missing")
+        XCTAssertEqual(unlockAd.label, try localized("ui.report.unlockAd"))
+        XCTAssertFalse(anyElement("report.axis.EI").exists, "axis detail must stay locked")
+        XCTAssertFalse(app.buttons["report.savePhoto"].exists, "save photo hidden until unlocked")
+
+        app.buttons["report.close"].tap()
+        XCTAssertTrue(viewReport.waitForExistence(timeout: 5), "not back on result after closing report")
+
+        relaunchWithoutReset()
+        let pickerReport = app.buttons["context.viewReport"]
+        XCTAssertTrue(pickerReport.waitForExistence(timeout: 5), "picker report entry missing")
+        tapReportEntry(pickerReport, signal: "report.unlockAd")
+        XCTAssertTrue(app.buttons["report.unlockAd"].waitForExistence(timeout: 5), "locked preview from picker missing")
+    }
+
+    func testUnlockOthersStartsThirdQuiz() throws {
+        try completePresentAndPast()
+        relaunchWithoutReset()
+
+        tapReportEntry(app.buttons["context.viewReport"], signal: "report.unlockAd")
+        scrollReportUp(times: 2)
+        let unlockOthers = app.buttons["timeline.unlockOthers"]
+        XCTAssertTrue(unlockOthers.waitForExistence(timeout: 5), "unlock others prompt missing")
+        unlockOthers.tap()
+
+        XCTAssertTrue(
+            app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5),
+            "third quiz did not start from timeline prompt"
+        )
+        XCTAssertEqual(
+            app.staticTexts["quiz.contextStep"].label,
+            String(format: try localized("ui.context.step"), Int64(3))
+        )
+    }
+
+    func testUnlockedReportShowsAxisDetailAndSaveSection() throws {
+        app.launchArguments.append("-uiTestUnlockAllReports")
+        try completePresentAndPast()
+
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.axis.EI")
+        XCTAssertTrue(anyElement("report.axis.EI").waitForExistence(timeout: 15), "axis detail missing when unlocked")
+        XCTAssertFalse(app.buttons["report.unlockAd"].exists)
+        XCTAssertFalse(anyElement("report.perspective").exists, "perspective must wait for third context")
+
+        // Unchanged axes have no detail section, so they must not be buttons.
+        XCTAssertFalse(app.buttons["timeline.axis.SN"].exists, "unchanged axis must not render a dead button")
+
+        // Dimension linkage: tapping the EI timeline row scrolls to its section.
+        let timelineRow = app.buttons["timeline.axis.EI"]
+        XCTAssertTrue(timelineRow.waitForExistence(timeout: 15), "timeline row missing")
+        timelineRow.tap()
+        let section = anyElement("report.axis.EI")
+        XCTAssertTrue(section.waitForExistence(timeout: 5))
+        let screen = app.windows.firstMatch.frame
+        XCTAssertTrue(section.frame.minY >= screen.minY && section.frame.maxY <= screen.maxY + 1, "axis section not scrolled into view")
+
+        scrollReportUp()
+        XCTAssertTrue(app.buttons["report.savePhoto"].waitForExistence(timeout: 5), "save photo missing when unlocked")
+    }
+
+    func testRetakePromptAppearsAfterUnlockedReportViewed() throws {
+        app.launchArguments.append("-uiTestUnlockAllReports")
+        try completePresentAndPast()
+
+        app.buttons["result.viewReport"].tap()
+        XCTAssertTrue(anyElement("report.axis.EI").waitForExistence(timeout: 5))
+        app.buttons["report.close"].tap()
+
+        relaunchWithoutReset()
+        app.buttons["context.present.secondary"].tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 10), "retake warning missing for unlocked viewer")
+        XCTAssertTrue(alert.buttons[try localized("ui.report.retakeSave")].exists)
+        XCTAssertTrue(alert.buttons[try localized("ui.report.retakeDirect")].exists)
+        alert.buttons[try localized("ui.context.discard.cancel")].tap()
+        XCTAssertTrue(app.staticTexts["context.progress"].waitForExistence(timeout: 5))
+    }
+
+    func testRetakeNoPromptWhenReportLocked() throws {
+        try completePresentAndPast()
+
+        app.buttons["result.viewReport"].tap()
+        XCTAssertTrue(app.buttons["report.unlockAd"].waitForExistence(timeout: 5))
+        app.buttons["report.close"].tap()
+
+        relaunchWithoutReset()
+        app.buttons["context.present.secondary"].tap()
+        XCTAssertTrue(
+            app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5),
+            "retake quiz did not start directly"
+        )
+        XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 2), "no retake prompt expected while locked")
     }
 
     private func assertFits(
