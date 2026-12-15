@@ -1,0 +1,135 @@
+{
+  "base": "http://localhost:8787",
+  "generatedAt": "2026-12-14T07:13:03.460Z",
+  "allPass": false,
+  "results": [
+    {
+      "case": "case1_full",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case2_zero_change",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case3_minimal",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case4_others_missing",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case5_present_equals_others",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case6_all_equal",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case7_partial_missing_job",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case8_partial_satisfaction_only",
+      "locale": "zh-Hant",
+      "http": 503,
+      "body": {
+        "error": "伺服器繁忙，明天再試"
+      }
+    },
+    {
+      "case": "case1_full",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case2_zero_change",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case3_minimal",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case4_others_missing",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case5_present_equals_others",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case6_all_equal",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case7_partial_missing_job",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "case": "case8_partial_satisfaction_only",
+      "locale": "en",
+      "http": 503,
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    }
+  ]
+}

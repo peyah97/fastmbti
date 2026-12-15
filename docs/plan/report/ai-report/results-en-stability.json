@@ -1,0 +1,700 @@
+{
+  "base": "http://localhost:8787",
+  "generatedAt": "2026-12-13T12:08:29.258Z",
+  "summary": {
+    "rounds": 3,
+    "total": 21,
+    "pass": 20,
+    "passRate": 0.9523809523809523,
+    "byCase": {
+      "case1_full": {
+        "runs": 3,
+        "passes": 3
+      },
+      "case2_zero_change": {
+        "runs": 3,
+        "passes": 3
+      },
+      "case3_minimal": {
+        "runs": 3,
+        "passes": 3
+      },
+      "case4_others_missing": {
+        "runs": 3,
+        "passes": 2
+      },
+      "case5_present_equals_others": {
+        "runs": 3,
+        "passes": 3
+      },
+      "case6_all_equal": {
+        "runs": 3,
+        "passes": 3
+      },
+      "case7_partial_missing_job": {
+        "runs": 3,
+        "passes": 3
+      }
+    },
+    "byFailType": {
+      "http-503": 1
+    }
+  },
+  "results": [
+    {
+      "round": 1,
+      "case": "case1_full",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Inner Noise, Outer Ease",
+        "migrationNarrative": "You used to hold a map in your head and check it often, preferring quiet certainty over open-ended chatter. Now, new conversations and possibilities stack onto that old need for structure, and you may catch yourself wanting to ask more questions in meetings while still nodding along to keep things moving. Under pressure, you might snap back to a single-path plan because it feels safer than admitting you do not know the best way forward yet. It no longer exhaustes you to meet new people, but keeping promises you made while still figuring things out feels heavier than before.",
+        "currentTendencies": "Draining situations are short, intense interactions where you must project calm authority while internally flustered, leaving you needing long solo time to sort the mental noise. Recharging situations are quiet evenings with a book or a long hike, where the rhythm of the walk lets you move without having to form sentences. Recently moving to a new city and feeling low satisfaction may make you crave those solitary walks even more, as the city noise gets absorbed into the pages of a book rather than into your work. Interests anchor you in a slow, physical pace that keeps up with the mental speed of your current thoughts.",
+        "jobFitAnalysis": "You moved to a new city and are considering a job change, while your satisfaction level is low, which may mean the daily demands of your current role clash with the need for personal direction you are currently navigating.",
+        "perspectiveGap": "You may still hesitate before speaking in a meeting, wanting to hear others out, yet often sound decisive and capable without noticing. Others see you as someone who has the answers, which hides your tiredness and keeps you from saying you are still figuring things out.",
+        "strengths": [
+          "You notice emotional undercurrents in a room and can suggest a way to include quiet voices during a meeting.",
+          "You turn scattered ideas into a loose direction and rally a team around a goal without insisting on a single plan.",
+          "You maintain a steady presence during a crisis, even when your internal thoughts are racing in different directions."
+        ],
+        "growthEdges": [
+          "You may skip a small detail in a task because you are focused on the big picture, which can annoy teammates who need precision.",
+          "You tend to over-gather opinions in a decision, delaying a clear choice and making others feel you are unsure.",
+          "You agree to tasks to keep the team happy, then feel trapped by the workload because you rarely say no outright."
+        ],
+        "advice": [
+          "Today:Do one small thing in the evening that needs no output—fold laundry while listening to a podcast or text one person to say you are busy, so you don’t agree to everything.",
+          "Mid-term:Notice if you feel resentful after a meeting even though you nodded along; that is a sign you are hiding uncertainty instead of saying it.",
+          "Mid-term:Share one unfinished idea in a meeting and ask for help choosing the best next step, so you don't have to carry the full load alone."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:01:48.056Z"
+      }
+    },
+    {
+      "round": 1,
+      "case": "case2_zero_change",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "The Teacher’s Quiet Core",
+        "migrationNarrative": "You entered your main role as an INFP with a strong inner compass, preferring to understand things deeply before speaking. At 35-44, that same desire to connect with the meaning behind the material still drives you, but the daily grind of lesson planning and classroom management has added a layer of friction. You may find yourself wanting to let go of the stricter school routine to focus more on the students' individual stories, yet you fear losing the structure that keeps things running. The old habit of looking for the best way to support others still helps you build trust in the classroom, but the constant need to care for so many people at once is starting to tire you out.",
+        "currentTendencies": "In team meetings, you often process information silently and then share one clear idea, which can make it seem like you are more decisive than you feel. Large group activities drain your energy; after a full day of active interaction, you need a quiet evening alone or with a small, trusted friend to recharge. Your habit of writing may currently serve as a quiet corner where you can sort out the complex emotions and situations you encounter, rather than as an official creative outlet. This combination of a stable life status and a moderate job satisfaction level may push you to quietly file away some minor frustrations in your writing notes instead of addressing them directly.",
+        "jobFitAnalysis": "Your strong interest in writing and your stable life status as a teacher suggest a role where you can express ideas and mentor individuals, which aligns well with your core values.",
+        "perspectiveGap": "Colleagues sometimes see you as an organized, supportive leader who always has a plan, even though you may still be quietly processing decisions internally. In parent-teacher conferences, you might sound completely composed and reassuring, hiding the hesitation or uncertainty you feel about how to handle a specific situation. This gap can make you feel unseen, as the tiredness you bring home after hiding your inner uncertainty is rarely noticed by others.",
+        "strengths": [
+          "You notice when a student is struggling emotionally and offer a calm, supportive presence without being asked.",
+          "You can translate complex ideas into simple, meaningful stories that help students connect with the lesson.",
+          "You build a warm, safe classroom atmosphere where students feel comfortable sharing their thoughts and feelings."
+        ],
+        "growthEdges": [
+          "You may skip important logistical steps to focus on the emotional side of a task, which can leave extra work for you later.",
+          "You sometimes avoid difficult conversations with colleagues to keep the peace, even when it impacts your own workload.",
+          "You tend to absorb the stress of the whole class, which can lead to personal exhaustion and emotional fatigue after school."
+        ],
+        "advice": [
+          "Today:After a long day of teaching, write down just one small win, even if it was just one student who smiled at you today.",
+          "Mid-term:When you feel a strong urge to change jobs, ask yourself if the issue is the classroom environment or just the current workload cycle.",
+          "Mid-term:Try to leave at least 30 minutes completely unplugged from school work after you get home, to let your inner processing space breathe."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:01:53.147Z"
+      }
+    },
+    {
+      "round": 1,
+      "case": "case3_minimal",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structure to Spontaneity: A Quiet Shift",
+        "migrationNarrative": "In the past, you likely relied on clear rules and steady routines to feel safe and in control. Now, that old framework is still underneath, but new habits of adapting in the moment and being present are stacking on top. Under pressure, you may still slip back into wanting schedules and facts to ground you, but the spontaneous side is gaining more room. You can still follow a plan when needed, but it feels more exhausting than before and sometimes feels like you are wearing a mask. The old structure may have helped you get things done, but now it can feel heavy and slow when you just want to react naturally.",
+        "currentTendencies": "Situations where you have to plan weeks ahead or stick to rigid rules drain your energy the most. You recharge when you can respond directly to what is happening right now, enjoy a small gathering, or express yourself through play and movement. Not provided.",
+        "jobFitAnalysis": "Job, satisfaction, or job-change information is incomplete, so a specific job match cannot be made. You may feel a tension between your past preference for stability and your new desire for immediate experience and flexibility.",
+        "perspectiveGap": "Step 3 is not complete yet, so present and others cannot be compared; finish it to analyze the perspective gap.",
+        "strengths": [
+          "You can stay calm and practical when a sudden change disrupts the schedule.",
+          "You bring warmth and a relaxed energy into small, informal moments with people.",
+          "You are quick to notice what others need in the here and now, not just what is written down."
+        ],
+        "growthEdges": [
+          "You may skip important details or deadlines when you are focused on the immediate mood.",
+          "You might feel restless or restless when you have to sit still for too long without interaction.",
+          "You may avoid long-term projects because they feel too distant and abstract."
+        ],
+        "advice": [
+          "Today:After work, do one small thing that has nothing to do with output or decisions—maybe just a short walk or listening to a song—without multitasking.",
+          "Mid-term:When you feel unhappy at work, first look at whether you are stuck in old routines that no longer fit, rather than blaming the environment.",
+          "At Step 3, fill in \"how you think others see you\" for self-comparison; no third party needs to be invited."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:02:19.197Z"
+      }
+    },
+    {
+      "round": 1,
+      "case": "case4_others_missing",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Moving from Theory to Execution",
+        "migrationNarrative": "You used to gather more ideas than you could finish, bouncing between concepts. Lately, the same drive to understand systems has turned into a need to lock things down. You may find yourself hesitating to sign off on a solution until every angle is checked, which leaves meetings dragging on while your brain is already racing ahead to the next step. That old habit of exploring all options now feels like a trap; you want to keep options open, yet you feel heavy pressure to commit to a single path. The need for closure is stronger now, and the constant checking of details is what tires you out rather than the work itself.",
+        "currentTendencies": "Deep coding sessions in the evening are your recharge, where you can focus on one system without interruption. Being trapped in back-to-back meetings drains you; you feel empty afterward and need quiet time to process what was said. Your interests in coding may now function as a way to slow down racing thoughts during busy periods. When you combine your busy life situation with low job satisfaction, coding may feel like the only place where you have full control and can see immediate results.",
+        "jobFitAnalysis": "You have shifted from being the brainstormer in your past to the one who now wants to see ideas through to the end, and your current life situation of being busy may be amplifying that need for a single, stable outcome.",
+        "perspectiveGap": "Step 3 is not complete yet, so present and others cannot be compared; finish it to analyze the perspective gap.",
+        "strengths": [
+          "When a project deadline looms, you are the one who can suddenly shift gears and execute the detailed plan others are afraid to touch.",
+          "You catch logic gaps in code or processes quickly because you naturally look for the underlying structure and edge cases.",
+          "During intense brainstorming, you can synthesize scattered feedback into a clear, narrowed-down direction that moves the team forward."
+        ],
+        "growthEdges": [
+          "When you finally pick a path, you may obsess over implementation details and lose sight of the bigger picture, causing you to burn out on the grind.",
+          "You might cancel plans to get 'one more thing done,' leaving you socially isolated and physically drained.",
+          "You may resist delegating tasks because you want to control the outcome, which bottlenecks your own progress."
+        ],
+        "advice": [
+          "Today:Turn off notifications for two hours after work so you don't mentally keep coding when you should be resting.",
+          "Mid-term:Tell your team in your next meeting that you are in a 'closing' mode and need a firm decision by the end of the week so you can stop revisiting it.",
+          "At Step 3, fill in \"how you think others see you\" for self-comparison; no third party needs to be invited."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:02:26.019Z"
+      }
+    },
+    {
+      "round": 1,
+      "case": "case5_present_equals_others",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Blueprint to Spark",
+        "migrationNarrative": "Before, you built systems in your head and kept them locked there, preferring a quiet, controlled environment where you could finish what you started. Now, the move to a new city and the shift to Product Management have forced you to open those plans to the air, and you feel a pull to let them breathe and evolve in real time. Under pressure, you may still retreat to the safety of a finished plan, but the new environment expects you to improvise, which creates a small friction between your need for closure and the reality of open-ended problems. That old habit of holding everything inside still helps you stay focused, but it also makes you feel drained when you have to constantly explain your thinking instead of just showing the result.",
+        "currentTendencies": "Draining situations are long meetings where you have to sell an idea you haven't fully figured out yet, or being the only one who knows the details of a system while others rely on your summary. Recharging situations are hiking trails where you can let your mind wander without needing to produce output, or reading quietly at home where you can follow a narrative without interruption. The new city and your current job satisfaction may combine to make you crave more freedom in your daily work, so your interests in reading and hiking have become anchors that help you feel grounded when the job feels chaotic.",
+        "jobFitAnalysis": "You are a Product Manager who recently moved to a new city and is considering a job change, which may mean you are looking for an environment that better supports your need for autonomy and connection.",
+        "perspectiveGap": "You feel like the ENFP you are now, and you see yourself that way too, so there is no gap between how you think you are and how others see you. Because you are so consistent in your self-image, you may find it harder to keep a private corner where you can just be without performing your enthusiasm or openness.",
+        "strengths": [
+          "You can quickly spot the core idea in a messy conversation and turn it into a clear direction, even when the details are still fuzzy.",
+          "You enjoy brainstorming sessions and can generate many possibilities when the team is stuck, bringing fresh energy to the table.",
+          "You are adaptable in a new city and can navigate unfamiliar situations with curiosity rather than fear.",
+          "You use your reading habit to understand different perspectives, which helps you empathize with users and stakeholders."
+        ],
+        "growthEdges": [
+          "You may overcommit to new ideas and then feel overwhelmed when you have to execute them, leading to burnout.",
+          "You might avoid difficult feedback because you fear it will dampen your enthusiasm, so you miss chances to improve.",
+          "You can get so excited about possibilities that you forget to check if they are actually feasible in the current constraints.",
+          "You may rely too much on your intuition and skip the detailed analysis that would make your plans more robust."
+        ],
+        "advice": [
+          "Today:After work, spend 20 minutes just reading a fiction book without checking emails or thinking about work. Let your mind follow the story without trying to extract lessons or ideas.",
+          "Mid-term:In your next meeting, say out loud that you are still exploring options and not yet decided, so people don't assume you have a fixed plan.",
+          "Mid-term:Instead of trying to change everything at once, pick one small part of your work or daily routine to adjust and see how it feels."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:02:44.238Z"
+      }
+    },
+    {
+      "round": 1,
+      "case": "case6_all_equal",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "INFP Teacher: Consistent Core, Quiet Tension",
+        "migrationNarrative": "You have stayed INFP for a long time, so there is no big shift in type. The same inner world that used to make you hesitate before speaking now helps you notice small details in your students' moods. At work, you may still fall back on your old habit of taking things personally or over-preparing, which used to tire you out. Now, that same habit helps you build strong connections with people, but it also consumes a lot of your energy when you have to deal with rigid rules or office politics. The tension is not between types, but between your need for authenticity and the demands of a stable, structured job.",
+        "currentTendencies": "You recharge by writing in your notebook after work, which lets your racing thoughts settle down. Being in a stable life status with a job satisfaction of 4 means you may feel a quiet, low-level dissatisfaction that does not shake your daily routine. Writing is not just a hobby for you; it is a way to process the day and keep your inner world clear. You may feel drained after long meetings where you have to maintain a professional image, but you feel relieved when you finally have a quiet corner to write or think alone.",
+        "jobFitAnalysis": "You are a teacher, which may already feel like a good fit for your values, even if the satisfaction score is only 4.",
+        "perspectiveGap": "People see you as calm and consistent, which matches how you feel inside. Because you seem so settled, you may not show them how much you are still figuring things out. This high consistency can make it hard to keep some parts of yourself private, because you are used to being seen as the steady, reliable person.",
+        "strengths": [
+          "You notice when a student is quiet or sad and gently check in with them, even if you are busy.",
+          "You use writing to organize your thoughts and then explain complex ideas in simple, clear ways.",
+          "You stay true to your values and do not change your opinions just to fit in with the group.",
+          "You create a safe space in the classroom where students feel comfortable sharing their feelings."
+        ],
+        "growthEdges": [
+          "You may avoid giving direct feedback to colleagues because you do not want to hurt their feelings.",
+          "You might spend too much time planning lessons that are perfect, which leaves you tired at the end of the day.",
+          "You can forget to take breaks because you are focused on helping others and solving their problems.",
+          "You may hesitate to speak up in meetings, even when you have a good idea, because you are not sure if it is 'ready'."
+        ],
+        "advice": [
+          "Today:After work, spend 10 minutes just writing without editing, to let your mind rest.",
+          "Mid-term:Notice if you are avoiding feedback because you want to keep peace, and try to give one small, honest comment this week.",
+          "Mid-term:Lower the bar for lesson planning and accept that 'good enough' is okay for now.",
+          "Mid-term:Ask a trusted colleague how they see you, to see if your self-image matches how others experience you."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:03:18.306Z"
+      }
+    },
+    {
+      "round": 1,
+      "case": "case7_partial_missing_job",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structure to Spontaneity: An Engineer's Shift",
+        "migrationNarrative": "You used to rely on clear rules and steady progress, checking off tasks and keeping a tidy mental map of how things should work. Now, you are trying to let go of that need for control and are leaning into the moment, even though the old habit of planning still pulls at you. Under pressure, you may fall back on your past structure to protect yourself, but it now feels more like a cage than a safety net. You still value reliability, but you are starting to see how much energy it costs to keep everything perfectly in order.",
+        "currentTendencies": "You drain your energy in long, unstructured meetings where you have to improvise answers on the spot, and you feel wiped out after trying to maintain a friendly, upbeat image for too long. You recharge by diving into coding, where you can lose track of time in a flow state and don't have to manage social impressions. A busy life with a demanding engineering role may make your coding time feel like a rare escape rather than a hobby, and you might find yourself craving that quiet focus just to reset your nervous system.",
+        "jobFitAnalysis": "Job, satisfaction, or job-change information is incomplete, so a specific job match cannot be made. You are an engineer who is moving from a structured mindset to one that values spontaneity, and your interest in coding suggests you still find deep satisfaction in hands-on problem-solving.",
+        "perspectiveGap": "You might still hesitate before speaking in a meeting, wanting to hear others out and process internally, but you often jump in with a quick, practical idea to keep things moving. This habit of appearing decisive and capable may leave you hiding the parts of you that are still figuring things out, so the mental load of being 'always ready' stays unseen.",
+        "strengths": [
+          "You jump into a messy, unplanned coding task and start breaking it down into runnable pieces without needing a full plan first.",
+          "You can switch from a serious, rule-following mode to a playful, energetic one in social settings, keeping the mood light.",
+          "You notice small details in code or systems that others miss, even when you are not in a focused, analytical mood.",
+          "You adapt quickly when a project requirement changes mid-stream, finding a new path forward without getting stuck."
+        ],
+        "growthEdges": [
+          "You may skip important documentation or follow-up steps because you are eager to move on to the next thing, leaving technical debt for later.",
+          "You might agree to take on extra tasks in a team to keep the energy up, only to burn out and resent the extra workload.",
+          "You could interrupt others in meetings because you want to share an idea immediately, which may make people feel rushed.",
+          "You might avoid difficult conversations by glossing over problems to keep the atmosphere pleasant, letting issues fester."
+        ],
+        "advice": [
+          "Today:After work, spend 15 minutes just listening to music or watching a show without coding or planning. Let your mind wander without the goal of 'doing' anything.",
+          "Mid-term:When a new project feels overwhelming, break it into just two small tasks and do one of them today. Lower the bar so you can build momentum without crashing.",
+          "Mid-term:In meetings, say 'I want to hear more about that idea before I jump in,' instead of offering a quick solution right away. Give yourself permission to think first.",
+          "Mid-term:If you feel stuck or unhappy at work, ask yourself if the problem is the role itself or just that you haven't settled into the new environment yet. Give it a few weeks before deciding to change."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:03:49.901Z"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case1_full",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structure to Spark: A PM in Transition",
+        "migrationNarrative": "You used to live for the long-term map and the logical steps between point A and point B. Now, moving to a new city and taking on Product Management has你 you leaning into the sparkier, people-first side of things, and you may catch yourself getting excited about a new feature just because it feels fun rather than strategic. The old structure still helps you make sure nothing falls through the cracks, but it can also feel heavy when the team needs quick iteration and you’re stuck mapping out every possible outcome before saying a word. You may still worry that letting go of the detailed plan means losing control, so under pressure you sometimes default back to the old way of doing things, even when it slows things down.",
+        "currentTendencies": "You drain quickly in back-to-back meetings where you have to sell a vision you’re still figuring out, but you recharge after a solo hike or a quiet evening with a good book, where the internal noise settles. A combination of recent relocation and lower satisfaction may make you crave environments where you can experiment freely, so your interest in reading is less about escape and more about gathering new perspectives on how people think and live. Right now, your daily anchor is this: after work, you need a small, predictable ritual—maybe brewing tea the same way each night—to signal to your brain that the open-ended workday is over and you can finally breathe.",
+        "jobFitAnalysis": "Taking a Product role after years of structured planning may have already started to stretch your usual ways of working, and with low satisfaction and a yes on job change, the gap between what you crave and what the job demands may feel larger than usual.",
+        "perspectiveGap": "In meetings, you may nod along and agree with a decision you haven’t fully committed to yet, just to keep the momentum going. Colleagues likely see you as adaptable and open to feedback, which may make it harder for them to notice when you’re actually overstimulated or unsure. To you, admitting uncertainty feels like a risk to your credibility, so you carry that quiet hesitation in silence.",
+        "strengths": [
+          "You quickly spot problems in a workflow by imagining how a user might feel stuck, even when you haven't seen every detail.",
+          "You can pivot directions mid-project without panicking, using your curiosity to explore options that a rigid plan would have discarded.",
+          "You connect with stakeholders by asking about their goals and fears, which can surface blockers that technical metrics miss.",
+          "You stay calm in messy, ambiguous situations, which can ground a team that is rushing to decide on something half-formed."
+        ],
+        "growthEdges": [
+          "You may delay feedback until a full solution is baked, which drains your energy and risks fixing the wrong problem.",
+          "You might over-explain your reasoning in meetings to prove you’re still in control, which can bore your audience.",
+          "You may become irritable on solo hikes if you carry work problems into nature, which prevents true rest.",
+          "You may agree to too many small requests because you want to be helpful, which leaves no room for high-impact work."
+        ],
+        "advice": [
+          "Today:After a long day, do not open your laptop. Take a shower and wear comfortable clothes before you think about work at all.",
+          "Mid-term:Tell one colleague in a meeting that you are still gathering inputs and not yet decided, so they don't see you as a final decision-maker.",
+          "Mid-term:Notice the difference between 'this new environment isn't working for me' and 'I'm still adapting'. One is a signal to stay; the other is a signal to move.",
+          "Mid-term:Try one 'mini-experiment' at work this week (a new feedback channel or a quick survey) without worrying about long-term impact."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:04:00.497Z"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case2_zero_change",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Inner Consistency and the Invisible Burden",
+        "migrationNarrative": "As a teacher, you spent years curating lessons that felt true to your values, balancing your quiet inner world with the expectations of the classroom. Now, the same core shows up differently under pressure: you may still plan deeply and care about how students feel, but daily administrative tasks and performance metrics can pile up, making you feel stretched thin between what you truly believe is important and what is required. That early dedication to authenticity still helps you notice when a lesson or policy doesn’t sit right, yet it also drains you more than it used to, revealing a friction point where your effort to be aligned with your values clashes with the sheer volume of routine demands.",
+        "currentTendencies": "After a long day, you might feel emptied out from constantly monitoring students' emotions and managing classroom dynamics, needing a quiet room to process the day's interactions before saying a word. In contrast, sitting down to write in your journal or drafting a story feels like returning to a familiar shape—it lets the noise settle and your thoughts take shape on paper. This writing habit anchors your daily sense of belonging, especially now that your life is stable, though it may also reinforce a need to keep your inner reflections private even when you are publicly visible in the classroom.",
+        "jobFitAnalysis": "In your stable life as a teacher, you may find that your writing interests provide a necessary outlet, keeping your energy from becoming completely depleted by the work demands.",
+        "perspectiveGap": "In meetings with colleagues, you may still hesitate about a decision and want to hear more perspectives, yet you often present a composed, settled front that steers the direction without revealing your uncertainty. This ease of being perceived as capable and decisive leaves you carrying the invisible burden of maintaining that image, so your inner exhaustion goes unnoticed by others.",
+        "strengths": [
+          "Noticing when a lesson feels off-balance for a student's emotional state and adjusting your tone or activities to bring it back.",
+          "Spending time before class to craft an explanation that resonates with different learning styles and personalities.",
+          "Using your writing to systematically work through complex classroom problems and find clearer ways to communicate with students."
+        ],
+        "growthEdges": [
+          "Skipping the planning phase to respond quickly to classroom disruptions, resulting in rushed decisions that don't align with your values.",
+          "Taking on feedback from others about your teaching style without filtering it through your own core beliefs, leading to self-doubt.",
+          "Hiding your own fatigue behind a calm classroom presence, which may eventually cause burnout when you no longer have energy left to give."
+        ],
+        "advice": [
+          "Today:Spend just ten minutes after work writing down the top three things that drained you that day, without editing them.",
+          "Mid-term:Watch for moments when you feel resentful about a task—this may show that the work is pulling you away from your core values.",
+          "Mid-term:Share one small uncertainty with a trusted colleague in a meeting, such as 'I'm still exploring this angle,' to see how others respond."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:04:08.381Z"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case3_minimal",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structure to Spontaneity",
+        "migrationNarrative": "You used to rely on a clear checklist and a steady routine to feel safe. Now, when you try to loosen up, you might feel like you’re losing your grip on what actually matters. Under pressure, you may fall back into rigid planning to protect yourself, even when you genuinely want to go with the flow. That old habit still helps you finish things on time, but it also makes you feel trapped when you just want to enjoy the moment.",
+        "currentTendencies": "You feel drained after long meetings where you have to listen to abstract plans without a concrete next step. Recharging feels best when you’re physically active or surrounded by people, doing something right now rather than thinking ahead. Not provided.",
+        "jobFitAnalysis": "Job, satisfaction, or job-change information is incomplete, so a specific job match cannot be made. You may feel a pull between your past need for order and your present desire for more freedom and expression.",
+        "perspectiveGap": "Step 3 is not complete yet, so present and others cannot be compared; finish it to analyze the perspective gap.",
+        "strengths": [
+          "You notice small details that others miss, which helps you spot risks before they become problems.",
+          "You can switch gears quickly when plans change, keeping things moving even when the original schedule is scrapped.",
+          "You bring energy to a room, making people feel more comfortable and willing to join in."
+        ],
+        "growthEdges": [
+          "You might skip important follow-up steps because you’re focused on the fun of the present moment.",
+          "You may feel restless when you have to sit through long, detailed explanations without a clear outcome.",
+          "You might overcommit to spontaneous plans and then feel overwhelmed by the workload that follows."
+        ],
+        "advice": [
+          "Today:After work, do one small thing that has nothing to do with tasks or decisions—just move your body or listen to music without a goal.",
+          "Mid-term:Notice when you feel restless in a new environment; that feeling may mean the role doesn’t fit yet, not that you’re doing something wrong.",
+          "At Step 3, fill in \"how you think others see you\" for self-comparison; no third party needs to be invited."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:05:28.270Z"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case4_others_missing",
+      "locale": "en",
+      "http": 503,
+      "fails": [
+        "http-503"
+      ],
+      "body": {
+        "error": "Server busy, please try again tomorrow"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case5_present_equals_others",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Blueprint to Spark: A Personality Shift",
+        "migrationNarrative": "You used to build structures in your head, making sure every wall and door had a purpose before any brick was laid. That steady, inward trust in your own plans used to protect you from chaos. Now, while you still appreciate a solid foundation, you gravitate toward new possibilities and connections, letting the structure emerge as you go. Under pressure, you may fall back on the old habit of mapping out every step, which can slow you down when you actually want to move quickly. That old structure still helps you keep things from collapsing, but it can also feel like a cage when you just want to explore a new path. Moving to a new city is the backdrop here, not the sole cause; your inner tension is between wanting to stay organized and craving the freedom of spontaneous discovery. You are in a phase where you feel the safety of the old blueprint fading, and you are testing how much you can let go.",
+        "currentTendencies": "Draining situations are those that demand rigid procedures or long, unchanging explanations, especially when you are expected to maintain a consistent, decisive image. Recharging situations are quiet moments with a book or a long hike where you can let your mind wander without the need to produce an outcome. Living in a new city while feeling unsatisfied at work may mean that your home is a place of rest, but the energy you bring into it from work feels disconnected. Your interests in reading and hiking are not just hobbies; they are how you process the mental overload from the new environment and the mismatch at work. You may find that you need these activities to ground you so you don't get lost in the constant stream of new impressions.",
+        "jobFitAnalysis": "You are currently a Product Manager, which places you in a role that can require a lot of external coordination and decision-making, which may clash with your recent shift in energy direction. Your low job satisfaction and intention to change jobs suggest that you are feeling a gap between the daily grind and what truly feels energizing to you right now.",
+        "perspectiveGap": "In meetings, you often nod along and agree with the team’s direction, even while you are still mentally debating the pros and cons. This makes you look poised and decisive, but it leaves you silently exhausted. The ease of being seen as an ENFP may mean that others expect you to be the energetic connector, which can make it harder to admit when you need space to process internally. You are consistently showing a version of yourself that is settled, which may leave little room for others to see the hesitation that is actually happening inside you.",
+        "strengths": [
+          "You can quickly grasp the big picture of a new project, seeing the connections between different requirements that others miss.",
+          "You are comfortable pitching ideas to stakeholders, even when you haven't fully worked out the details yet.",
+          "You maintain a steady presence in meetings, which helps calm down teams that are feeling scattered or anxious."
+        ],
+        "growthEdges": [
+          "When you agree to a task to keep the peace, you may later find yourself overwhelmed by the lack of a clear plan, which can lead to procrastination.",
+          "You might spend evenings scrolling through options instead of making a decision, unable to settle on a single path because every possibility looks interesting.",
+          "You may skip the necessary fact-checking phase because you are so focused on the vision, which can lead to implementation errors later on."
+        ],
+        "advice": [
+          "Today:When you get home, put your phone away for 20 minutes and just read or hike without bringing work topics into your mind. Let your body move or your eyes scan a book to settle the nervous system.",
+          "Mid-term:When you feel stuck in your current job, ask yourself: 'Am I unhappy because the work itself is wrong for me, or because I haven't settled into this new environment yet?' Notice which feeling is stronger.",
+          "Mid-term:If you are already planning a whole new career path, pick just one small activity you enjoy, like hiking or reading, and do it every weekend without attaching any career goals to it."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:05:52.677Z"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case6_all_equal",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Deepening the Core: INFP at 35-44",
+        "migrationNarrative": "You’ve kept the same INFP core over the years, but the way it shows up has settled into a steady, though sometimes weary, rhythm. The inner value system that once felt like a fragile spark now acts as a sturdy anchor, helping you spot when daily actions clash with what you care about. Under the steady expectations of your job and life, you’ve learned to protect this core by channeling it into structure rather than letting it be chaotic. At the same time, this long-standing habit can feel heavy to keep carrying—especially when you want more freedom than the day-to-day allows. What used to be mostly about feeling now also involves managing the outcomes of those feelings, and that balance is where the tension sits.",
+        "currentTendencies": "You find yourself drained by long meetings that require quick decisions or constant social performance, while your energy is restored by quiet afternoons focused on your writing. The combination of a stable life status and moderate job satisfaction may mean you don’t feel the urge to jump ship, but your writing likely serves as a necessary outlet for thoughts that don’t fit into the classroom. When you’re tired, your writing might feel like the only place where you can speak without filtering, even if it doesn’t directly change anything else. This rhythm creates a small pocket of relief amid the routine demands of your role.",
+        "jobFitAnalysis": "You mentioned you are a teacher with moderate satisfaction and no immediate change intent, which suggests you may be managing daily demands while keeping a personal outlet through writing. This combination may help you sustain your energy without feeling the need for a drastic career shift.",
+        "perspectiveGap": "You likely feel a sense of ease because how you see yourself matches how others perceive you—someone steady, caring, and thoughtful. This consistency can be comforting, but it may also leave less room for you to show the parts of yourself that are still figuring things out or needing rest. In meetings, you might naturally sound settled and grounded, which aligns with others’ expectations, even if you are still processing internally. This perceived consistency can make it harder to express vulnerability without worrying that it will shake the image you’ve built.",
+        "strengths": [
+          "You notice emotional undercurrents in the classroom and can adjust your tone to support a student who is struggling, even without being asked.",
+          "Your writing allows you to process complex feelings and ideas privately, which then helps you approach conversations with more clarity.",
+          "You create a calm atmosphere in your classroom by valuing individual differences and giving students space to express themselves."
+        ],
+        "growthEdges": [
+          "You might over-explain your feelings to a colleague to ensure they understand your perspective, which can eat up your evening energy.",
+          "You may avoid setting firm boundaries on extra tasks because you want to help everyone, leading to burnout when you are already tired.",
+          "You could hesitate to ask for what you need during a lesson because you don’t want to disrupt the flow or appear uncertain."
+        ],
+        "advice": [
+          "Today:After work, spend just 10 minutes writing in a journal without editing, just to let thoughts out before you switch to chores.",
+          "Mid-term:Notice if the urge to explain your feelings is mostly for your own clarity or to manage others’ reactions—choose one or the other in conversations.",
+          "Mid-term:When tired, allow yourself to skip one non-essential conversation or task rather than powering through to keep the day perfect."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:05:59.239Z"
+      }
+    },
+    {
+      "round": 2,
+      "case": "case7_partial_missing_job",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Rules to Rhythm",
+        "migrationNarrative": "Before, you relied heavily on established orders and routines to feel safe; decisions usually came after a long internal check against past data. Now, new social and environment pressures have encouraged you to try acting more spontaneously and focusing on the immediate moment. This means you now jump into conversations or tasks before all the details are clear, which creates a tension between your old need for structure and this new push to go with the flow. You may still fall back on planning when you feel overwhelmed because it is a deeply ingrained habit that protects you. The old habit still helps you avoid chaos and ensures tasks get done, but it now feels like a slow, heavy weight when you want to move faster. It feels tiring to constantly switch modes between strict logic and social flexibility.",
+        "currentTendencies": "You feel drained after long meetings where you have to defend your decisions to logical outsiders, and you feel almost empty after days with too much administrative paperwork. Your coding interests are a crucial way for you to recharge, giving you a quiet, immediate flow state that feels like a break from social noise. This state may feel particularly necessary when your busy life situation and technical work start to blur together, offering a quiet distance from the external world.",
+        "jobFitAnalysis": "Job, satisfaction, or job-change information is incomplete, so a specific job match cannot be made. You are currently an Engineer, and your past tendency to rely on rules may clash with the need for spontaneous innovation in some modern engineering environments.",
+        "perspectiveGap": "When you enter team meetings, you may still feel internally hesitant about what to say, yet you often speak up quickly to keep the energy moving and avoid awkward pauses. There is an invisible burden to always look capable and fun, which means you may hide your fatigue or uncertainty so others don't see you struggling. The gap between your inner thoughts and your outward expression is something you navigate daily at work.",
+        "strengths": [
+          "You quickly pick up the current mood in a room and can adjust your behavior to make people feel at ease.",
+          "You can switch between detailed technical tasks and broad social interactions without getting stuck in one mode.",
+          "You use your hands or keyboard instinctively, which helps you solve problems in a very physical, hands-on way."
+        ],
+        "growthEdges": [
+          "You may forget important follow-up tasks after social events because your focus was on the moment, leaving you with loose ends.",
+          "You might overestimate how much energy you have for social activities, leading to burnout later on.",
+          "You may impulsively commit to deadlines or promises without checking if you have the resources to deliver."
+        ],
+        "advice": [
+          "Today:After work, spend just 10 minutes writing down the one thing you need to do tomorrow before you check your phone or talk to anyone.",
+          "Mid-term:When you feel unclear about a new project, say 'I need to look at the details first before we decide' instead of agreeing immediately.",
+          "Mid-term:Schedule one coding or technical break for yourself every day, even if work is busy, to keep your creativity alive."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:06:06.696Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case1_full",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structures to Spark",
+        "migrationNarrative": "You used to build systems on paper, planning every move before acting. Now, new possibilities pull you in, and the urge to jump without a full map is strong. You might feel a split between wanting to start something new and fearing you’ll abandon a plan mid-way. Under pressure, your old planning habit may surface to catch you from falling, but it now feels like extra friction that slows you down.",
+        "currentTendencies": "You often feel drained by meetings that require you to sell an idea you haven't fully convinced yourself of. You recharge best by physically moving on a hike, where you can let your mind wander without the pressure of output. A quiet evening of reading may now feel more restorative than scrolling through news or messages, as you try to slow down. Being in a new city may keep you alert to odd details, while your low job satisfaction makes it hard to filter out work-related stress during relaxation time.",
+        "jobFitAnalysis": "You stepped into a Product Manager role while your inner drive is shifting from building systems to seeking new connections. Your low satisfaction suggests the daily routine clashes with your current desire for exploration. You may be missing the chance to build products that genuinely excite you, rather than managing existing expectations.",
+        "perspectiveGap": "In meetings, you might say 'I like this direction' or 'That’s a good idea' while inwardly still weighing the pros and cons. Others likely see you as open and collaborative, which may leave you feeling like you have to perform that openness even when you’re not feeling it. You may hide your uncertainty behind quick agreement to keep the group moving, which can leave you mentally exhausted without others noticing.",
+        "strengths": [
+          "You quickly spot the value in others' ideas and connect unrelated topics during brainstorming sessions.",
+          "When your team is stuck, you can gently suggest a new angle that shifts their thinking without forcing it.",
+          "You adapt well to changes in plans, often finding a way forward when the original goal feels out of reach.",
+          "You enjoy learning about new people and can build rapport in social situations, even if you need alone time afterwards."
+        ],
+        "growthEdges": [
+          "You might promise too much in meetings because you want to be helpful, only to feel overwhelmed by the follow-up work.",
+          "When a project stalls, you may struggle to stay focused on the original goal and get distracted by new, shiny ideas.",
+          "You can leave tasks unfinished if a new opportunity emerges, leaving loose ends for others to clean up.",
+          "Frequent social interaction may drain your energy faster than you realize, leading to irritability when you return home."
+        ],
+        "advice": [
+          "Today:Put your phone away after dinner and read for 20 minutes without checking messages to reset your nervous system.",
+          "Mid-term:In your next meeting, say 'This is a hypothesis I want to test' instead of a final decision to lower the stakes.",
+          "Mid-term:Before accepting a new task, ask yourself if this actually fits your core interests or if you’re just trying to please others.",
+          "Mid-term:When you feel the urge to jump ship, ask yourself if the environment is still settling or if the work itself is truly misaligned."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:06:28.525Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case2_zero_change",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Quiet Consistency and What Others Expect",
+        "migrationNarrative": "You have stayed INFP across these years, so the inner rhythm hasn't flipped. Over time, your natural preference for meaning has grown more deliberate, and your teaching practice has become a place where that meaning actually shows up every day. But that same depth can feel exhausting when you are expected to manage endless logistics and keep everyone cheerful. The tension now is between wanting to protect your inner calm and the fatigue of constantly showing up as a steady presence for others. You may still fall back on that quiet, inward way of thinking when the noise gets too loud, even though you’ve become better at hiding how drained you really are.",
+        "currentTendencies": "Your evenings usually start with writing—just you, your thoughts, and a screen—because that is the only time the noise settles and you can actually feel yourself breathe out. At work, you feel drained after the daily interactions and the effort to keep the classroom atmosphere pleasant, but you recharge quickly when you rotate back to planning lessons that let you explore ideas in your own quiet way. Your writing may feel like a necessary anchor during this stable period, helping you sort out the day’s events and keep your sense of self from getting lost in routine. When you look at where you stand right now, you may feel that this steady groove is exactly what you need, even if it doesn’t look exciting to anyone else.",
+        "jobFitAnalysis": "You have been teaching for a while now, and your stable life situation may quietly reinforce the idea that you should stay where you are, even if the daily routine sometimes feels heavier than your interests would like.",
+        "perspectiveGap": "You may still hesitate before speaking in meetings, sometimes even rehearsing what you want to say, yet in the moment you often end up agreeing or nodding along because you don’t want to disturb the flow. This creates an invisible burden: you are expected to be the steady, warm presence by your colleagues, so you hide the parts of you that are not yet figured out or vulnerable. The result is that your tiredness stays unseen, and others keep seeing only the capable, consistent teacher you present to the world.",
+        "strengths": [
+          "Noticing emotional shifts in the classroom and adjusting your tone to support students who feel left out.",
+          "Turning complex ideas into simple, relatable explanations for students who struggle to connect with the material.",
+          "Creating a classroom environment where students feel safe enough to share their thoughts without fear."
+        ],
+        "growthEdges": [
+          "You might stay silent in meetings even when you have a different view, because you don’t want to risk disrupting the group’s harmony.",
+          "You may prioritize others’ needs over your own, which can leave you feeling emotionally drained and undervalued.",
+          "You might judge yourself for not being as outgoing or organized as colleagues expect, even though those traits aren’t necessary for your role."
+        ],
+        "advice": [
+          "Today:After work, write down three small things you let slide during the day. Recognize them as valid, not as personal failures.",
+          "Mid-term:Notice when you stay silent in meetings because you want to hear others more than share your own view; try to speak up once in a while.",
+          "Mid-term:Lower the bar for what a good day looks like. You don’t need to be the perfect teacher every single day."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:06:57.590Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case3_minimal",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structure to the Moment",
+        "migrationNarrative": "You used to rely on a steady inner checklist, double-checking plans and sticking to routines. Now, you try to let go of the need for control and jump into whatever is happening right now, but you may feel a pull to return to the safety of systems when chaos escalates. Your old habit of planning still shows up when it helps you avoid trouble, but it can also make you feel like you’re missing out on the freedom you crave.",
+        "currentTendencies": "Draining situations are prolonged meetings where you have to sit still and listen without speaking, which makes you feel restless and drained. You recharge by stepping into a lively environment where you can move around and interact with people, even if you leave feeling physically tired afterward. Not provided",
+        "jobFitAnalysis": "Job, satisfaction, or job-change information is incomplete, so a specific job match cannot be made. Not provided",
+        "perspectiveGap": "Step 3 is not complete yet, so present and others cannot be compared; finish it to analyze the perspective gap.",
+        "strengths": [
+          "You can pivot quickly when plans fall apart, taking immediate action instead of freezing.",
+          "You bring energy to a room and are comfortable leading the mood in a casual setting.",
+          "You remember small details from past events and can reference them naturally in conversations."
+        ],
+        "growthEdges": [
+          "You may overcommit to spontaneous plans, leaving no time for yourself to rest.",
+          "You might ignore long-term consequences in favor of short-term fun, leading to clutter or chaos.",
+          "You can feel restless and distracted when stuck with repetitive tasks or detailed schedules."
+        ],
+        "advice": [
+          "Today:After work, take a 10-minute walk without your phone to let the day settle before you make any plans.",
+          "Mid-term:Try one small, concrete step to organize your space at the end of each week.",
+          "At Step 3, fill in \"how you think others see you\" for self-comparison; no third party needs to be invited."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:07:05.711Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case4_others_missing",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Brainstorming to Building",
+        "migrationNarrative": "You used to live for the next big idea and the debate around it. Now, you are quietly channeling that energy into a single, long-term plan. The tension sits between the old habit of wanting to explore everything and the new need to execute one thing at a time. When work gets heavy, you may still instinctively scan for alternatives, which can slow you down. Your old curiosity is now a filter that helps you spot risks early, but it also means you can get stuck in analysis before a single line of code is written.",
+        "currentTendencies": "Draining situations are long, unstructured meetings where you have to listen without speaking. You recharge by sitting alone with your code, where the logic is clear and the output is visible. Your interest in coding may currently feel like a quiet anchor during your busy life, offering a predictable rhythm where the rules are fixed and you can see the result of your effort. You may find that your satisfaction is low because the daily work feels repetitive, even though you enjoy the technical challenge.",
+        "jobFitAnalysis": "Your shift from ENTP to INTJ and your interest in coding suggest you are moving toward a more structured technical role, but your current low satisfaction may stem from a mismatch between your need for autonomy and the current environment.",
+        "perspectiveGap": "Step 3 is not complete yet, so present and others cannot be compared; finish it to analyze the perspective gap.",
+        "strengths": [
+          "You spot logical inconsistencies in a system design during a quick code review, saving the team from a potential bug.",
+          "You turn vague project requirements into a clear, step-by-step technical roadmap that the team can follow.",
+          "You stay calm under pressure, focusing on the facts of a problem rather than getting caught up in emotional reactions."
+        ],
+        "growthEdges": [
+          "You may spend hours refining a single function because you are chasing perfection, delaying the overall project delivery.",
+          "You can overlook the human element in a team, focusing so much on the technical solution that you miss how it affects colleagues.",
+          "You might resist feedback on your work because you are attached to your original logic, even when it needs adjustment."
+        ],
+        "advice": [
+          "Today:After work, spend 20 minutes coding something small and unrelated to your main project just to reset your brain.",
+          "Mid-term:Notice if you are avoiding a meeting because you think you already know the answer—go anyway to hear the full context.",
+          "At Step 3, fill in \"how you think others see you\" for self-comparison; no third party needs to be invited."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:07:32.657Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case5_present_equals_others",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Shifting gears in a new city",
+        "migrationNarrative": "You used to keep your cards close and map out a single best path, which helped you stay focused but also made you feel stiff when things shifted. Now you try to stay open to whatever happens, but you may still catch yourself circling back to that old plan when a new direction feels too messy. Your old sense of structure still helps you keep your commitments, but it can also make you doubt yourself when you want to try something different. In your new city, you may feel the need to prove you can handle the change by sticking to checklists, which can make settling in feel more like a project than a home.",
+        "currentTendencies": "You recharge by reading quietly in a quiet corner or by taking a long hike alone, which lets your thoughts slow down without interruption. Work drains you most when you have to constantly shift gears between meetings, presentations, and reactive tasks, especially when the expectations feel vague. That feeling of being unsettled in your new city may make you seek more concrete plans at work, even when your team prefers flexibility. Your interest in hiking may feel like a way to literally shake off the mental noise of trying to fit in here.",
+        "jobFitAnalysis": "The inner tear you feel may come from wanting to explore options and connect with people, while your daily work as a Product Manager keeps you locked into timelines, requirements, and stakeholder management. Your low satisfaction and the fact that you are considering a job change point to a clash between your need for openness and the pressure to deliver on existing plans.",
+        "perspectiveGap": "You may still hesitate to speak up in meetings, afraid that your ideas aren't fully formed enough to share. But when the moment comes, you end up putting forward quick, confident decisions so you don't slow the group down. This leaves you feeling unseen and tired, because others see you as decisive and capable, while internally you are still sorting things through.",
+        "strengths": [
+          "You quickly spot patterns and inconsistencies in user stories or requirements, even when the product roadmap is messy.",
+          "You stay calm when a new city or a sudden project change arrives, grounding your team in a clear next step.",
+          "You connect seemingly unrelated features or user feedback into a broader picture that guides future decisions.",
+          "You translate complex technical constraints into simple, understandable goals for non-technical stakeholders."
+        ],
+        "growthEdges": [
+          "When you face an unclear requirement, you may jump straight to a solution to avoid the confusion, which can miss a better option.",
+          "You might bury your doubts in your notes instead of asking questions, so the team moves forward on a shaky foundation.",
+          "You may overcommit to upholding high standards in your new city and at work, leaving you exhausted by the end of the week.",
+          "You tend to skip your own needs when you see others struggling, often delaying rest until the project is completely finished."
+        ],
+        "advice": [
+          "Today:After work, spend 10 minutes just reading without making a to-do list or writing down ideas for tomorrow. Let the book absorb you instead of analyzing it.",
+          "Mid-term:Next time a meeting runs long and you feel drained, say 'I need to step out for 5 minutes to reset my energy' and take a short walk.",
+          "Mid-term:When you notice you are suddenly excited about a new job opportunity, check if it feels like a spark or just a reaction to your current frustration.",
+          "Mid-term:Map out one small change you can make to your daily routine that takes less than 10 minutes and doesn't require planning."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:07:44.865Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case6_all_equal",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "Quiet Consistency: Finding Rhythm in the Classroom and on the Page",
+        "migrationNarrative": "You have stayed in the same type configuration, which means your inner compass has remained steady, but the weight of carrying it has shifted. In the past, your need for authenticity likely pushed you to constantly seek environments that felt safe and morally aligned, but over time, the daily routine of teaching may have built a new layer of endurance. Now, the friction isn’t between who you are and what you do, but between the steady, quiet effort of showing up every day and the deep internal need to retreat into your own world. The habit of withdrawing to process feelings hasn't disappeared; it has just matured into a survival mechanism that keeps you grounded during long school days. You may still feel that sharp sting when a lesson feels disconnected from students' real lives, but you’ve learned to soothe it with a cup of tea and a notepad rather than quitting. The strength of your core values is still there, but the fatigue comes from the gap between how you feel inside and how composed you must appear in the staff room.",
+        "currentTendencies": "Being in front of a class for hours can drain your energy because you are constantly holding space for others' emotions while managing the practical flow of the lesson. You recharge most when you can step away to write—sitting with your thoughts on paper lets the noise of the day settle into sentences. When you bring writing into your evenings, it’s not just a hobby; it’s how you integrate the day's events and make sense of them. The quiet comfort of your stable home life offers a container where you don't have to perform, allowing you to be fully yourself without the mask of the teacher.",
+        "jobFitAnalysis": "Given your stable life status and moderate job satisfaction, your role as a teacher likely provides a necessary structure that aligns with your preference for meaningful, human-centered work, even if the daily demands sometimes feel heavy.",
+        "perspectiveGap": "Because you and how others see you match exactly as INFP, you likely experience a rare ease where your inner world feels consistent with your public image. This alignment may mean that people trust your judgment and kindness, which feels natural to you. However, this consistency can leave less room to keep those private, messy parts of yourself hidden, so you might notice yourself over-sharing with students or colleagues because the line between your inner and outer self feels blurred.",
+        "strengths": [
+          "You notice when a student is struggling not just with the material, but with something personal, and you pause the lesson to simply check in.",
+          "You use your writing to turn complex emotions into language, which helps your students articulate their feelings when they can't find the words.",
+          "You create a classroom atmosphere where it’s safe to be imperfect, encouraging students to take risks without fear of harsh judgment.",
+          "You hold onto your core values tightly, which means you advocate for students who are being overlooked by the standard curriculum or policies."
+        ],
+        "growthEdges": [
+          "When you feel overwhelmed, you may retreat entirely to writing, leaving emails and administrative tasks unattended until the last minute.",
+          "You might avoid difficult conversations with colleagues who challenge your methods, choosing instead to silently resent the situation.",
+          "You may pour so much of your energy into supporting others that you neglect your own creative projects, leading to a sense of emptiness.",
+          "You can become overly idealistic about what a perfect classroom looks like, causing you to feel like a failure when things don't go exactly as planned."
+        ],
+        "advice": [
+          "Today:After work, set a timer for 20 minutes to just write without editing or sharing—no teaching plans, no emotional processing. Just let the ink flow to empty your head.",
+          "Mid-term:Try saying 'I need to think about that' instead of immediately agreeing to a new request in a meeting. It gives you breathing room without creating conflict.",
+          "Mid-term:When a student asks a question you don’t know the answer to, say 'That’s a great question; let’s find out together.' It models honesty and keeps you in a learning mindset.",
+          "Mid-term:Schedule one evening a month where you do nothing related to teaching or writing—just watch a movie or walk in silence to reset your senses."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:07:59.521Z"
+      }
+    },
+    {
+      "round": 3,
+      "case": "case7_partial_missing_job",
+      "locale": "en",
+      "http": 200,
+      "fails": [],
+      "report": {
+        "title": "From Structure to Spontaneity",
+        "migrationNarrative": "You used to rely on clear rules and steady progress, checking off tasks and keeping plans tight. Now, new impulses to improvise and react in the moment are stacking on that old base. Under pressure, you may still fall back on the old checklist to feel safe, even while craving more freedom. The old habit still helps you finish what you start, but it also makes you feel trapped when you want to explore new paths. You are tired of rigid routines and want to enjoy the present, but letting go of control feels risky.",
+        "currentTendencies": "Draining situations are packed meetings and long, silent coding sessions where you have to stay focused without input. Recharging situations are quick, hands-on coding tasks where you can see results immediately and talk with others. Coding may feel like a quiet escape when you are busy, giving you a sense of flow and control. When you are tired, you may skip social plans and just want to sit alone with your code.",
+        "jobFitAnalysis": "Job, satisfaction, or job-change information is incomplete, so a specific job match cannot be made. As an Engineer, you may feel torn between the steady, logical work you are used to and a growing desire for more interaction and flexibility.",
+        "perspectiveGap": "In meetings, you might still hesitate and want to hear others' opinions, but you often speak quickly and sound confident. People see you as decisive and capable, so they may not notice that you are actually still figuring things out. This can make you feel lonely, as if no one sees the real you.",
+        "strengths": [
+          "You quickly adapt to unexpected changes in a project and keep moving forward.",
+          "You enjoy hands-on coding and can solve problems in real time.",
+          "You bring energy to the team and can lift the mood during stressful times.",
+          "You stay practical and grounded, focusing on what can be done now."
+        ],
+        "growthEdges": [
+          "You may ignore long-term plans and miss deadlines because you are focused on the present moment.",
+          "You might avoid difficult conversations to keep the peace, even when you need to speak up.",
+          "You could overcommit to social events, leaving you exhausted and with less time for coding.",
+          "You may rely too much on others to organize your work, leading to last-minute chaos."
+        ],
+        "advice": [
+          "Today:After work, spend 15 minutes just coding without any goal or deadline. No meetings, no messages. Just let your hands move and your mind relax.",
+          "Mid-term:When you feel stuck in a project, ask yourself if the problem is the job or just the new environment. Give yourself permission to adjust one small thing at a time, instead of changing everything at once.",
+          "Mid-term:In meetings, try saying 'I'm still thinking about this' instead of jumping to an answer. This can help you feel more honest and less pressured.",
+          "Mid-term:Schedule one short social break each week, but keep it low-energy, like a quick coffee walk, so you don't drain yourself completely."
+        ],
+        "disclaimer": "This report is just here to help you sort out where you are right now — it is not psychological or medical advice. Whatever four letters you got, what matters most is finding a pace that feels comfortable and alive for you.",
+        "generatedAt": "2026-12-13T12:08:29.249Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "case1_full",
+    "past": "INTJ",
+    "present": "ENFP",
+    "others": "ENTJ",
+    "jobTitle": "Product Manager",
+    "ageRange": "25-34",
+    "lifeStatus": "recently moved to a new city",
+    "interests": "reading, hiking",
+    "jobSatisfaction": 2,
+    "consideringJobChange": "yes"
+  },
+  {
+    "name": "case2_zero_change",
+    "past": "INFP",
+    "present": "INFP",
+    "others": "ENFJ",
+    "jobTitle": "Teacher",
+    "ageRange": "35-44",
+    "lifeStatus": "stable",
+    "interests": "writing",
+    "jobSatisfaction": 4,
+    "consideringJobChange": "no"
+  },
+  {
+    "name": "case3_minimal",
+    "past": "ISTJ",
+    "present": "ESFP",
+    "others": null,
+    "jobTitle": null,
+    "ageRange": null,
+    "lifeStatus": null,
+    "interests": null,
+    "jobSatisfaction": null,
+    "consideringJobChange": null
+  },
+  {
+    "name": "case4_others_missing",
+    "past": "ENTP",
+    "present": "INTJ",
+    "others": null,
+    "jobTitle": "Engineer",
+    "ageRange": "25-34",
+    "lifeStatus": "busy",
+    "interests": "coding",
+    "jobSatisfaction": 3,
+    "consideringJobChange": "unsure"
+  },
+  {
+    "name": "case5_present_equals_others",
+    "past": "INTJ",
+    "present": "ENFP",
+    "others": "ENFP",
+    "jobTitle": "Product Manager",
+    "ageRange": "25-34",
+    "lifeStatus": "recently moved to a new city",
+    "interests": "reading, hiking",
+    "jobSatisfaction": 2,
+    "consideringJobChange": "yes"
+  },
+  {
+    "name": "case6_all_equal",
+    "past": "INFP",
+    "present": "INFP",
+    "others": "INFP",
+    "jobTitle": "Teacher",
+    "ageRange": "35-44",
+    "lifeStatus": "stable",
+    "interests": "writing",
+    "jobSatisfaction": 4,
+    "consideringJobChange": "no"
+  },
+  {
+    "name": "case7_partial_missing_job",
+    "past": "ISTJ",
+    "present": "ESFP",
+    "others": "ENTJ",
+    "jobTitle": "Engineer",
+    "ageRange": null,
+    "lifeStatus": "busy",
+    "interests": "coding",
+    "jobSatisfaction": null,
+    "consideringJobChange": null
+  },
+  {
+    "name": "case8_partial_satisfaction_only",
+    "past": "ISTJ",
+    "present": "ESFP",
+    "others": "ENTJ",
+    "jobTitle": null,
+    "ageRange": "25-34",
+    "lifeStatus": null,
+    "interests": "writing",
+    "jobSatisfaction": 2,
+    "consideringJobChange": "yes"
+  }
+]

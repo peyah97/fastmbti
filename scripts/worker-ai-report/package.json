@@ -1,0 +1,15 @@
+{
+  "name": "fastmbti-ai-report-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "test:regression": "node test-regression.mjs",
+    "test:stability-en": "node test-stability-en.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

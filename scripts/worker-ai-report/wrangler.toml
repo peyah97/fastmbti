@@ -1,0 +1,12 @@
+name = "fastmbti-ai-report"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.txt"]
+fallthrough = false
+
+[ai]
+binding = "AI"
+remote = true
