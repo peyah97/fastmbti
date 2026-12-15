@@ -407,9 +407,14 @@ async function signAppleJwt(env) {
 
 // The JWT's payload is trusted because it arrives over TLS from Apple in
 // response to our authenticated request; no local chain validation needed.
+// Sandbox host is only queried when ALLOW_SANDBOX_IAP=1 (dev/TestFlight);
+// otherwise sandbox transactions must never grant production reports.
 async function fetchAppleTransaction(transactionId, env) {
   const jwt = await signAppleJwt(env);
-  for (const host of ['api.storekit.itunes.apple.com', 'api.storekit-sandbox.itunes.apple.com']) {
+  const hosts = env.ALLOW_SANDBOX_IAP === '1'
+    ? ['api.storekit.itunes.apple.com', 'api.storekit-sandbox.itunes.apple.com']
+    : ['api.storekit.itunes.apple.com'];
+  for (const host of hosts) {
     const res = await fetch(`https://${host}/inApps/v1/transactions/${encodeURIComponent(transactionId)}`, {
       headers: { Authorization: `Bearer ${jwt}` },
     });
@@ -424,27 +429,54 @@ async function fetchAppleTransaction(transactionId, env) {
 
 // Returns { subject } on success, or { status } (401 bad/missing transaction,
 // 503 Apple credentials not configured) — fail-closed either way.
+// Successful verifications are cached in KV (transactionId -> subject, 1h) so
+// cached-report hits do not call Apple every time; a refund can therefore
+// pass for up to 1h after verification. Acceptable for MVP quota purposes.
+const IAP_CACHE_TTL = 3600;
 async function authenticate(request, input, env) {
   const devKey = env.AI_REPORT_DEV_KEY;
   if (devKey && request.headers.get('x-ai-report-dev-key') === devKey) {
-    return { subject: request.headers.get('x-ai-report-subject') || 'dev-user' };
+    const raw = request.headers.get('x-ai-report-subject') || 'dev-user';
+    return { subject: raw.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 128) || 'dev-user' };
   }
   if (!env.APPLE_ISSUER_ID || !env.APPLE_KEY_ID || !env.APPLE_PRIVATE_KEY || !env.APPLE_BUNDLE_ID) {
     return { status: 503 };
   }
+  // Apple transaction ids exceed 2^53: JSON numbers lose precision, so the
+  // contract requires a decimal string.
   const tid = input.transactionId;
-  if (isMissing(tid) || (typeof tid !== 'string' && typeof tid !== 'number')) return { status: 401 };
+  if (typeof tid !== 'string' || !/^\d{1,32}$/.test(tid)) return { status: 401 };
+  if (env.REPORT_KV) {
+    try {
+      const cached = await env.REPORT_KV.get(`iap:${tid}`);
+      if (cached) return { subject: cached };
+    } catch (e) {
+      console.error('iap cache read failed', String(e?.message || e));
+    }
+  }
   let payload;
   try {
-    payload = await fetchAppleTransaction(String(tid), env);
+    payload = await fetchAppleTransaction(tid, env);
   } catch (e) {
     console.error('iap verification failed', String(e?.message || e));
     return { status: 401 };
   }
+  const sandboxAllowed = env.ALLOW_SANDBOX_IAP === '1';
   if (!payload || payload.bundleId !== env.APPLE_BUNDLE_ID || payload.productId !== env.APPLE_PRODUCT_ID || payload.revocationDate) {
     return { status: 401 };
   }
-  return { subject: String(payload.originalTransactionId || tid) };
+  if (!sandboxAllowed && payload.environment && payload.environment !== 'Production') {
+    return { status: 401 };
+  }
+  const subject = String(payload.originalTransactionId || tid);
+  if (env.REPORT_KV) {
+    try {
+      await env.REPORT_KV.put(`iap:${tid}`, subject, { expirationTtl: IAP_CACHE_TTL });
+    } catch (e) {
+      console.error('iap cache write failed', String(e?.message || e));
+    }
+  }
+  return { subject };
 }
 
 function quotaKeys(subject, now = new Date()) {
@@ -490,6 +522,17 @@ export default {
       return Response.json({ error: 'invalid JSON body' }, { status: 400 });
     }
     const localeKey = resolveLocale(input.locale);
+    // Authenticate before detailed input validation so unauthenticated
+    // probes only learn 401/503, not per-field validation errors.
+    const msgL = LOCALES[localeKey || 'zh-Hant'];
+    if (!env.REPORT_KV) return Response.json({ error: 'storage binding missing' }, { status: 500 });
+    const auth = await authenticate(request, input, env);
+    if (!auth.subject) {
+      return auth.status === 503
+        ? Response.json({ error: 'IAP verification not configured' }, { status: 503 })
+        : Response.json({ error: msgL.unauthorized }, { status: 401 });
+    }
+    const subject = auth.subject;
     if (!localeKey) return Response.json({ error: 'unsupported locale' }, { status: 400 });
     const L = LOCALES[localeKey];
 
@@ -520,14 +563,6 @@ export default {
       return Response.json({ error: 'invalid consideringJobChange' }, { status: 400 });
     }
 
-    if (!env.REPORT_KV) return Response.json({ error: 'storage binding missing' }, { status: 500 });
-    const auth = await authenticate(request, input, env);
-    if (!auth.subject) {
-      return auth.status === 503
-        ? Response.json({ error: 'IAP verification not configured' }, { status: 503 })
-        : Response.json({ error: L.unauthorized }, { status: 401 });
-    }
-    const subject = auth.subject;
     const trimMbti = (v) => (isMissing(v) ? null : String(v).trim());
     const reqOthers = trimMbti(input.others);
     let stored = null;
@@ -549,7 +584,13 @@ export default {
       return Response.json({ ...stored.report, cached: true });
     }
     if (mode === 'generate') {
-      const q = await readQuota(env, subject);
+      let q;
+      try {
+        q = await readQuota(env, subject);
+      } catch (e) {
+        console.error('quota read failed', String(e?.message || e));
+        return Response.json({ error: 'storage unavailable' }, { status: 500 });
+      }
       if (q.day >= DAY_LIMIT || q.month >= MONTH_LIMIT) {
         return Response.json({ error: L.busyError }, { status: 429 });
       }
@@ -557,6 +598,7 @@ export default {
 
     let lastError = null;
     let quotaExceeded = false;
+    let successReport = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const content = await withTimeout(
@@ -564,28 +606,8 @@ export default {
           MODEL_TIMEOUT_MS,
         );
         const parsed = JSON.parse(extractJson(content));
-        const report = postprocess(parsed, input, localeKey);
-        if (mode === 'grow') {
-          // Third context completed: keep the stored report, grow only the
-          // perspective layer (+ final advice item). No quota charge (§11.4).
-          const merged = {
-            ...stored.report,
-            perspectiveGap: report.perspectiveGap,
-            advice: [...stored.report.advice.slice(0, -1), report.advice[report.advice.length - 1]],
-          };
-          await env.REPORT_KV.put(`report:${subject}`, JSON.stringify({
-            past: trimMbti(input.past), present: trimMbti(input.present), others: reqOthers,
-            locale: localeKey, report: merged, updatedAt: new Date().toISOString(),
-          }));
-          return Response.json({ ...merged, cached: false });
-        }
-        const full = { reportId: crypto.randomUUID(), ...report, generatedAt: new Date().toISOString() };
-        await env.REPORT_KV.put(`report:${subject}`, JSON.stringify({
-          past: trimMbti(input.past), present: trimMbti(input.present), others: reqOthers,
-          locale: localeKey, report: full, updatedAt: full.generatedAt,
-        }));
-        await bumpQuota(env, subject);
-        return Response.json({ ...full, cached: false });
+        successReport = postprocess(parsed, input, localeKey);
+        break;
       } catch (e) {
         lastError = e;
         console.error(`attempt ${attempt} failed`, String(e?.message || e));
@@ -596,8 +618,44 @@ export default {
         }
       }
     }
-    console.error('all attempts failed', String(lastError?.message || lastError));
-    if (quotaExceeded) return Response.json({ error: L.busyError }, { status: 429 });
-    return Response.json({ error: 'report generation failed' }, { status: 500 });
+    if (!successReport) {
+      console.error('all attempts failed', String(lastError?.message || lastError));
+      if (quotaExceeded) return Response.json({ error: L.busyError }, { status: 429 });
+      return Response.json({ error: 'report generation failed' }, { status: 500 });
+    }
+
+    // Persist outside the retry loop: a storage failure must not retrigger
+    // model calls (burns neurons) or turn a generated report into a 500.
+    let responseReport;
+    if (mode === 'grow') {
+      // Third context completed: keep the stored report, grow only the
+      // perspective layer (+ final advice item). No quota charge (§11.4).
+      const prevAdvice = Array.isArray(stored.report.advice) ? stored.report.advice : [];
+      responseReport = {
+        ...stored.report,
+        perspectiveGap: successReport.perspectiveGap,
+        advice: prevAdvice.length
+          ? [...prevAdvice.slice(0, -1), successReport.advice[successReport.advice.length - 1]]
+          : successReport.advice,
+      };
+    } else {
+      responseReport = { reportId: crypto.randomUUID(), ...successReport, generatedAt: new Date().toISOString() };
+    }
+    try {
+      await env.REPORT_KV.put(`report:${subject}`, JSON.stringify({
+        past: trimMbti(input.past), present: trimMbti(input.present), others: reqOthers,
+        locale: localeKey, report: responseReport, updatedAt: new Date().toISOString(),
+      }));
+    } catch (e) {
+      console.error('report persist failed', String(e?.message || e));
+    }
+    if (mode === 'generate') {
+      try {
+        await bumpQuota(env, subject);
+      } catch (e) {
+        console.error('quota bump failed', String(e?.message || e));
+      }
+    }
+    return Response.json({ ...responseReport, cached: false });
   },
 };
