@@ -202,8 +202,11 @@ final class AppModel {
 
     func isReportUnlocked(past: String, present: String) -> Bool {
         let keys = store.loadUnlockedReports()
+        #if DEBUG
         // "*" is a UI-test-only wildcard (see DEBUG launch args in init).
-        return keys.contains("*") || keys.contains(Self.reportUnlockKey(past: past, present: present))
+        if keys.contains("*") { return true }
+        #endif
+        return keys.contains(Self.reportUnlockKey(past: past, present: present))
     }
 
     func unlockReport(past: String, present: String) {

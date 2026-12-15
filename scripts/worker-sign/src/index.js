@@ -223,16 +223,24 @@ export default {
     }
     if (url.pathname !== '/sign') return new Response('use /sign or /bench', { status: 404 });
 
-    const { combo, name, generatedAt } = await request.json();
-    if (!combo) return new Response('combo is required', { status: 400 });
-    const assets = await fetchAssets(combo, env); // network wait does not count as CPU
-    const { zip, cpu } = await buildPass(assets, combo, name, env, generatedAt || new Date().toISOString().slice(0, 10));
-    return new Response(zip, {
-      headers: {
-        'content-type': 'application/vnd.apple.pkpass',
-        'content-disposition': `attachment; filename="${combo}.pkpass"`,
-        ...cpuHeaders(cpu),
-      },
-    });
+    try {
+      const { combo, name, generatedAt } = await request.json();
+      if (!combo) return new Response('combo is required', { status: 400 });
+      if (!/^[EI][SN][TF][JP](-[EI][SN][TF][JP]){0,2}$/.test(combo)) {
+        return Response.json({ error: 'invalid combo' }, { status: 400 });
+      }
+      const safeName = String(name || '').slice(0, 50);
+      const assets = await fetchAssets(combo, env); // network wait does not count as CPU
+      const { zip, cpu } = await buildPass(assets, combo, safeName, env, generatedAt || new Date().toISOString().slice(0, 10));
+      return new Response(zip, {
+        headers: {
+          'content-type': 'application/vnd.apple.pkpass',
+          'content-disposition': `attachment; filename="${combo}.pkpass"`,
+          ...cpuHeaders(cpu),
+        },
+      });
+    } catch (e) {
+      return Response.json({ error: String(e?.message || e) }, { status: 502 });
+    }
   },
 };

@@ -77,14 +77,10 @@ struct ResultView: View {
 
     @ViewBuilder
     private var actions: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(spacing: 10) {
-                actionButtons
-            }
-        } else {
-            HStack(spacing: 12) {
-                actionButtons
-            }
+        // Up to 5 buttons: a horizontal row squeezes labels into vertical
+        // strips at default sizes, so always stack vertically.
+        VStack(spacing: 10) {
+            actionButtons
         }
     }
 
