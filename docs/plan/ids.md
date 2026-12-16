@@ -98,7 +98,7 @@
 - 主 App ID capabilities：App Groups ✓、In-App Purchase ✓、Wallet ✓（2026-11-23 於 Developer Portal 補勾）
 - `Pass Type ID` = `pass.fastmbti.result`；Pass certificate `fast mbti Pass`（到期 2027-12-23）已匯入 login Keychain；私鑰／`.p12` 在 `~/.keys/fastmbti-pass/`（不進 repo），`.p12` 密碼存 Keychain item `fastmbti-pass-p12`
 - CloudKit server-to-server Key ID（Production）= `326c061d164e59426ec5cf686c8de712212ab51cac1887412be395de7bc83491`（container `iCloud.app.fastmbti.ios`，Worker secret `CK_KEY_ID`；Development 另有 `4a64fd3db5081ec22699cd4667aa359c8c92c13f6315358eed7769b848de893c`；私鑰在 `~/.keys/fastmbti-cloudkit/eckey8.pem`，不進 repo。Key 依環境分開建立）
-- AI Worker `fastmbti-ai-report`：部署於 Xiaopp 帳號（`71bd008bd37eba4da1321f1885b85319`，同 `scripts/worker-ai-report/wrangler.toml` 的 `account_id`）；KV binding `REPORT_KV`；`APPLE_BUNDLE_ID`／`APPLE_PRODUCT_ID` 已設 vars；`APPLE_ISSUER_ID`／`APPLE_KEY_ID`／`APPLE_PRIVATE_KEY` secrets 待建（App Store Connect Server API key），未設定時 Worker 回 503 fail-closed
+- AI Worker `fastmbti-ai-report`：部署於 Xiaopp 帳號（`71bd008bd37eba4da1321f1885b85319`，同 `scripts/worker-ai-report/wrangler.toml` 的 `account_id`）；KV binding `REPORT_KV`；`APPLE_BUNDLE_ID`／`APPLE_PRODUCT_ID` 已設 vars；`APPLE_ISSUER_ID`=`523e715d-5466-4ab0-a2eb-304d0bb3381c`、`APPLE_KEY_ID`=`Y335N6WV3N`（App Manager，2026-12-16 建立）、`APPLE_PRIVATE_KEY` 已設 secrets（`.p8` 在 `~/.keys/fastmbti-server-api/AuthKey_Y335N6WV3N.p8`，不進 repo）；無交易請求回 401 驗證通過
 - `Team ID` / `App ID Prefix` = `AMX7659GJJ`（個人帳號 `Account Holder`）
 - 簽名：Release 用 `fastmbti_AppStore` provisioning profile + `Apple Distribution` 手動簽（Xcode 已另產 `Apple Development`）；Archive 成功於 `FastMBTI/build/FastMBTI.xcarchive`
 - `Apple ID (數字)` = `6838271103`
