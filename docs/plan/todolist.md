@@ -70,13 +70,13 @@
 ## 5 生成圖與 Wallet（W2）
 
 - [x] 只做 `4:5` `1080×1350`，4 字母 + 梗文案；不另做 9:16／貼文圖／Wallet strip
-- [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型，**Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區**），主體中間 65–70%／底色延伸到四周／文字對比驗收後再批量產 16 張；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350（見 `add-to-wallet.md` §3）；pass 無 QR／無條碼，App Store／Privacy 改放 backFields（目前以 `CardRenderer` 程式繪製暫代，正式主圖未就位）
-- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用
+- [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型，**Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區**），主體中間 65–70%／底色延伸到四周／文字對比驗收後再批量產 16 張；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350（見 `add-to-wallet.md` §3）；pass 無 QR／無條碼，App Store／Privacy 改放 backFields（Stage 1 共 16 張＋Stage 2 共 256 張已生成並上傳 Production，見下項；Stage 3 待生成）
+- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用（2026-12-15 已上傳 272/4096：Stage 1 全 16＋Stage 2 全 256＋shared-icons，Stage 3 待生成）
 - [ ] `seed = hash + time` 選框／排序
-- [x] Rewarded 一次解鎖一張卡；存相簿已接；Add to Wallet 待做
+- [x] Rewarded 一次解鎖一張卡；存相簿已接；Add to Wallet 程式完成（實機加入驗證待做）
 - [x] 存相簿用 `UIImageWriteToSavedPhotosAlbum`；不做 `UIActivityViewController`／IG 分享
-- [ ] CloudKit records + server-to-server key + Worker `/sign`（combo + 名字）+ `PKAddPassesViewController`；一定要網路，離線給明確錯誤
-- [ ] 報告 `1080×1920` 存相簿
+- [ ] CloudKit records + server-to-server key + Worker `/sign`（combo + 名字）+ `PKAddPassesViewController`；一定要網路，離線給明確錯誤（2026-12-15 Schema 已部署 Production、keys／secrets 齊、Worker 已部署、iOS 已接；Stage 3 records 與實機驗證待做）
+- [x] 報告存相簿（寬 1080 動態高度，解鎖後常駐，靜默寫入）
 - [ ] 圖只寫 `tmp/`，答案不落盤
 
 ## 6 廣告（W2）
