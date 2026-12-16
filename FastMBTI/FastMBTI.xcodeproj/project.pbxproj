@@ -22,6 +22,7 @@
 		1A00000000000000000000AB /* CardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A8 /* CardRenderer.swift */; };
 		1A00000000000000000000AC /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A9 /* CardView.swift */; };
 		1A00000000000000000000B2 /* WalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000B1 /* WalletService.swift */; };
+		1A00000000000000000000B8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000B7 /* PrivacyInfo.xcprivacy */; };
 		1A00000000000000000000B4 /* AIReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000B3 /* AIReportService.swift */; };
 		1A00000000000000000000B6 /* AIReportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000B5 /* AIReportViews.swift */; };
 		1A00000000000000000000AF /* TimelineComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000AD /* TimelineComparisonView.swift */; };
@@ -98,6 +99,7 @@
 		1A00000000000000000000A8 /* CardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardRenderer.swift; sourceTree = "<group>"; };
 		1A00000000000000000000A9 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 		1A00000000000000000000B1 /* WalletService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletService.swift; sourceTree = "<group>"; };
+		1A00000000000000000000B7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1A00000000000000000000B3 /* AIReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIReportService.swift; sourceTree = "<group>"; };
 		1A00000000000000000000B5 /* AIReportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIReportViews.swift; sourceTree = "<group>"; };
 		1A00000000000000000000AD /* TimelineComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineComparisonView.swift; sourceTree = "<group>"; };
@@ -171,6 +173,7 @@
 				1A00000000000000000000A6 /* Info.plist */,
 				1A0000000000000000000088 /* FastMBTI.storekit */,
 				1A0000000000000000000014 /* Localizable.xcstrings */,
+				1A00000000000000000000B7 /* PrivacyInfo.xcprivacy */,
 				1A000000000000000000007B /* FastMBTI.entitlements */,
 			);
 			path = App/FastMBTI;
@@ -356,6 +359,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000000000000000000024 /* Localizable.xcstrings in Resources */,
+				1A00000000000000000000B8 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
