@@ -358,8 +358,9 @@
 
 ### 11.8 服務契約（API）
 - `POST /v1/report/generate`
-- Request: `{ past, present, others, jobTitle, ageRange, lifeStatus, interests, jobSatisfaction, consideringJobChange, locale, clientVersion, transactionId }`（`transactionId` = StoreKit 2 transaction id，供 App Store Server API 驗證；iOS 尚未接線）
-- Response: `{ reportId, title, migrationNarrative, currentTendencies, jobFitAnalysis, perspectiveGap, strengths, growthEdges, advice, disclaimer, generatedAt, cached }`（§11.4 實作：KV 以 `originalTransactionId` 為主體存一份目前報告，同組合回既有（`cached:true`）、首次補 `others` 只長 `perspectiveGap`＋`advice` 末條不計次、任一型別不同計 1 次（日 3／月 20）；IAP 憑證未設定回 503 fail-closed）
+- Request: `{ past, present, others, jobTitle, ageRange, lifeStatus, interests, jobSatisfaction, consideringJobChange, locale, clientVersion, transactionId }`（`transactionId` = StoreKit 2 transaction id 的十進位 string（Apple ID 超過 2^53，number 失精度一律 401），供 App Store Server API 驗證；iOS 尚未接線）
+- Response: `{ reportId, title, migrationNarrative, currentTendencies, jobFitAnalysis, perspectiveGap, strengths, growthEdges, advice, disclaimer, generatedAt, cached }`（§11.4 實作：KV 以 `originalTransactionId` 為主體存一份目前報告，同組合回既有（`cached:true`）、首次補 `others` 只長 `perspectiveGap`＋`advice` 末條不計次、任一型別不同計 1 次（日 3／月 20）；驗證在欄位驗證之前（未授權只回 401/503）；驗證成功 KV 快取 1 小時；IAP 憑證未設定回 503 fail-closed）
+- IAP 細節（`c679ab4` 已部署 `b78aac7e`）：正式環境只認 `environment=Production`，Sandbox host／payload 僅 `ALLOW_SANDBOX_IAP=1`（dev/TestFlight）放行；KV 寫入在生成 retry 之外，儲存失敗只 log、仍回已生成的報告
 - 錯誤碼：400（輸入不合法）、401（IAP 驗證失敗）、429（超限）、500（服務失敗）、503（服務維護／IAP 未設定）。"
 
 ## 十二、產品定位與 MVP 決策（2026-12-09）
