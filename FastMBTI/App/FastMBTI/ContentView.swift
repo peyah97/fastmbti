@@ -369,7 +369,10 @@ struct ContentView: View {
                 CardView(
                     image: image,
                     onSave: { saveCard(image) },
-                    onClose: { presentedSheet = nil }
+                    onClose: { presentedSheet = nil },
+                    onAddToWallet: { name in
+                        await WalletService.addPass(combo: walletCombo(), name: name)
+                    }
                 )
             case .report(let report):
                     DeviceReportView(
@@ -632,6 +635,13 @@ struct ContentView: View {
 
     private func saveCard(_ image: UIImage) {
         UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+    }
+
+    /// Wallet combo in test order (present-past-social), completed only.
+    private func walletCombo() -> String {
+        [Context.present, .past, .social]
+            .compactMap { model.results[$0]?.typeID }
+            .joined(separator: "-")
     }
 
     private func nextIncomplete(after context: Context) -> Context? {

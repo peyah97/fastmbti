@@ -21,6 +21,7 @@
 		1A00000000000000000000AA /* RewardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A7 /* RewardService.swift */; };
 		1A00000000000000000000AB /* CardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A8 /* CardRenderer.swift */; };
 		1A00000000000000000000AC /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000A9 /* CardView.swift */; };
+		1A00000000000000000000B2 /* WalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000B1 /* WalletService.swift */; };
 		1A00000000000000000000AF /* TimelineComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000AD /* TimelineComparisonView.swift */; };
 		1A00000000000000000000B0 /* DeviceReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000AE /* DeviceReportView.swift */; };
 		1A00000000000000000000A3 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000000A2 /* GoogleMobileAds */; };
@@ -94,6 +95,7 @@
 		1A00000000000000000000A7 /* RewardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardService.swift; sourceTree = "<group>"; };
 		1A00000000000000000000A8 /* CardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardRenderer.swift; sourceTree = "<group>"; };
 		1A00000000000000000000A9 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000B1 /* WalletService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletService.swift; sourceTree = "<group>"; };
 		1A00000000000000000000AD /* TimelineComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineComparisonView.swift; sourceTree = "<group>"; };
 		1A00000000000000000000AE /* DeviceReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceReportView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -158,6 +160,7 @@
 				1A00000000000000000000A8 /* CardRenderer.swift */,
 				1A00000000000000000000A9 /* CardView.swift */,
 				1A00000000000000000000AD /* TimelineComparisonView.swift */,
+				1A00000000000000000000B1 /* WalletService.swift */,
 				1A00000000000000000000AE /* DeviceReportView.swift */,
 				1A00000000000000000000A6 /* Info.plist */,
 				1A0000000000000000000088 /* FastMBTI.storekit */,
@@ -383,6 +386,7 @@
 				1A00000000000000000000AA /* RewardService.swift in Sources */,
 				1A00000000000000000000AB /* CardRenderer.swift in Sources */,
 				1A00000000000000000000AC /* CardView.swift in Sources */,
+						1A00000000000000000000B2 /* WalletService.swift in Sources */,
 				1A00000000000000000000AF /* TimelineComparisonView.swift in Sources */,
 				1A00000000000000000000B0 /* DeviceReportView.swift in Sources */,
 			);

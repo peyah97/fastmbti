@@ -127,16 +127,16 @@ function passJson(combo, name, serial, env, generatedAt) {
     posterGeneric: {
       headerFields: [{ key: 'types', label: '', value: header }],
       primaryFields: [
-        { key: 'name', label: 'NAME', value: name || '' },
-        { key: 'type', label: 'TYPE', value: nowType },
+        { key: 'name', label: 'NAME_LABEL', value: name || '' },
+        { key: 'type', label: 'TYPE_LABEL', value: nowType },
         { key: 'ctx', label: 'CTX_LABEL', value: ctx },
       ],
       footerFields: [{ key: 'brand', label: 'BRAND_LABEL', value: 'fastmbti' }],
       backFields: back,
     },
     generic: {
-      primaryFields: [{ key: 'name', label: 'NAME', value: name || '' }],
-      secondaryFields: [{ key: 'types', label: 'TYPE', value: header }],
+      primaryFields: [{ key: 'name', label: 'NAME_LABEL', value: name || '' }],
+      secondaryFields: [{ key: 'types', label: 'TYPE_LABEL', value: header }],
       auxiliaryFields: [{ key: 'ctx', label: 'CTX_LABEL', value: ctx }],
       backFields: back,
     },
@@ -162,13 +162,13 @@ async function buildPass(assets, combo, name, env, generatedAt) {
     'icon@2x.png': assets.icon2x,
     'icon@3x.png': assets.icon3x,
     'l10n/en.lproj/pass.strings': utf16Strings({
-      CTX_LABEL: 'Context', BRAND_LABEL: 'Brand', APPSTORE_LABEL: 'App Store',
+      CTX_LABEL: 'Context', BRAND_LABEL: 'Brand', APPSTORE_LABEL: 'App Store', NAME_LABEL: 'Name', TYPE_LABEL: 'Type',
       PRIVACY_LABEL: 'Privacy', CREATED_LABEL: 'Created',
       DISCLAIMER_LABEL: 'Disclaimer', SUPPORT_LABEL: 'Contact',
       DISCLAIMER_TEXT: 'Entertainment only; not a psychological assessment.',
     }),
     'l10n/zh-Hant.lproj/pass.strings': utf16Strings({
-      CTX_LABEL: '脈絡', BRAND_LABEL: '品牌', APPSTORE_LABEL: 'App Store',
+      CTX_LABEL: '脈絡', BRAND_LABEL: '品牌', APPSTORE_LABEL: 'App Store', NAME_LABEL: '名字', TYPE_LABEL: '型別',
       PRIVACY_LABEL: '隱私權', CREATED_LABEL: '建立日期',
       DISCLAIMER_LABEL: '免責聲明', SUPPORT_LABEL: '聯絡',
       DISCLAIMER_TEXT: '玩梗用，非心理測驗。',

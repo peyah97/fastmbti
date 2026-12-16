@@ -1,9 +1,16 @@
 import SwiftUI
+import PassKit
 
 struct CardView: View {
     let image: UIImage
     let onSave: () -> Void
     let onClose: () -> Void
+    var onAddToWallet: (String) async -> WalletAddResult = { _ in .failed }
+
+    @State private var showNameSheet = false
+    @State private var nameText = ""
+    @State private var isAddingToWallet = false
+    @State private var walletErrorMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -11,6 +18,12 @@ struct CardView: View {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
+
+                AddToWalletButton {
+                    showNameSheet = true
+                }
+                .frame(height: 50)
+                .accessibilityIdentifier("card.addToWallet")
 
                 Button(action: onSave) {
                     Text(ContextCopy.string("ui.card.save"))
@@ -29,5 +42,90 @@ struct CardView: View {
                 }
             }
         }
+        .sheet(isPresented: $showNameSheet) {
+            nameSheet
+                .presentationDetents([.height(230)])
+        }
+        .alert(
+            Text(ContextCopy.string("ui.wallet.addConfirm")),
+            isPresented: Binding(
+                get: { walletErrorMessage != nil },
+                set: { if !$0 { walletErrorMessage = nil } }
+            )
+        ) {
+            Button(ContextCopy.string("ui.close"), role: .cancel) {}
+        } message: {
+            Text(walletErrorMessage ?? "")
+        }
     }
+
+    private var nameSheet: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(ContextCopy.string("ui.wallet.nameTitle"))
+                    .font(.headline)
+
+                TextField(ContextCopy.string("ui.wallet.namePlaceholder"), text: $nameText)
+                    .textFieldStyle(.roundedBorder)
+                    .onChange(of: nameText) { _, newValue in
+                        if newValue.count > 20 {
+                            nameText = String(newValue.prefix(20))
+                        }
+                    }
+                    .accessibilityIdentifier("card.walletName")
+
+                HStack(spacing: 12) {
+                    Button(ContextCopy.string("ui.wallet.skip")) {
+                        Task { await addToWallet(name: "") }
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("card.walletSkip")
+                    .disabled(isAddingToWallet)
+
+                    Button(ContextCopy.string("ui.wallet.addConfirm")) {
+                        Task { await addToWallet(name: nameText.trimmingCharacters(in: .whitespaces)) }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("card.walletConfirm")
+                    .disabled(isAddingToWallet)
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .navigationTitle(ContextCopy.string("ui.wallet.addConfirm"))
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private func addToWallet(name: String) async {
+        isAddingToWallet = true
+        let result = await onAddToWallet(name)
+        isAddingToWallet = false
+        showNameSheet = false
+        switch result {
+        case .added:
+            break
+        case .notReady:
+            walletErrorMessage = ContextCopy.string("ui.wallet.notReady")
+        case .networkError:
+            walletErrorMessage = ContextCopy.string("ui.wallet.networkError")
+        case .failed:
+            walletErrorMessage = ContextCopy.string("ui.wallet.failed")
+        }
+    }
+}
+
+/// System "Add to Apple Wallet" button. Always shown (including simulator,
+/// where adding cannot complete) so the entry point stays discoverable.
+private struct AddToWalletButton: UIViewRepresentable {
+    var action: () -> Void
+
+    func makeUIView(context: Context) -> PKAddPassButton {
+        let button = PKAddPassButton()
+        button.addPassButtonStyle = .black
+        button.addAction(UIAction { _ in action() }, for: .touchUpInside)
+        return button
+    }
+
+    func updateUIView(_ uiView: PKAddPassButton, context: Context) {}
 }
