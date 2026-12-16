@@ -112,7 +112,7 @@
 
 ## 9 商店素材與 ASO（W3）
 
-- [ ] Icon 1024×1024（無 alpha、無圓角）
+- [ ] Icon 1024×1024（無 alpha、無圓角）；`f20cba9` 的 `AppIcon-1024.png` 只是 stage1 artwork 的暫用 placeholder，正式 Icon 另產（2026-12-16 定案）
 - [ ] 截圖 6.9" + 6.5"，各 4–6 張，真機畫面，`en`／`zh-Hant` 各一組
 - [ ] App Preview（選配，必須 app 實錄）
 - [ ] 名稱不翻譯；subtitle／描述各自寫（功能 → 報告／Wallet → 免責 → 廣告說明）

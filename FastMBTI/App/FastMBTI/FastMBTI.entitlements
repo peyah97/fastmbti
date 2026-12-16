@@ -8,7 +8,7 @@
 	</array>
 	<key>com.apple.developer.pass-type-identifiers</key>
 	<array>
-		<string>pass.fastmbti.result</string>
+		<string>$(AppIdentifierPrefix)pass.fastmbti.result</string>
 	</array>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>

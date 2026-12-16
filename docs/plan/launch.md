@@ -142,7 +142,7 @@
 - [ ] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID
 - [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
-- [ ] **B7** 16 張 `.pkpass` 已預簽、實機加入 Wallet 成功；`generic` 純文字 fallback 顯示正確；免費版 rewarded 解鎖後加入
+- [ ] **B7** 4096 組合主圖上傳 CloudKit public DB、Worker `/sign` 即時簽（`combo + name`）成功、實機加入 Wallet；`generic` fallback 正確；離線給明確錯誤；免費版 rewarded 解鎖後加入（2026-12-16 對齊 `add-to-wallet.md` §0.5，覆蓋舊「16 張預簽」）
 - [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`（三 widget 接線與 PrivacyInfo 已補；widget 矩陣實測待 W4）
 - [x] **B9** 每型 90 句（zh＋en 定稿）＋盲測/人工 5/5/兩反應測試 waiver 通過（見 `quotes.v10.md` §5，延至 TestFlight 補驗）；16 型各 90 句，IG 不列入
 

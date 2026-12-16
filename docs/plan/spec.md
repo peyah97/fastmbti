@@ -223,7 +223,7 @@ Catalyst 版若要過編譯，必須 `#if !targetEnvironment(macCatalyst)` 包�
 | **B4** | 隱私標籤與 AdMob 實際行為相符（`Device ID` + `Advertising Data`） | `5.1.1` 不符直接退件，不是警告 |
 | **B5** | 分級為 `13+`（不是已廢的 `12+`） | 新制只有 4+/9+/13+/16+/18+；含廣告能力要誠實回答 |
 | **B6** | 2 語切換後任一畫面無截斷（`ViewThatFits` 過） | `en` 膨脹 40% 是實際會爆的地方 |
-| **B7** | 16 張 `.pkpass` 預簽成功、實機加入 Wallet；`generic` 純文字 fallback 正常；免費版是 rewarded 解鎖後加入 | Pass 簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic` |
+| **B7** | 4096 組合主圖上傳 CloudKit public DB；Worker `/sign` 即時簽 `combo + name` 成功、實機加入 Wallet；`generic` fallback 正常；離線給明確錯誤；免費版 rewarded 解鎖後加入 | 私鑰只能在 Worker；簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic`（2026-12-16 對齊 `add-to-wallet.md` §0.5 改案，覆蓋舊「16 張預簽」） |
 | **B8** | 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；`small`／`rectangular` 正常；extension 有自己的 `PrivacyInfo.xcprivacy` | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
 | **B9** | 每型 90 天句子（v10，zh＋en）逐句驗收；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（`quotes.v10.md` §5）；IG 不列入 | 句子是 widget 的內容來源 |
 
