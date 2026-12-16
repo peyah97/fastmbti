@@ -21,6 +21,7 @@ public final class LocalDataStore {
         public static let adsRemoved = "ads_removed"
         public static let hasViewedReport = "hasViewedReport"
         public static let unlockedReports = "unlockedReports"
+        public static let aiReportConsentV1 = "aiReportConsentV1"
     }
 
     public static let currentQuizVersion = 1
@@ -103,6 +104,14 @@ public final class LocalDataStore {
         defaults.set(value, forKey: Key.hasViewedReport)
     }
 
+    public func loadAIReportConsent() -> Bool {
+        defaults.bool(forKey: Key.aiReportConsentV1)
+    }
+
+    public func saveAIReportConsent(_ value: Bool) {
+        defaults.set(value, forKey: Key.aiReportConsentV1)
+    }
+
     public func loadQuizVersion() -> Int {
         defaults.integer(forKey: Key.quizVersion)
     }
@@ -128,7 +137,8 @@ public final class LocalDataStore {
             Key.walletAddedTypes,
             Key.adsRemoved,
             Key.hasViewedReport,
-            Key.unlockedReports
+            Key.unlockedReports,
+            Key.aiReportConsentV1
         ]
         for key in keys {
             defaults.removeObject(forKey: key)

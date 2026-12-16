@@ -97,6 +97,12 @@ final class LocalDataStoreTests: XCTestCase {
         XCTAssertEqual(store.loadUnlockedReports(), ["INTJ-ENFP"])
     }
 
+    func testAIReportConsentRoundTrip() {
+        XCTAssertFalse(store.loadAIReportConsent())
+        store.saveAIReportConsent(true)
+        XCTAssertTrue(store.loadAIReportConsent())
+    }
+
     func testResetAllRemovesLocalData() {
         var results = ContextResults()
         results.record("INTJ", for: .present)
@@ -104,6 +110,7 @@ final class LocalDataStoreTests: XCTestCase {
         store.saveQuizProgress(QuizProgress(context: .present, currentID: "social"))
         store.saveUnlockedTypes(["INTJ"])
         store.saveUnlockedReports(["INTJ-ENFP"])
+        store.saveAIReportConsent(true)
 
         store.resetAll()
 
@@ -111,6 +118,7 @@ final class LocalDataStoreTests: XCTestCase {
         XCTAssertNil(store.loadQuizProgress())
         XCTAssertEqual(store.loadUnlockedTypes(), [])
         XCTAssertEqual(store.loadUnlockedReports(), [])
+        XCTAssertFalse(store.loadAIReportConsent())
         XCTAssertEqual(store.loadQuizVersion(), 0)
     }
 }

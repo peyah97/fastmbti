@@ -6,18 +6,32 @@ import FastMBTICore
 struct DeviceReportView: View {
     let report: Report
     let isUnlocked: Bool
+    let store: StoreManager
     let onUnlockAd: () -> Void
     let onSavePhoto: () -> Void
     let onClose: () -> Void
     var onStartOthers: (() -> Void)?
 
+    private enum AISheet: Identifiable {
+        case purchase, form, report(AIReport)
+        var id: String {
+            switch self {
+            case .purchase: return "purchase"
+            case .form: return "form"
+            case .report: return "report"
+            }
+        }
+    }
+
     @State private var highlightedAxis: String?
+    @State private var aiSheet: AISheet?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let templates: ReportTemplates?
 
     init(
         report: Report,
         isUnlocked: Bool,
+        store: StoreManager,
         onUnlockAd: @escaping () -> Void,
         onSavePhoto: @escaping () -> Void,
         onClose: @escaping () -> Void,
@@ -25,6 +39,7 @@ struct DeviceReportView: View {
     ) {
         self.report = report
         self.isUnlocked = isUnlocked
+        self.store = store
         self.onUnlockAd = onUnlockAd
         self.onSavePhoto = onSavePhoto
         self.onClose = onClose
@@ -74,6 +89,8 @@ struct DeviceReportView: View {
                             saveSection
                         }
 
+                        aiSection
+
                         Text(ContextCopy.string("ui.disclaimer"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -91,6 +108,27 @@ struct DeviceReportView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(ContextCopy.string("ui.close"), action: onClose)
                         .accessibilityIdentifier("report.close")
+                }
+            }
+            .sheet(item: $aiSheet) { sheet in
+                switch sheet {
+                case .purchase:
+                    PurchaseView(store: store) { aiSheet = nil }
+                case .form:
+                    AIReportFormView(
+                        past: report.past,
+                        present: report.present,
+                        others: report.others,
+                        transactionId: store.transactionId,
+                        onGenerated: { aiSheet = .report($0) }
+                    )
+                case .report(let aiReport):
+                    AIReportView(
+                        report: aiReport,
+                        past: report.past,
+                        present: report.present,
+                        others: report.others
+                    )
                 }
             }
         }
@@ -225,6 +263,17 @@ struct DeviceReportView: View {
     }
 
     // MARK: - Locked / save
+
+    private var aiSection: some View {
+        Button {
+            aiSheet = store.isPro ? .form : .purchase
+        } label: {
+            Text(ContextCopy.string("ui.ai.open"))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("report.aiOpen")
+    }
 
     private var lockedBox: some View {
         VStack(spacing: 12) {

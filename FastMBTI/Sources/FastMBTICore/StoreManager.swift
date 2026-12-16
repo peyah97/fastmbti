@@ -21,8 +21,19 @@ public final class StoreManager: ObservableObject {
     public static let productID = "com.fastmbti.remove_ads"
 
     @Published public private(set) var isPro = false
+    /// Latest verified non-revoked transaction id for the Pro product.
+    /// Sent to the AI report Worker for App Store Server API verification.
+    @Published public private(set) var transactionId: String?
     @Published public private(set) var product: Product?
     @Published public private(set) var status: PurchaseStatus = .idle
+
+    private var forceProForTesting: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-uiTestForcePro")
+        #else
+        false
+        #endif
+    }
 
     private let store: LocalDataStore
     private var updatesTask: Task<Void, Never>?
@@ -30,6 +41,10 @@ public final class StoreManager: ObservableObject {
     public init(store: LocalDataStore = LocalDataStore()) {
         self.store = store
         isPro = store.loadAdsRemovedCache()
+        if forceProForTesting {
+            isPro = true
+            transactionId = "ui-test-transaction"
+        }
     }
 
     deinit {
@@ -95,14 +110,22 @@ public final class StoreManager: ObservableObject {
 
     /// Non-consumable: any verified, non-revoked transaction is the truth.
     public func refreshEntitlements() async {
+        if forceProForTesting {
+            isPro = true
+            transactionId = "ui-test-transaction"
+            return
+        }
         var entitled = false
+        var latestTransactionId: String?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
                   transaction.productID == Self.productID,
                   transaction.revocationDate == nil else { continue }
             entitled = true
+            latestTransactionId = String(transaction.id)
         }
         isPro = entitled
+        transactionId = entitled ? latestTransactionId : nil
         store.saveAdsRemovedCache(entitled)
     }
 
@@ -110,6 +133,7 @@ public final class StoreManager: ObservableObject {
         guard transaction.productID == Self.productID,
               transaction.revocationDate == nil else { return }
         isPro = true
+        transactionId = String(transaction.id)
         store.saveAdsRemovedCache(true)
     }
 

@@ -378,6 +378,7 @@ struct ContentView: View {
                     DeviceReportView(
                         report: report,
                         isUnlocked: store.isPro || model.isReportUnlocked(past: report.past, present: report.present),
+                        store: store,
                         onUnlockAd: { unlockReportViaAd() },
                         onSavePhoto: { saveReportPhoto() },
                         onClose: { presentedSheet = nil },

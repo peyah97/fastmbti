@@ -593,6 +593,78 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 2), "no retake prompt expected while locked")
     }
 
+    func testAIPurchasePromptForFreeUser() throws {
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+
+        scrollReportUp(times: 2)
+        let aiOpen = app.buttons["report.aiOpen"]
+        XCTAssertTrue(aiOpen.waitForExistence(timeout: 10), "AI report entry missing")
+        aiOpen.tap()
+
+        let restore = app.buttons["pro.restore"]
+        XCTAssertTrue(restore.waitForExistence(timeout: 15), "purchase sheet missing for free user")
+        app.buttons["pro.close"].tap()
+        XCTAssertTrue(aiOpen.waitForExistence(timeout: 10), "did not return to device report")
+    }
+
+    func testAIFormUnauthorizedWithForcePro() throws {
+        app.launchArguments.append("-uiTestForcePro")
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.axis.EI")
+
+        scrollReportUp(times: 2)
+        let aiOpen = app.buttons["report.aiOpen"]
+        XCTAssertTrue(aiOpen.waitForExistence(timeout: 10), "AI report entry missing")
+        aiOpen.tap()
+
+        let generate = app.buttons["ai.form.generate"]
+        XCTAssertTrue(generate.waitForExistence(timeout: 15), "AI form missing for pro user")
+        generate.tap()
+
+        let agree = app.buttons[try localized("ui.ai.consentAgree")]
+        XCTAssertTrue(agree.waitForExistence(timeout: 10), "consent prompt missing")
+        agree.tap()
+
+        let unauthorized = app.staticTexts[try localized("ui.ai.unauthorized")]
+        XCTAssertTrue(
+            unauthorized.waitForExistence(timeout: 30),
+            "expected unauthorized error for fake transaction"
+        )
+    }
+
+    func testAIGenerateSuccessWithForceProAndDevKey() throws {
+        let devKeyFile = "/private/var/folders/2s/1qg0pfd16jx9r04hfmj9gbp80000gn/T/opencode/ai-devkey.txt"
+        let devKey = ProcessInfo.processInfo.environment["AI_REPORT_DEV_KEY"]
+            ?? (try? String(contentsOfFile: devKeyFile, encoding: .utf8))?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let devKey, !devKey.isEmpty else {
+            throw XCTSkip("AI_REPORT_DEV_KEY not available (env or local devkey file)")
+        }
+        app.launchArguments.append(contentsOf: ["-uiTestForcePro", "-uiTestAIReportDevKey", devKey])
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.axis.EI")
+
+        scrollReportUp(times: 2)
+        let aiOpen = app.buttons["report.aiOpen"]
+        XCTAssertTrue(aiOpen.waitForExistence(timeout: 10), "AI report entry missing")
+        aiOpen.tap()
+
+        let generate = app.buttons["ai.form.generate"]
+        XCTAssertTrue(generate.waitForExistence(timeout: 15), "AI form missing")
+        generate.tap()
+
+        let agree = app.buttons[try localized("ui.ai.consentAgree")]
+        XCTAssertTrue(agree.waitForExistence(timeout: 10), "consent prompt missing")
+        agree.tap()
+
+        XCTAssertTrue(
+            anyElement("ai.report").waitForExistence(timeout: 120),
+            "AI report page missing after generation"
+        )
+        XCTAssertTrue(app.buttons["ai.report.close"].waitForExistence(timeout: 10), "AI report close missing")
+    }
+
     private func assertFits(
         _ element: XCUIElement,
         label expected: String,
