@@ -5,8 +5,24 @@ enum ContextCopy {
     /// Follows the in-app language selection (set from AppModel).
     static var locale: Locale = .current
 
+    private static var cachedLocalizationName: String?
+    private static var cachedStrings: [String: String] = [:]
+
     static func string(_ key: String) -> String {
-        String(localized: String.LocalizationValue(key), locale: locale)
+        // NOTE: String(localized:locale:) does not switch the strings
+        // table (verified: zh-Hant still returns en), so read the
+        // selected locale's Localizable.strings directly.
+        let name = locale.language.languageCode?.identifier == "zh" ? "zh-Hant" : "en"
+        if cachedLocalizationName != name {
+            cachedLocalizationName = name
+            cachedStrings =
+                Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: name)
+                    .flatMap { NSDictionary(contentsOfFile: $0) as? [String: String] } ?? [:]
+        }
+        if let value = cachedStrings[key] {
+            return value
+        }
+        return String(localized: String.LocalizationValue(key), locale: locale)
     }
 
     static func progress(_ count: Int) -> String {

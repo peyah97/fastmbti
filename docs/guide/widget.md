@@ -64,6 +64,7 @@
 
 - 設定存 App Group `appLanguagePreference`（`zh-Hant` / `en`）；未設定時以裝置語言為初始值，設定後只跟 App 設定、不跟電話語言。
 - App 首頁語言切換（`ContextPicker` 的 segmented picker）變更時：寫入設定、同步 `ContextCopy.locale` 與根目錄 `\.locale` environment、重排 present widget 並寫入 timeline 戳記。
+- `ContextCopy.string` 直接讀取所選語言的 `Localizable.strings`（`String(localized:locale:)` 實測不切換字串表，查無 key 時才 fallback 系統字串）。
 - Widget 的句子、fallback、選項名、描述讀同一設定；報告與卡片的 locale 來源亦改讀此設定（`AppLanguageStore.current()`）。
 
 ## 範圍邊界
