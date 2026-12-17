@@ -184,6 +184,7 @@ final class AppModel {
             store.saveContextResults(results)
             QuoteCycle.record(typeID: result.id, context: active.context, defaults: QuoteCycle.sharedDefaults())
             WidgetCenter.shared.reloadTimelines(ofKind: active.context.widgetKind)
+            QuoteCycle.recordTimelineSubmission(defaults: QuoteCycle.sharedDefaults())
             store.clearQuizProgress()
             resultSnapshot = ResultSnapshot(
                 context: active.context,

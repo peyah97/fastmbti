@@ -94,6 +94,46 @@ public enum QuoteCycle {
         }
         return (typeID, startDate)
     }
+
+    /// Number of days submitted per timeline (v10 quote cycle).
+    public static let timelineDayCount = 90
+
+    public static let timelineSubmittedKey = "widgetTimelineSubmittedDate"
+
+    /// Consecutive local-midnight dates starting today, for timeline entries.
+    public static func timelineDates(
+        from date: Date,
+        dayCount: Int = timelineDayCount,
+        calendar: Calendar = .current
+    ) -> [Date] {
+        let start = calendar.startOfDay(for: date)
+        return (0..<dayCount).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+    }
+
+    /// True when no submission exists or the submitted window (dayCount days
+    /// starting at lastSubmitted) has elapsed.
+    public static func timelineNeedsResubmit(
+        lastSubmitted: Date?,
+        now: Date,
+        dayCount: Int = timelineDayCount,
+        calendar: Calendar = .current
+    ) -> Bool {
+        guard let lastSubmitted else { return true }
+        let days = calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: lastSubmitted),
+            to: calendar.startOfDay(for: now)
+        ).day ?? 0
+        return days >= dayCount
+    }
+
+    public static func recordTimelineSubmission(
+        now: Date = Date(),
+        defaults: UserDefaults,
+        calendar: Calendar = .current
+    ) {
+        defaults.set(calendar.startOfDay(for: now), forKey: timelineSubmittedKey)
+    }
 }
 
 /// Untested-context fallback widgets link here; the `fastmbti` scheme is

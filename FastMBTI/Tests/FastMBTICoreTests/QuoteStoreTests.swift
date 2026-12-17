@@ -122,4 +122,72 @@ final class QuoteStoreTests: XCTestCase {
         XCTAssertEqual(QuoteCycle.current(in: defaults, context: .social)?.typeID, "INTJ")
         XCTAssertEqual(QuoteCycle.current(in: defaults, context: .social)?.startDate, cal.startOfDay(for: date(2026, 3, 5)))
     }
+
+    func testTimelineDatesCover90ConsecutiveDays() {
+        let cal = utcCalendar
+        let dates = QuoteCycle.timelineDates(from: date(2026, 1, 1, 18), calendar: cal)
+        XCTAssertEqual(dates.count, 90)
+        XCTAssertEqual(Set(dates).count, 90)
+        XCTAssertEqual(dates.first, cal.startOfDay(for: date(2026, 1, 1)))
+        for (index, day) in dates.enumerated() {
+            XCTAssertEqual(cal.dateComponents([.day], from: dates[0], to: day).day, index)
+        }
+    }
+
+    func testTimelineNeedsResubmitBoundaries() {
+        let cal = utcCalendar
+        let submitted = date(2026, 1, 1)
+        XCTAssertTrue(QuoteCycle.timelineNeedsResubmit(lastSubmitted: nil, now: submitted, calendar: cal))
+        XCTAssertFalse(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted,
+            now: cal.date(byAdding: .day, value: 89, to: submitted)!,
+            calendar: cal))
+        XCTAssertTrue(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted,
+            now: cal.date(byAdding: .day, value: 90, to: submitted)!,
+            calendar: cal))
+        XCTAssertTrue(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted,
+            now: cal.date(byAdding: .day, value: 120, to: submitted)!,
+            calendar: cal))
+        XCTAssertFalse(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted,
+            now: cal.date(byAdding: .day, value: -5, to: submitted)!,
+            calendar: cal))
+    }
+
+    func testTimelineQuoteWrapsAfter90Days() {
+        let cal = utcCalendar
+        let start = date(2026, 1, 1)
+        let day0 = store.quote(typeID: "INTJ", localeIdentifier: "zh-Hant", date: start, cycleStart: start, calendar: cal)
+        let day89 = store.quote(
+            typeID: "INTJ", localeIdentifier: "zh-Hant",
+            date: cal.date(byAdding: .day, value: 89, to: start)!,
+            cycleStart: start, calendar: cal)
+        let day90 = store.quote(
+            typeID: "INTJ", localeIdentifier: "zh-Hant",
+            date: cal.date(byAdding: .day, value: 90, to: start)!,
+            cycleStart: start, calendar: cal)
+        XCTAssertNotEqual(day89, day0)
+        XCTAssertEqual(day90, day0)
+    }
+
+    func testAnchorDayIndexPreservedAcrossTimezones() {
+        var taipei = Calendar(identifier: .gregorian)
+        taipei.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+        var losAngeles = Calendar(identifier: .gregorian)
+        losAngeles.timeZone = TimeZone(secondsFromGMT: -8 * 3600)!
+
+        let anchor = taipei.date(from: DateComponents(year: 2026, month: 3, day: 1, hour: 0, minute: 30))!
+        let nextDay = taipei.date(from: DateComponents(year: 2026, month: 3, day: 2, hour: 0, minute: 30))!
+        let day90 = taipei.date(byAdding: .day, value: 90, to: anchor)!
+
+        let quoteDay0 = store.quote(typeID: "INTJ", localeIdentifier: "zh-Hant", date: anchor, cycleStart: anchor, calendar: losAngeles)
+        let quoteNextDay = store.quote(typeID: "INTJ", localeIdentifier: "zh-Hant", date: nextDay, cycleStart: anchor, calendar: losAngeles)
+        let quoteDay90 = store.quote(typeID: "INTJ", localeIdentifier: "zh-Hant", date: day90, cycleStart: anchor, calendar: losAngeles)
+
+        XCTAssertEqual(quoteDay0, store.quote(typeID: "INTJ", localeIdentifier: "zh-Hant", dayIndex: 0))
+        XCTAssertEqual(quoteNextDay, store.quote(typeID: "INTJ", localeIdentifier: "zh-Hant", dayIndex: 1))
+        XCTAssertEqual(quoteDay90, quoteDay0)
+    }
 }

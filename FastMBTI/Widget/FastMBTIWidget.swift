@@ -47,10 +47,8 @@ struct FastMBTIWidgetProvider: TimelineProvider {
     }
 
     func getTimeline(in context: WidgetKit.TimelineProviderContext, completion: @escaping (Timeline<FastMBTIWidgetEntry>) -> Void) {
-        let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
-        let entries = (0..<8).map { entry(for: cal.date(byAdding: .day, value: $0, to: today) ?? today) }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        let entries = QuoteCycle.timelineDates(from: Date()).map { entry(for: $0) }
+        completion(Timeline(entries: entries, policy: .after(entries.last?.date ?? Date())))
     }
 }
 

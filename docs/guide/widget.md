@@ -55,7 +55,8 @@
 
 ## Timeline 現行
 
-- `getTimeline`：自今日 `startOfDay` 起 8 筆 entries（offset 0..<8），`policy = .atEnd`。
+- `getTimeline`：以 `QuoteCycle.timelineDates(from:)` 自今日起交連續 90 筆 `startOfDay` entries，`policy = .after(最後一筆日期)`。
+- 啟動重交：App 啟動時 `WidgetTimelineRefresh.refreshIfStaleOnLaunch()` 檢查 App Group `widgetTimelineSubmittedDate`，無紀錄或距今 ≥90 天時重排 present widget 並寫入當日日期；測驗完成觸發的 reload 也寫入同一日期戳。
 - `getSnapshot`：回傳 `entry(for: Date())`。
 
 ## 範圍邊界
