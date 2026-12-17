@@ -162,10 +162,9 @@
 - [x] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「錨點日序 + 型別」取固定句子（`docs/guide/quotes-v10.md` §2、§5.1，90 天循環），禁隨機（2026-12-17 定案 A 案：個人進程制）
 - [x] 資料：每個脈絡完成／重測只更新該脈絡型別，並以 `reloadTimelines(ofKind:)` 只重排該 widget timeline
 - [x] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（fallback `widgetURL` 開根頁，定案 A 案；事實見 `docs/guide/widget.md`）
-- [ ] 畫面：`small`、`rectangular`、深色、Clear／Tinted、`containerBackground`、`widgetAccentable()`；最長句不截斷、不縮成螞蟻字
-- [ ] 換句：一次交目前可用天數（v9：7 天）entries、`policy = .after(最後一天)`、啟動比對重交；接回第 1 天不跳號、偽時間、跨時區、低耗電測試
-- [ ] 通知：權限在「測驗完成、看到結果卡片之後」請求（2026-11-24 定案）；09:00 排程、內容=「現在的你」當天句、關閉開關；被拒不影響 widget
-- [ ] 合規：App Group UserDefaults 用 `1C8F.1`、extension 自己的 `PrivacyInfo.xcprivacy`、不 link `AdsManager`（`2.5.18` 零廣告）
+- [x] 畫面：`small`+`medium`、深色、Clear／Tinted、`containerBackground`、`widgetAccentable()`；最長句版面（small 4 行／medium 3 行），實機版面確認（2026-12-17）
+- [x] 換句：一次交 90 天 entries、`.after(最後一天)`、啟動比對（≥90 天或語言改變）重交；偽時間、跨時區、低耗電實機測試通過（2026-12-17）
+- [x] 合規：App Group UserDefaults 用 `1C8F.1`、extension 自己的 `PrivacyInfo.xcprivacy`、不 link `AdsManager`（`2.5.18` 零廣告）
 - [ ] 實機後續：換型後 widget 是否即時更新、飛航模式、低耗電（widget.md §9 測試矩陣）
 - [ ] 送審：測試矩陣、截圖、TestFlight
 - [ ] **B8 驗收**：三個 widget 各自脈絡的型＋`small`／`rectangular` 正常＋extension manifest 齊 → 才能勾 `launch.md` B8
