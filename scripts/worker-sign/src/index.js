@@ -124,6 +124,9 @@ function passJson(combo, name, serial, env, generatedAt) {
     serialNumber: serial,
     organizationName: 'fastmbti',
     description: 'Result card',
+    labelColor: 'rgb(146, 64, 38)',
+    foregroundColor: 'rgb(38, 40, 48)',
+    backgroundColor: 'rgb(240, 236, 228)',
     posterGeneric: {
       headerFields: [{ key: 'types', label: '', value: header }],
       primaryFields: [
@@ -144,9 +147,15 @@ function passJson(combo, name, serial, env, generatedAt) {
 }
 
 function utf16Strings(table) {
-  return strToU8(
-    '\ufeff' + Object.entries(table).map(([k, v]) => `"${k}" = "${v}";\n`).join(''),
-  );
+  // Wallet .strings must be UTF-16LE with BOM; strToU8 would emit UTF-8.
+  const s = '\ufeff' + Object.entries(table).map(([k, v]) => `"${k}" = "${v}";\n`).join('');
+  const bytes = new Uint8Array(s.length * 2);
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    bytes[i * 2] = c & 0xff;
+    bytes[i * 2 + 1] = (c >> 8) & 0xff;
+  }
+  return bytes;
 }
 
 async function buildPass(assets, combo, name, env, generatedAt) {

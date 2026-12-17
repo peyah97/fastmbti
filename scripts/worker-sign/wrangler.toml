@@ -1,6 +1,7 @@
 name = "fastmbti-pass-worker"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+account_id = "71bd008bd37eba4da1321f1885b85319"
 
 # Secrets (set with `wrangler secret put NAME`, never commit):
 # CK_CONTAINER       e.g. iCloud.app.fastmbti.ios
