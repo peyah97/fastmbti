@@ -20,7 +20,7 @@
 - `CFBundleDisplayName` = `today's quote`。
 - Entitlements：主 App 與 widget 皆含 `group.app.fastmbti.ios`。
 - Widget target 只 link `FastMBTICore`；widget Resources = `PrivacyInfo.xcprivacy` + `quotes.json`。
-- `PrivacyInfo.xcprivacy` 主 App 與 widget 各一份，皆在各自 target Resources；`NSPrivacyAccessedAPICategoryUserDefaults` reason 目前兩邊皆 `CA92.1`。
+- `PrivacyInfo.xcprivacy` 主 App 與 widget 各一份，皆在各自 target Resources；`NSPrivacyAccessedAPICategoryUserDefaults` reason 兩邊皆 `1C8F.1`。
 - `WidgetBundle` 只註冊 present 一個 `StaticConfiguration`，kind = `Context.present.widgetKind`（`FastMBTIWidgetPresent`），顯示名「現在的你」；`supportedFamilies` = `.systemSmall` + `.systemMedium`；無 selector、無 intent。
 - Provider 為 `FastMBTIWidgetProvider(context: .present)`；選項名與描述依 App 語言設定（`AppLanguageStore.current()`）：en 顯示「Present You」／「A quote a day, from your current lens.」，其餘顯示「現在的你」／「每天一句，陪你認識自己的型。」
 

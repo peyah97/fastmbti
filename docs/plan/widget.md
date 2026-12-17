@@ -9,11 +9,17 @@
 
 ## 8. 合規（剩餘）
 
-1. `PrivacyInfo.xcprivacy` 的 `NSPrivacyAccessedAPICategoryUserDefaults` 改用 **`1C8F.1`**（App Group 跨 App/extension；`CA92.1` 只涵蓋 App 本身，寫 App Group suite 屬不符）。
-2. `App Store` keywords 不塞 `Myers-Briggs`、`16personalities`、`MBTI test`（`2.3.7`）。
-3. 送審 Notes 具體描述 widget 功能（`2.3.1`）；句子不得宣稱準確——`1.1.6` 明說「entertainment only」不能免責。
-4. 粗口不影響分級：`頻繁的粗口／粗俗幽默` = `13+`（`16+` 只由無限制網頁瀏覽、頻繁醫療資訊、頻繁成熟主題觸發），**維持 `13+`**。
-5. 商店文案與截圖**不得出現粗口**（`2.3.8` 要求 metadata 適齡 `4+`），截圖用 `clean` 版句子。
+1. `App Store` keywords 不塞 `Myers-Briggs`、`16personalities`、`MBTI test`（`2.3.7`）。（待使用者在 App Store Connect 填入）
+2. 送審 Notes 草稿（`2.3.1`），§9 送審時貼入；句子不宣稱準確（`1.1.6`）：
+
+> Widget: Add the 'Present You' widget (today's quote) to the Home Screen in small or medium size. After completing the 'Present You' quiz in the app, the widget shows your latest result type and that type's quote for the day; the quote rotates daily on a 90-day cycle and is generated entirely on device. Before the quiz is completed, the widget shows a short prompt that opens the app to the quiz picker. The widget has no ads, buttons, or in-widget controls. Quiz results never leave this device. Quotes are for entertainment only and do not claim psychological accuracy, diagnosis, or treatment.
+
+3. 粗口不影響分級：`頻繁的粗口／粗俗幽默` = `13+`（`16+` 只由無限制網頁瀏覽、頻繁醫療資訊、頻繁成熟主題觸發），**維持 `13+`**。（待使用者在 App Store Connect 分級問卷設定）
+4. 商店文案與截圖**不得出現粗口**（`2.3.8` 要求 metadata 適齡 `4+`），截圖用以下 `clean` 選句，正式拍攝留 §9：
+   - zh（ISTP）：「朋友傳來說找不到開瓶器，我教他用打火機撬開。」
+   - zh（ISTP）：「他打不開罐頭，我拿橡皮筋套一圈轉開。」
+   - en（ISTP）："The sink leaked, I took it apart before asking."
+   - en（ISTP）："New bike, I rode it and figured it out."
 
 ## 9. 送審
 
