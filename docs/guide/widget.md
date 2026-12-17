@@ -49,7 +49,7 @@
 ## 畫面現行
 
 - 內容只兩元素：型別（非空時顯示，11pt bold、secondary）在上，句子在下；無標頭、無日期。句子字體 `small` 14pt / `medium` 17pt semibold，`minimumScaleFactor(0.75)`，行數上限 `small` 4 / `medium` 3。
-- 版面：型別在上方中央，句子在型別以下的剩餘空間置中（`center` frame、水平置中對齊）、spacing 6、`widgetAccentable()`；背景純色系統底 `.containerBackground(.fill.tertiary, for: .widget)`：全彩模式顯示此底，染色／透明（Liquid Glass）模式由系統以玻璃／染色底取代並把 accentable 內容轉單色，不另寫玻璃材質。
+- 版面：型別在最上方中央，句子以整個 widget 高度置中（`ZStack` 全幅 `center`、水平置中對齊，不扣除型別列）、`widgetAccentable()`；背景純色系統底 `.containerBackground(.fill.tertiary, for: .widget)`：全彩模式顯示此底，染色／透明（Liquid Glass）模式由系統以玻璃／染色底取代並把 accentable 內容轉單色，不另寫玻璃材質。
 - Placeholder：句子「今天先不要當好人。」、型別 `INTJ`。
 - 內建 5 個 `#Preview`：`small`（zh 最長句、en 最長句、fallback）與 `medium`（zh 最長句、en 最長句）。
 

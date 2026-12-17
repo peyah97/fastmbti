@@ -66,20 +66,25 @@ struct FastMBTIWidgetView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 6) {
-            if !entry.type.isEmpty {
-                Text(entry.type)
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(.secondary)
-            }
+        ZStack {
             Text(entry.text)
                 .font(.system(size: quoteFontSize, weight: .semibold))
                 .minimumScaleFactor(0.75)
                 .lineLimit(quoteLineLimit)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
+            if !entry.type.isEmpty {
+                VStack {
+                    Text(entry.type)
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .widgetAccentable()
         .containerBackground(.fill.tertiary, for: .widget)
         .modifier(WidgetFallbackLink(isFallback: entry.isFallback))
