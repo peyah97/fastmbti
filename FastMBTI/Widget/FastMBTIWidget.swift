@@ -106,13 +106,17 @@ private func widgetConfiguration(
         FastMBTIWidgetView(entry: entry)
     }
     .configurationDisplayName(displayName)
-    .description("每天一句，陪你認識自己的型。")
+    .description(Locale.current.identifier.hasPrefix("en")
+        ? "A quote a day, from your current lens."
+        : "每天一句，陪你認識自己的型。")
     .supportedFamilies([.systemSmall, .systemMedium])
 }
 
 struct FastMBTIWidgetPresent: Widget {
     var body: some WidgetConfiguration {
-        widgetConfiguration(displayName: "現在的你", context: .present)
+        widgetConfiguration(
+            displayName: Locale.current.identifier.hasPrefix("en") ? "Present You" : "現在的你",
+            context: .present)
     }
 }
 

@@ -100,6 +100,8 @@ public enum QuoteCycle {
 
     public static let timelineSubmittedKey = "widgetTimelineSubmittedDate"
 
+    public static let timelineLanguageKey = "widgetTimelineLanguageIdentifier"
+
     /// Consecutive local-midnight dates starting today, for timeline entries.
     public static func timelineDates(
         from date: Date,
@@ -110,15 +112,23 @@ public enum QuoteCycle {
         return (0..<dayCount).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
     }
 
-    /// True when no submission exists or the submitted window (dayCount days
-    /// starting at lastSubmitted) has elapsed.
+    /// True when no submission exists, the submitted window (dayCount days
+    /// starting at lastSubmitted) has elapsed, or the language group
+    /// (en vs non-en, matching quote selection) changed since submission.
     public static func timelineNeedsResubmit(
         lastSubmitted: Date?,
         now: Date,
         dayCount: Int = timelineDayCount,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        submittedLanguageIdentifier: String? = nil,
+        currentLanguageIdentifier: String = Locale.current.identifier
     ) -> Bool {
         guard let lastSubmitted else { return true }
+        if let submittedLanguageIdentifier {
+            let wasEnglish = submittedLanguageIdentifier.hasPrefix("en")
+            let isEnglish = currentLanguageIdentifier.hasPrefix("en")
+            if wasEnglish != isEnglish { return true }
+        }
         let days = calendar.dateComponents(
             [.day],
             from: calendar.startOfDay(for: lastSubmitted),
@@ -133,6 +143,7 @@ public enum QuoteCycle {
         calendar: Calendar = .current
     ) {
         defaults.set(calendar.startOfDay(for: now), forKey: timelineSubmittedKey)
+        defaults.set(Locale.current.identifier, forKey: timelineLanguageKey)
     }
 }
 

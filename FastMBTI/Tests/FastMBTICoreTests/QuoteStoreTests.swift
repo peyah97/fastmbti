@@ -156,6 +156,32 @@ final class QuoteStoreTests: XCTestCase {
             calendar: cal))
     }
 
+    func testTimelineNeedsResubmitOnLanguageGroupChange() {
+        let cal = utcCalendar
+        let submitted = date(2026, 1, 1)
+        XCTAssertTrue(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted, now: submitted, calendar: cal,
+            submittedLanguageIdentifier: "zh-Hant", currentLanguageIdentifier: "en-US"))
+        XCTAssertTrue(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted, now: submitted, calendar: cal,
+            submittedLanguageIdentifier: "en-US", currentLanguageIdentifier: "zh-Hant"))
+        XCTAssertFalse(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted, now: submitted, calendar: cal,
+            submittedLanguageIdentifier: "en-US", currentLanguageIdentifier: "en-GB"))
+        XCTAssertFalse(QuoteCycle.timelineNeedsResubmit(
+            lastSubmitted: submitted, now: submitted, calendar: cal,
+            submittedLanguageIdentifier: "zh-Hant", currentLanguageIdentifier: "zh-TW"))
+    }
+
+    func testRecordTimelineSubmissionStoresLanguage() {
+        let defaults = UserDefaults.standard
+        QuoteCycle.recordTimelineSubmission(now: date(2026, 1, 1), defaults: defaults, calendar: utcCalendar)
+        XCTAssertEqual(defaults.string(forKey: QuoteCycle.timelineLanguageKey), Locale.current.identifier)
+        XCTAssertEqual(
+            defaults.object(forKey: QuoteCycle.timelineSubmittedKey) as? Date,
+            utcCalendar.startOfDay(for: date(2026, 1, 1)))
+    }
+
     func testTimelineQuoteWrapsAfter90Days() {
         let cal = utcCalendar
         let start = date(2026, 1, 1)

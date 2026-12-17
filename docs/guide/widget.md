@@ -22,7 +22,7 @@
 - Widget target 只 link `FastMBTICore`；widget Resources = `PrivacyInfo.xcprivacy` + `quotes.json`。
 - `PrivacyInfo.xcprivacy` 主 App 與 widget 各一份，皆在各自 target Resources；`NSPrivacyAccessedAPICategoryUserDefaults` reason 目前兩邊皆 `CA92.1`。
 - `WidgetBundle` 只註冊 present 一個 `StaticConfiguration`，kind = `Context.present.widgetKind`（`FastMBTIWidgetPresent`），顯示名「現在的你」；`supportedFamilies` = `.systemSmall` + `.systemMedium`；無 selector、無 intent。
-- Provider 為 `FastMBTIWidgetProvider(context: .present)`；畫面描述文字「每天一句，陪你認識自己的型。」
+- Provider 為 `FastMBTIWidgetProvider(context: .present)`；選項名與描述依 `Locale.current`：en 顯示「Present You」／「A quote a day, from your current lens.」，其餘顯示「現在的你」／「每天一句，陪你認識自己的型。」
 
 ## 資料寫入
 
@@ -49,14 +49,14 @@
 ## 畫面現行
 
 - 內容只兩元素：型別（非空時顯示，11pt bold、secondary）在上，句子在下；無標頭、無日期。句子字體 `small` 14pt / `medium` 17pt semibold，`minimumScaleFactor(0.75)`，行數上限 `small` 4 / `medium` 3。
-- 版面：`VStack` leading、spacing 6、`.topLeading` frame、`widgetAccentable()`；背景純色系統底 `.containerBackground(.fill.tertiary, for: .widget)`。
+- 版面：`VStack` leading、spacing 6、`.topLeading` frame、`widgetAccentable()`；背景純色系統底 `.containerBackground(.fill.tertiary, for: .widget)`：全彩模式顯示此底，染色／透明（Liquid Glass）模式由系統以玻璃／染色底取代並把 accentable 內容轉單色，不另寫玻璃材質。
 - Placeholder：句子「今天先不要當好人。」、型別 `INTJ`。
 - 內建 5 個 `#Preview`：`small`（zh 最長句、en 最長句、fallback）與 `medium`（zh 最長句、en 最長句）。
 
 ## Timeline 現行
 
 - `getTimeline`：以 `QuoteCycle.timelineDates(from:)` 自今日起交連續 90 筆 `startOfDay` entries，`policy = .after(最後一筆日期)`。
-- 啟動重交：App 啟動時 `WidgetTimelineRefresh.refreshIfStaleOnLaunch()` 檢查 App Group `widgetTimelineSubmittedDate`，無紀錄或距今 ≥90 天時重排 present widget 並寫入當日日期；測驗完成觸發的 reload 也寫入同一日期戳。
+- 啟動重交：App 啟動時 `WidgetTimelineRefresh.refreshIfStaleOnLaunch()` 檢查 App Group `widgetTimelineSubmittedDate` 與 `widgetTimelineLanguageIdentifier`，無紀錄、距今 ≥90 天、或語言組別改變（en↔非 en）時重排 present widget 並寫入當日日期與目前語言；測驗完成觸發的 reload 也寫入同一組戳記。
 - `getSnapshot`：回傳 `entry(for: Date())`。
 
 ## 範圍邊界
