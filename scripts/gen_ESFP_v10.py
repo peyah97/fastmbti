@@ -2,7 +2,7 @@
 """ESFP — quotes v10，D1–30 校準（zh-Hant）。
 
 一句一行為；ROWS = (behavior_id, scene, text)。
-B01–B12 定義見 docs/plan/quotes.v10.md §4。
+行為定義見本檔 BEHAVIORS。
 """
 
 BEHAVIORS = {

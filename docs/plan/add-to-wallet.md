@@ -4,7 +4,7 @@
 >
 > **2026-11-26 重大改案（覆蓋以下舊決策）**：第一階段改做 **4096 組合**（三脈絡 16³）＋**玩家名字個人化**；不再預簽固定 16 張、不再離線可加。改為 **CloudKit public DB 存圖片 + Cloudflare Worker 即時簽章 + App 按需下載**，**不用 R2**、一定要網路（確保廣告曝光）。私鑰放 Worker secrets，不進 App、不進 repo。以下章節凡與此衝突者，以本段與 §0.5 新決策為準。
 >
-> **本檔唯一職責：Wallet pass 設計與實作。** 題庫／定位／結果規格以 `spec.md` §0.5 與 `quiz/quiz_tree.md` 為準；生成卡尺寸見 `spec.md` §0.5、IAP 定價見 `spec.md` §2、ID 與憑證見 `ids.md` §7，本檔不重複；勾選框見 `todolist.md`。
+> **本檔唯一職責：Wallet pass 設計與實作。** 題庫／定位／結果規格以 `docs/guide/spec.md` §0.5 與 `quiz/quiz_tree.md` 為準；生成卡尺寸見 `docs/guide/spec.md` §0.5、IAP 定價見 `docs/guide/spec.md` §1、ID 與憑證見 `ids.md` §7，本檔不重複；勾選框見 `todolist.md`。
 >
 > 一句話結論：**能做，但 Wallet pass 一定要「簽章」，私鑰不能進 App → 必然要有簽章端。2026-11-26 起選 CloudKit 存圖 + Cloudflare Worker 即時簽；代價是一定要網路、名字上雲、隐私宣告要改，但 R2 $0、創作者雲端成本可控。**
 >
@@ -39,7 +39,7 @@
 | 10 | 本地化 | `en`／`zh-Hant` 兩語 `pass.strings`（UTF-16、key-based）；`ja`／`ko` 不進 pass |
 | 11 | 隱私定位 | **名字會傳到 Worker 用於簽章**（User Content）；Worker 不保留。跨機還原只把配方放 CloudKit **private DB**（使用者自己的 iCloud）。**不能再寫「資料不離機」** |
 | 12 | 成本 | Apple $99/年；CloudKit $0（配額內）；Cloudflare Workers **暫用 Free $0**（冷啟動實測 13.77 ms 超 10 ms，失敗再改 Paid $5/月）；**R2 $0** |
-| 13 | 生成卡尺寸 | 沿用 `spec.md` §0.5 的 `4:5`；4096 張主圖為母檔；不做 IG 分享 |
+| 13 | 生成卡尺寸 | 沿用 `docs/guide/spec.md` §0.5 的 `4:5`；4096 張主圖為母檔；不做 IG 分享 |
 | 14 | 品牌字 | `organizationName` 與 footer 都用 **`fastmbti`**（不含空格）；`Fast Type` 只是送審備案名。已知含 `MBTI` 商標字，使用者知情接受，見 §8 例外 |
 
 ---
@@ -143,7 +143,7 @@ generic            = { ... }   // iOS 26 以下 fallback，純文字欄位
 - **生圖工具若只能選 3:4**：先產 3:4（建議 ≥1536×2048），再裁成 4:5 `1080×1350`（1536×2048 → 裁 1536×1920 → 縮到 1080×1350；或以寬 1080 計，上下共裁約 90px／各 45px）。主體集中在中間 65–70%，所以只裁到底色，不會切到主體。
 - 一律 PNG、依 Apple 規範處理 alpha、提供 @2x/@3x。
 - 2 語：放 `l10n/en.lproj`、`zh-Hant.lproj` 的 `pass.strings`，`pass.json` 的 `label`/`description` 走本地化 key；`ja`/`ko` 先不進 pass，App catalog 也先移除。
-- pass 上無浮水印——跟 `spec.md` §0.5 一致（所有人無浮水印 + 高清）。
+- pass 上無浮水印——跟 `docs/guide/spec.md` §0.5 一致（所有人無浮水印 + 高清）。
 
 ### 3.1 主圖轉 PNG 工具（`scripts/make_pass_assets.py`）
 
@@ -234,7 +234,7 @@ generic            = { ... }   // iOS 26 以下 fallback，純文字欄位
 - **名字會從 App 傳到 Cloudflare Worker** 用於簽章 → App Privacy 要如實勾 **User Content**；不能再寫「資料不離機」。
 - Worker **stateless**：不存 pass、不存名字、不寫 log 內文；只保留短暫請求。
 - 跨機還原配方放 CloudKit **private DB**（使用者自己的 iCloud，不是 App public 1 PB，也不是 R2）；删 App 不等於删雲端資料，要提供清理。
-- 結果型別仍只存本機（`contextResults`／App Group `widgetType.*`）；public DB 只放非個資圖片。
+- 結果型別仍只存本機（`contextResults`／App Group `quoteTypeID.*`）；public DB 只放非個資圖片。
 - Pass 本身進 Wallet（不在 App 沙盒），`PrivacyInfo.xcprivacy` / 隱私標籤依 Actual 行為填。
 
 ---
@@ -250,7 +250,7 @@ generic            = { ... }   // iOS 26 以下 fallback，純文字欄位
 | 的智慧財產 | 生成卡／Logo 版權 | 用自家生成素材，不放平台 logo |
 
 - 審查備註（Review Notes）要主動寫：什麼是 Wallet pass、怎麼取得、背面 App Store／Privacy 連結用途、為什麼不是票券卻放 Wallet。
-- 文案紅線沿用 `spec.md` §4：不寫「精準／科學／準確率 X%」，加 `entertainment only`。
+- 文案紅線沿用 `docs/guide/spec.md` §2：不寫「精準／科學／準確率 X%」，加 `entertainment only`。
 
 ---
 
@@ -258,11 +258,11 @@ generic            = { ... }   // iOS 26 以下 fallback，純文字欄位
 
 | 現有規格 | 衝突點 | 化解 |
 |---|---|---|
-| 零伺服器／固定成本 ~$111/年（`spec.md` §2、§1.5） | 個人化 pass 要即時簽章 | 改為 Cloudflare Worker（Free $0，CPU 踩線建議 Paid $5/月）；build 機只上傳圖片；**零 R2** |
+| 零伺服器／固定成本 ~$111/年 | 個人化 pass 要即時簽章 | 改為 Cloudflare Worker（Free $0，CPU 踩線建議 Paid $5/月）；build 機只上傳圖片；**零 R2** |
 | 全裝置端、只存本機型別（`todolist.md`） | 名字要傳到 Worker | 改為 User Content 上雲；Worker 不留檔；private DB 存配方。需改隱私標籤 |
 | 生成卡 `4:5` `ImageRenderer`（決策 13） | Wallet 版型不同 | 沿用 4096 張 4:5 主圖，欄位另外映射（見 §3） |
 | 2 語同版／無浮水印（§0.5） | pass 也要 2 語 | `l10n` 兩套，無浮水印 |
-| IAP 去廣告＋報告＋全型（定價見 `spec.md` §2） | Wallet 被算進付費牆 | Wallet 不另收費；免費版 rewarded 解鎖該型，見 §5 |
+| IAP 去廣告＋報告＋全型（定價見 `docs/guide/spec.md` §1） | Wallet 被算進付費牆 | Wallet 不另收費；免費版 rewarded 解鎖該型，見 §5 |
 | `13+` / 不取 IDFA（§3） | PassKit 不改變這些 | 維持現狀 |
 
 ---

@@ -106,7 +106,7 @@
 |---|---|---|---|---|
 | 1 | W0 第一天（半天） | 帳號與 ID 收尾：Connect App 補分類／SKU／不開中國區、10 位 Apple ID 已抄勾選、Sandbox tester 實測登入、IAP 商品 `com.fastmbti.remove_ads` 建立 | 無 | `todolist.md` §2 全勾；B3 前置 |
 | 2 | W1 起先行，與 1 並行 | 圖片：1 張 `4:5` 主圖示範 → 16 型 → `16³ = 4096` combo → CloudKit public DB + `shared-icons` | 1 的 Team ID／CloudKit container | B7 前置；示範圖對比度先驗收 |
-| 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天 zh＋en 已定稿（見 `quotes.v10.md`），三 widget 接線完成 | catalog key | B9 waiver 通過 → B8 待 W4 矩陣實測 |
+| 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天 zh＋en 已定稿（見 `docs/guide/quotes-v10.md`），三 widget 接線完成 | catalog key | B9 waiver 通過 → B8 待 W4 矩陣實測 |
 | 4 | W1–W2，與 2/3 並行 | i18n：16 段 analysis → 169 key、`ja`／`ko` 移除、`CFBundleLocalizations`、膨脹測試、en 母語校對 | W1 catalog | B6 |
 | 5 | W1 起畫面、W2–W3 定稿 | app 頁面：`ContextPicker`→`QuizView`→`ResultView`→`GenerateView`→`ReportView`、翻卡動畫、Reduce Motion、三個 widget 畫面 | 4 的 catalog | 2 語截圖／Review Notes 來源 |
 | 6 | W2（2 完成後） | Wallet 後端：CloudKit 2 record type + server-to-server key + 4096 records 上傳、Worker secrets／`/bench`、真憑證 `/sign` 已上線（Stage 1+2 records 已上傳、iOS 已接；Stage 3 與實機驗證待做）、private DB 配方、決定 Free/Paid | 1、2 | B7 |
@@ -128,7 +128,7 @@
 4. W3 的素材 → W4 的 Review Notes + 送審。
 5. W4 送審 → W5 等待 → W6 上線 → W7 成長。
 
-> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-12-13 更新為 v10：16 型 × 90 天 zh＋en 定稿，QuoteStore/SPM 接線完成；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（見 `quotes.v10.md` §5），B9 依 waiver 勾選通過。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
+> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-12-13 更新為 v10：16 型 × 90 天 zh＋en 定稿，QuoteStore/SPM 接線完成；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（見 `docs/guide/quotes-v10.md` §5.2），B9 依 waiver 勾選通過。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
 
 ## 3. 送審阻擋（B1–B9，缺一不送審）
 
@@ -144,7 +144,7 @@
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
 - [ ] **B7** 4096 組合主圖上傳 CloudKit public DB、Worker `/sign` 即時簽（`combo + name`）成功、實機加入 Wallet；`generic` fallback 正確；離線給明確錯誤；免費版 rewarded 解鎖後加入（2026-12-16 對齊 `add-to-wallet.md` §0.5，覆蓋舊「16 張預簽」）
 - [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`（三 widget 接線與 PrivacyInfo 已補；widget 矩陣實測待 W4）
-- [x] **B9** 每型 90 句（zh＋en 定稿）＋盲測/人工 5/5/兩反應測試 waiver 通過（見 `quotes.v10.md` §5，延至 TestFlight 補驗）；16 型各 90 句，IG 不列入
+- [x] **B9** 每型 90 句（zh＋en 定稿）＋盲測/人工 5/5/兩反應測試 waiver 通過（見 `docs/guide/quotes-v10.md` §5.2，延至 TestFlight 補驗）；16 型各 90 句，IG 不列入
 
 ## 4. 上線 7 天指標（M1–M6）
 

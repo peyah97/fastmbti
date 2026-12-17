@@ -25,7 +25,7 @@
 2. 左側 `Certificates, Identifiers & Profiles` → `Identifiers` → `+`。
 3. 選 `App IDs` → `App` → `Continue`。
 4. `Description` = `fast mbti`，`Bundle ID` 選 `Explicit` 貼上一步 `BundleID`。
-5. `Capabilities` 勾 **App Groups**（`group.app.fastmbti.ios`，widget 與主 App 共用，見 `widget.md` §2）、**Pass Type IDs**（`pass.fastmbti.result`，Wallet 用）與 **iCloud / CloudKit**（含 container `iCloud.app.fastmbti.ios`，見 `add-to-wallet.md` §4；2026-11-26 改案必備）；其餘 `Push` / `Sign in with Apple` / `Associated Domains` 不勾。免費帳號無法用 App Groups，需已繳費的 Developer Program。
+5. `Capabilities` 勾 **App Groups**（`group.app.fastmbti.ios`，widget 與主 App 共用，見 `docs/guide/widget.md`）、**Pass Type IDs**（`pass.fastmbti.result`，Wallet 用）與 **iCloud / CloudKit**（含 container `iCloud.app.fastmbti.ios`，見 `add-to-wallet.md` §4；2026-11-26 改案必備）；其餘 `Push` / `Sign in with Apple` / `Associated Domains` 不勾。免費帳號無法用 App Groups，需已繳費的 Developer Program。
 6. `Continue` → `Register`。
 7. 抄下：`App ID Prefix (Team ID)` + `BundleID`。
 
@@ -84,7 +84,7 @@
 
 1. `App Store Connect` → 該 `App` → `Monetization` → `In-App Purchases` → `+` → `Non-Consumable`。
 2. `Product ID` = `com.fastmbti.remove_ads`（與 `BundleID` 前綴一致，鎖死不改）。
-3. `Reference Name` = `Pro Bundle - No Ads, Report & All Types`，Display Name = `去廣告＋報告＋全型解鎖` / `No Ads, Report & All Types`，Description = `永久移除所有廣告、解鎖三視角性格對照報告、全 16 型卡片解鎖；Wallet 不另收費。`；價格與調價條件見 `spec.md` §2，審核圖截付費牆。
+3. `Reference Name` = `Pro Bundle - No Ads, Report & All Types`，Display Name = `去廣告＋報告＋全型解鎖` / `No Ads, Report & All Types`，Description = `永久移除所有廣告、解鎖三視角性格對照報告、全 16 型卡片解鎖；Wallet 不另收費。`；價格與調價條件見 `docs/guide/spec.md` §1，審核圖截付費牆。
 4. 本地先建 `StoreKit Configuration (.storekit)` 同 `Product ID` 跑通購買 + `Restore Purchases` 按鈕，再隨版本一起送審（`3.1.1` 要求）。
 5. 本機資料：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`、`contextIntroPlayed`（只記首頁動畫播過與否，布林）；`ads_removed` 只當 cache；`quiz_progress` 只存 `{context, currentID}`。不存答案內容；不存 `path`、`app_language`。無帳號，重開有記錄、刪 App 消失；IAP 用 StoreKit restore，報告不自動回來。
 

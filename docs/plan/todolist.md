@@ -1,7 +1,7 @@
 # fast mbti — 進度勾選
 
 > **本檔唯一職責：進度。** 只有勾選框與一行動作，不寫規則、不寫數字、不寫理由。
-> 規則與決策 → `spec.md`；時間軸與 B1–B9／M1–M6 的數字 → `launch.md`；題庫 → `quiz/quiz_tree.md`；widget → `widget.md`；句子庫 → `quotes.v10.md`；Wallet → `add-to-wallet.md`；ID 對帳 → `ids.md`。
+> 規則與決策 → `spec.md`；時間軸與 B1–B9／M1–M6 的數字 → `launch.md`；題庫 → `quiz/quiz_tree.md`；widget → `widget.md`；句子庫 → `docs/guide/quotes-v10.md`；Wallet → `add-to-wallet.md`；ID 對帳 → `ids.md`。
 > 勾選代表「做完」，改規則要去改對應的規格檔，不是改這裡。
 
 ## 1 帳號與法務（W0）
@@ -71,11 +71,11 @@
 
 - [x] 只做 `4:5` `1080×1350`，4 字母 + 梗文案；不另做 9:16／貼文圖／Wallet strip
 - [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型，**Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區**），主體中間 65–70%／底色延伸到四周／文字對比驗收後再批量產 16 張；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350（見 `add-to-wallet.md` §3）；pass 無 QR／無條碼，App Store／Privacy 改放 backFields（Stage 1 共 16 張＋Stage 2 共 256 張已生成並上傳 Production，見下項；Stage 3 待生成）
-- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用（2026-12-15 已上傳 272/4096：Stage 1 全 16＋Stage 2 全 256＋shared-icons，Stage 3 待生成）
+- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用（2026-12-15 已上傳 272/4096：Stage 1 全 16＋Stage 2 全 256＋shared-icons，Stage 3 待生成；2026-12-17 全量 272 筆已更新為 pngquant PNG＋真憑證，實機加入通過，Stage 3 仍暫停）
 - [ ] `seed = hash + time` 選框／排序
-- [x] Rewarded 一次解鎖一張卡；存相簿已接；Add to Wallet 程式完成（實機加入驗證待做）
+- [x] Rewarded 一次解鎖一張卡；存相簿已接；Add to Wallet 程式完成（2026-12-17 實機加入通過：Safari 下載單型 INTJ `.pkpass` 真憑證簽章版；App 內 `PKAddPassesViewController` 流程待驗）
 - [x] 存相簿用 `UIImageWriteToSavedPhotosAlbum`；不做 `UIActivityViewController`／IG 分享
-- [ ] CloudKit records + server-to-server key + Worker `/sign`（combo + 名字）+ `PKAddPassesViewController`；一定要網路，離線給明確錯誤（2026-12-15 Schema 已部署 Production、keys／secrets 齊、Worker 已部署、iOS 已接；Stage 3 records 與實機驗證待做）
+- [ ] CloudKit records + server-to-server key + Worker `/sign`（combo + 名字）+ `PKAddPassesViewController`；一定要網路，離線給明確錯誤（2026-12-17 更正：Worker secrets 原為 Bench 自簽憑證，真機拒絕所有 pass；已換 Apple Pass Type ID 真憑證＋WWDR G4 並實機加入通過；Stage 3 records、App 內實機流程、離線錯誤文案待驗）
 - [x] 報告存相簿（寬 1080 動態高度，解鎖後常駐，靜默寫入）
 - [ ] 圖只寫 `tmp/`，答案不落盤
 
@@ -157,11 +157,11 @@
 - [x] 骨架：extension target（2026-11-23，`FastMBTIWidget`，含 Embed Foundation Extensions）、App Group capability（主 App 與 widget 都有 entitlements）、版本號一致（1.0 / 1）；`xcodebuild` Debug 模擬器 build 通過
 - [x] 實機（2026-11-23／24）：Ahpey（iPhone 15 Pro, iOS 27.2.1）註冊到 Developer、開 Developer Mode、`devicectl` 裝機；主畫面與鎖屏都加得到 widget，顯示 `today's meme`／寫死句子／INTJ／日期，無裁切（§3 step 5）
 - [ ] 留 v1 確認（2026-11-24）：widget 列首發，對應 `launch.md` B8，不降 v1.1
-- [ ] 三個 widget：以前／現在／別人眼中的你，各自讀 App Group `widgetType.past/.present/.social`；不做 selector
+- [x] 三個 widget：以前／現在／別人眼中的你，各自讀 App Group `quoteTypeID.past/.present/.social`；不做 selector
 - [ ] 玩家手動加入主畫面；App 提供三個 widget 的加入說明
-- [ ] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「當日 + 型別」取固定句子（`quotes.v10.md` §3，90 天循環），禁隨機
-- [ ] 資料：每個脈絡完成／重測只更新該脈絡型別，並重排該 widget timeline
-- [ ] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（`widget.md` §4 step 3）
+- [x] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「錨點日序 + 型別」取固定句子（`docs/guide/quotes-v10.md` §2、§5.1，90 天循環），禁隨機（2026-12-17 定案 A 案：個人進程制）
+- [x] 資料：每個脈絡完成／重測只更新該脈絡型別，並以 `reloadTimelines(ofKind:)` 只重排該 widget timeline
+- [x] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（fallback `widgetURL` 開根頁，定案 A 案；事實見 `docs/guide/widget.md`）
 - [ ] 畫面：`small`、`rectangular`、深色、Clear／Tinted、`containerBackground`、`widgetAccentable()`；最長句不截斷、不縮成螞蟻字
 - [ ] 換句：一次交目前可用天數（v9：7 天）entries、`policy = .after(最後一天)`、啟動比對重交；接回第 1 天不跳號、偽時間、跨時區、低耗電測試
 - [ ] 通知：權限在「測驗完成、看到結果卡片之後」請求（2026-11-24 定案）；09:00 排程、內容=「現在的你」當天句、關閉開關；被拒不影響 widget
@@ -170,7 +170,7 @@
 - [ ] 送審：測試矩陣、截圖、TestFlight
 - [ ] **B8 驗收**：三個 widget 各自脈絡的型＋`small`／`rectangular` 正常＋extension manifest 齊 → 才能勾 `launch.md` B8
 
-## 14 句子庫（對照 `quotes.v10.md`；v9 檔案已於 2026-12-06 移除，以下 [x] 為歷史紀錄）
+## 14 句子庫（對照 `docs/guide/quotes-v10.md`；v9 檔案已於 2026-12-06 移除，以下 [x] 為歷史紀錄）
 
 - [x] 格式定案（2026-11-27）：每型 7 天，誅心 2／場景 OS 3／反常識 2；15–22 字；只產 `zh-Hant`
 - [x] prompt v9 就位（`quotes.prompt.md`）
@@ -182,4 +182,4 @@
 - [x] 補平衡：ENTJ D91–120 補獨處、INTJ D331–360 補交通；`check_quotes365.py` 加每塊 8 場景齊全＋en 美式拼字規則
 - [x] 其餘 12 型 D11–365（`gen_<TYPE>.py` → `assemble_coverage.py`，16 型 × 365 皆就位）
 - [ ] `xcstrings` key 格式
-- [x] **B9 驗收**：v10 每型 90 天 zh＋en 定稿（`quotes.v10.md`）；盲測/人工 5/5/兩反應測試 waiver 延至 TestFlight 補驗 → 已勾 `launch.md` B9（2026-12-13）
+- [x] **B9 驗收**：v10 每型 90 天 zh＋en 定稿（`docs/guide/quotes-v10.md` §5.2）；盲測/人工 5/5/兩反應測試 waiver 延至 TestFlight 補驗 → 已勾 `launch.md` B9（2026-12-13）
