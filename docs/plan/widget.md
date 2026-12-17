@@ -5,25 +5,15 @@
 
 ## 1. 範圍（未完成部分）
 
-- 每天 09:00 本地通知用「現在的你」型：未實作，見 §7。
 - **首發 v1**：widget 留在 v1，對應 `launch.md` B8；不降到 v1.1。B8 待 §9 驗收完成。
-
-## 7. 通知
-
-1. 權限請求放在**測驗完成、看到結果卡片之後**（2026-11-24 定案）：此時型別已寫入 App Group、widget 已有第一句可顯示。不在一開 App 就彈，也不在 `QuizView` 中途彈。
-2. 09:00 本地排程，內容 =「現在的你」當天那句，一天一則。
-3. App 內關閉開關；換型後重排對應 widget／通知。
-4. 通知被拒不得影響 widget（兩者獨立）。
-5. 文案直接放句子，不寫「快回來看看」。
 
 ## 8. 合規（剩餘）
 
 1. `PrivacyInfo.xcprivacy` 的 `NSPrivacyAccessedAPICategoryUserDefaults` 改用 **`1C8F.1`**（App Group 跨 App/extension；`CA92.1` 只涵蓋 App 本身，寫 App Group suite 屬不符）。
-2. 通知內零廣告、零推銷（`2.5.18` 明列 extensions／widgets／notifications）。
-3. `App Store` keywords 不塞 `Myers-Briggs`、`16personalities`、`MBTI test`（`2.3.7`）。
-4. 送審 Notes 具體描述 widget 功能（`2.3.1`）；句子不得宣稱準確——`1.1.6` 明說「entertainment only」不能免責。
-5. 粗口不影響分級：`頻繁的粗口／粗俗幽默` = `13+`（`16+` 只由無限制網頁瀏覽、頻繁醫療資訊、頻繁成熟主題觸發），**維持 `13+`**。
-6. 商店文案與截圖**不得出現粗口**（`2.3.8` 要求 metadata 適齡 `4+`），截圖用 `clean` 版句子。
+2. `App Store` keywords 不塞 `Myers-Briggs`、`16personalities`、`MBTI test`（`2.3.7`）。
+3. 送審 Notes 具體描述 widget 功能（`2.3.1`）；句子不得宣稱準確——`1.1.6` 明說「entertainment only」不能免責。
+4. 粗口不影響分級：`頻繁的粗口／粗俗幽默` = `13+`（`16+` 只由無限制網頁瀏覽、頻繁醫療資訊、頻繁成熟主題觸發），**維持 `13+`**。
+5. 商店文案與截圖**不得出現粗口**（`2.3.8` 要求 metadata 適齡 `4+`），截圖用 `clean` 版句子。
 
 ## 9. 送審
 

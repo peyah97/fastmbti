@@ -70,4 +70,4 @@
 ## 範圍邊界
 
 - 型別來源：該脈絡最新完成結果；完成或重測只寫入該脈絡的鍵、只重排該脈絡的 widget。
-- 不做：streak、收藏、多風格、鎖屏 `accessory*`、`large`/`extraLarge`、伺服器、APNs、selector、互動按鈕元件（fallback 的整顆 `widgetURL` 除外，見上）；日期顯示與畫面標頭。
+- 不做：streak、收藏、多風格、鎖屏 `accessory*`、`large`/`extraLarge`、伺服器、APNs、每日本地通知（2026-12-17 取消）、selector、互動按鈕元件（fallback 的整顆 `widgetURL` 除外，見上）；日期顯示與畫面標頭。
