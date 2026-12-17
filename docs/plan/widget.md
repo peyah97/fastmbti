@@ -8,13 +8,6 @@
 - 每天 09:00 本地通知用「現在的你」型：未實作，見 §7。
 - **首發 v1**：widget 留在 v1，對應 `launch.md` B8；不降到 v1.1。B8 待 §9 驗收完成。
 
-## 5. 畫面（剩餘）
-
-1. 鎖屏 `rectangular`：同一句，字級降一級。
-2. 深色 + `iOS 26` `Clear`／`Tinted` 各出一版單色設計（`containerBackground` 必備）。
-3. `widgetAccentable()` / `widgetAccentedRenderingMode` 調過，clear 模式不變一坨白。
-4. 最長句子（22 字）在 `small` 不截斷、不縮成螞蟻字。
-
 ## 6. 換句
 
 1. 一次交目前可用的天數 entries（v10：90 天），`policy = .after(最後一天)`；365 天版本待句子庫擴充。

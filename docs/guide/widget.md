@@ -1,17 +1,28 @@
 # widget guide：已實作事實
 
 > 事實基準：working tree code（2026-12-17）。未實作事項見 `docs/plan/widget.md`。
+> 2026-12-17 §5 定案見下方「定案規格」；v1 code 已實作，字級等視覺細節待 Xcode 預覽看圖調整。
+
+## 定案規格（§5 設計，v1 已實作）
+
+> 以下定案取代舊寫法；現行數值見下方各節。
+
+- Widget 只做一顆「現在的你」：`WidgetBundle` 只註冊 present，加入選項名「現在的你」。
+- 大小只做 Home `systemSmall` + `systemMedium`；不做鎖屏、`large`、`extraLarge`。
+- 名稱：`CFBundleDisplayName` = `today's quote`（棄用 `today's meme`）；畫面內無標頭。
+- 內容：只顯示型別＋句子；無日期、無標頭。未測 present 的 fallback 照現行引導句。
+- 背景簡單純色；字級／行數／長句收縮／深色／Clear・Tinted 細節留設計預覽調整，定版後回填。
 
 ## Target
 
 - bundle id `app.fastmbti.ios.widget`；deployment target iOS 18.0（主 App 與 widget 同為 18.0，widget Info.plist `MinimumOSVersion` 18.0）。
 - 版本變數 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 主 App 與 widget 同值，目前 1.0 / 1；widget Info.plist 以變數引用。
-- `CFBundleDisplayName` = `today's meme`。
+- `CFBundleDisplayName` = `today's quote`。
 - Entitlements：主 App 與 widget 皆含 `group.app.fastmbti.ios`。
 - Widget target 只 link `FastMBTICore`；widget Resources = `PrivacyInfo.xcprivacy` + `quotes.json`。
 - `PrivacyInfo.xcprivacy` 主 App 與 widget 各一份，皆在各自 target Resources；`NSPrivacyAccessedAPICategoryUserDefaults` reason 目前兩邊皆 `CA92.1`。
-- `WidgetBundle` 註冊三個 `StaticConfiguration`，kind 由 `Context.widgetKind` 提供：`FastMBTIWidgetPast` / `FastMBTIWidgetPresent` / `FastMBTIWidgetSocial`；顯示名依序為「以前的你」「現在的你」「別人眼中的你」；`supportedFamilies` = `.systemSmall` + `.accessoryRectangular`；無 selector、無 intent。
-- 三個 widget 共用 `FastMBTIWidgetProvider(context:)`，只換 context；畫面描述文字「每天一句，陪你認識自己的型。」
+- `WidgetBundle` 只註冊 present 一個 `StaticConfiguration`，kind = `Context.present.widgetKind`（`FastMBTIWidgetPresent`），顯示名「現在的你」；`supportedFamilies` = `.systemSmall` + `.systemMedium`；無 selector、無 intent。
+- Provider 為 `FastMBTIWidgetProvider(context: .present)`；畫面描述文字「每天一句，陪你認識自己的型。」
 
 ## 資料寫入
 
@@ -37,9 +48,10 @@
 
 ## 畫面現行
 
-- 標題 `today's meme`（`.caption2`、secondary）；句子字體 14pt semibold、`lineLimit(3)`、`minimumScaleFactor(0.8)`；型別與日期（`.date` 樣式）為 `.caption2` secondary。
-- 背景：`.containerBackground(.fill.tertiary, for: .widget)`。
+- 內容只兩元素：型別（非空時顯示，11pt bold、secondary）在上，句子在下；無標頭、無日期。句子字體 `small` 14pt / `medium` 17pt semibold，`minimumScaleFactor(0.75)`，行數上限 `small` 4 / `medium` 3。
+- 版面：`VStack` leading、spacing 6、`.topLeading` frame、`widgetAccentable()`；背景純色系統底 `.containerBackground(.fill.tertiary, for: .widget)`。
 - Placeholder：句子「今天先不要當好人。」、型別 `INTJ`。
+- 內建 5 個 `#Preview`：`small`（zh 最長句、en 最長句、fallback）與 `medium`（zh 最長句、en 最長句）。
 
 ## Timeline 現行
 
@@ -49,4 +61,4 @@
 ## 範圍邊界
 
 - 型別來源：該脈絡最新完成結果；完成或重測只寫入該脈絡的鍵、只重排該脈絡的 widget。
-- 不做：streak、收藏、多風格、medium-large、伺服器、APNs、selector、互動按鈕元件（fallback 的整顆 `widgetURL` 除外，見上）。
+- 不做：streak、收藏、多風格、鎖屏 `accessory*`、`large`/`extraLarge`、伺服器、APNs、selector、互動按鈕元件（fallback 的整顆 `widgetURL` 除外，見上）；日期顯示與畫面標頭。

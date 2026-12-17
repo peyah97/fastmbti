@@ -55,24 +55,32 @@ struct FastMBTIWidgetProvider: TimelineProvider {
 }
 
 struct FastMBTIWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+
     let entry: FastMBTIWidgetEntry
 
+    private var quoteFontSize: CGFloat {
+        family == .systemMedium ? 17 : 14
+    }
+
+    private var quoteLineLimit: Int {
+        family == .systemMedium ? 3 : 4
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("today's meme")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 6) {
+            if !entry.type.isEmpty {
+                Text(entry.type)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.secondary)
+            }
             Text(entry.text)
-                .font(.system(size: 14, weight: .semibold))
-                .minimumScaleFactor(0.8)
-                .lineLimit(3)
-            Text(entry.type)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-            Text(entry.date, style: .date)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(.system(size: quoteFontSize, weight: .semibold))
+                .minimumScaleFactor(0.75)
+                .lineLimit(quoteLineLimit)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .widgetAccentable()
         .containerBackground(.fill.tertiary, for: .widget)
         .modifier(WidgetFallbackLink(isFallback: entry.isFallback))
     }
@@ -101,13 +109,7 @@ private func widgetConfiguration(
     }
     .configurationDisplayName(displayName)
     .description("每天一句，陪你認識自己的型。")
-    .supportedFamilies([.systemSmall, .accessoryRectangular])
-}
-
-struct FastMBTIWidgetPast: Widget {
-    var body: some WidgetConfiguration {
-        widgetConfiguration(displayName: "以前的你", context: .past)
-    }
+    .supportedFamilies([.systemSmall, .systemMedium])
 }
 
 struct FastMBTIWidgetPresent: Widget {
@@ -116,17 +118,42 @@ struct FastMBTIWidgetPresent: Widget {
     }
 }
 
-struct FastMBTIWidgetSocial: Widget {
-    var body: some WidgetConfiguration {
-        widgetConfiguration(displayName: "別人眼中的你", context: .social)
-    }
-}
-
 @main
 struct FastMBTIWidgetBundle: WidgetBundle {
     var body: some Widget {
-        FastMBTIWidgetPast()
         FastMBTIWidgetPresent()
-        FastMBTIWidgetSocial()
     }
+}
+
+private let previewZHLongest = "朋友傳來說找不到開瓶器，我教他用打火機撬開。"
+private let previewENLongest = "Repair promised today, so I dislike being watched closely."
+
+#Preview("Small · zh longest", as: .systemSmall) {
+    FastMBTIWidgetPresent()
+} timeline: {
+    FastMBTIWidgetEntry(date: Date(), text: previewZHLongest, type: "ISTP", isFallback: false)
+}
+
+#Preview("Small · en longest", as: .systemSmall) {
+    FastMBTIWidgetPresent()
+} timeline: {
+    FastMBTIWidgetEntry(date: Date(), text: previewENLongest, type: "ISTP", isFallback: false)
+}
+
+#Preview("Small · fallback", as: .systemSmall) {
+    FastMBTIWidgetPresent()
+} timeline: {
+    FastMBTIWidgetEntry(date: Date(), text: "完成測驗後，每天一句等你。", type: "", isFallback: true)
+}
+
+#Preview("Medium · zh longest", as: .systemMedium) {
+    FastMBTIWidgetPresent()
+} timeline: {
+    FastMBTIWidgetEntry(date: Date(), text: previewZHLongest, type: "ISTP", isFallback: false)
+}
+
+#Preview("Medium · en longest", as: .systemMedium) {
+    FastMBTIWidgetPresent()
+} timeline: {
+    FastMBTIWidgetEntry(date: Date(), text: previewENLongest, type: "ISTP", isFallback: false)
 }
