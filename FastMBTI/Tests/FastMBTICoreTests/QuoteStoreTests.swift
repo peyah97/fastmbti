@@ -176,10 +176,25 @@ final class QuoteStoreTests: XCTestCase {
     func testRecordTimelineSubmissionStoresLanguage() {
         let defaults = UserDefaults.standard
         QuoteCycle.recordTimelineSubmission(now: date(2026, 1, 1), defaults: defaults, calendar: utcCalendar)
-        XCTAssertEqual(defaults.string(forKey: QuoteCycle.timelineLanguageKey), Locale.current.identifier)
+        XCTAssertEqual(defaults.string(forKey: QuoteCycle.timelineLanguageKey), AppLanguageStore.current(in: defaults).rawValue)
         XCTAssertEqual(
             defaults.object(forKey: QuoteCycle.timelineSubmittedKey) as? Date,
             utcCalendar.startOfDay(for: date(2026, 1, 1)))
+    }
+
+    func testAppLanguageStoreDefaultsFromDeviceThenPersists() throws {
+        let suite = "FastMBTICoreTests.AppLanguage.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let deviceDefault: AppLanguage = Locale.current.identifier.hasPrefix("en") ? .en : .zhHant
+        XCTAssertEqual(AppLanguageStore.current(in: defaults), deviceDefault)
+
+        AppLanguageStore.set(.en, in: defaults)
+        XCTAssertEqual(AppLanguageStore.current(in: defaults), .en)
+
+        AppLanguageStore.set(.zhHant, in: defaults)
+        XCTAssertEqual(AppLanguageStore.current(in: defaults), .zhHant)
     }
 
     func testTimelineQuoteWrapsAfter90Days() {

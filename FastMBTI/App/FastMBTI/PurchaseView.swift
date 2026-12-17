@@ -10,7 +10,7 @@ struct PurchaseView: View {
 
     private var features: [String] {
         var result = ["ui.pro.feature.no_ads"]
-        if AppModel.reportEnabledLocales.contains(Bundle.main.preferredLocalizations.first ?? "") {
+        if AppModel.reportEnabledLocales.contains(AppLanguageStore.current().rawValue) {
             result.append("ui.pro.feature.report")
         }
         result.append("ui.pro.feature.types")

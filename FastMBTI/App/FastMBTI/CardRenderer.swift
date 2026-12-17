@@ -148,7 +148,7 @@ enum CardRenderer {
         let nodeDiameter: CGFloat = 64 * scale
         // Axis labels (code + name) and column headers mirror the on-screen
         // timeline; a saved photo must be readable without the app.
-        let locale = Bundle.main.preferredLocalizations.first ?? "zh-Hant"
+        let locale = AppLanguageStore.current().rawValue
         let axisLabels = (try? ReportEngine.loadTemplates(localeIdentifier: locale))?.meta.axisLabels ?? [:]
         let labelWidth: CGFloat = 330 * scale
         let nodesX = x + labelWidth

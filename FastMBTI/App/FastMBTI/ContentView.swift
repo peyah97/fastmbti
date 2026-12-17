@@ -47,14 +47,23 @@ final class AppModel {
         }
     }
 
+    /// In-app language (persisted in App Group so the widget follows it).
+    var appLanguage: AppLanguage = AppLanguageStore.current() {
+        didSet {
+            AppLanguageStore.set(appLanguage)
+            ContextCopy.locale = appLanguage.locale
+            WidgetCenter.shared.reloadTimelines(ofKind: Context.present.widgetKind)
+            QuoteCycle.recordTimelineSubmission(defaults: QuoteCycle.sharedDefaults())
+        }
+    }
+
     var hasViewedReport: Bool {
         get { store.loadHasViewedReport() }
         set { store.saveHasViewedReport(newValue) }
     }
 
     var isReportEnabled: Bool {
-        guard let locale = Bundle.main.preferredLocalizations.first else { return false }
-        return Self.reportEnabledLocales.contains(locale)
+        Self.reportEnabledLocales.contains(appLanguage.rawValue)
     }
 
     init() {
@@ -80,6 +89,7 @@ final class AppModel {
             loadError = error.localizedDescription
         }
 
+        ContextCopy.locale = appLanguage.locale
         results = store.loadContextResults()
 
         if let progress = store.loadQuizProgress(),
@@ -352,6 +362,7 @@ struct ContentView: View {
             .onOpenURL { _ in
                 model.showPickerFromWidgetLink()
             }
+            .environment(\.locale, model.appLanguage.locale)
             .alert(
                 Text(ContextCopy.string("ui.context.discard.title")),
                 isPresented: discardAlertBinding,
@@ -667,7 +678,7 @@ struct ContentView: View {
         guard let past = model.results[.past]?.typeID,
               let present = model.results[.present]?.typeID else { return nil }
         let others = model.results[.social]?.typeID
-        let locale = Bundle.main.preferredLocalizations.first ?? "zh-Hant"
+        let locale = model.appLanguage.rawValue
         return try? ReportEngine.generate(past: past, present: present, others: others, localeIdentifier: locale)
     }
 

@@ -14,7 +14,7 @@ struct FastMBTIWidgetProvider: TimelineProvider {
 
     private func entry(for date: Date) -> FastMBTIWidgetEntry {
         guard let current = QuoteCycle.current(in: QuoteCycle.sharedDefaults(), context: context) else {
-            let en = Locale.current.identifier.hasPrefix("en")
+            let en = AppLanguageStore.current().isEnglish
             return FastMBTIWidgetEntry(
                 date: date,
                 text: en ? "Finish the quiz for a quote a day." : "完成測驗後，每天一句等你。",
@@ -29,7 +29,7 @@ struct FastMBTIWidgetProvider: TimelineProvider {
             date: date,
             text: store.quote(
                 typeID: current.typeID,
-                localeIdentifier: Locale.current.identifier,
+                localeIdentifier: AppLanguageStore.current().rawValue,
                 date: date,
                 cycleStart: current.startDate
             ),
@@ -106,7 +106,7 @@ private func widgetConfiguration(
         FastMBTIWidgetView(entry: entry)
     }
     .configurationDisplayName(displayName)
-    .description(Locale.current.identifier.hasPrefix("en")
+    .description(AppLanguageStore.current().isEnglish
         ? "A quote a day, from your current lens."
         : "每天一句，陪你認識自己的型。")
     .supportedFamilies([.systemSmall, .systemMedium])
@@ -115,7 +115,7 @@ private func widgetConfiguration(
 struct FastMBTIWidgetPresent: Widget {
     var body: some WidgetConfiguration {
         widgetConfiguration(
-            displayName: Locale.current.identifier.hasPrefix("en") ? "Present You" : "現在的你",
+            displayName: AppLanguageStore.current().isEnglish ? "Present You" : "現在的你",
             context: .present)
     }
 }

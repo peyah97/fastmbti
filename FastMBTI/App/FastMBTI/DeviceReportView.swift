@@ -44,7 +44,7 @@ struct DeviceReportView: View {
         self.onSavePhoto = onSavePhoto
         self.onClose = onClose
         self.onStartOthers = onStartOthers
-        let locale = Bundle.main.preferredLocalizations.first ?? "zh-Hant"
+        let locale = AppLanguageStore.current().rawValue
         self.templates = try? ReportEngine.loadTemplates(localeIdentifier: locale)
     }
 

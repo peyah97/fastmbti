@@ -121,7 +121,7 @@ public enum QuoteCycle {
         dayCount: Int = timelineDayCount,
         calendar: Calendar = .current,
         submittedLanguageIdentifier: String? = nil,
-        currentLanguageIdentifier: String = Locale.current.identifier
+        currentLanguageIdentifier: String = AppLanguageStore.current().rawValue
     ) -> Bool {
         guard let lastSubmitted else { return true }
         if let submittedLanguageIdentifier {
@@ -143,7 +143,33 @@ public enum QuoteCycle {
         calendar: Calendar = .current
     ) {
         defaults.set(calendar.startOfDay(for: now), forKey: timelineSubmittedKey)
-        defaults.set(Locale.current.identifier, forKey: timelineLanguageKey)
+        defaults.set(AppLanguageStore.current(in: defaults).rawValue, forKey: timelineLanguageKey)
+    }
+}
+
+/// In-app language preference (not the device language once set).
+/// Stored in the App Group so the widget extension follows the same choice.
+public enum AppLanguage: String, CaseIterable, Sendable {
+    case zhHant = "zh-Hant"
+    case en
+
+    public var locale: Locale { Locale(identifier: rawValue) }
+    public var isEnglish: Bool { rawValue.hasPrefix("en") }
+}
+
+public enum AppLanguageStore {
+    public static let key = "appLanguagePreference"
+
+    /// Stored preference; before first set, defaults from the device language.
+    public static func current(in defaults: UserDefaults = QuoteCycle.sharedDefaults()) -> AppLanguage {
+        if let raw = defaults.string(forKey: key), let language = AppLanguage(rawValue: raw) {
+            return language
+        }
+        return Locale.current.identifier.hasPrefix("en") ? .en : .zhHant
+    }
+
+    public static func set(_ language: AppLanguage, in defaults: UserDefaults = QuoteCycle.sharedDefaults()) {
+        defaults.set(language.rawValue, forKey: key)
     }
 }
 

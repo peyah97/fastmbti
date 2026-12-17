@@ -2,8 +2,11 @@ import SwiftUI
 import FastMBTICore
 
 enum ContextCopy {
+    /// Follows the in-app language selection (set from AppModel).
+    static var locale: Locale = .current
+
     static func string(_ key: String) -> String {
-        String(localized: String.LocalizationValue(key))
+        String(localized: String.LocalizationValue(key), locale: locale)
     }
 
     static func progress(_ count: Int) -> String {
@@ -47,6 +50,7 @@ struct ContextPicker: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 hero
+                languagePicker
                 ContextRoute(results: model.results, active: model.active?.context)
 
                 VStack(spacing: 12) {
@@ -100,6 +104,17 @@ struct ContextPicker: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    private var languagePicker: some View {
+        Picker("", selection: Binding(
+            get: { model.appLanguage },
+            set: { model.appLanguage = $0 })) {
+            Text("繁體中文").tag(AppLanguage.zhHant)
+            Text("English").tag(AppLanguage.en)
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("context.language")
     }
 
     private var footer: some View {

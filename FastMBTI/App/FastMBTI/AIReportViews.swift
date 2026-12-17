@@ -145,7 +145,7 @@ struct AIReportFormView: View {
         isGenerating = true
         defer { isGenerating = false }
 
-        let locale = Bundle.main.preferredLocalizations.first ?? "zh-Hant"
+        let locale = AppLanguageStore.current().rawValue
         let clientVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         let input = AIReportInput(
             past: past,

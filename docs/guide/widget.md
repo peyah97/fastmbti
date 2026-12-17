@@ -22,7 +22,7 @@
 - Widget target 只 link `FastMBTICore`；widget Resources = `PrivacyInfo.xcprivacy` + `quotes.json`。
 - `PrivacyInfo.xcprivacy` 主 App 與 widget 各一份，皆在各自 target Resources；`NSPrivacyAccessedAPICategoryUserDefaults` reason 目前兩邊皆 `CA92.1`。
 - `WidgetBundle` 只註冊 present 一個 `StaticConfiguration`，kind = `Context.present.widgetKind`（`FastMBTIWidgetPresent`），顯示名「現在的你」；`supportedFamilies` = `.systemSmall` + `.systemMedium`；無 selector、無 intent。
-- Provider 為 `FastMBTIWidgetProvider(context: .present)`；選項名與描述依 `Locale.current`：en 顯示「Present You」／「A quote a day, from your current lens.」，其餘顯示「現在的你」／「每天一句，陪你認識自己的型。」
+- Provider 為 `FastMBTIWidgetProvider(context: .present)`；選項名與描述依 App 語言設定（`AppLanguageStore.current()`）：en 顯示「Present You」／「A quote a day, from your current lens.」，其餘顯示「現在的你」／「每天一句，陪你認識自己的型。」
 
 ## 資料寫入
 
@@ -58,6 +58,13 @@
 - `getTimeline`：以 `QuoteCycle.timelineDates(from:)` 自今日起交連續 90 筆 `startOfDay` entries，`policy = .after(最後一筆日期)`。
 - 啟動重交：App 啟動時 `WidgetTimelineRefresh.refreshIfStaleOnLaunch()` 檢查 App Group `widgetTimelineSubmittedDate` 與 `widgetTimelineLanguageIdentifier`，無紀錄、距今 ≥90 天、或語言組別改變（en↔非 en）時重排 present widget 並寫入當日日期與目前語言；測驗完成觸發的 reload 也寫入同一組戳記。
 - `getSnapshot`：回傳 `entry(for: Date())`。
+- 實機驗證（2026-12-17）：偽時間、改時區、低耗電三項通過。
+
+## 語言現行
+
+- 設定存 App Group `appLanguagePreference`（`zh-Hant` / `en`）；未設定時以裝置語言為初始值，設定後只跟 App 設定、不跟電話語言。
+- App 首頁語言切換（`ContextPicker` 的 segmented picker）變更時：寫入設定、同步 `ContextCopy.locale` 與根目錄 `\.locale` environment、重排 present widget 並寫入 timeline 戳記。
+- Widget 的句子、fallback、選項名、描述讀同一設定；報告與卡片的 locale 來源亦改讀此設定（`AppLanguageStore.current()`）。
 
 ## 範圍邊界
 
