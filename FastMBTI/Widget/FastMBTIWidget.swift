@@ -6,6 +6,7 @@ struct FastMBTIWidgetEntry: TimelineEntry {
     let date: Date
     let text: String
     let type: String
+    let isFallback: Bool
 }
 
 struct FastMBTIWidgetProvider: TimelineProvider {
@@ -17,10 +18,13 @@ struct FastMBTIWidgetProvider: TimelineProvider {
             return FastMBTIWidgetEntry(
                 date: date,
                 text: en ? "Finish the quiz for a quote a day." : "完成測驗後，每天一句等你。",
-                type: ""
+                type: "",
+                isFallback: true
             )
         }
-        let store = (try? QuoteStore.load()) ?? .empty
+        // Appex contains no SPM resource bundle (Bundle.module would
+        // fatalError); quotes.json is copied into the appex Resources.
+        let store = (try? QuoteStore.load(bundle: .main)) ?? .empty
         return FastMBTIWidgetEntry(
             date: date,
             text: store.quote(
@@ -29,12 +33,13 @@ struct FastMBTIWidgetProvider: TimelineProvider {
                 date: date,
                 cycleStart: current.startDate
             ),
-            type: current.typeID
+            type: current.typeID,
+            isFallback: false
         )
     }
 
     func placeholder(in context: WidgetKit.TimelineProviderContext) -> FastMBTIWidgetEntry {
-        FastMBTIWidgetEntry(date: Date(), text: "今天先不要當好人。", type: "INTJ")
+        FastMBTIWidgetEntry(date: Date(), text: "今天先不要當好人。", type: "INTJ", isFallback: false)
     }
 
     func getSnapshot(in context: WidgetKit.TimelineProviderContext, completion: @escaping (FastMBTIWidgetEntry) -> Void) {
@@ -69,15 +74,29 @@ struct FastMBTIWidgetView: View {
                 .foregroundStyle(.secondary)
         }
         .containerBackground(.fill.tertiary, for: .widget)
+        .modifier(WidgetFallbackLink(isFallback: entry.isFallback))
+    }
+}
+
+/// Only untested-context fallbacks link into the app (picker root);
+/// tested widgets keep the default tap behavior.
+private struct WidgetFallbackLink: ViewModifier {
+    let isFallback: Bool
+
+    func body(content: Content) -> some View {
+        if isFallback {
+            content.widgetURL(WidgetAppLink.openApp)
+        } else {
+            content
+        }
     }
 }
 
 private func widgetConfiguration(
-    kind: String,
     displayName: LocalizedStringKey,
     context: FastMBTICore.Context
 ) -> some WidgetConfiguration {
-    StaticConfiguration(kind: kind, provider: FastMBTIWidgetProvider(context: context)) { entry in
+    StaticConfiguration(kind: context.widgetKind, provider: FastMBTIWidgetProvider(context: context)) { entry in
         FastMBTIWidgetView(entry: entry)
     }
     .configurationDisplayName(displayName)
@@ -87,19 +106,19 @@ private func widgetConfiguration(
 
 struct FastMBTIWidgetPast: Widget {
     var body: some WidgetConfiguration {
-        widgetConfiguration(kind: "FastMBTIWidgetPast", displayName: "以前的你", context: .past)
+        widgetConfiguration(displayName: "以前的你", context: .past)
     }
 }
 
 struct FastMBTIWidgetPresent: Widget {
     var body: some WidgetConfiguration {
-        widgetConfiguration(kind: "FastMBTIWidgetPresent", displayName: "現在的你", context: .present)
+        widgetConfiguration(displayName: "現在的你", context: .present)
     }
 }
 
 struct FastMBTIWidgetSocial: Widget {
     var body: some WidgetConfiguration {
-        widgetConfiguration(kind: "FastMBTIWidgetSocial", displayName: "別人眼中的你", context: .social)
+        widgetConfiguration(displayName: "別人眼中的你", context: .social)
     }
 }
 

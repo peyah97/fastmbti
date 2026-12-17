@@ -6,6 +6,13 @@ final class ContextTests: XCTestCase {
         XCTAssertEqual(Context.allCases.map(\.rawValue), ["present", "past", "social"])
     }
 
+    func testWidgetKindsMatchStaticConfigurationKinds() {
+        XCTAssertEqual(Context.past.widgetKind, "FastMBTIWidgetPast")
+        XCTAssertEqual(Context.present.widgetKind, "FastMBTIWidgetPresent")
+        XCTAssertEqual(Context.social.widgetKind, "FastMBTIWidgetSocial")
+        XCTAssertEqual(Set(Context.allCases.map(\.widgetKind)).count, Context.allCases.count)
+    }
+
     func testContextResultsKeepLatestResultPerContext() {
         var results = ContextResults()
         results.record("INTJ", for: .present, at: Date(timeIntervalSince1970: 1))

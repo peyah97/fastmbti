@@ -10,6 +10,15 @@ public enum Context: String, CaseIterable, Codable, Hashable, Sendable, Identifi
 
     public var titleKey: String { "ui.context.\(rawValue).title" }
     public var blurbKey: String { "ui.context.\(rawValue).blurb" }
+
+    /// WidgetKit `StaticConfiguration` kind; also the `reloadTimelines(ofKind:)` key.
+    public var widgetKind: String {
+        switch self {
+        case .past: return "FastMBTIWidgetPast"
+        case .present: return "FastMBTIWidgetPresent"
+        case .social: return "FastMBTIWidgetSocial"
+        }
+    }
 }
 
 public struct ContextResult: Codable, Hashable, Sendable {

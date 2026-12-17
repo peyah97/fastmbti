@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import Photos
+import WidgetKit
 import FastMBTICore
 
 enum Screen: Equatable {
@@ -149,6 +150,13 @@ final class AppModel {
         screen = .quiz
     }
 
+    /// Fallback-widget tap (`fastmbti://`) lands on the picker; any
+    /// in-flight quiz stays resumable from there.
+    func showPickerFromWidgetLink() {
+        resultSnapshot = nil
+        screen = .picker
+    }
+
     func restartActive(_ context: Context) {
         guard active?.context == context else { return }
         begin(context)
@@ -175,6 +183,7 @@ final class AppModel {
             results.record(result.id, for: active.context)
             store.saveContextResults(results)
             QuoteCycle.record(typeID: result.id, context: active.context, defaults: QuoteCycle.sharedDefaults())
+            WidgetCenter.shared.reloadTimelines(ofKind: active.context.widgetKind)
             store.clearQuizProgress()
             resultSnapshot = ResultSnapshot(
                 context: active.context,
@@ -338,6 +347,9 @@ struct ContentView: View {
             }
             .task(id: model.screen) {
                 await screenChanged()
+            }
+            .onOpenURL { _ in
+                model.showPickerFromWidgetLink()
             }
             .alert(
                 Text(ContextCopy.string("ui.context.discard.title")),

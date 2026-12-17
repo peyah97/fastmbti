@@ -80,7 +80,9 @@ public enum QuoteCycle {
         now: Date = Date(),
         calendar: Calendar = .current
     ) {
-        guard defaults.string(forKey: typeKey(for: context)) != typeID else { return }
+        let existingType = defaults.string(forKey: typeKey(for: context))
+        let existingStart = defaults.object(forKey: startKey(for: context)) as? Date
+        guard !(existingType == typeID && existingStart != nil) else { return }
         defaults.set(typeID, forKey: typeKey(for: context))
         defaults.set(calendar.startOfDay(for: now), forKey: startKey(for: context))
     }
@@ -92,4 +94,10 @@ public enum QuoteCycle {
         }
         return (typeID, startDate)
     }
+}
+
+/// Untested-context fallback widgets link here; the `fastmbti` scheme is
+/// registered in the app Info.plist and opens the app at the context picker.
+public enum WidgetAppLink {
+    public static let openApp = URL(string: "fastmbti://")!
 }

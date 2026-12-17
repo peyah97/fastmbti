@@ -109,4 +109,17 @@ final class QuoteStoreTests: XCTestCase {
         XCTAssertEqual(QuoteCycle.current(in: defaults, context: .past)?.startDate, cal.startOfDay(for: date(2026, 2, 3)))
         XCTAssertEqual(QuoteCycle.current(in: defaults, context: .present)?.startDate, cal.startOfDay(for: date(2026, 2, 1)))
     }
+
+    func testRecordHealsMissingAnchorForSameType() {
+        let defaults = UserDefaults.standard
+        let cal = utcCalendar
+        defaults.set("INTJ", forKey: QuoteCycle.typeKey(for: .social))
+        defaults.removeObject(forKey: QuoteCycle.startKey(for: .social))
+        XCTAssertNil(QuoteCycle.current(in: defaults, context: .social))
+
+        QuoteCycle.record(typeID: "INTJ", context: .social, defaults: defaults, now: date(2026, 3, 5, 9), calendar: cal)
+
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .social)?.typeID, "INTJ")
+        XCTAssertEqual(QuoteCycle.current(in: defaults, context: .social)?.startDate, cal.startOfDay(for: date(2026, 3, 5)))
+    }
 }
