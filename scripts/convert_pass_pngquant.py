@@ -11,7 +11,7 @@ Sources (unchanged):
   out/stage2_matrix/{PAST}/MBTI_{PRESENT}x{PAST}.jpg -> "{PRESENT}-{PAST}"
 Output:
   out/pass_assets_png/{recordName}/artwork.png (358x448) / @2x (716x896) / @3x (1074x1344)
-  out/pass_assets_png/shared-icons/icon.png|@2x|@3x (38/76/114, from stage1 INTJ)
+  out/pass_assets_png/shared-icons/icon.png|@2x|@3x (38/76/114, from final AppIcon-1024.png master)
 Requires on PATH: pngquant (brew), oxipng (brew). Pillow via scripts/.venv.
 Idempotent: records whose 3 files already exist are skipped.
 Supersedes convert_pass_q128.py (Pillow palette; banding rejected).
@@ -102,10 +102,10 @@ def main():
 
     icon_dir = OUT / 'shared-icons'
     icon_dir.mkdir(parents=True, exist_ok=True)
-    icon_master = crop_ratio(Image.open(ROOT / 'out' / 'stage1' / 'INTJ.jpg').convert('RGB'), 1, 1)
+    icon_master = crop_ratio(Image.open(ROOT / 'FastMBTI/App/FastMBTI/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png').convert('RGB'), 1, 1)
     for fn, size in ICON_SIZES:
         convert_one(icon_master, size, icon_dir / fn, f'icon-{fn}')
-    print('icons: done (38/76/114 from stage1 INTJ center crop)')
+    print('icons: done (38/76/114 from final AppIcon-1024 master)')
 
     if sizes:
         print(f'DONE done={done} skipped={skipped} failed={len(failures)}')

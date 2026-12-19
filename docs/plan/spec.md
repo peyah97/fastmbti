@@ -1,7 +1,7 @@
 # fast mbti — 未完成事項
 
 > 本檔只列未完成／待觸發事項。已定案規格見 `docs/guide/spec.md`，進度勾選見 `todolist.md`，時間軸見 `launch.md`。
-> 分工：時間軸與門檻勾選在 `launch.md`，進度與步驟在 `todolist.md`，題庫在 `quiz/quiz_tree.md`，Wallet 在 `add-to-wallet.md`，widget 在 `widget.md`，已定案規格在 `docs/guide/spec.md`，句子庫在 `docs/guide/quotes-v10.md`，憑證與 ID 在 `ids.md`。
+> 分工：時間軸與門檻勾選在 `launch.md`，進度與步驟在 `todolist.md`，題庫在 `quiz/quiz_tree.md`，Wallet 定案在 `docs/guide/wallet.md`（待辦在 `add-to-wallet.md`），widget 在 `widget.md`，已定案規格在 `docs/guide/spec.md`，句子庫在 `docs/guide/quotes-v10.md`，憑證與 ID 在 `ids.md`。
 
 ## 3. 上架前必做
 
@@ -23,7 +23,7 @@
 | **B4** | 隱私標籤與 AdMob 實際行為相符（`Device ID` + `Advertising Data`） | `5.1.1` 不符直接退件，不是警告 |
 | **B5** | 分級為 `13+`（不是已廢的 `12+`） | 新制只有 4+/9+/13+/16+/18+；含廣告能力要誠實回答 |
 | **B6** | 2 語切換後任一畫面無截斷（`ViewThatFits` 過） | `en` 膨脹 40% 是實際會爆的地方 |
-| **B7** | 4096 組合主圖上傳 CloudKit public DB；Worker `/sign` 即時簽 `combo + name` 成功、實機加入 Wallet；`generic` fallback 正常；離線給明確錯誤；免費版 rewarded 解鎖後加入 | 私鑰只能在 Worker；簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic`（2026-12-16 對齊 `add-to-wallet.md` §0.5 改案，覆蓋舊「16 張預簽」） |
+| **B7（第一版分階段，2026-12-18 改寫）** | 256 組合主圖（單型 16＋雙型 256）上傳 CloudKit public DB；Worker `/sign` 即時簽 `combo + name` 成功、實機加入 Wallet；三型 combo 回 notReady 文案（stage3 暫定不處理，4096 完整版後續版本）；`generic` fallback 結構已實作（使用者決定不再驗證，2026-12-19）；離線給明確錯誤；免費版 rewarded 解鎖後加入 | 私鑰只能在 Worker 且必須 Apple 真憑證（Bench 自簽必拒，2026-12-17 實測）；簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic`。定案見 `docs/guide/wallet.md` |
 | **B8** | 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；`small`／`rectangular` 正常；extension 有自己的 `PrivacyInfo.xcprivacy` | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
 | **B9** | 每型 90 天句子（v10，zh＋en）逐句驗收；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（`docs/guide/quotes-v10.md` §5.2）；IG 不列入 | 句子是 widget 的內容來源 |
 
@@ -63,6 +63,6 @@
 ### 7.3 帳號與法務
 
 1. 確認 Apple Developer 權限為 `Admin`（`Member` 建不了 Identifier）。
-2. 網域 + 靜態落地頁（只放說明與隱私/支援，不加分析／tracker；文案可寫「測驗答案不離機」，不可寫「不收集」；須補「加入 Wallet 時暱稱會傳給簽章服務，不求久保存」，見 `add-to-wallet.md` §5/§11）。
+2. 網域 + 靜態落地頁（只放說明與隱私/支援，不加分析／tracker；文案可寫「測驗答案不離機」，不可寫「不收集」；須補「加入 Wallet 時暱稱會傳給簽章服務，不求久保存」，見 `docs/guide/wallet.md` 隱私與 IAP 定版）。
 3. 隱私政策頁 + 服務條款頁（2 語；含廣告、娛樂免責、裝置端生成說明）。
 4. `EU DSA` 宣告 trader／non-trader。

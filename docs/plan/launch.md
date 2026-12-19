@@ -2,7 +2,7 @@
 
 > 2026-11-21 建立，2026-11-22 瘦身；2026-11-25 更新三脈絡／2-3 脈絡報告／3 widget，移除 IG／Facebook 分享；2026-11-30 更新工作順序與時程（§1.1）。
 > **本檔唯一職責：時間軸（哪一週做什麼、卡在哪）+ 上線門檻勾選。**
-> 規格與理由見 `spec.md`；每一步的逐步操作與進度勾選見 `todolist.md`；題庫見 `quiz/quiz_tree.md`；Wallet 見 `add-to-wallet.md`；widget 見 `widget.md`。
+> 規格與理由見 `spec.md`；每一步的逐步操作與進度勾選見 `todolist.md`；題庫見 `quiz/quiz_tree.md`；Wallet 見 `docs/guide/wallet.md`（待辦見 `docs/plan/add-to-wallet.md`）；widget 見 `widget.md`。
 > **先看 §0：啟動前要申請哪些帳號、每個帳號怎麼申請（W0 先跑 A/B/C/D；C 只做稅表＋本地銀行，PIN 達門檻才觸發）**，再回 §1 看時間軸；ID／憑證怎麼拿見 `ids.md`。IG／Facebook 分享已移除，不再申請 FB App。
 > 週次是相對時間（W0 = 現在），不是絕對日期；卡住的項目並行處理，不要等前一週全做完才開始。
 
@@ -39,7 +39,7 @@
 7. 啟用後開 `https://developer.apple.com/account` → 確認 `Team` 出現、Membership = `Active`、你的角色 = `Admin`（`Member` 建不了 Identifier，見 `ids.md` §0）。
 8. 抄 `Team ID`（`Membership → Team ID`）回填 `ids.md` §7。
    - 公司 D-U-N-S：到 `https://www.dnb.com/duns-number/get-a-duns.html` 免費申請（1–2 週），拿到 9 位數字再回 step 3 選 `Organization`；`Organization` 另需公開網站 + 專用企業信箱。
-   - Wallet 的 `Pass Type ID pass.fastmbti.result` 同在此站建，逐步見 `add-to-wallet.md`。
+   - Wallet 的 `Pass Type ID pass.fastmbti.result` 同在此站建，逐步見 `docs/guide/wallet.md` 架構定版。
 
 #### B. App Store Connect（與 A 同一組登入）
 
@@ -73,7 +73,7 @@
    - `support.html`：支援頁
    - `app-ads.txt`：放**網域根目錄**，內容見 `ids.md` §7（勿用過期 placeholder）
 3. 此網域 = App Store Connect 的 `Developer Website`（`app-ads.txt` 驗證與 `5.2.1` 一致性都看它，見 `spec.md` §7.1）。
-4. 落地頁**不加任何分析 / tracker**；文案不可寫「不收集」，可寫「測驗答案不離機」，但要補 Wallet 暱稱上雲例外（B4，見 `spec.md` §3／`add-to-wallet.md` §5）。
+4. 落地頁**不加任何分析 / tracker**；文案不可寫「不收集」，可寫「測驗答案不離機」，但要補 Wallet 暱稱上雲例外（B4，見 `spec.md` §3／`docs/guide/wallet.md` 隱私與 IAP 定版）。
 5. 驗收：`https://fastmbti.nobaggage2rome.com/app-ads.txt` 瀏覽器可抓到；回填 `ids.md` §7。
 
 ### 0.4 申請完成驗收（全部回填 `ids.md` §7）
@@ -115,7 +115,7 @@
 | 9 | W4–W6 | QA → 送審 → 上線 → 指標：18 路徑／Restore 沙盒／widget 矩陣／句子驗收、Icon／ASO／Review Notes、TestFlight、M1–M6 看板 | 1–8 | B1–B9 全過 → M1–M6 |
 
 > **順序鐵律**：1 → 2 → 6 → B7；3 → B9 → B8；4 → 5 → W3 素材 → 送審。1 第一天就開始，不要等它全做完才開 2/3/4/7。
-> 圖片規格：Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區；主體中間 65–70%、底色延伸到四周；工具只能出 3:4 就先產 ≥1536×2048 再裁；PNG <1 MB/張（`add-to-wallet.md` §12.1）。
+> 圖片規格：Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區；主體中間 65–70%、底色延伸到四周；工具只能出 3:4 就先產 ≥1536×2048 再裁；PNG <1 MB/張（`docs/guide/wallet.md` 圖片管線定版）。
 > 句子規格：16 型 × 7 天（誅心 2／場景 OS 3／反常識 2；15–22 字；只產 `zh-Hant`），INTJ 已 LOCKED；365 天／`en` 待定，不擋 v9（`todolist.md` §14）。
 
 ## 2. 依賴關係（哪些不能並行）
@@ -132,7 +132,7 @@
 
 ## 3. 送審阻擋（B1–B9，缺一不送審）
 
-> 本節是**唯一**的阻擋勾選處；定義與理由見 `spec.md` §5（B1–B9）。實際操作步驟見 `todolist.md`；Wallet 見 `add-to-wallet.md`，widget 見 `widget.md`。
+> 本節是**唯一**的阻擋勾選處；定義與理由見 `spec.md` §5（B1–B9）。實際操作步驟見 `todolist.md`；Wallet 定案見 `docs/guide/wallet.md`（待辦見 `docs/plan/add-to-wallet.md`），widget 見 `widget.md`。
 >
 > 排程決策（2026-12-13）：本輪已處理 B6 widget 部分（en 句長 ≤58 字元，checker 驗證；全畫面截斷 QA 仍待 W4）＋B8 接線＋B9 waiver；B3/B4/B5/B7 另排程或並行開工，不在本輪 scope。
 
@@ -142,7 +142,7 @@
 - [ ] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID
 - [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
-- [ ] **B7** 4096 組合主圖上傳 CloudKit public DB、Worker `/sign` 即時簽（`combo + name`）成功、實機加入 Wallet；`generic` fallback 正確；離線給明確錯誤；免費版 rewarded 解鎖後加入（2026-12-16 對齊 `add-to-wallet.md` §0.5，覆蓋舊「16 張預簽」）
+- [x] **B7（第一版分階段，2026-12-18 改寫）** 256 組合主圖（單型 16＋雙型 256）上傳 CloudKit public DB、Worker `/sign` 即時簽（`combo + name`）成功、實機加入 Wallet（單型 Safari＋App 內已驗 2026-12-17/18）；三型 combo 回 notReady 明確文案（stage3 暫定不處理，4096 完整版待後續版本）；`generic` fallback 結構已實作（使用者決定不再驗證，2026-12-19）；離線給明確錯誤（已驗）；免費版 rewarded 解鎖後加入。定案與管線見 `docs/guide/wallet.md`，待辦見 `add-to-wallet.md`
 - [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`（三 widget 接線與 PrivacyInfo 已補；widget 矩陣實測待 W4）
 - [x] **B9** 每型 90 句（zh＋en 定稿）＋盲測/人工 5/5/兩反應測試 waiver 通過（見 `docs/guide/quotes-v10.md` §5.2，延至 TestFlight 補驗）；16 型各 90 句，IG 不列入
 

@@ -6,8 +6,9 @@
 //   out/pass_assets_png/{recordName}/artwork@2x.png -> field artwork2x (716x896)
 //   out/pass_assets_png/{recordName}/artwork@3x.png -> field artwork3x (1074x1344)
 // Records are updated in place (existing JPEG assets are replaced by PNG).
-// Icons (shared-icons) are SKIPPED unless --with-icons: the final logo/AppIcon
-// is not designed yet, so the placeholder icon is uploaded later separately.
+// Icons (shared-icons) are SKIPPED unless --with-icons. Final logo was
+// finalized 2026-12-19 (master: AppIcon-1024.png); replacing the existing
+// icons record needs --force, and --limit 0 uploads icons only.
 //
 // Usage:
 //   node scripts/upload-pass-artwork.mjs [--only INTJ] [--limit N] [--dry-run]
@@ -158,8 +159,8 @@ async function worker(queue) {
 const queue = [...all];
 await Promise.all(Array.from({ length: CONCURRENCY }, () => worker(queue)));
 
-// Icons skipped by default: shared-icons is a placeholder (INTJ crop) until
-// the final logo/AppIcon is designed; upload it later with --with-icons.
+// Icons skipped by default; pass --with-icons to upload the finalized logo
+// icons (add --force to replace the existing record, --limit 0 for icons only).
 if (withIcons) {
   try {
     const iconBase = path.join(ASSETS_DIR, 'shared-icons');
@@ -174,7 +175,7 @@ if (withIcons) {
     console.log(`icons FAILED: ${e.message}`);
   }
 } else {
-  console.log('icons: skipped (use --with-icons after logo is finalized)');
+  console.log('icons: skipped (use --with-icons to upload final logo icons)');
 }
 console.log(`DONE done=${done} skipped=${skipped} failed=${failures.length}`);
 failures.slice(0, 20).forEach(f => console.log('FAIL', f));
