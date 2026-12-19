@@ -25,7 +25,7 @@
 - `posterGeneric`：header = 已測型別以 `·` 連接（單型放 1 型、雙型放 2 型，第一段 = 現在）；primary 3 格 = 名字／TYPE（現在的你）／CTX（`1/3`–`3/3`，分母恆 3、分子已測數）；footer 1 格 `fastmbti`（官方上限 2 但舊版只顯示第一格；iOS 27.2.1 實測亦只顯示第一個）；backFields 5 項 = 免責、聯絡 email、App Store URL、Privacy URL、建立日期（生成當日）。
 - `generic` fallback 映射：名字 → `primaryFields`；三型/combo → `secondaryFields`；CTX → `auxiliaryFields`；`backFields` 同上。只認 `generic` 的 iOS ≤26 沒有 fallback 就加不進 Wallet，故此字典為必要項（結構已實作；2026-12-19 使用者決定不再做 iOS 26 實機驗證，接受未驗證風險）。
 - 無 QR／條碼／`featuredActions`（2026-11-27 定案）；App Store／Privacy／Contact 只放 backFields 純文字。
-- 本地化：`l10n/en.lproj` + `l10n/zh-Hant.lproj` 的 `pass.strings`，**UTF-16LE with BOM**、key-based（`CTX_LABEL`、`BRAND_LABEL`、`APPSTORE_LABEL`、`PRIVACY_LABEL`、`CREATED_LABEL`、`DISCLAIMER_LABEL`、`DISCLAIMER_TEXT`、`SUPPORT_LABEL`、`NAME_LABEL`、`TYPE_LABEL`）；`ja`/`ko` 不進 pass。名字／型別值為 literal 不翻譯。
+- 本地化：`l10n/en.lproj` + `l10n/zh-Hant.lproj` 的 `pass.strings`，**UTF-16LE with BOM**、key-based（`BRAND_LABEL`、`APPSTORE_LABEL`、`PRIVACY_LABEL`、`CREATED_LABEL`、`DISCLAIMER_LABEL`、`DISCLAIMER_TEXT`、`SUPPORT_LABEL`）；`ja`/`ko` 不進 pass。名字／型別值為 literal 不翻譯。前排三欄 label 不走 `pass.strings`，Worker 直接寫字面 `NAME`／`TYPE NOW`／`CTX`（generic 版中欄為 `TYPE`，值是完整組合）。
 
 ## 圖片管線定版
 
@@ -55,6 +55,7 @@
 - 真機（iPhone 15 Pro, iOS 27.2.1）：Safari 下載 `.pkpass` 加入通過；App 內 `PKAddPassesViewController` 流程加入通過（同 serial 換卡生效）。
 - 2026-12-19 logo 定版：B 案母檔 1024×1024 RGB 無 alpha（母檔銳度驗證後微銳化）；`AppIcon.appiconset` 13 檔已覆蓋；pass icons 38/76/114 以同管線 pngquant+oxipng 產出，`--limit 0 --force --with-icons` 只換 `shared-icons` 1 筆（artwork 未動）；Production Worker `/sign` INTJ 實測 HTTP 200 含 `signature`，pass 內 3 icon SHA-1 與本機一致、manifest 全對。
 - 2026-12-19 Wallet 卡面 logo＋App 圖卡 logo：lockup 改 doll-only（透明底、去 `fastmbti` 字）內嵌 Worker 部署（Version `3e56299b`），Production `/sign` 驗證 lockup hash 全一致；iOS 27 真機 poster 卡面見 doll 於左上角、與右上型別字對齊（使用者確認）。同日 App 內生成圖卡（`CardRenderer.render`）加右下角 `Logo` tile，真機確認可見。
+- 2026-12-19 前排 label 定版：poster 三欄 label 改字面 `NAME`／`TYPE NOW`／`CTX`（不用 `*_LABEL` key），Worker 部署 `b27d15d8`，真機確認；右上 header（完整組合）與底部 `TYPE NOW`（第一型）並存，不砍。
 - 飛航模式離線加入：彈窗文案與定義一致。
 - 未驗：雙型 App 內加入（server bytes 已驗）、三型（stage3 暫定）。`generic` fallback 依 2026-12-19 決定不再驗證（結構已實作，接受風險）。
 
