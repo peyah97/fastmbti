@@ -6,7 +6,7 @@ Cloudflare Worker：從 **CloudKit public DB** 抓 artwork/icon → 組 `pass.js
 
 1. CloudKit Console 建 container，例如 `iCloud.app.fastmbti.ios`。
 2. 建 record type `Artwork`，欄位（都是 CKAsset）：`artwork`、`artwork2x`、`artwork3x`。recordName = combo（例如 `INTJ-ISTJ-ENFP`）。
-3. 建 record type `Icons`，欄位 `icon`、`icon2x`、`icon3x`；recordName 固定 `shared-icons`。
+3. 建 record type `Icons`，欄位 `icon`、`icon2x`、`icon3x`；recordName 固定 `shared-icons`。寬版 lockup `primaryLogo`/`logo` 不入 CloudKit（schema 無欄位且不可 API 擴充），內嵌 Worker `src/lockups.js`（`scripts/make_lockups.py` 生成）。
 4. 兩個 record type 的讀取權限給 `World`（public DB，只放非個資圖片）。
 5. 上傳 4096 張（建議 PNG 先量化到 <1 MB/張）＋一份共用 icons。
 

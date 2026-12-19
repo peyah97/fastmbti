@@ -22,9 +22,16 @@ enum CardRenderer {
                  font: .boldSystemFont(ofSize: 56), color: .systemYellow)
             draw(text, in: CGRect(x: 108, y: 710, width: 864, height: 420),
                  font: .systemFont(ofSize: 42), color: .white)
+            drawLogoTile(in: CGRect(x: 844, y: 1156, width: 128, height: 128))
             draw("fast mbti", in: CGRect(x: 108, y: 1240, width: 864, height: 50),
                  font: .systemFont(ofSize: 30, weight: .medium), color: .lightGray)
         }
+    }
+
+    private static func drawLogoTile(in rect: CGRect) {
+        guard let logo = UIImage(named: "Logo") else { return }
+        UIBezierPath(roundedRect: rect, cornerRadius: 26).addClip()
+        logo.draw(in: rect)
     }
 
     static func reportFileName(past: String, present: String, others: String?) -> String {

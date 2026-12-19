@@ -33,7 +33,7 @@
 - 轉檔：`scripts/convert_pass_pngquant.py` — 中心裁 4:5 → Lanczos 精確縮放 358×448／716×896／1074×1344 → **pngquant 256 色**（`--quality=80-100 --speed 1`，libimagequant 抖動；Pillow FASTOCTREE 的 Q256 在漸層有斷層，已淘汰）→ `oxipng -o 4 --strip all`（再省 ~19%）。產出 `out/pass_assets_png/{recordName}/artwork*.png` 共 816 檔 + `shared-icons/icon*.png`（38/76/114，源自最終 logo 母檔 `AppIcon-1024.png`，2026-12-19 定版）；全量 318.5MB、每筆 avg 1.17MB。
 - 上傳：`scripts/upload-pass-artwork.mjs` 直傳 PNG（不經 sips），原地 update 覆蓋舊資產；`--force` 繞過 skip；`--with-icons` 才傳 icons（預設跳過；換版現有 record 需 `--force`，只傳 icons 用 `--limit 0 --force --with-icons`）。CloudKit 現況：256 筆 artwork + icons 皆真 PNG（2026-12-17 全量完成，`INTP-ESTP` 一筆網路失敗已單獨重試成功）；`shared-icons` 已於 2026-12-19 換為最終 logo 並驗證 Production Worker 簽章內嵌一致。
 - 圖版定版（C 案，2026-12-18 真機確認）：原圖全屏不裁不縮、不壓變形、無模糊填補；底部 primary fields 面板為系統半透明毛玻璃材質，雙腳在其後方半透可見。已試並淘汰：等比縮小+模糊底（非全屏）、垂直壓扁（變形）、裁切特寫（完整人偶不見）。
-- icon 三尺寸皆 38×38／76×76／114×114 PNG。最終 logo 2026-12-19 定版（B 案：抱閃電紙偶、奶油底 `#F0ECE4` 滿版、已去 `?!`，母檔 = `FastMBTI/App/FastMBTI/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`）：AppIcon 13 檔已覆蓋、`shared-icons` 已上傳 Production。pass 未加 `primaryLogo`/`logo`，維持 footer 文字品牌（加與不加待後續決定，見 plan）。
+- icon 三尺寸皆 38×38／76×76／114×114 PNG。最終 logo 2026-12-19 定版（B 案：抱閃電紙偶、奶油底 `#F0ECE4` 滿版、已去 `?!`，母檔 = `FastMBTI/App/FastMBTI/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`）：AppIcon 13 檔已覆蓋、`shared-icons` 已上傳 Production。pass 卡面 logo 用寬版 lockup `primaryLogo`（126×30）/`logo`（160×50）三尺寸，只含 doll（透明底、圖內左上角對齊，卡面與右上 header 型別字同列），不含 `fastmbti` 字；CloudKit `Icons` schema 無 logo 欄位且 API 不可擴充（`Field primaryLogo not found in Icons`），lockup 改內嵌 Worker bundle（`scripts/worker-sign/src/lockups.js`，`scripts/make_lockups.py` 生成）於簽章時加入 pkpass。footer 文字品牌維持 `fastmbti`（欄位文字，非 logo 圖）。
 
 ## App 流程定版
 
@@ -54,6 +54,7 @@
 - Worker `/sign` 單型/雙型實測 200，解壓後 artwork bytes 與本地 PNG 逐檔一致、manifest hash 全對；簽章內嵌 Pass Type ID + WWDR G4 憑證鏈正確。
 - 真機（iPhone 15 Pro, iOS 27.2.1）：Safari 下載 `.pkpass` 加入通過；App 內 `PKAddPassesViewController` 流程加入通過（同 serial 換卡生效）。
 - 2026-12-19 logo 定版：B 案母檔 1024×1024 RGB 無 alpha（母檔銳度驗證後微銳化）；`AppIcon.appiconset` 13 檔已覆蓋；pass icons 38/76/114 以同管線 pngquant+oxipng 產出，`--limit 0 --force --with-icons` 只換 `shared-icons` 1 筆（artwork 未動）；Production Worker `/sign` INTJ 實測 HTTP 200 含 `signature`，pass 內 3 icon SHA-1 與本機一致、manifest 全對。
+- 2026-12-19 Wallet 卡面 logo＋App 圖卡 logo：lockup 改 doll-only（透明底、去 `fastmbti` 字）內嵌 Worker 部署（Version `3e56299b`），Production `/sign` 驗證 lockup hash 全一致；iOS 27 真機 poster 卡面見 doll 於左上角、與右上型別字對齊（使用者確認）。同日 App 內生成圖卡（`CardRenderer.render`）加右下角 `Logo` tile，真機確認可見。
 - 飛航模式離線加入：彈窗文案與定義一致。
 - 未驗：雙型 App 內加入（server bytes 已驗）、三型（stage3 暫定）。`generic` fallback 依 2026-12-19 決定不再驗證（結構已實作，接受風險）。
 

@@ -4,6 +4,20 @@
 
 import { zipSync, strToU8 } from 'fflate';
 import { createOpenSslCompatiblePkcs7Signature } from '@swapnanildhol/passkit-pkcs7-signature';
+import { LOCKUPS_B64 } from './lockups.js';
+
+// CloudKit Icons schema has only icon fields; wide lockups are embedded in
+// the Worker bundle (src/lockups.js, generated from shared-icons PNGs).
+let lockupsCache;
+function lockups() {
+  if (!lockupsCache) {
+    lockupsCache = {};
+    for (const [k, v] of Object.entries(LOCKUPS_B64)) {
+      lockupsCache[k] = Uint8Array.from(atob(v), (c) => c.charCodeAt(0));
+    }
+  }
+  return lockupsCache;
+}
 
 const encoder = new TextEncoder();
 let ckKeyPromise; // cache imported CryptoKey across invocations
@@ -162,6 +176,7 @@ async function buildPass(assets, combo, name, env, generatedAt) {
   const t0 = performance.now();
   const manifest = {};
   const passBytes = strToU8(JSON.stringify(passJson(combo, name, `FASTMBTI-${combo}`, env, generatedAt)));
+  const L = lockups();
   const files = {
     'pass.json': passBytes,
     'artwork.png': assets.artwork,
@@ -170,6 +185,12 @@ async function buildPass(assets, combo, name, env, generatedAt) {
     'icon.png': assets.icon,
     'icon@2x.png': assets.icon2x,
     'icon@3x.png': assets.icon3x,
+    'primaryLogo.png': L.primaryLogo,
+    'primaryLogo@2x.png': L.primaryLogo2x,
+    'primaryLogo@3x.png': L.primaryLogo3x,
+    'logo.png': L.logo,
+    'logo@2x.png': L.logo2x,
+    'logo@3x.png': L.logo3x,
     'l10n/en.lproj/pass.strings': utf16Strings({
       CTX_LABEL: 'Context', BRAND_LABEL: 'Brand', APPSTORE_LABEL: 'App Store', NAME_LABEL: 'Name', TYPE_LABEL: 'Type',
       PRIVACY_LABEL: 'Privacy', CREATED_LABEL: 'Created',
