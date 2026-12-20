@@ -109,7 +109,7 @@
 | 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天 zh＋en 已定稿（見 `docs/guide/quotes-v10.md`），三 widget 接線完成 | catalog key | B9 waiver 通過 → B8 待 W4 矩陣實測 |
 | 4 | W1–W2，與 2/3 並行 | i18n：16 段 analysis → 169 key、`ja`／`ko` 移除、`CFBundleLocalizations`、膨脹測試、en 母語校對 | W1 catalog | B6 |
 | 5 | W1 起畫面、W2–W3 定稿 | app 頁面：`ContextPicker`→`QuizView`→`ResultView`→`GenerateView`→`ReportView`、翻卡動畫、Reduce Motion、三個 widget 畫面 | 4 的 catalog | 2 語截圖／Review Notes 來源 |
-| 6 | W2（2 完成後） | Wallet 後端：CloudKit 2 record type + server-to-server key + 4096 records 上傳、Worker secrets／`/bench`、真憑證 `/sign` 已上線（Stage 1+2 records 已上傳、iOS 已接；Stage 3 與實機驗證待做）、private DB 配方、決定 Free/Paid | 1、2 | B7 |
+| 6 | W2（2 完成後） | Wallet 後端：CloudKit 2 record type + server-to-server key + 256 records 上傳（第一版分階段）、Worker secrets／`/bench`、真憑證 `/sign` 已上線（256 組合 PNG 版已上傳、真憑證實機加入已驗 2026-12-17/18；stage3 暫定不處理、private DB 決定不做、Workers Free/Paid 待上線觀察） | 1、2 | B7 |
 | 7 | W2 起（可早到 W0 跑） | 廣告／IAP／隱私：三組 AdMob 測試 ID → 正式 ID、UMP、`PrivacyInfo.xcprivacy`／App Privacy 補 `User Content`、分級問卷 `13+` | 1 | B3／B4／B5 |
 | 8 | W2 寫大綱、W4 QA 後回填 | 計劃書 + 測試結果報告：收斂 `spec.md`／`launch.md` 規格；彙整 18 路徑、2 語、填充、Restore、widget、報告、Wallet 實測 | 1–7 的實測數據 | 送審附件、B1–B9 佐證 |
 | 9 | W4–W6 | QA → 送審 → 上線 → 指標：18 路徑／Restore 沙盒／widget 矩陣／句子驗收、Icon／ASO／Review Notes、TestFlight、M1–M6 看板 | 1–8 | B1–B9 全過 → M1–M6 |

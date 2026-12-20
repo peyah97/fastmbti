@@ -5106,6 +5106,23 @@
         }
       }
     },
+      "ui.pro.feature.ai" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "AI personalized report (3/day, 20/month)"
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "AI 個人化報告（每日 3 次、每月 20 次）"
+            }
+          }
+        }
+      },
     "ui.pro.note" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6044,6 +6061,125 @@
         }
       }
     },
+      "ui.widget.guide.open" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "How to add the widget"
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "把 Widget 加到主畫面"
+            }
+          }
+        }
+      },
+      "ui.widget.guide.title" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Add the widget"
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "加入主畫面 Widget"
+            }
+          }
+        }
+      },
+      "ui.widget.guide.intro" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "One widget, Present You: it shows your latest type and today's quote, and refreshes after you finish or retake the quiz."
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "首發只有一顆 Widget「現在的你」：顯示最新型別與今日一句，完成或重測測驗後自動更新。"
+            }
+          }
+        }
+      },
+      "ui.widget.guide.step1" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Touch and hold an empty area of the Home Screen until the icons start to jiggle."
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "長按主畫面空白處，直到 App 開始晃動。"
+            }
+          }
+        }
+      },
+      "ui.widget.guide.step2" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Tap Edit in the top corner, then choose Add Widget."
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "點左上角的「編輯」，再選「加入 Widget」。"
+            }
+          }
+        }
+      },
+      "ui.widget.guide.step3" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Search for fast mbti, choose Present You, pick Small or Medium, then tap Add Widget."
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "搜尋 fast mbti，選「現在的你」，挑小或中型尺寸後按「加入 Widget」。"
+            }
+          }
+        }
+      },
+      "ui.widget.guide.note" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "en" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Before you finish the Present You quiz, the widget shows a prompt that opens the app."
+            }
+          },
+          "zh-Hant" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "完成「現在的你」測驗前，Widget 會顯示提示，點一下即可開啟 App。"
+            }
+          }
+        }
+      },
     "繁體中文" : {
 
     }

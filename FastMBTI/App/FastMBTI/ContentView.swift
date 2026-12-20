@@ -291,11 +291,13 @@ struct ContentView: View {
         case purchase
         case card(UIImage)
         case report(Report)
+        case widgetGuide
         var id: String {
             switch self {
             case .purchase: return "purchase"
             case .card: return "card"
             case .report: return "report"
+            case .widgetGuide: return "widgetGuide"
             }
         }
     }
@@ -418,6 +420,8 @@ struct ContentView: View {
                         failed: sheetPhotoFailedAlertBinding
                     )
                     .id(reportUnlockTick)
+            case .widgetGuide:
+                WidgetGuideView { presentedSheet = nil }
             }
         }
         .alert(
@@ -548,6 +552,9 @@ struct ContentView: View {
                     },
                     onViewReport: {
                         openDeviceReport()
+                    },
+                    onOpenWidgetGuide: {
+                        presentedSheet = .widgetGuide
                     }
                 )
 

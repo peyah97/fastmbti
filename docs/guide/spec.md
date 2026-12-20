@@ -13,7 +13,7 @@
 | 測驗 | 同一棵決策樹 3–6 題直出 16 型；三次脈絡（以前／現在／別人眼中的你）可任意順序、可重測；根 `你奇怪嗎？`，分支即機制，無軸分/強度 |
 | 定位 | **純娛樂玩梗**：16 型梗文案＋結果分析＋Wallet；禁寫「精準／很準／MBTI 診斷」 |
 | 結果 | 翻卡動畫→4 字母→`title`／`text`／`analysis` 段落＋免責；**無強度、無不穩/亂答標記**；不做分享卡 |
-| 變現 | AdMob Banner（測驗中＋結果頁）＋ Rewarded 1 點（`fastmbti_Card_Generate`，新型解鎖生成）＋ StoreKit 2 `$2.99`（去廣告＋性格對照報告＋全 16 型解鎖） |
+| 變現 | AdMob Banner（測驗中＋結果頁）＋ Rewarded 1 點（`fastmbti_Card_Generate`，新型解鎖生成）＋ StoreKit 2 `$2.99`（去廣告＋性格對照報告＋AI 個人化報告每日 3 次／每月 20 次＋全 16 型解鎖；2026-12-19 定案） |
 | 廣告解鎖 | 免費版每個**新型**看一次 rewarded；同型解鎖後無限生成／存圖／加 Wallet；連續失敗 2 次顯示 grace unlock（所有使用者同一規則） |
 | 報告 | 2 個脈絡即可生成；3 個脈絡完整三視角；不以不同型數當解鎖條件，同型另走同型報告；免費看類型差距 teaser，IAP 解鎖完整矩陣／解釋／結論；`1080×1920` 可存相簿 |
 | 資料 | 三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存本機；無帳號；重開有記錄、刪 App 消失；報告可存圖；IAP `restore` 只恢復資格，不恢復結果。**例外：加入 Wallet 時玩家名字會傳到 Cloudflare Worker 簽章（User Content），Worker 不留檔；配方不保存（刪 App 隨本機資料消失，需重測；2026-12-19 決定不做 private DB）**。詳見 `docs/guide/wallet.md` 隱私與 IAP 定版 |

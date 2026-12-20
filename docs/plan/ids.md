@@ -55,7 +55,7 @@
 1. 開 `https://appstoreconnect.apple.com` → `Apps` → `+` → `New App`。
 2. `Platform` 勾 `iOS`，`Name` = `fast mbti`，`Primary Language` = `English (U.S.)`。
 3. `Bundle ID` 下拉選 §2 建好的那個（選不到 = Team 選錯或還沒同步，等 10 分鐘）。
-4. `SKU` = `fastmbti-001`（不可重複，之後不改），`User Access` 選 `Full Access`。
+4. `SKU` = `fastmbti-001`（不可重複，之後不改），`User Access` 選 `Full Access`；分類 Primary Category = `Lifestyle`、Secondary Category = `Entertainment`（2026-12-19 決定）。
 5. `Create` → 進 `App Information` 抄數字 `Apple ID (id1234567890)`。
 6. `Pricing and Availability` 先留免費 + 首發**不開中國區**；`App Privacy` 之後填（裝了 `AdMob` 必勾 `Device ID` + `Advertising Data`）。
 
@@ -84,7 +84,7 @@
 
 1. `App Store Connect` → 該 `App` → `Monetization` → `In-App Purchases` → `+` → `Non-Consumable`。
 2. `Product ID` = `com.fastmbti.remove_ads`（與 `BundleID` 前綴一致，鎖死不改）。
-3. `Reference Name` = `Pro Bundle - No Ads, Report & All Types`，Display Name = `去廣告＋報告＋全型解鎖` / `No Ads, Report & All Types`，Description = `永久移除所有廣告、解鎖三視角性格對照報告、全 16 型卡片解鎖；Wallet 不另收費。`；價格與調價條件見 `docs/guide/spec.md` §1，審核圖截付費牆。
+3. `Reference Name` = `Pro Bundle - No Ads, Report & All Types`，Display Name = `去廣告＋報告＋全型解鎖` / `No Ads, Report & All Types`，Description = `永久移除所有廣告、解鎖三視角性格對照報告、AI 個人化報告（每日 3 次／每月 20 次配額）、全 16 型卡片解鎖；Wallet 不另收費。`（AI 報告納入 IAP 為 2026-12-19 決定）；價格與調價條件見 `docs/guide/spec.md` §1，審核圖截付費牆。
 4. 本地先建 `StoreKit Configuration (.storekit)` 同 `Product ID` 跑通購買 + `Restore Purchases` 按鈕，再隨版本一起送審（`3.1.1` 要求）。
 5. 本機資料：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`、`contextIntroPlayed`（只記首頁動畫播過與否，布林）；`ads_removed` 只當 cache；`quiz_progress` 只存 `{context, currentID}`。不存答案內容；不存 `path`、`app_language`。無帳號，重開有記錄、刪 App 消失；IAP 用 StoreKit restore，報告不自動回來。
 
@@ -109,7 +109,7 @@
 - `app-ads.txt` 內容 = `google.com, pub-9603007011739375, DIRECT, f08c47fec0942fa0`
 - AdMob 稅表 = `W-8BEN`（個人／sole proprietor，2026-11-24 已提交）；收款銀行 = 馬來西亞本地銀行；AdMob payee = `NOBAGGAGE ENTERPRISE`（sole proprietor 商業登記名，須與銀行帳戶名完全相同）
 - **兩套收款勿混用**：Apple／IAP 收款人 = 個人法定姓名（Developer Program 為 `Individual`；**2026-11-24 確認：App Store Connect 銀行帳戶名 = 個人法定姓名，已核對**），走 Apple 的銀行資料；AdMob payee = `NOBAGGAGE ENTERPRISE`，走馬來西亞本地銀行。兩者不同系統、不同帳戶。
-- `IAP` = `com.fastmbti.remove_ads`（`$2.99`；去廣告＋性格對照報告＋全 16 型解鎖；Wallet 不另收費）
+- `IAP` = `com.fastmbti.remove_ads`（`$2.99`；去廣告＋性格對照報告＋AI 個人化報告（每日 3 次／每月 20 次配額）＋全 16 型解鎖；Wallet 不另收費；2026-12-19 定案）
 - 本機記錄：三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存 `UserDefaults`；無帳號，重開有記錄，刪 App 消失；報告可存圖，IAP 用 `AppStore.sync()` restore 資格
 - 網域 = `https://fastmbti.nobaggage2rome.com`（2026-11-25 已上線）；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根
 - 託管 = Cloudflare Pages 專案 `fastmbti-site`（帳號 `Xuehang_98@hotmail.com`）；五個檔 `app-ads.txt`／`index.html`／`privacy.html`／`terms.html`／`support.html` 在根部，`.html` 自動 307 轉乾淨網址

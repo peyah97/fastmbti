@@ -24,7 +24,7 @@
 
 - [x] App ID `app.fastmbti.ios`，勾 App Groups、Pass Type IDs 與 iCloud/CloudKit（container `iCloud.app.fastmbti.ios`，值見 `ids.md` §7）
 - [x] 簽名 + 產出 `Apple Distribution`（Release 用 `fastmbti_AppStore` profile 手動簽；Xcode 已自動產出 `Apple Development`；Archive 成功）
-- [ ] Connect 建 App：`fast mbti`、English (U.S.)、SKU `fastmbti-001`、Lifestyle/Entertainment、`13+`、不開中國區（App 記錄已建，分類／分級待補）
+- [ ] Connect 建 App：`fast mbti`、English (U.S.)、SKU `fastmbti-001`、Primary `Lifestyle`／Secondary `Entertainment`（2026-12-19 決定）、`13+`、不開中國區（App 記錄已建，分類／分級待補）
 - [x] 抄 10 位 `Apple ID`（見 `ids.md` §7）
 - [x] AdMob：App ID + Rewarded `fastmbti_Card_Generate` + Banner `fastmbti_Banner`（ID 見 `ids.md` §7）
 - [x] IAP `com.fastmbti.remove_ads`（Non-Consumable、$2.99；去廣告＋報告＋全 16 型；2026-12-19 ASC 建立完成並沙盒實測通過）
@@ -43,7 +43,7 @@
 - [ ] 全字串走 `String(localized:)` / `Text("key")`，禁硬編（widget 仍寫死）
 - [ ] 數字/日期/時長用 `FormatStyle`
 - [x] 台灣用語（設定／訊息／影片），不用大陸詞（设置／消息／视频）——catalog 已掃
-- [ ] `zh-Hant` 人工寫、`en` 母語者校對
+- [ ] `zh-Hant` 人工寫、`en` 母語者校對（2026-12-19 決定：自己＋AI 校對，不另找母語者）
 - [ ] `ja`／`ko` 從 shipping catalog 移除（翻譯存 sidecar），不產 `lproj`
 - [ ] `CFBundleLocalizations` 只列 `en`、`zh-Hant`
 - [ ] 每頁 `#Preview` 加 `zh-Hant` locale
@@ -70,8 +70,8 @@
 ## 5 生成圖與 Wallet（W2）
 
 - [x] 只做 `4:5` `1080×1350`，4 字母 + 梗文案；不另做 9:16／貼文圖／Wallet strip
-- [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型，**Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區**），主體中間 65–70%／底色延伸到四周／文字對比驗收後再批量產 16 張；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350（見 `docs/guide/wallet.md` 圖片管線定版）；pass 無 QR／無條碼，App Store／Privacy 改放 backFields（Stage 1 共 16 張＋Stage 2 共 256 張已生成並上傳 Production，見下項；Stage 3 待生成）
-- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用（2026-12-15 已上傳 272/4096：Stage 1 全 16＋Stage 2 全 256＋shared-icons，Stage 3 待生成；2026-12-17 全量 272 筆已更新為 pngquant PNG＋真憑證，實機加入通過，Stage 3 仍暫停）
+- [ ] 先做 1 張 `4:5` 主圖示範（16 型選 1 型，**Collage 拼貼風、純背景無文字／字母／QR、不留 QR 空白區**），主體中間 65–70%／底色延伸到四周／文字對比驗收後再批量產 16 張；生圖工具若只能 3:4，先產 ≥1536×2048 再裁成 1080×1350（見 `docs/guide/wallet.md` 圖片管線定版）；pass 無 QR／無條碼，App Store／Privacy 改放 backFields（Stage 1 共 16 張＋Stage 2 共 256 張已生成並上傳 Production，見下項；Stage 3 暫定不處理，2026-12-18 決定）
+- [ ] 4096 張主圖（三脈絡 16³ combo，單一風格）就位並上傳 CloudKit public DB；同一張供 Wallet poster 與生成卡使用（2026-12-15 已上傳 272/4096：Stage 1 全 16＋Stage 2 全 256＋shared-icons，Stage 3 待生成；2026-12-17 全量 272 筆已更新為 pngquant PNG＋真憑證，實機加入通過，Stage 3 暫定不處理（2026-12-18 決定））
 - [ ] `seed = hash + time` 選框／排序
 - [x] Rewarded 一次解鎖一張卡；存相簿已接；Add to Wallet 程式完成（2026-12-17 Safari 路徑實機加入通過、2026-12-18 App 內 `PKAddPassesViewController` 實機加入通過）
 - [x] 存相簿用 `UIImageWriteToSavedPhotosAlbum`；不做 `UIActivityViewController`／IG 分享
@@ -95,7 +95,7 @@
 - [x] 本機 `.storekit` 跑通購買
 - [x] `Restore Purchases` 按鈕
 - [x] 沙盒買過 → 刪 App → 重裝 → Restore 回來（2026-12-19 實測：重裝啟動自動同步權益，不需手動點 Restore）
-- [ ] IAP = 去廣告 + 性格對照報告 + 全 16 型解鎖
+- [ ] IAP = 去廣告 + 性格對照報告 + AI 個人化報告（每日 3 次／每月 20 次配額）+ 全 16 型解鎖（2026-12-19 決定保留 AI 報告；ASC IAP description／審核截圖要列到）
 - [x] 本機資料：`contextResults`／`unlockedTypes`／`walletAddedTypes`／`quizVersion`；`ads_removed` 只當 cache
 - [x] `quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除；買 IAP 不清進度
 - [ ] 不存答題過程、不上傳；只存型別＋時間；widget 每脈絡各自型別
@@ -105,7 +105,7 @@
 ## 8 隱私（W2）
 
 - [ ] `PrivacyInfo.xcprivacy`：一般 `UserDefaults` `CA92.1`；App Group `1C8F.1`
-- [ ] App Privacy 標籤：`Device ID` + `Advertising Data` + `Diagnostics` + **User Content**（加入 Wallet 的名字傳 Worker；Worker 不留檔，配方不保存（刪 App 需重測））
+- [ ] App Privacy 標籤：`Device ID` + `Advertising Data` + `Diagnostics` + **User Content**（加入 Wallet 的名字與 AI 報告表單的工作／滿意度／興趣／人生狀態／年齡區間傳 Worker；Worker 不留檔，配方不保存（刪 App 需重測））
 - [ ] `NSPrivacyTracking = false`
 - [ ] `ITSAppUsesNonExemptEncryption = NO`
 - [ ] `NSPhotoLibraryAddUsageDescription`（僅存圖時彈）
@@ -114,7 +114,7 @@
 
 - [x] Icon 1024×1024（無 alpha、無圓角）：2026-12-19 定版 B 案（抱閃電紙偶），母檔 `AppIcon-1024.png`、13 檔已覆蓋；CloudKit `shared-icons` 已同步換同圖，Production 簽章驗證通過（見 `wallet.md`）
 - [ ] 截圖 6.9" + 6.5"，各 4–6 張，真機畫面，`en`／`zh-Hant` 各一組
-- [ ] App Preview（選配，必須 app 實錄）
+- [ ] App Preview（選配；2026-12-19 決定 v1 不做）
 - [ ] 名稱不翻譯；subtitle／描述各自寫（功能 → 報告／Wallet → 免責 → 廣告說明）
 - [ ] keywords 各 ≤100 字、不含商標
 - [ ] 分級問卷（含 Advertising 能力）→ `13+`
@@ -158,7 +158,7 @@
 - [x] 實機（2026-11-23／24）：Ahpey（iPhone 15 Pro, iOS 27.2.1）註冊到 Developer、開 Developer Mode、`devicectl` 裝機；主畫面與鎖屏都加得到 widget，顯示 `today's meme`／寫死句子／INTJ／日期，無裁切（§3 step 5）
 - [ ] 留 v1 確認（2026-11-24）：widget 列首發，對應 `launch.md` B8，不降 v1.1
 - [x] 三個 widget：以前／現在／別人眼中的你，各自讀 App Group `quoteTypeID.past/.present/.social`；不做 selector
-- [ ] 玩家手動加入主畫面；App 提供三個 widget 的加入說明
+- [x] 玩家手動加入主畫面；App 提供「現在的你」widget 加入說明（首頁按鈕開 `WidgetGuideView`，2026-12-19；首發只註冊 present 一顆，見 `docs/guide/widget.md`）
 - [x] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「錨點日序 + 型別」取固定句子（`docs/guide/quotes-v10.md` §2、§5.1，90 天循環），禁隨機（2026-12-17 定案 A 案：個人進程制）
 - [x] 資料：每個脈絡完成／重測只更新該脈絡型別，並以 `reloadTimelines(ofKind:)` 只重排該 widget timeline
 - [x] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（fallback `widgetURL` 開根頁，定案 A 案；事實見 `docs/guide/widget.md`）

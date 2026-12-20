@@ -10,7 +10,7 @@
 - EU DSA trader／non-trader 宣告（見 §7.3），未宣告歐盟下架。
 - 分級 13+（見 §5 B5）。
 - 截圖真機畫面 2 組：6.9"（1320×2868）、6.5"（1242×2688），不必做 6.7"。
-- App Preview：15–30 秒，必須 app 實錄（2.3.4）。
+- App Preview：選配，v1 不做（2026-12-19 決定；若要做需 15–30 秒 app 實錄）。
 - 非個人化廣告：不取 IDFA、不彈 ATT、`NSPrivacyTracking=false`（標籤口徑見 `docs/guide/spec.md` §1）。
 
 ## 5. 送審阻擋條件（定義 B1–B9）

@@ -12,6 +12,6 @@
 
 - [ ] **Workers Free CPU 上限觀察**：冷啟動實測曾超 10ms Free 上限（暖機 5–6ms）；上線後若 `/sign` 出現 CPU exceeded 失敗，改付費 $5/月並重部署（`wrangler.toml` 已補 `account_id`，deploy 指令見 `scripts/worker-sign/README.md`）。
 
-- [ ] **JPG 母檔處置待定**：`out/stage1/` + `out/stage2_matrix/` 共 272 張（gitignore，約 229MB）為重轉來源；CloudKit 已全量 PNG 化且真機驗證通過，刪除或封存待決定（刪前確認不再需要以母檔重轉）。
+- [ ] **JPG 母檔處置待定**：`out/stage1/` + `out/stage2_matrix/` 共 272 張（gitignore，約 229MB）為重轉來源；CloudKit 已全量 PNG 化且真機驗證通過；2026-12-19 決定原樣保留（不刪不封存）。
 
 - [ ] **本機 `.dev.vars` 憑證同步（小項）**：`scripts/worker-sign/.dev.vars` 仍是 Bench 自簽憑證（gitignore，僅本機 `wrangler dev` 用），與 Production 真憑證不一致；本機測 `/sign` 前先換真憑證 PEM，避免再以 Bench 產物誤判。

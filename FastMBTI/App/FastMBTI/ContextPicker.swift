@@ -61,6 +61,7 @@ struct ContextPicker: View {
     let onViewResult: (Context) -> Void
     let onRetake: (Context) -> Void
     var onViewReport: (() -> Void)? = nil
+    var onOpenWidgetGuide: (() -> Void)? = nil
 
     var body: some View {
         ScrollView {
@@ -82,6 +83,15 @@ struct ContextPicker: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("context.viewReport")
+                }
+
+                if let onOpenWidgetGuide {
+                    Button(action: onOpenWidgetGuide) {
+                        Label(ContextCopy.string("ui.widget.guide.open"), systemImage: "square.grid.2x2")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("context.widgetGuide")
                 }
 
                 footer
@@ -329,6 +339,59 @@ private struct RouteNode: View {
             }
         }
         .frame(width: 24, height: 24)
+    }
+}
+
+struct WidgetGuideView: View {
+    let dismiss: () -> Void
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(ContextCopy.string("ui.widget.guide.intro"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    stepRow(1, "ui.widget.guide.step1")
+                    stepRow(2, "ui.widget.guide.step2")
+                    stepRow(3, "ui.widget.guide.step3")
+
+                    Text(ContextCopy.string("ui.widget.guide.note"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 4)
+                }
+                .padding(20)
+                .frame(maxWidth: 560, alignment: .leading)
+                .frame(maxWidth: .infinity)
+            }
+            .navigationTitle(ContextCopy.string("ui.widget.guide.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(ContextCopy.string("ui.close")) { dismiss() }
+                        .accessibilityIdentifier("widgetGuide.close")
+                }
+            }
+        }
+    }
+
+    private func stepRow(_ number: Int, _ key: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text("\(number)")
+                .font(.footnote.bold())
+                .foregroundStyle(.white)
+                .frame(width: 24, height: 24)
+                .background(Circle().fill(Color.accentColor))
+
+            Text(ContextCopy.string(key))
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

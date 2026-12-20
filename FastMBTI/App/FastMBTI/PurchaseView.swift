@@ -12,6 +12,7 @@ struct PurchaseView: View {
         var result = ["ui.pro.feature.no_ads"]
         if AppModel.reportEnabledLocales.contains(AppLanguageStore.current().rawValue) {
             result.append("ui.pro.feature.report")
+            result.append("ui.pro.feature.ai")
         }
         result.append("ui.pro.feature.types")
         return result
