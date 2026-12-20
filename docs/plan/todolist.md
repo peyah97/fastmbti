@@ -98,7 +98,7 @@
 - [ ] IAP = 去廣告 + 性格對照報告 + AI 個人化報告（每日 3 次／每月 20 次配額）+ 全 16 型解鎖（2026-12-19 決定保留 AI 報告；ASC IAP description／審核截圖要列到）
 - [x] 本機資料：`contextResults`／`unlockedTypes`／`walletAddedTypes`／`quizVersion`；`ads_removed` 只當 cache
 - [x] `quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除；買 IAP 不清進度
-- [ ] 不存答題過程、不上傳；只存型別＋時間；widget 每脈絡各自型別
+- [ ] 不存答題過程、不上傳；只存型別＋時間；App Group 型別按脈絡存（v1 widget 只讀 present）
 - [ ] 無帳號：重開有記錄、刪 App 消失；報告可存圖；購買頁寫明需重測
 - [x] StoreKit `currentEntitlements` 當 IAP 真相
 
@@ -118,7 +118,7 @@
 - [ ] 名稱不翻譯；subtitle／描述各自寫（功能 → 報告／Wallet → 免責 → 廣告說明）
 - [ ] keywords 各 ≤100 字、不含商標
 - [ ] 分級問卷（含 Advertising 能力）→ `13+`
-- [ ] Review Notes：三脈絡、2/3 脈絡報告、Banner／Rewarded／IAP 位置、三個 widget、grace unlock、免責位置
+- [ ] Review Notes：三脈絡、2/3 脈絡報告、Banner／Rewarded／IAP 位置、widget「現在的你」、grace unlock、免責位置
 
 ## 10 QA 與送審（W4）
 
@@ -127,7 +127,7 @@
 - [ ] 崩潰率、2 語切換、AdMob 填充、Restore、Reduce Motion 全測
 - [ ] 同型不二次廣告、新型才廣告、連續失敗 grace unlock
 - [ ] 2/3 脈絡報告、3/3 升級、IAP 解鎖、報告存圖
-- [ ] 三個 widget 各自脈絡、未測 fallback、重測更新
+- [ ] widget「現在的你」：已測 present 型別、未測 fallback、重測更新
 - [ ] 送審前逐項核對 `launch.md` §3 的 B1–B9
 - [ ] Archive → TestFlight 內部 → Review Notes → 送審
 - [ ] 正式 AdMob ID 已切換（測試 ID 不能上線）
@@ -157,17 +157,17 @@
 - [x] 骨架：extension target（2026-11-23，`FastMBTIWidget`，含 Embed Foundation Extensions）、App Group capability（主 App 與 widget 都有 entitlements）、版本號一致（1.0 / 1）；`xcodebuild` Debug 模擬器 build 通過
 - [x] 實機（2026-11-23／24）：Ahpey（iPhone 15 Pro, iOS 27.2.1）註冊到 Developer、開 Developer Mode、`devicectl` 裝機；主畫面與鎖屏都加得到 widget，顯示 `today's meme`／寫死句子／INTJ／日期，無裁切（§3 step 5）
 - [ ] 留 v1 確認（2026-11-24）：widget 列首發，對應 `launch.md` B8，不降 v1.1
-- [x] 三個 widget：以前／現在／別人眼中的你，各自讀 App Group `quoteTypeID.past/.present/.social`；不做 selector
+- [x] v1 單顆「現在的你」widget：只註冊 present、讀 App Group `quoteTypeID.present`；App Group 仍存 `quoteTypeID.past/.present/.social`；不做 selector（以前／別人眼中的你延後，見 `docs/guide/widget.md`）
 - [x] 玩家手動加入主畫面；App 提供「現在的你」widget 加入說明（首頁按鈕開 `WidgetGuideView`，2026-12-19；首發只註冊 present 一顆，見 `docs/guide/widget.md`）
 - [x] 資料：`FastMBTICore` 加句子庫 resources（SPM `Bundle.module`）+ `QuoteStore`；以「錨點日序 + 型別」取固定句子（`docs/guide/quotes-v10.md` §2、§5.1，90 天循環），禁隨機（2026-12-17 定案 A 案：個人進程制）
-- [x] 資料：每個脈絡完成／重測只更新該脈絡型別，並以 `reloadTimelines(ofKind:)` 只重排該 widget timeline
-- [x] 資料：未測脈絡 fallback 句 + 導向 60 秒測驗（fallback `widgetURL` 開根頁，定案 A 案；事實見 `docs/guide/widget.md`）
+- [x] 資料：每個脈絡完成／重測只更新該脈絡型別；完成時以 `reloadTimelines(ofKind:)` 重排該脈絡 kind（v1 只註冊 present，只有「現在的你」有 widget）
+- [x] 資料：未測 present fallback 句 + `widgetURL` 導向 App 測驗選擇頁（定案 A 案；事實見 `docs/guide/widget.md`）
 - [x] 畫面：`small`+`medium`、深色、Clear／Tinted、`containerBackground`、`widgetAccentable()`；最長句版面（small 4 行／medium 3 行），實機版面確認（2026-12-17）
 - [x] 換句：一次交 90 天 entries、`.after(最後一天)`、啟動比對（≥90 天或語言改變）重交；偽時間、跨時區、低耗電實機測試通過（2026-12-17）
 - [x] 合規：App Group UserDefaults 用 `1C8F.1`、extension 自己的 `PrivacyInfo.xcprivacy`、不 link `AdsManager`（`2.5.18` 零廣告）
 - [ ] 實機後續：換型後 widget 是否即時更新、飛航模式、低耗電（widget.md §9 測試矩陣）
 - [ ] 送審：測試矩陣、截圖、TestFlight
-- [ ] **B8 驗收**：三個 widget 各自脈絡的型＋`small`／`rectangular` 正常＋extension manifest 齊 → 才能勾 `launch.md` B8
+- [ ] **B8 驗收**：單顆「現在的你」widget 顯示 present 最新型當日句（未測 fallback）＋`small`／`medium` 正常＋extension manifest 齊 → 才能勾 `launch.md` B8（以前／別人眼中的你延後）
 
 ## 14 句子庫（對照 `docs/guide/quotes-v10.md`；v9 檔案已於 2026-12-06 移除，以下 [x] 為歷史紀錄）
 

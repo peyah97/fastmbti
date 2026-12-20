@@ -61,8 +61,8 @@ public struct QuoteStore: Sendable {
     }
 }
 
-/// 90 天循環錨點：App 於測驗完成時依脈絡（present/past/social）寫入 App Group，
-/// 對應三個 widget 各自讀取。同脈絡同型別重複完成不重置；該脈絡型別變更才重置 anchor。
+/// 90 天循環錨點：App 於測驗完成時依脈絡（present/past/social）寫入 App Group；
+/// v1 widget 只讀 present（其他脈絡鍵保留給 App／後續版本）。同脈絡同型別重複完成不重置；該脈絡型別變更才重置 anchor。
 public enum QuoteCycle {
     public static let appGroupID = "group.app.fastmbti.ios"
 

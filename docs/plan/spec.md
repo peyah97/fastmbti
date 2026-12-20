@@ -24,7 +24,7 @@
 | **B5** | 分級為 `13+`（不是已廢的 `12+`） | 新制只有 4+/9+/13+/16+/18+；含廣告能力要誠實回答 |
 | **B6** | 2 語切換後任一畫面無截斷（`ViewThatFits` 過） | `en` 膨脹 40% 是實際會爆的地方 |
 | **B7（第一版分階段，2026-12-18 改寫）** | 256 組合主圖（單型 16＋雙型 256）上傳 CloudKit public DB；Worker `/sign` 即時簽 `combo + name` 成功、實機加入 Wallet；三型 combo 回 notReady 文案（stage3 暫定不處理，4096 完整版後續版本）；`generic` fallback 結構已實作（使用者決定不再驗證，2026-12-19）；離線給明確錯誤；免費版 rewarded 解鎖後加入 | 私鑰只能在 Worker 且必須 Apple 真憑證（Bench 自簽必拒，2026-12-17 實測）；簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic`。定案見 `docs/guide/wallet.md` |
-| **B8** | 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；`small`／`rectangular` 正常；extension 有自己的 `PrivacyInfo.xcprivacy` | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
+| **B8** | v1 單顆「現在的你」widget 顯示 present 最新型的當日句（未測 fallback）；`small`／`medium` 正常；extension 有自己的 `PrivacyInfo.xcprivacy`（以前／別人眼中的你兩顆延後，見 `docs/guide/widget.md`） | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
 | **B9** | 每型 90 天句子（v10，zh＋en）逐句驗收；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（`docs/guide/quotes-v10.md` §5.2）；IG 不列入 | 句子是 widget 的內容來源 |
 
 > B1 商標風險留痕、B2 `app-ads.txt` 驗證已完成（2026-11-25，見 `docs/guide/spec.md` §1）。

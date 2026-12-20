@@ -1,6 +1,6 @@
 # launch.md — fast mbti 上線時間軸與門檻
 
-> 2026-11-21 建立，2026-11-22 瘦身；2026-11-25 更新三脈絡／2-3 脈絡報告／3 widget，移除 IG／Facebook 分享；2026-11-30 更新工作順序與時程（§1.1）。
+> 2026-11-21 建立，2026-11-22 瘦身；2026-11-25 更新三脈絡／2-3 脈絡報告／3 widget，移除 IG／Facebook 分享；2026-11-30 更新工作順序與時程（§1.1）；2026-12-17 widget 範圍改為單顆「現在的你」（見 `docs/guide/widget.md`）。
 > **本檔唯一職責：時間軸（哪一週做什麼、卡在哪）+ 上線門檻勾選。**
 > 規格與理由見 `spec.md`；每一步的逐步操作與進度勾選見 `todolist.md`；題庫見 `quiz/quiz_tree.md`；Wallet 見 `docs/guide/wallet.md`（待辦見 `docs/plan/add-to-wallet.md`）；widget 見 `widget.md`。
 > **先看 §0：啟動前要申請哪些帳號、每個帳號怎麼申請（W0 先跑 A/B/C/D；C 只做稅表＋本地銀行，PIN 達門檻才觸發）**，再回 §1 看時間軸；ID／憑證怎麼拿見 `ids.md`。IG／Facebook 分享已移除，不再申請 FB App。
@@ -90,8 +90,8 @@
 | W0 | 帳號法務起跑（最久）+ ID 取得 | Developer / AdMob / IAP 帳號、網域落地頁 | 收款銀行名不符、`app-ads.txt` 未佈署 |
 | W1 | Xcode 專案 + 2 語 catalog + 三脈絡決策樹引擎 | 可跑的 Quiz→Result、153 key 既有（89 題庫＋39 UI＋25 脈絡）、16 段 analysis 待補至 169 | 2 語版面膨脹 |
 | W2 | 三脈絡 + 生成圖 + 廣告 + IAP + 報告 + Wallet + 句子庫 | `4:5` 主圖示範 → 16 型 → 4096 combo 上傳 CloudKit、Banner 兩處 + Rewarded 新型解鎖、2/3 脈絡報告、Restore 可測、Worker `/sign` 即時簽 + 實機加 Wallet、句子庫 v9 驗收 | AdMob 測試 ID 回調、Worker 冷啟動 CPU、4096 圖上傳、沒填充 |
-| W3 | 商店素材 + 2 語 ASO + 審查備註 + 3 widget | Icon、截圖、描述、keywords、三個 context widget 與 2 語截圖 | 4.2/4.3 被判模板 |
-| W4 | QA + 阻擋條件 + 送審 | TestFlight、B1–B9 全過（含 Wallet 加入、三 widget 各自型、2/3 脈絡報告） | 商標、`app-ads.txt`、Restore |
+| W3 | 商店素材 + 2 語 ASO + 審查備註 + widget | Icon、截圖、描述、keywords、widget「現在的你」畫面與 2 語截圖 | 4.2/4.3 被判模板 |
+| W4 | QA + 阻擋條件 + 送審 | TestFlight、B1–B9 全過（含 Wallet 加入、widget「現在的你」、2/3 脈絡報告） | 商標、`app-ads.txt`、Restore |
 | W5 | 審查等待 + 行銷前置 | 素材排程、落地頁就緒 | 審查 1–7 天（4.3 可能 2–4 週） |
 | W6 | 上線 + 7 天指標監控 | App Store 上架、M1–M6 | 崩潰率、填充率 |
 | W7+ | 成長 + 變現優化 | ASO、pass 背面 App Store 連結（無 Wallet QR）、Phase 2 中介（無 IG 分享迴圈） | eCPM 低預期 |
@@ -106,9 +106,9 @@
 |---|---|---|---|---|
 | 1 | W0 第一天（半天） | 帳號與 ID 收尾：Connect App 補分類／SKU／不開中國區、10 位 Apple ID 已抄勾選、Sandbox tester 實測登入、IAP 商品 `com.fastmbti.remove_ads` 建立 | 無 | `todolist.md` §2 全勾；B3 前置 |
 | 2 | W1 起先行，與 1 並行 | 圖片：1 張 `4:5` 主圖示範 → 16 型 → `16³ = 4096` combo → CloudKit public DB + `shared-icons` | 1 的 Team ID／CloudKit container | B7 前置；示範圖對比度先驗收 |
-| 3 | W1–W2，與 2 並行 | widget prompt 句子：v10 16 型 × 90 天 zh＋en 已定稿（見 `docs/guide/quotes-v10.md`），三 widget 接線完成 | catalog key | B9 waiver 通過 → B8 待 W4 矩陣實測 |
+| 3 | W1–W2，與 2 並行 | widget 句子：v10 16 型 × 90 天 zh＋en 已定稿（見 `docs/guide/quotes-v10.md`），widget「現在的你」接線完成 | catalog key | B9 waiver 通過 → B8 待 W4 矩陣實測 |
 | 4 | W1–W2，與 2/3 並行 | i18n：16 段 analysis → 169 key、`ja`／`ko` 移除、`CFBundleLocalizations`、膨脹測試、en 母語校對 | W1 catalog | B6 |
-| 5 | W1 起畫面、W2–W3 定稿 | app 頁面：`ContextPicker`→`QuizView`→`ResultView`→`GenerateView`→`ReportView`、翻卡動畫、Reduce Motion、三個 widget 畫面 | 4 的 catalog | 2 語截圖／Review Notes 來源 |
+| 5 | W1 起畫面、W2–W3 定稿 | app 頁面：`ContextPicker`→`QuizView`→`ResultView`→`GenerateView`→`ReportView`、翻卡動畫、Reduce Motion、widget「現在的你」畫面 | 4 的 catalog | 2 語截圖／Review Notes 來源 |
 | 6 | W2（2 完成後） | Wallet 後端：CloudKit 2 record type + server-to-server key + 256 records 上傳（第一版分階段）、Worker secrets／`/bench`、真憑證 `/sign` 已上線（256 組合 PNG 版已上傳、真憑證實機加入已驗 2026-12-17/18；stage3 暫定不處理、private DB 決定不做、Workers Free/Paid 待上線觀察） | 1、2 | B7 |
 | 7 | W2 起（可早到 W0 跑） | 廣告／IAP／隱私：三組 AdMob 測試 ID → 正式 ID、UMP、`PrivacyInfo.xcprivacy`／App Privacy 補 `User Content`、分級問卷 `13+` | 1 | B3／B4／B5 |
 | 8 | W2 寫大綱、W4 QA 後回填 | 計劃書 + 測試結果報告：收斂 `spec.md`／`launch.md` 規格；彙整 18 路徑、2 語、填充、Restore、widget、報告、Wallet 實測 | 1–7 的實測數據 | 送審附件、B1–B9 佐證 |
@@ -120,7 +120,7 @@
 
 ## 2. 依賴關係（哪些不能並行）
 
-> **目前關鍵路徑（2026-11-30）**：圖片母檔 → 4096 combo → CloudKit public DB → Worker `/sign` → B7；句子 → `xcstrings` → 三 widget → B9 → B8；畫面定稿 → 2 語截圖／Review Notes → 送審。三條並行，最後在 W4 收斂，不要等前一項全做完才開始。
+> **目前關鍵路徑（2026-11-30）**：圖片母檔 → 4096 combo → CloudKit public DB → Worker `/sign` → B7；句子 → `xcstrings` → widget「現在的你」→ B9 → B8；畫面定稿 → 2 語截圖／Review Notes → 送審。三條並行，最後在 W4 收斂，不要等前一項全做完才開始。
 
 1. W0 的 ID → W1 的 `Info.plist` / StoreKit / AdMob SDK。
 2. W1 的 catalog → W2 的結果圖出字。
@@ -128,7 +128,7 @@
 4. W3 的素材 → W4 的 Review Notes + 送審。
 5. W4 送審 → W5 等待 → W6 上線 → W7 成長。
 
-> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → 三個 widget 各自讀該型的句子 → B8 → W4。2026-12-13 更新為 v10：16 型 × 90 天 zh＋en 定稿，QuoteStore/SPM 接線完成；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（見 `docs/guide/quotes-v10.md` §5.2），B9 依 waiver 勾選通過。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
+> **句子 gate（B9）是 Widget 內容來源，本身也是送審門檻**：先過 gate → 字串進 `xcstrings` → widget「現在的你」讀 present 型的句子 → B8 → W4。2026-12-13 更新為 v10：16 型 × 90 天 zh＋en 定稿，QuoteStore/SPM 接線完成；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（見 `docs/guide/quotes-v10.md` §5.2），B9 依 waiver 勾選通過。與主圖示範、廣告／IAP／Wallet 並行，不要等前一項全做完才開始。
 
 ## 3. 送審阻擋（B1–B9，缺一不送審）
 
@@ -143,7 +143,7 @@
 - [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
 - [x] **B7（第一版分階段，2026-12-18 改寫）** 256 組合主圖（單型 16＋雙型 256）上傳 CloudKit public DB、Worker `/sign` 即時簽（`combo + name`）成功、實機加入 Wallet（單型 Safari＋App 內已驗 2026-12-17/18）；三型 combo 回 notReady 明確文案（stage3 暫定不處理，4096 完整版待後續版本）；`generic` fallback 結構已實作（使用者決定不再驗證，2026-12-19）；離線給明確錯誤（已驗）；免費版 rewarded 解鎖後加入。定案與管線見 `docs/guide/wallet.md`，待辦見 `add-to-wallet.md`
-- [ ] **B8** 三個 widget（以前／現在／別人眼中的你）各自顯示該型當日句；extension 有自己的 `PrivacyInfo.xcprivacy`（三 widget 接線與 PrivacyInfo 已補；widget 矩陣實測待 W4）
+- [ ] **B8** v1 單顆「現在的你」widget 顯示 present 最新型的當日句（未測 fallback）；extension 有自己的 `PrivacyInfo.xcprivacy`（單顆接線與 PrivacyInfo 已補；以前／別人眼中的你延後；widget 矩陣實測待 W4）
 - [x] **B9** 每型 90 句（zh＋en 定稿）＋盲測/人工 5/5/兩反應測試 waiver 通過（見 `docs/guide/quotes-v10.md` §5.2，延至 TestFlight 補驗）；16 型各 90 句，IG 不列入
 
 ## 4. 上線 7 天指標（M1–M6）

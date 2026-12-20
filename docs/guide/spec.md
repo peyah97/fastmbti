@@ -20,7 +20,7 @@
 | 圖片 | 第一版 **256 張** `4:5` 主圖（單型 16＋雙型 256；三型 3840 張 stage3 暫定不處理，見 `docs/plan/add-to-wallet.md`；Wallet poster 與生成卡共用母圖概念，存 CloudKit public DB）；單一 **Collage（拼貼風）**；主圖為**純背景，不含文字／字母／QR，也不留 QR 空白區**；底色紙紋乾淨延伸到四周；生圖工具若只能 3:4，先產 ≥1536×2048 再裁；**pass 無 QR／無條碼**；**不另做 9:16／strip／貼文專用尺寸**；Wallet 圖版定版 C 案（原圖全屏，底部面板半透明毛玻璃）與轉檔管線見 `docs/guide/wallet.md` |
 | Wallet 架構（2026-11-26 改案，2026-12-18 分階段定版） | **CloudKit public DB 存圖＋Cloudflare Worker 即時簽章（Worker 代抓圖）；不用 R2；一定要網路**（確保 Rewarded 曝光）；私鑰在 Worker secrets 且必須 Apple 真憑證。第一版 256 組合，三型待後續版本。詳見 `docs/guide/wallet.md` |
 | 輸出 | 只做「存相簿」＋「Add to Wallet」；**不做 IG／Facebook 直接分享**，也不做 `UIActivityViewController` |
-| Widget | 三個 widget（以前／現在／別人眼中的你），各自讀該脈絡最新型；只列已測脈絡的型，未測 fallback；玩家手動加；零廣告 |
+| Widget | v1 單顆「現在的你」（`FastMBTIWidgetPresent`），只讀 present 最新型；未測 fallback；`small`／`medium`；玩家手動加；零廣告；以前／別人眼中的你兩顆延後（見 `docs/guide/widget.md`） |
 | 平台 | **iPhone only**（不做 iPad／Catalyst／原生 macOS；Mac 另行決定） |
 | 地區 | 首發**不開中國區**，不買量 |
 
@@ -33,7 +33,7 @@
 | 商標備案（2026-11-24 定案） | `5.2.1` 退件時 Name 改 `Fast Type`，subtitle／keywords／描述／截圖同步清 `MBTI`；Bundle ID `app.fastmbti.ios` 不變，不需重建 Identifier／App ID，以版本更新送審。 |
 | 商標例外（2026-11-27） | Wallet pass 的 `organizationName`／footer 用 `fastmbti`（含 `MBTI`），使用者知情接受保留；`Fast Type` 仍為商店備案名，見 `docs/guide/wallet.md` Pass 內容定版。現名 `fast mbti` 含 `MBTI` 商標風險已告知、使用者決定採用、不找律師、風險自負。 |
 | `app-ads.txt`（2026-11-25） | 抓取成功，Developer Website 與網域一致（launch B2 已勾）；AdMob 爬蟲驗證待上架後。 |
-| 4.2 維持小 app（2026-11-21 定案） | 不補雜項功能，維持小 app；以三脈絡、2/3 脈絡報告、三個 widget 為差異點。被退才補 16 型圖鑑／結果解釋頁。 |
+| 4.2 維持小 app（2026-11-21 定案） | 不補雜項功能，維持小 app；以三脈絡、2/3 脈絡報告、widget「現在的你」為差異點。被退才補 16 型圖鑑／結果解釋頁。 |
 
 ## 2 文案紅線（違反任一項就不上架）
 
