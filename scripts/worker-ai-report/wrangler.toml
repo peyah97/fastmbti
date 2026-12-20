@@ -20,5 +20,4 @@ preview_id = "1ac98cc9d166408fb40053e0979e7035"
 [vars]
 APPLE_BUNDLE_ID = "app.fastmbti.ios"
 APPLE_PRODUCT_ID = "com.fastmbti.remove_ads"
-ALLOW_SANDBOX_IAP = "1"
-# ALLOW_SANDBOX_IAP = "1" # dev/TestFlight only — never enable in production
+# ALLOW_SANDBOX_IAP = "1" # dev/TestFlight only — never enable in production (disabled 2026-12-19 after sandbox B3 test)

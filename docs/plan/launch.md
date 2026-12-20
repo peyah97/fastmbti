@@ -138,7 +138,7 @@
 
 - [x] **B1** 商標風險告知與接受留痕（`MBTI` 商標、風險自負；`todolist.md` §1 已勾）
 - [x] **B2** `app-ads.txt` 抓取成功，`Developer Website` 與網域一致（2026-11-25；AdMob 爬蟲驗證待上架後）
-- [ ] **B3** `Restore Purchases` 實測通過，IAP 隨版本一起送審；IAP = 去廣告＋報告＋全 16 型
+- [x] **B3** `Restore Purchases` 實測通過（2026-12-19 沙盒：購買→刪 App→重裝啟動自動同步權益，AI 報告生成通，Worker 沙盒驗證 401 順序 bug 已修、沙盒開關已關）；IAP 商品 `com.fastmbti.remove_ads` 已建立（CREATED）隨版本一起送審；IAP = 去廣告＋報告＋全 16 型
 - [ ] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID
 - [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）

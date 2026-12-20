@@ -119,7 +119,7 @@ struct DeviceReportView: View {
                         past: report.past,
                         present: report.present,
                         others: report.others,
-                        transactionId: store.transactionId,
+                        store: store,
                         onGenerated: { aiSheet = .report($0) }
                     )
                 case .report(let aiReport):

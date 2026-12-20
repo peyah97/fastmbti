@@ -412,13 +412,15 @@ async function signAppleJwt(env) {
 async function fetchAppleTransaction(transactionId, env) {
   const jwt = await signAppleJwt(env);
   const hosts = env.ALLOW_SANDBOX_IAP === '1'
-    ? ['api.storekit.itunes.apple.com', 'api.storekit-sandbox.itunes.apple.com']
+    ? ['api.storekit-sandbox.itunes.apple.com', 'api.storekit.itunes.apple.com']
     : ['api.storekit.itunes.apple.com'];
   for (const host of hosts) {
     const res = await fetch(`https://${host}/inApps/v1/transactions/${encodeURIComponent(transactionId)}`, {
       headers: { Authorization: `Bearer ${jwt}` },
     });
-    if (res.status === 404) continue;
+    // Wrong-environment transaction ids return 401 (not 404) on some
+    // endpoints; try the next host instead of failing the whole lookup.
+    if (res.status === 404 || res.status === 401) continue;
     if (!res.ok) throw new Error(`apple api http ${res.status}`);
     const body = await res.json();
     if (!body.signedTransactionInfo) throw new Error('apple api: signedTransactionInfo missing');

@@ -58,6 +58,7 @@
 - 2026-12-19 前排 label 定版：poster 三欄 label 改字面 `NAME`／`TYPE NOW`／`CTX`（不用 `*_LABEL` key），Worker 部署 `b27d15d8`，真機確認；右上 header（完整組合）與底部 `TYPE NOW`（第一型）並存，不砍。
 - 飛航模式離線加入：彈窗文案與定義一致。
 - 未驗：雙型 App 內加入（server bytes 已驗）、三型（stage3 暫定）。`generic` fallback 依 2026-12-19 決定不再驗證（結構已實作，接受風險）。
+- B3/IAP 沙盒實測（2026-12-19）：ASC 商品 `com.fastmbti.remove_ads` 建立（CREATED，隨版本送審）；Xcode 直測（scheme 暫移除本機 `.storekit` 引用，測後已還原）沙盒購買成功；刪 App→重裝啟動即自動同步權益（不需手動 Restore，Restore 按鈕保留供手動同步與 3.1.1 合規）；AI 報告生成通。過程修正：Worker 交易驗證先查正式端點遇 401 中斷、未試沙盒端點（`apple api http 401`）→ 改沙盒優先＋401 續試並部署；`ALLOW_SANDBOX_IAP` 測後已關閉並重新部署（正式拒絕沙盒交易）。另修 `transactionId` 快照競態：表單改為生成時即時讀取 `store.transactionId`。
 
 ## 16 型對照表
 

@@ -7,7 +7,7 @@ struct AIReportFormView: View {
     let past: String
     let present: String
     let others: String?
-    let transactionId: String?
+    let store: StoreManager
     var onGenerated: (AIReport) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -138,7 +138,7 @@ struct AIReportFormView: View {
     }
 
     private func generate() async {
-        guard let transactionId else {
+        guard let transactionId = store.transactionId else {
             errorMessage = ContextCopy.string("ui.ai.unauthorized")
             return
         }

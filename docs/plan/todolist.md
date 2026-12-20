@@ -27,7 +27,7 @@
 - [ ] Connect 建 App：`fast mbti`、English (U.S.)、SKU `fastmbti-001`、Lifestyle/Entertainment、`13+`、不開中國區（App 記錄已建，分類／分級待補）
 - [x] 抄 10 位 `Apple ID`（見 `ids.md` §7）
 - [x] AdMob：App ID + Rewarded `fastmbti_Card_Generate` + Banner `fastmbti_Banner`（ID 見 `ids.md` §7）
-- [ ] IAP `com.fastmbti.remove_ads`（Non-Consumable、$2.99；去廣告＋報告＋全 16 型）
+- [x] IAP `com.fastmbti.remove_ads`（Non-Consumable、$2.99；去廣告＋報告＋全 16 型；2026-12-19 ASC 建立完成並沙盒實測通過）
 - [x] `Pass Type ID` + certificate + 私鑰（值與路徑見 `ids.md` §7；憑證已入 login Keychain）
 - [x] App entitlements 加 `com.apple.developer.pass-type-identifiers` + iCloud container／CloudKit services（`FastMBTI.entitlements`，`plutil -lint` 通過；container 仍需在 Developer Portal/Xcode 確認註冊）
 - [x] 全部回填 `ids.md` §7 對帳表（2026-11-25，含網域／ASC 網址）
@@ -94,7 +94,7 @@
 
 - [x] 本機 `.storekit` 跑通購買
 - [x] `Restore Purchases` 按鈕
-- [ ] 沙盒買過 → 刪 App → 重裝 → Restore 回來
+- [x] 沙盒買過 → 刪 App → 重裝 → Restore 回來（2026-12-19 實測：重裝啟動自動同步權益，不需手動點 Restore）
 - [ ] IAP = 去廣告 + 性格對照報告 + 全 16 型解鎖
 - [x] 本機資料：`contextResults`／`unlockedTypes`／`walletAddedTypes`／`quizVersion`；`ads_removed` 只當 cache
 - [x] `quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除；買 IAP 不清進度
