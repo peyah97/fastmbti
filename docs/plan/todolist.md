@@ -64,8 +64,8 @@
 - [ ] 檔案：`QuizEngine`／`QuizProgressStore`／`QuizView`／`ResultView`／`ContextPicker`／`GenerateView`／`CardUnlockManager`／`OnDeviceGenerator`／`AdBannerView`／`AdsManager`／`StoreManager`／`ResultStore`／`ReportView`／`RewardService`／`WalletPassProvider`
 - [x] node 題目 ≤ 12 繁中字
 - [x] 三脈絡：以前／現在／別人眼中的你（任意順序、可重測、1/3–3/3）
-- [ ] 結果頁翻卡動畫＋`accessibilityReduceMotion` 跳過
-- [ ] 4 字母下顯示 `type.<ID>.title`／`text`／`analysis`，不加「玩梗性格解析」標題
+- [x] 結果頁翻卡動畫＋`accessibilityReduceMotion` 跳過
+- [x] 4 字母下顯示 `type.<ID>.title`／`text`／`analysis`，不加「玩梗性格解析」標題
 
 ## 5 生成圖與 Wallet（W2）
 
