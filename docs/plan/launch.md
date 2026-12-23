@@ -139,8 +139,8 @@
 - [x] **B1** 商標風險告知與接受留痕（`MBTI` 商標、風險自負；`todolist.md` §1 已勾）
 - [x] **B2** `app-ads.txt` 抓取成功，`Developer Website` 與網域一致（2026-11-25；AdMob 爬蟲驗證待上架後）
 - [x] **B3** `Restore Purchases` 實測通過（2026-12-19 沙盒：購買→刪 App→重裝啟動自動同步權益，AI 報告生成通，Worker 沙盒驗證 401 順序 bug 已修、沙盒開關已關）；IAP 商品 `com.fastmbti.remove_ads` 已建立（CREATED）隨版本一起送審；IAP = 去廣告＋報告＋全 16 型
-- [ ] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID
-- [ ] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）
+- [x] **B4** 隱私標籤與 AdMob 行為相符（`Device ID` + `Advertising Data`，不寫 none）；不勾「Data Used to Track You」、不彈 ATT，仍誠實填 Device ID（2026-12-23 已發布：Device ID／Advertising Data／Diagnostics 三子類／Other User Content，皆 Not Linked、Not Tracking）
+- [x] **B5** 分級 `13+`（新制 4+/9+/13+/16+/18+，`12+` 已廢）（2026-12-23 問卷計算 9+，Override 至 13+ 已存；172 國 13+、越南/韓國 12+、巴西 A14）
 - [ ] **B6** 2 語切換無截斷（`ViewThatFits`，`en` 標題 +40%／按鈕 +30%）
 - [x] **B7（第一版分階段，2026-12-18 改寫）** 256 組合主圖（單型 16＋雙型 256）上傳 CloudKit public DB、Worker `/sign` 即時簽（`combo + name`）成功、實機加入 Wallet（單型 Safari＋App 內已驗 2026-12-17/18）；三型 combo 回 notReady 明確文案（stage3 暫定不處理，4096 完整版待後續版本）；`generic` fallback 結構已實作（使用者決定不再驗證，2026-12-19）；離線給明確錯誤（已驗）；免費版 rewarded 解鎖後加入。定案與管線見 `docs/guide/wallet.md`，待辦見 `add-to-wallet.md`
 - [ ] **B8** v1 單顆「現在的你」widget 顯示 present 最新型的當日句（未測 fallback）；extension 有自己的 `PrivacyInfo.xcprivacy`（單顆接線與 PrivacyInfo 已補；以前／別人眼中的你延後；widget 矩陣實測待 W4）

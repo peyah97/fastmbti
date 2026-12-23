@@ -24,7 +24,7 @@
 
 - [x] App ID `app.fastmbti.ios`，勾 App Groups、Pass Type IDs 與 iCloud/CloudKit（container `iCloud.app.fastmbti.ios`，值見 `ids.md` §7）
 - [x] 簽名 + 產出 `Apple Distribution`（Release 用 `fastmbti_AppStore` profile 手動簽；Xcode 已自動產出 `Apple Development`；Archive 成功）
-- [ ] Connect 建 App：`fast mbti`、English (U.S.)、SKU `fastmbti-001`、Primary `Lifestyle`／Secondary `Entertainment`（2026-12-19 決定）、`13+`、不開中國區（App 記錄已建，分類／分級待補）
+- [x] Connect 建 App：`fast mbti`、English (U.S.)、SKU `fastmbti-001`、Primary `Lifestyle`／Secondary `Entertainment`（2026-12-19 決定，2026-12-23 已存）、`13+`（Override，2026-12-23）、不開中國區（App 記錄已建，分類／分級已補）
 - [x] 抄 10 位 `Apple ID`（見 `ids.md` §7）
 - [x] AdMob：App ID + Rewarded `fastmbti_Card_Generate` + Banner `fastmbti_Banner`（ID 見 `ids.md` §7）
 - [x] IAP `com.fastmbti.remove_ads`（Non-Consumable、$2.99；去廣告＋報告＋全 16 型；2026-12-19 ASC 建立完成並沙盒實測通過）
@@ -104,11 +104,11 @@
 
 ## 8 隱私（W2）
 
-- [ ] `PrivacyInfo.xcprivacy`：一般 `UserDefaults` `CA92.1`；App Group `1C8F.1`
-- [ ] App Privacy 標籤：`Device ID` + `Advertising Data` + `Diagnostics` + **User Content**（加入 Wallet 的名字與 AI 報告表單的工作／滿意度／興趣／人生狀態／年齡區間傳 Worker；Worker 不留檔，配方不保存（刪 App 需重測））
-- [ ] `NSPrivacyTracking = false`
-- [ ] `ITSAppUsesNonExemptEncryption = NO`
-- [ ] `NSPhotoLibraryAddUsageDescription`（僅存圖時彈）
+- [x] `PrivacyInfo.xcprivacy`：一般 `UserDefaults` `CA92.1`；App Group `1C8F.1`（2026-12-23 補 CA92.1 並 lint 通過，下次 build 帶入）
+- [x] App Privacy 標籤：`Device ID` + `Advertising Data` + `Diagnostics` + **User Content**（加入 Wallet 的名字與 AI 報告表單的工作／滿意度／興趣／人生狀態／年齡區間傳 Worker；Worker 不留檔，配方不保存（刪 App 需重測）；2026-12-23 已發布）
+- [x] `NSPrivacyTracking = false`
+- [x] `ITSAppUsesNonExemptEncryption = NO`
+- [x] `NSPhotoLibraryAddUsageDescription`（僅存圖時彈）
 
 ## 9 商店素材與 ASO（W3）
 
