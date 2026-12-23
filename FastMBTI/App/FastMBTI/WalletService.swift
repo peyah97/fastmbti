@@ -20,18 +20,13 @@ enum WalletService {
         let endpoint = "https://fastmbti-pass-worker.xiaopp970201.workers.dev/sign"
         guard let url = URL(string: endpoint) else { return .failed }
 
-        let dateFormatter = DateFormatter()
-        dateFormatter.calendar = Calendar(identifier: .gregorian)
-        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "content-type")
         request.httpBody = try? JSONSerialization.data(withJSONObject: [
             "combo": combo,
             "name": name,
-            "generatedAt": dateFormatter.string(from: Date()),
+            "generatedAt": Date().formatted(.iso8601.year().month().day()),
         ])
 
         let data: Data

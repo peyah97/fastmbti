@@ -1,15 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
-    "• %@" : {
-
-    },
-    "English" : {
-
-    },
     "tree.cry.o1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17,18 +8,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응."
           }
         },
         "zh-Hant" : {
@@ -48,18 +27,6 @@
             "value" : "Big feelings?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "泣き叫ぶ？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "울고불고?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -75,18 +42,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
           }
         },
         "zh-Hant" : {
@@ -106,18 +61,6 @@
             "value" : "Not really"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "まあね"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좀"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,18 +76,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Easygoing?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "気まま？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자유로운 편?"
           }
         },
         "zh-Hant" : {
@@ -164,18 +95,6 @@
             "value" : "Yes"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "はい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -191,18 +110,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いいえ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
           }
         },
         "zh-Hant" : {
@@ -222,18 +129,6 @@
             "value" : "Emotional?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "感性が強い？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "감성적이야?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -249,18 +144,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yes"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "はい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
           }
         },
         "zh-Hant" : {
@@ -280,18 +163,6 @@
             "value" : "No"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いいえ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -307,18 +178,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emotional?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "感性が強い？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "감성적이야?"
           }
         },
         "zh-Hant" : {
@@ -338,18 +197,6 @@
             "value" : "Hell yes"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最高！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "완전 좋아"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,18 +212,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I'd rather binge-watch"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ドラマ見てる方がいい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "난 드라마 볼래"
           }
         },
         "zh-Hant" : {
@@ -396,18 +231,6 @@
             "value" : "Extreme sports?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "エクストリームスポーツ？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "익스트림 스포츠?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -423,18 +246,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I do"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信じる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "믿어"
           }
         },
         "zh-Hant" : {
@@ -454,18 +265,6 @@
             "value" : "Yeah right"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信じるわけない"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그걸 누가 믿어"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -481,18 +280,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Horoscopes?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "星座？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별자리?"
           }
         },
         "zh-Hant" : {
@@ -512,18 +299,6 @@
             "value" : "Yep."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -539,18 +314,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Force it on others?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "他人に押し付ける？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "남에게 강요해?"
           }
         },
         "zh-Hant" : {
@@ -570,18 +333,6 @@
             "value" : "Yep"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -597,18 +348,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nope"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いや"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
           }
         },
         "zh-Hant" : {
@@ -628,18 +367,6 @@
             "value" : "Lazy?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "怠け者？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "게을러?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -655,18 +382,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
           }
         },
         "zh-Hant" : {
@@ -686,18 +401,6 @@
             "value" : "Nah"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いや"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -713,18 +416,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loud in public?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人前で騒ぐ？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사람 많은 데서 시끄럽게 굴어?"
           }
         },
         "zh-Hant" : {
@@ -744,18 +435,6 @@
             "value" : "Love it"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大好き"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "완전 좋아"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -771,18 +450,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eh, okay"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "まあね"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그저 그래"
           }
         },
         "zh-Hant" : {
@@ -802,18 +469,6 @@
             "value" : "Heavy machinery?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "建機が好き？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "중장비 좋아해?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -829,18 +484,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응."
           }
         },
         "zh-Hant" : {
@@ -860,18 +503,6 @@
             "value" : "Kinda"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ちょっとね"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좀 그래"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -887,18 +518,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nah"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いや"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
           }
         },
         "zh-Hant" : {
@@ -918,18 +537,6 @@
             "value" : "A bit"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ちょっと"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좀"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -945,18 +552,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "High-maintenance?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "こだわり強い？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좀 까칠해?"
           }
         },
         "zh-Hant" : {
@@ -976,18 +571,6 @@
             "value" : "Nah"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ううん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1003,18 +586,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
           }
         },
         "zh-Hant" : {
@@ -1034,18 +605,6 @@
             "value" : "Binge alone?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一人で見る？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "혼자 볼래?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,18 +620,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yes"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "はい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
           }
         },
         "zh-Hant" : {
@@ -1092,18 +639,6 @@
             "value" : "No"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いいえ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1119,18 +654,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rational?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "理屈っぽい？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이성적이야?"
           }
         },
         "zh-Hant" : {
@@ -1150,18 +673,6 @@
             "value" : "Kinda"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ちょっと"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좀"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1177,18 +688,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nah"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ううん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
           }
         },
         "zh-Hant" : {
@@ -1208,18 +707,6 @@
             "value" : "A bit weird?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "変わってる？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "너 좀 이상해?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1235,18 +722,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Made to be broken"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "破るためにある"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "깨라고 있는 거지"
           }
         },
         "zh-Hant" : {
@@ -1266,18 +741,6 @@
             "value" : "Needed for society"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "社会に必要"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사회에 필요해"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1293,18 +756,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As long as nobody minds"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "誰も困らなければOK"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "남 안 불편하면 괜찮아"
           }
         },
         "zh-Hant" : {
@@ -1324,18 +775,6 @@
             "value" : "Rules?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ルール？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "규칙?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1351,18 +790,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Humanities"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文系・人文系"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "인문학 쪽"
           }
         },
         "zh-Hant" : {
@@ -1382,18 +809,6 @@
             "value" : "Nah"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あんまり"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별로"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1409,18 +824,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read a lot?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本よく読む？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "책 많이 읽어?"
           }
         },
         "zh-Hant" : {
@@ -1440,18 +843,6 @@
             "value" : "Yep"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1467,18 +858,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nah"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いや"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아니"
           }
         },
         "zh-Hant" : {
@@ -1498,18 +877,6 @@
             "value" : "Shy around people?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人見知り？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "낯가림 있어?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1525,18 +892,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응."
           }
         },
         "zh-Hant" : {
@@ -1556,18 +911,6 @@
             "value" : "Cold-hearted"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "情がない"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정 없어"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1583,18 +926,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "うん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응"
           }
         },
         "zh-Hant" : {
@@ -1614,18 +945,6 @@
             "value" : "Not really"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "まあね"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좀"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1641,18 +960,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decisive?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即断即決？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "결단력 있어?"
           }
         },
         "zh-Hant" : {
@@ -1672,18 +979,6 @@
             "value" : "Didn't read books. Read people."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本じゃなくて、人の心を読んでた。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "책이 아니라 사람 마음을 읽었어."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1699,18 +994,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Humanities"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人文科学"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "인문사회"
           }
         },
         "zh-Hant" : {
@@ -1730,18 +1013,6 @@
             "value" : "Not superstition. It's written in the stars."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迷信じゃなくて、星のシナリオ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "미신이 아니라, 별이 쓴 각본이야."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1757,18 +1028,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "True Believer"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信じてる派"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별자리 덕후"
           }
         },
         "zh-Hant" : {
@@ -1788,18 +1047,6 @@
             "value" : "Not heartless. Just busy."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "冷たいんじゃなくて、忙しいだけ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "감정이 없는 게 아니라 바쁜 거야."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1815,18 +1062,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Time"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時間がない"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "바빠"
           }
         },
         "zh-Hant" : {
@@ -1846,18 +1081,6 @@
             "value" : "Not against astrology. Against the conclusion."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "反対してるのは星座じゃなくて結論。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별자리가 아니라 결론에 반대하는 거야."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1873,18 +1096,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contrarian"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天邪鬼"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "반골"
           }
         },
         "zh-Hant" : {
@@ -1904,18 +1115,6 @@
             "value" : "Few books. Great social life."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本は少なめ。人間関係は満点。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "책은 별로, 인심은 만점."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1931,18 +1130,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Social A+"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人当たり満点"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "인심 만점"
           }
         },
         "zh-Hant" : {
@@ -1962,18 +1149,6 @@
             "value" : "Quiet? Never. I bring the energy."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "静かは無理。場は私が盛り上げる。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "조용한 건 안 돼. 내가 분위기 맡을게."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1989,18 +1164,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibe Captain"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ムードメーカー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "분위기 메이커"
           }
         },
         "zh-Hant" : {
@@ -2020,18 +1183,6 @@
             "value" : "Not about control. Just less chaos."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "束縛じゃなくて、混乱を避けてるだけ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "통제가 아니라, 안 엉망이게 하려는 거야."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2047,18 +1198,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Order Freak"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "秩序好き"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "질서광"
           }
         },
         "zh-Hant" : {
@@ -2078,18 +1217,6 @@
             "value" : "Rules are made to break. Heartbeats are made to race."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ルールは破るもの。心は弾ませるもの。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "규칙은 깨라고 있고, 심장은 두근거리라고 있어."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,18 +1232,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adrenaline"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ドキドキ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "심장 박동"
           }
         },
         "zh-Hant" : {
@@ -2136,18 +1251,6 @@
             "value" : "Knew the answer. Just waiting to be asked."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "答えは知ってる。聞かれるのを待ってるだけ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "답은 알고 있어. 물어봐 주길 기다릴 뿐."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2163,18 +1266,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Oracle"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "予言者"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "예언자"
           }
         },
         "zh-Hant" : {
@@ -2194,18 +1285,6 @@
             "value" : "Cried it out. Still chose to forgive."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "思いきり泣いた。それでも許す。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한바탕 울고는 결국 용서해."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2221,18 +1300,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Big Feelings"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "泣き叫ぶ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "울고불고"
           }
         },
         "zh-Hant" : {
@@ -2252,18 +1319,6 @@
             "value" : "Emotions? Tomorrow's problem."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "感情の処理は明日回し。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "감정은 내일 처리."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2279,18 +1334,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heart of Stone"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "鉄の心"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "돌같은 마음"
           }
         },
         "zh-Hant" : {
@@ -2310,18 +1353,6 @@
             "value" : "Halfway through—down a quantum rabbit hole."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "途中で量子力学を調べ始めた。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하다가 양자역학 검색하러 감."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2337,18 +1368,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brain Lab"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "頭の中の実験室"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "머릿속 실험실"
           }
         },
         "zh-Hant" : {
@@ -2368,18 +1387,6 @@
             "value" : "Routine, and I remember you."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "規則正しく、あなたのことも覚えてる。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "규칙적이고, 너를 기억해."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2395,18 +1402,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creature of Habit"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "規則正しい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "규칙적"
           }
         },
         "zh-Hant" : {
@@ -2426,18 +1421,6 @@
             "value" : "World can wait. Episode can't."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "世界は後回し。このエピソードは今。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "세상은 나중에, 이 편은 지금."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2453,18 +1436,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo Binge"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一人ドラマ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "혼자 정주행"
           }
         },
         "zh-Hant" : {
@@ -2484,18 +1455,6 @@
             "value" : "No shouting. Rules matter."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "叫ばなくていい。ルールが大事。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "소리치지 마. 규칙이 중요해."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2511,18 +1470,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rules First"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ルール優先"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "규칙이 우선"
           }
         },
         "zh-Hant" : {
@@ -2542,18 +1489,6 @@
             "value" : "Quiet. Still takes everything apart."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "口数は少ないけど、何でも分解する。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "말은 적지만 다 뜯어봐."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2569,18 +1504,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heavy Machinery"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大型機械"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "중장비"
           }
         },
         "zh-Hant" : {
@@ -2600,18 +1523,6 @@
             "value" : "Watch ad to generate card"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告を見てカードを生成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "광고 보고 카드 생성"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2627,18 +1538,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading ad…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告を読み込み中…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "광고 불러오는 중…"
           }
         },
         "zh-Hant" : {
@@ -2658,18 +1557,6 @@
             "value" : "No reward received, please try again"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "報酬を獲得できませんでした。もう一度お試しください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보상을 받지 못했어요. 다시 시도해 주세요"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2685,18 +1572,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ad not available right now, please try again later"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告を表示できません。しばらくしてからもう一度"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "광고를 사용할 수 없어요. 잠시 후 다시 시도해 주세요"
           }
         },
         "zh-Hant" : {
@@ -2716,18 +1591,6 @@
             "value" : "Watch ad"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告を見る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "광고 보기"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2743,18 +1606,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Card generated on-device"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードは端末内のAIで生成されます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드는 기기 내 AI로 생성돼요"
           }
         },
         "zh-Hant" : {
@@ -3947,18 +2798,6 @@
             "value" : "Cancel"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キャンセル"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "취소"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4044,18 +2883,6 @@
             "value" : "Close"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "閉じる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "닫기"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4071,18 +2898,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to perspectives"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3つの視点に戻る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "세 가지 시선으로 돌아가기"
           }
         },
         "zh-Hant" : {
@@ -4102,18 +2917,6 @@
             "value" : "Continue"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "つづける"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "계속"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4129,18 +2932,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キャンセル"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "취소"
           }
         },
         "zh-Hant" : {
@@ -4160,18 +2951,6 @@
             "value" : "Discard"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "捨てる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "버리기"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4187,18 +2966,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You haven't finished “%@”. Starting another perspective will clear it."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「%@」がまだ途中です。別の視点を始めると、この進度は消えます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\"%@\" 아직 끝나지 않았어. 다른 시선을 시작하면 이 진행 상황이 사라져."
           }
         },
         "zh-Hant" : {
@@ -4218,18 +2985,6 @@
             "value" : "Discard your progress?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前回の途中経過を捨てる？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이전 진행 상황을 버릴까?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4245,18 +3000,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Three versions of you."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同じあなた、3つの視点。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "같은 너, 세 가지 시선."
           }
         },
         "zh-Hant" : {
@@ -4276,18 +3019,6 @@
             "value" : "Couldn't load the quiz."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "問題を読み込めませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "퀴즈를 불러오지 못했어."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4303,18 +3034,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not yet"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "まだ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아직"
           }
         },
         "zh-Hant" : {
@@ -4334,18 +3053,6 @@
             "value" : "Which type were you back then?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あの頃のあなたは、どのタイプ？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그때의 너는 어떤 유형?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4361,18 +3068,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Past you"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "昔のあなた"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "예전의 너"
           }
         },
         "zh-Hant" : {
@@ -4392,18 +3087,6 @@
             "value" : "Which type are you now?"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今のあなたは、どのタイプ？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지금의 너는 어떤 유형?"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4421,18 +3104,6 @@
             "value" : "You now"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今のあなた"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지금의 너"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4447,25 +3118,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld/3 done"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld/3 完了"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld/3 완료"
+            "value" : "%@/3 done"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已測 %lld/3"
+            "value" : "已測 %@/3"
           }
         }
       }
@@ -4477,18 +3136,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start over"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初から"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "처음부터"
           }
         },
         "zh-Hant" : {
@@ -4508,18 +3155,6 @@
             "value" : "Retake"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "もう一度"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 하기"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4535,18 +3170,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Which type do you think others see in you?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "周りから見て、あなたはどのタイプ？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다른 사람 눈에 너는 어떤 유형?"
           }
         },
         "zh-Hant" : {
@@ -4566,18 +3189,6 @@
             "value" : "How others see you"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "周りから見たあなた"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다른 사람이 보는 너"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4593,18 +3204,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "はじめる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시작"
           }
         },
         "zh-Hant" : {
@@ -4624,18 +3223,6 @@
             "value" : "In progress"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進行中"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "진행 중"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4653,18 +3240,6 @@
             "value" : "Retaking"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再テスト中"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 하는 중"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4679,25 +3254,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perspective %lld of 3"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld/3 個目の視点"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld/3번째 시선"
+            "value" : "Perspective %@ of 3"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld/3 個視角"
+            "value" : "第 %@/3 個視角"
           }
         }
       }
@@ -4709,18 +3272,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You now → past you → how others see you. Finish one part to unlock the next. Same 3–6 questions, three times — see how far the answers drift."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今のあなた → 昔のあなた → 周りから見たあなた。1つ終わるごとに次が解放されます。同じ3–6問を3回。答えがどれだけズレるか見てみよう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지금의 너 → 예전의 너 → 다른 사람이 보는 너. 하나를 마치면 다음이 열립니다. 같은 3–6문항을 세 번. 답이 얼마나 달라지는지 보자."
           }
         },
         "zh-Hant" : {
@@ -4740,18 +3291,6 @@
             "value" : "Switch perspective"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "視点を変える"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시선 바꾸기"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4767,18 +3306,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View result"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "結果を見る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "결과 보기"
           }
         },
         "zh-Hant" : {
@@ -4798,18 +3325,6 @@
             "value" : "For fun, not a psychological diagnosis."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お遊び用です。心理診断ではありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "재미용이에요. 심리 진단이 아니에요."
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4825,18 +3340,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Generate card"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードを生成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드 생성하기"
           }
         },
         "zh-Hant" : {
@@ -4856,18 +3359,6 @@
             "value" : "Generation failed, please try again"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生成に失敗しました。もう一度お試しください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "생성이 실패했어요. 다시 시도해 주세요"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,18 +3374,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Generating…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生成中…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "생성 중…"
           }
         },
         "zh-Hant" : {
@@ -4914,18 +3393,6 @@
             "value" : "Card is ready"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードができました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드가 준비됐어요"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4941,18 +3408,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Generate your card"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードを生成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드 생성"
           }
         },
         "zh-Hant" : {
@@ -4972,18 +3427,6 @@
             "value" : "Loading…"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "読み込み中…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "불러오는 중…"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4999,18 +3442,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No collection, no tracking, no profiling. Everything runs on your device."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "収集も追跡もプロファイリングもありません。すべて端末内で完結します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수집도 추적도 프로파일링도 없어요. 모든 건 기기 안에서 이뤄져요."
           }
         },
         "zh-Hant" : {
@@ -5106,23 +3537,23 @@
         }
       }
     },
-      "ui.pro.feature.ai" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "AI personalized report (3/day, 20/month)"
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "AI 個人化報告（每日 3 次、每月 20 次）"
-            }
+    "ui.pro.feature.ai" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI personalized report (3/day, 20/month)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 個人化報告（每日 3 次、每月 20 次）"
           }
         }
-      },
+      }
+    },
     "ui.pro.note" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5557,18 +3988,6 @@
             "value" : "Play again"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "もう一度"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 하기"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5603,18 +4022,6 @@
             "value" : "Try again"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "もう一度"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 시도"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5630,18 +4037,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share card"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードをシェア"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드 공유하기"
           }
         },
         "zh-Hant" : {
@@ -5661,18 +4056,6 @@
             "value" : "Post 4:5"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "投稿 4:5"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "게시물 4:5"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5688,18 +4071,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Story 9:16"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ストーリー 9:16"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "스토리 9:16"
           }
         },
         "zh-Hant" : {
@@ -5719,18 +4090,6 @@
             "value" : "Share to IG Stories"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IGストーリーズにシェア"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IG 스토리에 공유"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5746,18 +4105,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save to Photos"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真に保存"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진에 저장"
           }
         },
         "zh-Hant" : {
@@ -5777,18 +4124,6 @@
             "value" : "Saved to Photos"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真に保存しました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진에 저장했어요"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5806,18 +4141,6 @@
             "value" : "Share"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "シェア"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "공유"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5833,18 +4156,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to Apple Wallet"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Walletに追加"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Wallet에 추가"
           }
         },
         "zh-Hant" : {
@@ -5881,18 +4192,6 @@
             "value" : "Added to Wallet"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Walletに追加しました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wallet에 추가했어요"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5910,18 +4209,6 @@
             "value" : "Best Match"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ベストマッチ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "베스트 매치"
-          }
-        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5937,18 +4224,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't add to Wallet, please try again"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Walletに追加できませんでした。もう一度お試しください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wallet에 추가하지 못했어요. 다시 시도해 주세요"
           }
         },
         "zh-Hant" : {
@@ -6061,127 +4336,192 @@
         }
       }
     },
-      "ui.widget.guide.open" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "How to add the widget"
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "把 Widget 加到主畫面"
-            }
+    "ui.widget.guide.open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to add the widget"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 Widget 加到主畫面"
           }
         }
-      },
-      "ui.widget.guide.title" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "Add the widget"
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "加入主畫面 Widget"
-            }
+      }
+    },
+    "ui.widget.guide.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the widget"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入主畫面 Widget"
           }
         }
-      },
-      "ui.widget.guide.intro" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "One widget, Present You: it shows your latest type and today's quote, and refreshes after you finish or retake the quiz."
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "首發只有一顆 Widget「現在的你」：顯示最新型別與今日一句，完成或重測測驗後自動更新。"
-            }
+      }
+    },
+    "ui.widget.guide.intro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One widget, Present You: it shows your latest type and today's quote, and refreshes after you finish or retake the quiz."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首發只有一顆 Widget「現在的你」：顯示最新型別與今日一句，完成或重測測驗後自動更新。"
           }
         }
-      },
-      "ui.widget.guide.step1" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "Touch and hold an empty area of the Home Screen until the icons start to jiggle."
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "長按主畫面空白處，直到 App 開始晃動。"
-            }
+      }
+    },
+    "ui.widget.guide.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold an empty area of the Home Screen until the icons start to jiggle."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "長按主畫面空白處，直到 App 開始晃動。"
           }
         }
-      },
-      "ui.widget.guide.step2" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "Tap Edit in the top corner, then choose Add Widget."
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "點左上角的「編輯」，再選「加入 Widget」。"
-            }
+      }
+    },
+    "ui.widget.guide.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Edit in the top corner, then choose Add Widget."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點左上角的「編輯」，再選「加入 Widget」。"
           }
         }
-      },
-      "ui.widget.guide.step3" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "Search for fast mbti, choose Present You, pick Small or Medium, then tap Add Widget."
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "搜尋 fast mbti，選「現在的你」，挑小或中型尺寸後按「加入 Widget」。"
-            }
+      }
+    },
+    "ui.widget.guide.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for fast mbti, choose Present You, pick Small or Medium, then tap Add Widget."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋 fast mbti，選「現在的你」，挑小或中型尺寸後按「加入 Widget」。"
           }
         }
-      },
-      "ui.widget.guide.note" : {
-        "extractionState" : "manual",
-        "localizations" : {
-          "en" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "Before you finish the Present You quiz, the widget shows a prompt that opens the app."
-            }
-          },
-          "zh-Hant" : {
-            "stringUnit" : {
-              "state" : "translated",
-              "value" : "完成「現在的你」測驗前，Widget 會顯示提示，點一下即可開啟 App。"
-            }
+      }
+    },
+    "ui.widget.guide.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you finish the Present You quiz, the widget shows a prompt that opens the app."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成「現在的你」測驗前，Widget 會顯示提示，點一下即可開啟 App。"
           }
         }
-      },
-    "繁體中文" : {
-
+      }
+    },
+    "ui.widget.present.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Present You"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在的你"
+          }
+        }
+      }
+    },
+    "ui.widget.present.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A quote a day, from your current lens."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天一句，陪你認識自己的型。"
+          }
+        }
+      }
+    },
+    "ui.widget.fallback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish the quiz for a quote a day."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成測驗後，每天一句等你。"
+          }
+        }
+      }
+    },
+    "ui.widget.placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't be too nice today."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天先不要當好人。"
+          }
+        }
+      }
     }
   },
   "version" : "1"

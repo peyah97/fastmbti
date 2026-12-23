@@ -35,17 +35,17 @@
 ## 3 i18n 與 catalog（W1）
 
 - [x] 89 題庫 key 定稿（`quiz/quiz_tree.md` §5）
-- [x] 建 `Localizable.xcstrings`（`sourceLanguage = en`；目前 153 key）
-- [x] 貼 `en`/`zh-Hant` 值，state 全 `translated`（153 key；目前 4 語，ja/ko 待移除）
-- [x] `extractionState: manual`（153 key 全 manual）
+- [x] 建 `Localizable.xcstrings`（`sourceLanguage = en`；目前 266 key）
+- [x] 貼 `en`/`zh-Hant` 值，state 全 `translated`（266 key 全 en/zh-Hant；ja/ko 已移至 `FastMBTI/Localization/` sidecar）
+- [x] `extractionState: manual`（266 key 全 manual）
 - [x] 4 個單按鈕 node 的 `o1` 用通用「嗯」按鈕
-- [x] `xcrun xcstringstool print` 驗證 JSON（153 key OK）
-- [ ] 全字串走 `String(localized:)` / `Text("key")`，禁硬編（widget 仍寫死）
-- [ ] 數字/日期/時長用 `FormatStyle`
+- [x] `xcrun xcstringstool print` 驗證 JSON（266 key OK）
+- [x] 全字串走 `String(localized:)` / `Text("key")`，禁硬編（widget 已改走 catalog `WidgetCopy`；語言名與 bullet 用 `Text(verbatim:)`）
+- [x] 數字/日期/時長用 `FormatStyle`（progress/step 數字、WidgetGuide 步驟號、`WalletService` 日期）
 - [x] 台灣用語（設定／訊息／影片），不用大陸詞（设置／消息／视频）——catalog 已掃
 - [ ] `zh-Hant` 人工寫、`en` 母語者校對（2026-12-19 決定：自己＋AI 校對，不另找母語者）
-- [ ] `ja`／`ko` 從 shipping catalog 移除（翻譯存 sidecar），不產 `lproj`
-- [ ] `CFBundleLocalizations` 只列 `en`、`zh-Hant`
+- [x] `ja`／`ko` 從 shipping catalog 移除（翻譯存 `FastMBTI/Localization/ja.json`、`ko.json` sidecar，不進任何 target Resources），不產 `lproj`
+- [x] `CFBundleLocalizations` 只列 `en`、`zh-Hant`（App 與 widget Info.plist）
 - [ ] 每頁 `#Preview` 加 `zh-Hant` locale
 - [ ] 膨脹測試：標題 +40%、按鈕 +30%，`ViewThatFits`，不寫死 `lineLimit`（要含 zh-Hant）
 - [ ] `ImageRenderer` + `.environment(\.locale, …)`，不預存英文 PNG
@@ -146,9 +146,9 @@
 ## 12 題庫（對照 `quiz/quiz_tree.md`）
 
 - [x] 20 node、18 路徑、16 型全可達
-- [x] 89 key 四語表完成、敏感詞全替換
+- [x] 89 key en/zh-Hant 完成（ja/ko 143 key 已存 sidecar，不上架）、敏感詞全替換
 - [ ] 16 段 `type.<ID>.analysis` 紅線掃描（無 MBTI／精準／很準）
-- [ ] 153 key 現況 → 加 16 analysis → 169 key 進 catalog
+- [ ] 266 key 現況 → 加 16 analysis → 282 key 進 catalog
 - [ ] 結果頁翻卡＋分析段落實機截圖
 
 ## 13 widget（逐步驟見 `widget.md`）

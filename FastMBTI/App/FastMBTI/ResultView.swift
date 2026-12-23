@@ -16,18 +16,19 @@ struct ResultView: View {
     let isUnlocked: Bool
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(spacing: 16) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(ContextCopy.string(context.titleKey))
+                Text(ContextCopy.string(context.titleKey, locale: locale))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("result.contextTitle")
 
                 Spacer(minLength: 8)
 
-                Text(ContextCopy.progress(completedCount))
+                Text(ContextCopy.progress(completedCount, locale: locale))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("result.contextProgress")
@@ -46,21 +47,21 @@ struct ResultView: View {
                 }
 
             ViewThatFits {
-                Text(String(localized: String.LocalizationValue(result.titleKey)))
+                Text(ContextCopy.string(result.titleKey, locale: locale))
                     .font(.title2.bold())
                     .multilineTextAlignment(.center)
 
-                Text(String(localized: String.LocalizationValue(result.titleKey)))
+                Text(ContextCopy.string(result.titleKey, locale: locale))
                     .font(.headline)
                     .multilineTextAlignment(.center)
             }
 
-            Text(String(localized: String.LocalizationValue(result.textKey)))
+            Text(ContextCopy.string(result.textKey, locale: locale))
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text(String(localized: "ui.disclaimer"))
+            Text(ContextCopy.string("ui.disclaimer", locale: locale))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -113,8 +114,8 @@ struct ResultView: View {
             Button(action: onContinue) {
                 Text(
                     String(
-                        format: ContextCopy.string("ui.result.continueNext"),
-                        ContextCopy.string(nextContext.titleKey)
+                        format: ContextCopy.string("ui.result.continueNext", locale: locale),
+                        ContextCopy.string(nextContext.titleKey, locale: locale)
                     )
                 )
                 .frame(maxWidth: .infinity)

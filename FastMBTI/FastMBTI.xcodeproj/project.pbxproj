@@ -10,6 +10,7 @@
 		1A0000000000000000000079 /* FastMBTIWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000077 /* FastMBTIWidget.swift */; };
 		FF00000000000000000000A1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FF00000000000000000000A2 /* PrivacyInfo.xcprivacy */; };
 		1A00000000000000000000C0 /* quotes.json in Resources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000C1 /* quotes.json */; };
+		1A00000000000000000000C2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000014 /* Localizable.xcstrings */; };
 		1A000000000000000000007D /* FastMBTICore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000000000000000000051 /* FastMBTICore */; };
 		1A000000000000000000007F /* FastMBTIWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1A000000000000000000007A /* FastMBTIWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1A0000000000000000000020 /* FastMBTIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000010 /* FastMBTIApp.swift */; };
@@ -376,6 +377,7 @@
 			files = (
 				FF00000000000000000000A1 /* PrivacyInfo.xcprivacy in Resources */,
 				1A00000000000000000000C0 /* quotes.json in Resources */,
+				1A00000000000000000000C2 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

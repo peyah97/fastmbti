@@ -19,10 +19,10 @@
 - 版本變數 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 主 App 與 widget 同值，目前 1.0 / 1；widget Info.plist 以變數引用。
 - `CFBundleDisplayName` = `today's quote`。
 - Entitlements：主 App 與 widget 皆含 `group.app.fastmbti.ios`。
-- Widget target 只 link `FastMBTICore`；widget Resources = `PrivacyInfo.xcprivacy` + `quotes.json`。
+- Widget target 只 link `FastMBTICore`；widget Resources = `PrivacyInfo.xcprivacy` + `quotes.json` + `Localizable.xcstrings`（catalog 同時綁 App 與 widget 兩個 target，appex 內編譯為 `en`／`zh-Hant` 的 `Localizable.strings`）。
 - `PrivacyInfo.xcprivacy` 主 App 與 widget 各一份，皆在各自 target Resources；`NSPrivacyAccessedAPICategoryUserDefaults` reason 兩邊皆 `1C8F.1`。
 - `WidgetBundle` 只註冊 present 一個 `StaticConfiguration`，kind = `Context.present.widgetKind`（`FastMBTIWidgetPresent`），顯示名「現在的你」；`supportedFamilies` = `.systemSmall` + `.systemMedium`；無 selector、無 intent。
-- Provider 為 `FastMBTIWidgetProvider(context: .present)`；選項名與描述依 App 語言設定（`AppLanguageStore.current()`）：en 顯示「Present You」／「A quote a day, from your current lens.」，其餘顯示「現在的你」／「每天一句，陪你認識自己的型。」
+- Provider 為 `FastMBTIWidgetProvider(context: .present)`；選項名與描述依 App 語言設定（`AppLanguageStore.current()`）讀 catalog（`ui.widget.present.name`／`ui.widget.present.description`），以已解析字串的 `Text(verbatim:)` 傳入 `configurationDisplayName`／`description`，不走系統 locale 的 `LocalizedStringKey` 重複 localize：en 顯示「Present You」／「A quote a day, from your current lens.」，其餘顯示「現在的你」／「每天一句，陪你認識自己的型。」
 
 ## 資料寫入
 
@@ -41,7 +41,7 @@
 
 ## Fallback 與連結
 
-- `QuoteCycle.current` 為 nil（該脈絡未測）時 entry 為 fallback：zh「完成測驗後，每天一句等你。」／ en「Finish the quiz for a quote a day.」，`type` = ""，`isFallback` = true。已測 entry 的 `isFallback` = false。
+- `QuoteCycle.current` 為 nil（該脈絡未測）時 entry 為 fallback（catalog `ui.widget.fallback`）：zh「完成測驗後，每天一句等你。」／ en「Finish the quiz for a quote a day.」，`type` = ""，`isFallback` = true。已測 entry 的 `isFallback` = false。
 - 僅 fallback entry 套 `.widgetURL(WidgetAppLink.openApp)`，URL = `fastmbti://`；無單脈絡 deep link 參數。
 - Scheme 註冊：App `Info.plist` 的 `CFBundleURLTypes`（Viewer、名稱 `app.fastmbti.ios`、`fastmbti`）。
 - App 端 `onOpenURL` 忽略 URL 內容，呼叫 `showPickerFromWidgetLink()`：`screen = .picker`、`resultSnapshot = nil`、`active` 保留（picker 可 resume）。
@@ -50,7 +50,7 @@
 
 - 內容只兩元素：型別（非空時顯示，11pt bold、secondary）在上，句子在下；無標頭、無日期。句子字體 `small` 14pt / `medium` 17pt semibold，`minimumScaleFactor(0.75)`，行數上限 `small` 4 / `medium` 3。
 - 版面：型別在最上方中央，句子以整個 widget 高度置中（`ZStack` 全幅 `center`、水平置中對齊，不扣除型別列）、`widgetAccentable()`；背景純色系統底 `.containerBackground(.fill.tertiary, for: .widget)`：全彩模式顯示此底，染色／透明（Liquid Glass）模式由系統以玻璃／染色底取代並把 accentable 內容轉單色，不另寫玻璃材質。
-- Placeholder：句子「今天先不要當好人。」、型別 `INTJ`。
+- Placeholder：句子讀 catalog `ui.widget.placeholder`（zh「今天先不要當好人。」／ en「Don't be too nice today.」）、型別 `INTJ`。
 - 內建 5 個 `#Preview`：`small`（zh 最長句、en 最長句、fallback）與 `medium`（zh 最長句、en 最長句）。
 
 ## Timeline 現行
@@ -65,7 +65,7 @@
 - 設定存 App Group `appLanguagePreference`（`zh-Hant` / `en`）；未設定時以裝置語言為初始值，設定後只跟 App 設定、不跟電話語言。
 - App 首頁語言切換（`ContextPicker` 的 segmented picker）變更時：寫入設定、同步 `ContextCopy.locale` 與根目錄 `\.locale` environment、重排 present widget 並寫入 timeline 戳記。
 - `ContextCopy.string` 直接讀取所選語言的 `Localizable.strings`（`String(localized:locale:)` 實測不切換字串表，查無 key 時才 fallback 系統字串）。
-- Widget 的句子、fallback、選項名、描述讀同一設定；報告與卡片的 locale 來源亦改讀此設定（`AppLanguageStore.current()`）。
+- Widget 的句子、fallback、選項名、描述讀同一設定；fallback／placeholder／選項名／描述不寫死，改由 `WidgetCopy`（`FastMBTIWidget.swift`）仿 `ContextCopy` 直接讀 appex 內所選語言的 `Localizable.strings`；報告與卡片的 locale 來源亦改讀此設定（`AppLanguageStore.current()`）。App 與 widget Info.plist 的 `CFBundleLocalizations` 只列 `en`、`zh-Hant`（不產 `ja`／`ko` 的 `lproj`）。
 
 ## 範圍邊界
 

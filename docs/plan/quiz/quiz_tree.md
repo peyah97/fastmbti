@@ -1,9 +1,9 @@
-# quiz_tree — 決策樹題庫、文案與 key（zh-Hant／en 上架，ja／ko 保留）
+# quiz_tree — 決策樹題庫、文案與 key（zh-Hant／en 上架，ja／ko sidecar 不上架）
 
 > 本檔唯一職責：**題庫**（node 結構、16 型梗文案、String Catalog key）。上架規則見 `spec.md`；進度勾選見 `todolist.md`；句子庫見 `docs/guide/quotes-v10.md`。
 > 2026-11-22 合併：原本的「題庫」「多語對照」「key 清單」三檔合一，**結構與文案不再重複**——node 表只有拓樸，文字只在 §5 出現一次。2026-11-25：三次脈絡共用同一棵樹；加 16 段 `type.<ID>.analysis`。
 > 依據：沿用原梗圖的骨架與短句風格，**文案全部重寫**，不整張圖商用（版權）。
-> 上線 2 語 `en`/`zh-Hant`；`ja`/`ko` 先從 shipping catalog 移除（翻譯存 sidecar），等 en/zh-Hant 完整再補。
+> 上線 2 語 `en`/`zh-Hant`；`ja`/`ko` 已從 shipping catalog 移除，翻譯存 `FastMBTI/Localization/ja.json`、`ko.json` sidecar（不進 bundle），等 en/zh-Hant 完整再評估。
 
 ## 1. 機制
 
@@ -223,7 +223,7 @@
 - 每題 1 bit，位置偏誤、分支措辭等價性無法完全證明。現在是產品取捨：用「準」換 3–6 題就想玩的傳播力。
 - 文案只能寫「玩梗用，不是心理測驗／不能當 MBTI 診斷」，不能寫「很準」「精準測出」（見 `docs/guide/spec.md` §2 文案紅線）。
 - 免責文案 `ui.disclaimer` 出現在結果頁；Wallet pass 的 `backFields` 另有免責；生成卡不另加。
-- 梗圖短句很難翻。上線 `en`/`zh-Hant` 人工寫；`ja`/`ko` 已保留，之後再開。
+- 梗圖短句很難翻。上線 `en`/`zh-Hant` 人工寫；`ja`/`ko` 已存 sidecar 不上架，之後再評估。
 - 原圖版權：只借結構與題意；所有 node 文案為新寫，生成卡不使用原圖。
 
 ## 8. 母語者複核狀態
@@ -231,12 +231,12 @@
 - 所有 ⚠️ 已清除（2026-11-20）。
 - 字面翻譯、平淡、官方語氣已重寫。
 - 敏感詞再掃：`en` 無藥物/性暗示，`ja`/`ko` 無歧視語感。
-- `en`/`zh-Hant` 已進 String Catalog（153 key）；待補 16 段 `type.<ID>.analysis` 到 169 key。生成卡實機截圖另見 `todolist.md` §12。
+- `en`/`zh-Hant` 已進 String Catalog（266 key，全 en/zh-Hant）；待補 16 段 `type.<ID>.analysis` 到 282 key。生成卡實機截圖另見 `todolist.md` §12。
 
 ## 9. 統計
 
 - 題庫 key 數：**89**
-- String Catalog 現況：**128**（89 題庫＋39 UI）；加 16 段 `type.<ID>.analysis` 後 **144**
+- String Catalog 現況：**266**（全 `en`/`zh-Hant`，含 widget 4 key）；加 16 段 `type.<ID>.analysis` 後 **282**
 - node 題目 `tree.*.q`：20
 - 選項 `tree.*.o*`：37
 - 型別 `type.*`：32（16 型 × title/text）＋16 analysis = 48
@@ -244,7 +244,7 @@
 ## 10. 驗收條件
 
 1. 遍歷測試：16 型皆可達，無孤兒、無迴圈，深度 3–6，共 18 條路徑。
-2. 敏感詞表全數替換，`en`/`zh-Hant` 版面不爆（node 題目 ≤ 12 繁中字）；`ja`/`ko` 保留版另行檢查。
+2. 敏感詞表全數替換，`en`/`zh-Hant` 版面不爆（node 題目 ≤ 12 繁中字）；`ja`/`ko` sidecar 版另行檢查（不上架）。
 3. 結果頁為翻卡→4 字母＋`title`＋`text`＋`analysis`＋免責（`ui.disclaimer`，見 `docs/guide/spec.md` §2）；無強度、無「不穩／亂答」標記；不做分享卡。
 4. 文案與商店圖說不含「精準／很準／MBTI 診斷」；analysis 也不寫心理診斷／百分比。
 5. 16 型 `text` 皆 ≤ 14 字、`title` 2–5 字；`en`/`zh-Hant` 依各語言膨脹率重測。

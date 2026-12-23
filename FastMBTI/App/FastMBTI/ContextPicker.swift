@@ -5,32 +5,44 @@ enum ContextCopy {
     /// Follows the in-app language selection (set from AppModel).
     static var locale: Locale = .current
 
-    private static var cachedLocalizationName: String?
-    private static var cachedStrings: [String: String] = [:]
+    private static var cachedStringsByName: [String: [String: String]] = [:]
 
     static func string(_ key: String) -> String {
+        string(key, locale: locale)
+    }
+
+    static func string(_ key: String, locale: Locale) -> String {
         // NOTE: String(localized:locale:) does not switch the strings
         // table (verified: zh-Hant still returns en), so read the
         // selected locale's Localizable.strings directly.
         let name = locale.language.languageCode?.identifier == "zh" ? "zh-Hant" : "en"
-        if cachedLocalizationName != name {
-            cachedLocalizationName = name
-            cachedStrings =
+        if cachedStringsByName[name] == nil {
+            cachedStringsByName[name] =
                 Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: name)
                     .flatMap { NSDictionary(contentsOfFile: $0) as? [String: String] } ?? [:]
         }
-        if let value = cachedStrings[key] {
+        if let value = cachedStringsByName[name]?[key] {
             return value
         }
         return String(localized: String.LocalizationValue(key), locale: locale)
     }
 
     static func progress(_ count: Int) -> String {
-        String(format: string("ui.context.progress"), Int64(count))
+        progress(count, locale: locale)
     }
 
-    static func step(_ step: Int) -> String {
-        String(format: string("ui.context.step"), Int64(step))
+    static func progress(_ count: Int, locale: Locale) -> String {
+        string("ui.context.progress", locale: locale)
+            .replacingOccurrences(of: "%@", with: count.formatted(.number.locale(locale)))
+    }
+
+    static func step(_ stepValue: Int) -> String {
+        step(stepValue, locale: locale)
+    }
+
+    static func step(_ stepValue: Int, locale: Locale) -> String {
+        string("ui.context.step", locale: locale)
+            .replacingOccurrences(of: "%@", with: stepValue.formatted(.number.locale(locale)))
     }
 }
 
@@ -133,11 +145,11 @@ struct ContextPicker: View {
     }
 
     private var languagePicker: some View {
-        Picker("", selection: Binding(
+        Picker(selection: Binding(
             get: { model.appLanguage },
-            set: { model.appLanguage = $0 })) {
-            Text("繁體中文").tag(AppLanguage.zhHant)
-            Text("English").tag(AppLanguage.en)
+            set: { model.appLanguage = $0 }), label: EmptyView()) {
+            Text(verbatim: "繁體中文").tag(AppLanguage.zhHant)
+            Text(verbatim: "English").tag(AppLanguage.en)
         }
         .pickerStyle(.segmented)
         .accessibilityIdentifier("context.language")
@@ -345,6 +357,8 @@ private struct RouteNode: View {
 struct WidgetGuideView: View {
     let dismiss: () -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -381,7 +395,7 @@ struct WidgetGuideView: View {
 
     private func stepRow(_ number: Int, _ key: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text("\(number)")
+            Text(number.formatted(.number.locale(locale)))
                 .font(.footnote.bold())
                 .foregroundStyle(.white)
                 .frame(width: 24, height: 24)

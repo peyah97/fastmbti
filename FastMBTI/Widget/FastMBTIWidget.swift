@@ -2,6 +2,29 @@ import WidgetKit
 import SwiftUI
 import FastMBTICore
 
+/// Reads the widget appex copy of `Localizable.strings` for the in-app
+/// language (`AppLanguageStore`), mirroring `ContextCopy` in the app:
+/// `String(localized:locale:)` does not switch the strings table.
+private enum WidgetCopy {
+    private static var cachedLocalizationName: String?
+    private static var cachedStrings: [String: String] = [:]
+
+    static func string(_ key: String) -> String {
+        let language = AppLanguageStore.current()
+        let name = language.isEnglish ? "en" : "zh-Hant"
+        if cachedLocalizationName != name {
+            cachedLocalizationName = name
+            cachedStrings =
+                Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: name)
+                    .flatMap { NSDictionary(contentsOfFile: $0) as? [String: String] } ?? [:]
+        }
+        if let value = cachedStrings[key] {
+            return value
+        }
+        return String(localized: String.LocalizationValue(key), locale: language.locale)
+    }
+}
+
 struct FastMBTIWidgetEntry: TimelineEntry {
     let date: Date
     let text: String
@@ -14,10 +37,9 @@ struct FastMBTIWidgetProvider: TimelineProvider {
 
     private func entry(for date: Date) -> FastMBTIWidgetEntry {
         guard let current = QuoteCycle.current(in: QuoteCycle.sharedDefaults(), context: context) else {
-            let en = AppLanguageStore.current().isEnglish
             return FastMBTIWidgetEntry(
                 date: date,
-                text: en ? "Finish the quiz for a quote a day." : "完成測驗後，每天一句等你。",
+                text: WidgetCopy.string("ui.widget.fallback"),
                 type: "",
                 isFallback: true
             )
@@ -39,7 +61,7 @@ struct FastMBTIWidgetProvider: TimelineProvider {
     }
 
     func placeholder(in context: WidgetKit.TimelineProviderContext) -> FastMBTIWidgetEntry {
-        FastMBTIWidgetEntry(date: Date(), text: "今天先不要當好人。", type: "INTJ", isFallback: false)
+        FastMBTIWidgetEntry(date: Date(), text: WidgetCopy.string("ui.widget.placeholder"), type: "INTJ", isFallback: false)
     }
 
     func getSnapshot(in context: WidgetKit.TimelineProviderContext, completion: @escaping (FastMBTIWidgetEntry) -> Void) {
@@ -106,24 +128,19 @@ private struct WidgetFallbackLink: ViewModifier {
 }
 
 private func widgetConfiguration(
-    displayName: LocalizedStringKey,
     context: FastMBTICore.Context
 ) -> some WidgetConfiguration {
     StaticConfiguration(kind: context.widgetKind, provider: FastMBTIWidgetProvider(context: context)) { entry in
         FastMBTIWidgetView(entry: entry)
     }
-    .configurationDisplayName(displayName)
-    .description(AppLanguageStore.current().isEnglish
-        ? "A quote a day, from your current lens."
-        : "每天一句，陪你認識自己的型。")
+    .configurationDisplayName(Text(verbatim: WidgetCopy.string("ui.widget.present.name")))
+    .description(Text(verbatim: WidgetCopy.string("ui.widget.present.description")))
     .supportedFamilies([.systemSmall, .systemMedium])
 }
 
 struct FastMBTIWidgetPresent: Widget {
     var body: some WidgetConfiguration {
-        widgetConfiguration(
-            displayName: AppLanguageStore.current().isEnglish ? "Present You" : "現在的你",
-            context: .present)
+        widgetConfiguration(context: .present)
     }
 }
 
@@ -152,7 +169,7 @@ private let previewENLongest = "Repair promised today, so I dislike being watche
 #Preview("Small · fallback", as: .systemSmall) {
     FastMBTIWidgetPresent()
 } timeline: {
-    FastMBTIWidgetEntry(date: Date(), text: "完成測驗後，每天一句等你。", type: "", isFallback: true)
+    FastMBTIWidgetEntry(date: Date(), text: WidgetCopy.string("ui.widget.fallback"), type: "", isFallback: true)
 }
 
 #Preview("Medium · zh longest", as: .systemMedium) {

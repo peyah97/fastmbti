@@ -49,7 +49,14 @@ final class QuizFlowUITests: XCTestCase {
     }
 
     private func progressText(_ count: Int, locale: String? = nil) throws -> String {
-        String(format: try localized("ui.context.progress", locale: locale), Int64(count))
+        let usedLocale = locale ?? self.locale!
+        return try localized("ui.context.progress", locale: locale)
+            .replacingOccurrences(of: "%@", with: count.formatted(.number.locale(Locale(identifier: usedLocale))))
+    }
+
+    private func stepText(_ step: Int) throws -> String {
+        try localized("ui.context.step")
+            .replacingOccurrences(of: "%@", with: step.formatted(.number.locale(Locale(identifier: locale))))
     }
 
     func testRootIsLocalizedInZhHant() throws {
@@ -137,7 +144,7 @@ final class QuizFlowUITests: XCTestCase {
         enterQuiz()
         XCTAssertEqual(
             app.staticTexts["quiz.contextStep"].label,
-            String(format: try localized("ui.context.step"), Int64(1))
+            try stepText(1)
         )
 
         for index in try XCTUnwrap(tree.path(to: "INTJ")) {
@@ -182,7 +189,7 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
         XCTAssertEqual(
             app.staticTexts["quiz.contextStep"].label,
-            String(format: try localized("ui.context.step"), Int64(1))
+            try stepText(1)
         )
         app.buttons["quiz.back"].tap()
         app.buttons["context.present.secondary"].tap()
@@ -292,10 +299,10 @@ final class QuizFlowUITests: XCTestCase {
         add(shortest)
     }
 
-    /// en / ja / ko with Dynamic Type `AccessibilityXL` as the concrete proxy
+    /// en / zh-Hant with Dynamic Type `AccessibilityXL` as the concrete proxy
     /// for the spec's "button +30%, title +40%" expansion check.
-    func testExpansionInThreeLocales() throws {
-        for current in ["en", "ja", "ko"] {
+    func testExpansionInTwoLocales() throws {
+        for current in ["en", "zh-Hant"] {
             let expanded = XCUIApplication()
             expanded.launchArguments = Self.arguments(for: current) + [
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
@@ -530,7 +537,7 @@ final class QuizFlowUITests: XCTestCase {
         )
         XCTAssertEqual(
             app.staticTexts["quiz.contextStep"].label,
-            String(format: try localized("ui.context.step"), Int64(3))
+            try stepText(3)
         )
     }
 

@@ -8,18 +8,20 @@ struct QuizView: View {
     let back: () -> Void
     let answer: (Int) -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         VStack(spacing: 24) {
             header
 
             if let node = engine.currentNode {
                 ViewThatFits {
-                    Text(String(localized: String.LocalizationValue(node.questionKey)))
+                    Text(ContextCopy.string(node.questionKey, locale: locale))
                         .font(.largeTitle.bold())
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text(String(localized: String.LocalizationValue(node.questionKey)))
+                    Text(ContextCopy.string(node.questionKey, locale: locale))
                         .font(.title.bold())
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
@@ -30,7 +32,7 @@ struct QuizView: View {
                         Button {
                             answer(index)
                         } label: {
-                            Text(String(localized: String.LocalizationValue(node.options[index].labelKey)))
+                            Text(ContextCopy.string(node.options[index].labelKey, locale: locale))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                         }
@@ -55,11 +57,11 @@ struct QuizView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(ContextCopy.string("ui.context.back"))
+            .accessibilityLabel(ContextCopy.string("ui.context.back", locale: locale))
             .accessibilityIdentifier("quiz.back")
 
             VStack(spacing: 4) {
-                Text(ContextCopy.string(context.titleKey))
+                Text(ContextCopy.string(context.titleKey, locale: locale))
                     .font(.subheadline.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -78,9 +80,9 @@ struct QuizView: View {
 
     private var stepText: String {
         if let step {
-            return ContextCopy.step(step)
+            return ContextCopy.step(step, locale: locale)
         }
-        return ContextCopy.string("ui.context.retake")
+        return ContextCopy.string("ui.context.retake", locale: locale)
     }
 }
 

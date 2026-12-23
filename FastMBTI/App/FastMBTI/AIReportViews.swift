@@ -288,7 +288,7 @@ struct AIReportView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(ContextCopy.string(titleKey)).font(.headline)
             ForEach(items, id: \.self) { item in
-                Text("• \(item)")
+                Text(verbatim: "• \(item)")
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
             }
