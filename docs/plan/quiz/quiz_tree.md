@@ -182,28 +182,28 @@
 | type.ISFJ.title | 很規律 | Creature of Habit | translated |
 | type.ISFJ.text | 很規律，也很會記得你。 | Routine, and I remember you. | translated |
 
-### 5.1 16 型 analysis（結果頁段落，2026-11-25 草稿）
+### 5.1 16 型 analysis（結果頁段落，2026-12-23 定稿，已進 catalog）
 
 > key：`type.<ID>.analysis`；結果頁翻卡後放在 4 字母／`title`／`text` 下面，不加「玩梗性格解析」標題。先定 zh-Hant；en 照同一語氣同步，不另增 key。全部保留原 `title`／`text` 的梗再延伸。
 
-| key | analysis（zh-Hant） |
-|---|---|
-| `type.INTJ.analysis` | 先把結局想完，才允許自己有情緒。你不是冷，是已經把三步之後的路排好了；別人臨時改計畫，你會在心裡默默重算一次。浪漫通常遲到，但承諾很少失信。 |
-| `type.ISTP.analysis` | 話少是因為手先動了。你對結構有種直覺，看到東西就想拆開看它怎麼跑；別人還在解釋，你已經修好。要你講第三次同一件事，會比拆壞東西還痛苦。 |
-| `type.INTP.analysis` | 腦袋永遠開著好幾個分頁。一個問題進來，你會先拆成三條路，再順手挖一條兔子洞；做到一半跑去查量子力學不是分心，是腦袋在伸懶腰。最怕有人喊「先別想了」。 |
-| `type.INFJ.analysis` | 你常常先感覺到氣氛不對，才聽見有人開口。答案其實早就放在那裡，只是你等一個合適的時機再說。別人以為你讀心，其實你只是把沒說出口的部分也算進去了。 |
-| `type.INFP.analysis` | 感受永遠比理由先到。你會為一句話難過很久，但哭完還是願意留台階給對方；你對世界很軟，對自己的底線卻很硬。被說「想太多」時，你會笑一下，然後繼續想。 |
-| `type.ENTP.analysis` | 你反對的向來不是題目，而是太早被定下來的答案。別人還在點頭，你已經找到旁邊那條沒人走的縫；辯完不代表你站對面，只是你不想讓爛理由舒服地活著。 |
-| `type.ENFP.analysis` | 你把日子過成故事，連小事都要有象徵意義。熱情很容易傳染，別人常被你拉進新的劇本；但行程表若排得太滿，你會像被剪掉台詞的主角，需要一點留白。 |
-| `type.ENTJ.analysis` | 不是沒有感覺，是先把路線排完了再說。混亂一進來，你就自動把它切成步驟；會議沒有結論會比你忘記吃飯更難受。直接不等於冷漠，只是你把心疼放在後面。 |
-| `type.ESTP.analysis` | 你相信先試了才知道。規則在你手裡是參考用，心跳才是真的；臨場反應快到別人還在讀說明書。最怕被關在原地等——不是不能等，是等的時候場合都過去了。 |
-| `type.ESFP.analysis` | 冷場三秒你就受不了，會立刻把自己丟進去救場。你不一定記得課本，但記得誰今天心情不好；跟你在一起的人通常會多笑幾次。要你安靜配合，等於要你把開關關掉。 |
-| `type.ISFP.analysis` | 自己的節奏比外界重要。安靜不是無聊，是你正在用自己的味道過日子；被臨時拉去社交，你會去，但心裡還想著下一集。不熱絡不代表不在意，你只是把記得放在行動裡。 |
-| `type.ESTJ.analysis` | 規則對你來說是讓大家不亂的工具。混亂一進門就被你排序，別人還在抱怨，你已經把分工表寫好；有人不照規則走會比你遲到更煩。話直，但事情你會扛起來。 |
-| `type.ISTJ.analysis` | 說過的就算數，這是你對世界的禮貌。承諾很少打折，標準突然被改才會讓你皺眉；你不高興時通常不吵，只是默默把清單重寫一次。不黏人，但一直在。 |
-| `type.ENFJ.analysis` | 你先照顧到沒被看見的人，才輪到自己。氣氛裡的空白你補得很快，別人隨口說的話你會記很久；但也別把自己當成許願池——你也需要有人問你今天還好嗎。 |
-| `type.ESFJ.analysis` | 關係順了，事情就順。你記得誰不愛香菜、誰上次被漏掉，先問候再問事情是你的本能；被排除在群組外會比漏掉訊息更難受。你的分數不在考卷，在別人覺得被記得。 |
-| `type.ISFJ.analysis` | 規律是你的溫柔，不是框架的束縛。別人的小習慣你都記得，反而自己的行程被改會亂掉；你不太說「我記得」，但東西早就準備好了。安靜，可是很長情。 |
+| key | analysis（zh-Hant） | analysis（en） |
+|---|---|---|
+| `type.INTJ.analysis` | 先把結局想完，才允許自己有情緒。你不是冷，是已經把三步之後的路排好了；別人臨時改計畫，你會在心裡默默重算一次。浪漫通常遲到，但承諾很少失信。 | You picture the ending first, then allow yourself to feel anything. You're not cold — you've already mapped three steps ahead; when plans change last-minute, you quietly recalculate. Romance usually runs late, but your promises rarely do. |
+| `type.ISTP.analysis` | 話少是因為手先動了。你對結構有種直覺，看到東西就想拆開看它怎麼跑；別人還在解釋，你已經修好。要你講第三次同一件事，會比拆壞東西還痛苦。 | You say little because your hands move first. You sense how things are built and want to take them apart to see them run; while others are still explaining, you've already fixed it. Explaining the same thing a third time hurts more than breaking it. |
+| `type.INTP.analysis` | 腦袋永遠開著好幾個分頁。一個問題進來，你會先拆成三條路，再順手挖一條兔子洞；做到一半跑去查量子力學不是分心，是腦袋在伸懶腰。最怕有人喊「先別想了」。 | Your brain always has several tabs open. A question comes in, you split it into three paths, then dig a rabbit hole on the side; drifting off to look up quantum mechanics isn't distraction — your brain is stretching. Your nightmare is someone saying 'stop thinking.' |
+| `type.INFJ.analysis` | 你常常先感覺到氣氛不對，才聽見有人開口。答案其實早就放在那裡，只是你等一個合適的時機再說。別人以為你讀心，其實你只是把沒說出口的部分也算進去了。 | You often sense the mood is off before anyone speaks. The answer was already there — you were just waiting for the right moment to say it. People think you read minds; really, you counted the part nobody said out loud too. |
+| `type.INFP.analysis` | 感受永遠比理由先到。你會為一句話難過很久，但哭完還是願意留台階給對方；你對世界很軟，對自己的底線卻很硬。被說「想太多」時，你會笑一下，然後繼續想。 | Feelings always arrive before reasons. One sentence can ache for days, yet after the tears you still leave the other person a way back down. You're soft with the world, hard on your own bottom line. Told you 'overthink too much'? You smile — and keep thinking. |
+| `type.ENTP.analysis` | 你反對的向來不是題目，而是太早被定下來的答案。別人還在點頭，你已經找到旁邊那條沒人走的縫；辯完不代表你站對面，只是你不想讓爛理由舒服地活著。 | You never really oppose the question — you oppose answers settled too early. While everyone nods, you've found the crack nobody walked through. Arguing doesn't put you across the table; you just won't let a bad reason live comfortably. |
+| `type.ENFP.analysis` | 你把日子過成故事，連小事都要有象徵意義。熱情很容易傳染，別人常被你拉進新的劇本；但行程表若排得太滿，你會像被剪掉台詞的主角，需要一點留白。 | You live your days like a story — even small things need meaning. Your energy is contagious; people keep getting pulled into your next scene. But pack the schedule too tight and you feel like a lead whose lines got cut. You need some breathing room. |
+| `type.ENTJ.analysis` | 不是沒有感覺，是先把路線排完了再說。混亂一進來，你就自動把它切成步驟；會議沒有結論會比你忘記吃飯更難受。直接不等於冷漠，只是你把心疼放在後面。 | It's not that you feel nothing — you lay out the route first, then talk. Chaos walks in and you automatically chop it into steps; a meeting with no conclusion stings more than forgetting lunch. Direct isn't cold; you just put the caring later in the queue. |
+| `type.ESTP.analysis` | 你相信先試了才知道。規則在你手裡是參考用，心跳才是真的；臨場反應快到別人還在讀說明書。最怕被關在原地等——不是不能等，是等的時候場合都過去了。 | You trust trying over knowing. Rules are just references in your hands; your heartbeat is the real thing. Your reflexes fire while everyone's still reading the manual. Worst fear: stuck waiting in place — not that you can't wait, but by then the moment has passed. |
+| `type.ESFP.analysis` | 冷場三秒你就受不了，會立刻把自己丟進去救場。你不一定記得課本，但記得誰今天心情不好；跟你在一起的人通常會多笑幾次。要你安靜配合，等於要你把開關關掉。 | Three seconds of dead air and you're already jumping in to save it. You may forget the textbook, but you remember who's having a bad day; people around you usually laugh a little more. Asking you to sit quietly is asking you to switch yourself off. |
+| `type.ISFP.analysis` | 自己的節奏比外界重要。安靜不是無聊，是你正在用自己的味道過日子；被臨時拉去社交，你會去，但心裡還想著下一集。不熱絡不代表不在意，你只是把記得放在行動裡。 | Your own rhythm beats the outside world's. Quiet isn't boredom — you're living life at your own flavor. Dragged to socialize last-minute, you go, but your mind's already on the next episode. Not warm and chatty doesn't mean you don't care; you keep your caring in actions. |
+| `type.ESTJ.analysis` | 規則對你來說是讓大家不亂的工具。混亂一進門就被你排序，別人還在抱怨，你已經把分工表寫好；有人不照規則走會比你遲到更煩。話直，但事情你會扛起來。 | Rules, to you, are tools that keep everyone from chaos. Disorder walks in and gets sorted by you; while others complain, you've already written the task list. Someone ignoring the rules annoys you more than being late. Blunt words — but you'll shoulder the work. |
+| `type.ISTJ.analysis` | 說過的就算數，這是你對世界的禮貌。承諾很少打折，標準突然被改才會讓你皺眉；你不高興時通常不吵，只是默默把清單重寫一次。不黏人，但一直在。 | Once you say it, it counts — that's your politeness to the world. Your promises rarely get discounts; only a sudden rule change makes you frown. Unhappy, you usually don't argue — you just quietly rewrite the checklist. Not clingy, but always there. |
+| `type.ENFJ.analysis` | 你先照顧到沒被看見的人，才輪到自己。氣氛裡的空白你補得很快，別人隨口說的話你會記很久；但也別把自己當成許願池——你也需要有人問你今天還好嗎。 | You take care of the unseen person first — yourself comes later. You fill the silences in a room fast, and remember offhand remarks for ages. But don't turn yourself into a wishing well; you need someone to ask how your day was too. |
+| `type.ESFJ.analysis` | 關係順了，事情就順。你記得誰不愛香菜、誰上次被漏掉，先問候再問事情是你的本能；被排除在群組外會比漏掉訊息更難受。你的價值不在考卷，在別人覺得被記得。 | When relationships run smoothly, things do too. You remember who hates cilantro and who got left out last time; greeting first, business second — that's instinct. Being left out of the group chat hurts more than missing a message. Your worth isn't on any exam; it's in people feeling remembered. |
+| `type.ISFJ.analysis` | 規律是你的溫柔，不是框架的束縛。別人的小習慣你都記得，反而自己的行程被改會亂掉；你不太說「我記得」，但東西早就準備好了。安靜，可是很長情。 | Routine is your tenderness, not a cage. You remember everyone's little habits, yet your own schedule getting changed throws you off. You rarely say 'I remember,' but everything was already prepared. Quiet — yet devoted for the long haul. |
 
 ## 6. 敏感詞替換表
 
@@ -231,12 +231,13 @@
 - 所有 ⚠️ 已清除（2026-11-20）。
 - 字面翻譯、平淡、官方語氣已重寫。
 - 敏感詞再掃：`en` 無藥物/性暗示，`ja`/`ko` 無歧視語感。
-- `en`/`zh-Hant` 已進 String Catalog（266 key，全 en/zh-Hant）；待補 16 段 `type.<ID>.analysis` 到 282 key。生成卡實機截圖另見 `todolist.md` §12。
+- `en`/`zh-Hant` 已進 String Catalog（282 key，全 en/zh-Hant），含 16 段 `type.<ID>.analysis`（2026-12-23，紅線掃描通過）。
+生成卡實機截圖另見 `todolist.md` §12。
 
 ## 9. 統計
 
 - 題庫 key 數：**89**
-- String Catalog 現況：**266**（全 `en`/`zh-Hant`，含 widget 4 key）；加 16 段 `type.<ID>.analysis` 後 **282**
+- String Catalog 現況：**282**（全 `en`/`zh-Hant`，含 widget 4 key 與 16 段 `type.<ID>.analysis`）
 - node 題目 `tree.*.q`：20
 - 選項 `tree.*.o*`：37
 - 型別 `type.*`：32（16 型 × title/text）＋16 analysis = 48

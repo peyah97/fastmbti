@@ -51,8 +51,8 @@
 - [ ] `ImageRenderer` + `.environment(\.locale, …)`，不預存英文 PNG
 - [ ] 翻譯流程走 `xcstrings` → `XLIFF` → `TranslationSession` → 人工複核
 - [ ] 商品頁 2 語（subtitle／描述／keywords 各自寫，不直翻）
-- [ ] 16 段 `type.<ID>.analysis`（zh-Hant）＋紅線掃描
-- [ ] `type.<ID>.analysis` en 同步；catalog 到 169 key
+- [x] 16 段 `type.<ID>.analysis`（zh-Hant）＋紅線掃描
+- [x] `type.<ID>.analysis` en 同步；catalog 到 282 key
 
 ## 4 決策樹與畫面（W1）
 
@@ -147,8 +147,8 @@
 
 - [x] 20 node、18 路徑、16 型全可達
 - [x] 89 key en/zh-Hant 完成（ja/ko 143 key 已刪，不上架）、敏感詞全替換
-- [ ] 16 段 `type.<ID>.analysis` 紅線掃描（無 MBTI／精準／很準）
-- [ ] 266 key 現況 → 加 16 analysis → 282 key 進 catalog
+- [x] 16 段 `type.<ID>.analysis` 紅線掃描（無 MBTI／精準／很準）
+- [x] 266 key 現況 → 加 16 analysis → 282 key 進 catalog
 - [ ] 結果頁翻卡＋分析段落實機截圖
 
 ## 13 widget（逐步驟見 `widget.md`）
