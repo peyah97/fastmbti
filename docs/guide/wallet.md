@@ -15,7 +15,7 @@
 - 簽章端：**Cloudflare Worker 即時簽**（`scripts/worker-sign/`，name `fastmbti-pass-worker`，帳號已寫入 `wrangler.toml` 的 `account_id`）。私鑰／憑證只放 Worker secrets，App 不含私鑰；Worker stateless，簽完不留檔、不寫 log 內文。
 - Worker 讀圖：CloudKit **server-to-server ECDSA P-256 key** 簽 `records/lookup` 請求（`{date}:{base64(sha256(body))}:{subpath}` → DER），拿短效 asset URL 後抓 bytes（網路等待不算 CPU）。
 - 簽章流程：收 `{combo, name, generatedAt}` → 驗 combo 格式（1–3 型）→ 組 `pass.json` → SHA-1 `manifest.json` → `@swapnanildhol/passkit-pkcs7-signature` 簽 PKCS#7 → `fflate` ZIP `level:0` → 回 `application/vnd.apple.pkpass`。`serialNumber = FASTMBTI-{combo}` 固定，同 combo 同 serial 重發即覆蓋，不換號。
-- 憑證鐵律（2026-12-17 實測教訓）：必須用 Apple 核發的 **Pass Type ID certificate + 對應私鑰 + Apple WWDR G4**。Worker secrets 一度誤放 Bench 自簽憑證，真機直接拒絕所有 pass（檔案開不到）；換真憑證後同一檔案即成功。真憑證來源：`~/.keys/fastmbti-pass/pass.pem`（cert）+ `pass.key` 轉 PKCS#8；WWDR G4 從 Apple PKI 官方頁下載（Keychain 只有 G3/G5/G6）。
+- 憑證鐵律（2026-12-17 實測教訓）：必須用 Apple 核發的 **Pass Type ID certificate + 對應私鑰 + Apple WWDR G4**。Worker secrets 一度誤放 Bench 自簽憑證，真機直接拒絕所有 pass（檔案開不到）；換真憑證後同一檔案即成功。真憑證來源：`~/.keys/fastmbti-pass/pass.pem`（cert）+ `pass.key` 轉 PKCS#8；WWDR G4 從 Apple PKI 官方頁下載（Keychain 只有 G3/G5/G6）。本機 `wrangler dev` 用 `scripts/worker-sign/.dev.vars`（gitignore、權限 600），須含 `CK_*`＋真憑證三件，來源同上與 `~/.keys/fastmbti-cloudkit/eckey8.pem`（`CK_KEY_ID` 見 `ids.md` §7）；Bench 自簽僅供 `bench.mjs` 計時，不可測 `/sign`（2026-12-23 同步完成並驗證）。
 - 成本：Apple $99/年；CloudKit 配額內 $0；Workers 目前 Free $0（冷啟動 CPU 超 10ms 上限風險，失敗再改 Paid $5/月）。
 
 ## Pass 內容定版
@@ -29,7 +29,7 @@
 
 ## 圖片管線定版
 
-- 母檔：`out/stage1/{TYPE}.jpg`（16）+ `out/stage2_matrix/{PAST}/MBTI_{PRESENT}x{PAST}.jpg`（256），Collage 風格、無文字/字母/QR、主體中央、底色紙紋延伸四周。母檔為 JPG 只存本地 `out/`（gitignore），不再上傳任何 JPG 到 Apple。
+- 母檔：`out/stage1/{TYPE}.jpg`（16）+ `out/stage2_matrix/{PAST}/MBTI_{PRESENT}x{PAST}.jpg`（256），Collage 風格、無文字/字母/QR、主體中央、底色紙紋延伸四周。母檔為 JPG 只存本地 `out/`（gitignore），不再上傳任何 JPG 到 Apple；2026-12-19 決定原樣保留（不刪不封存）作重轉來源，CloudKit 已全量 PNG 化並真機驗證通過。
 - 轉檔：`scripts/convert_pass_pngquant.py` — 中心裁 4:5 → Lanczos 精確縮放 358×448／716×896／1074×1344 → **pngquant 256 色**（`--quality=80-100 --speed 1`，libimagequant 抖動；Pillow FASTOCTREE 的 Q256 在漸層有斷層，已淘汰）→ `oxipng -o 4 --strip all`（再省 ~19%）。產出 `out/pass_assets_png/{recordName}/artwork*.png` 共 816 檔 + `shared-icons/icon*.png`（38/76/114，源自最終 logo 母檔 `AppIcon-1024.png`，2026-12-19 定版）；全量 318.5MB、每筆 avg 1.17MB。
 - 上傳：`scripts/upload-pass-artwork.mjs` 直傳 PNG（不經 sips），原地 update 覆蓋舊資產；`--force` 繞過 skip；`--with-icons` 才傳 icons（預設跳過；換版現有 record 需 `--force`，只傳 icons 用 `--limit 0 --force --with-icons`）。CloudKit 現況：256 筆 artwork + icons 皆真 PNG（2026-12-17 全量完成，`INTP-ESTP` 一筆網路失敗已單獨重試成功）；`shared-icons` 已於 2026-12-19 換為最終 logo 並驗證 Production Worker 簽章內嵌一致。
 - 圖版定版（C 案，2026-12-18 真機確認）：原圖全屏不裁不縮、不壓變形、無模糊填補；底部 primary fields 面板為系統半透明毛玻璃材質，雙腳在其後方半透可見。已試並淘汰：等比縮小+模糊底（非全屏）、垂直壓扁（變形）、裁切特寫（完整人偶不見）。
@@ -46,7 +46,7 @@
 ## 隱私與 IAP 定版
 
 - 加入 Wallet 時玩家名字傳到 Worker 用於簽章（User Content）；Worker 不保留、不存 pass 本體。App Privacy 須如實勾 User Content，不能寫「資料不離機」。
-- `PrivacyInfo.xcprivacy` 已宣告 `OtherUserContent`（not linked/not tracking）+ UserDefaults `CA92.1`；ASC 標籤待送審前填（見 plan/todolist）。
+- `PrivacyInfo.xcprivacy` 已宣告 `OtherUserContent`（not linked/not tracking）+ UserDefaults `CA92.1`（2026-12-23 補入並 lint 通過，下次 build 帶入）；ASC App Privacy 標籤已於 2026-12-23 發布（Device ID／Advertising Data／Diagnostics／Other User Content，皆 Not Linked、Not Tracking，見 `launch.md` B4），Review Notes 待送審前補（見 `add-to-wallet.md`）。
 - 結果型別與配方只存本機；**不做 CloudKit private DB 配方還原**（2026-12-19 決定）：刪 App 後本機資料一併消失，需重測，與 `spec.md` 資料列一致。未來版本如需再議。
 
 ## 驗證紀錄（2026-12-17/18）
@@ -56,6 +56,7 @@
 - 2026-12-19 logo 定版：B 案母檔 1024×1024 RGB 無 alpha（母檔銳度驗證後微銳化）；`AppIcon.appiconset` 13 檔已覆蓋；pass icons 38/76/114 以同管線 pngquant+oxipng 產出，`--limit 0 --force --with-icons` 只換 `shared-icons` 1 筆（artwork 未動）；Production Worker `/sign` INTJ 實測 HTTP 200 含 `signature`，pass 內 3 icon SHA-1 與本機一致、manifest 全對。
 - 2026-12-19 Wallet 卡面 logo＋App 圖卡 logo：lockup 改 doll-only（透明底、去 `fastmbti` 字）內嵌 Worker 部署（Version `3e56299b`），Production `/sign` 驗證 lockup hash 全一致；iOS 27 真機 poster 卡面見 doll 於左上角、與右上型別字對齊（使用者確認）。同日 App 內生成圖卡（`CardRenderer.render`）加右下角 `Logo` tile，真機確認可見。
 - 2026-12-19 前排 label 定版：poster 三欄 label 改字面 `NAME`／`TYPE NOW`／`CTX`（不用 `*_LABEL` key），Worker 部署 `b27d15d8`，真機確認；右上 header（完整組合）與底部 `TYPE NOW`（第一型）並存，不砍。
+- 2026-12-23 本機 `.dev.vars` 同步 Production 真憑證後，`wrangler dev --local` `/sign` 單型 `INTJ` 與雙型 `INTJ-ISTP` 實測 HTTP 200，manifest 15/15 hash 全對，artwork bytes 與本地 PNG 一致，內嵌 Pass Type ID + WWDR G4 鏈正確。
 - 飛航模式離線加入：彈窗文案與定義一致。
 - 未驗：三型（stage3 暫定）。雙型 App 內加入：2026-12-23 使用者真機驗證通過（加入/換卡無問題）。`generic` fallback 依 2026-12-19 決定不再驗證（結構已實作，接受風險）。
 - B3/IAP 沙盒實測（2026-12-19）：ASC 商品 `com.fastmbti.remove_ads` 建立（CREATED，隨版本送審）；Xcode 直測（scheme 暫移除本機 `.storekit` 引用，測後已還原）沙盒購買成功；刪 App→重裝啟動即自動同步權益（不需手動 Restore，Restore 按鈕保留供手動同步與 3.1.1 合規）；AI 報告生成通。過程修正：Worker 交易驗證先查正式端點遇 401 中斷、未試沙盒端點（`apple api http 401`）→ 改沙盒優先＋401 續試並部署；`ALLOW_SANDBOX_IAP` 測後已關閉並重新部署（正式拒絕沙盒交易）。另修 `transactionId` 快照競態：表單改為生成時即時讀取 `store.transactionId`。
