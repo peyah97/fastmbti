@@ -15,6 +15,7 @@ public struct ResultType: Codable, Sendable, Equatable {
     public let id: String
     public let titleKey: String
     public let textKey: String
+    public let analysisKey: String
 }
 
 public struct QuizTree: Codable, Sendable {

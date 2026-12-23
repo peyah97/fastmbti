@@ -17,63 +17,133 @@ struct ResultView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var flipAngle: Double = 0
+
+    private var flipDisabled: Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-uiTestDisableAnimations") {
+            return true
+        }
+        #endif
+        return reduceMotion
+    }
 
     var body: some View {
-        VStack(spacing: 16) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(ContextCopy.string(context.titleKey, locale: locale))
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("result.contextTitle")
+        if flipDisabled {
+            frontContent
+        } else {
+            ZStack {
+                cardBack
+                    .rotation3DEffect(.degrees(flipAngle), axis: (x: 0, y: 1, z: 0))
+                    .opacity(flipAngle < 90 ? 1 : 0)
+                    .accessibilityHidden(true)
 
-                Spacer(minLength: 8)
-
-                Text(ContextCopy.progress(completedCount, locale: locale))
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("result.contextProgress")
+                frontContent
+                    .rotation3DEffect(.degrees(flipAngle - 180), axis: (x: 0, y: 1, z: 0))
+                    .opacity(flipAngle < 90 ? 0 : 1)
+                    .allowsHitTesting(flipAngle >= 90)
             }
+            .onAppear {
+                withAnimation(.easeInOut(duration: 0.6)) {
+                    flipAngle = 180
+                }
+            }
+        }
+    }
 
-            Text(result.id)
-                .font(.system(size: 56, weight: .black, design: .rounded))
-                .accessibilityIdentifier("result.\(result.id)")
-                .background {
-                    GeometryReader { geometry in
-                        Color.clear.preference(
-                            key: ResultTypeFrameKey.self,
-                            value: geometry.frame(in: .named("root"))
-                        )
-                    }
+    private var frontContent: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(ContextCopy.string(context.titleKey, locale: locale))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("result.contextTitle")
+
+                    Spacer(minLength: 8)
+
+                    Text(ContextCopy.progress(completedCount, locale: locale))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("result.contextProgress")
                 }
 
-            ViewThatFits {
-                Text(ContextCopy.string(result.titleKey, locale: locale))
-                    .font(.title2.bold())
-                    .multilineTextAlignment(.center)
+                Text(result.id)
+                    .font(.system(size: 56, weight: .black, design: .rounded))
+                    .accessibilityIdentifier("result.\(result.id)")
+                    .background {
+                        GeometryReader { geometry in
+                            Color.clear.preference(
+                                key: ResultTypeFrameKey.self,
+                                value: geometry.frame(in: .named("root"))
+                            )
+                        }
+                    }
 
-                Text(ContextCopy.string(result.titleKey, locale: locale))
-                    .font(.headline)
+                ViewThatFits {
+                    Text(ContextCopy.string(result.titleKey, locale: locale))
+                        .font(.title2.bold())
+                        .multilineTextAlignment(.center)
+
+                    Text(ContextCopy.string(result.titleKey, locale: locale))
+                        .font(.headline)
+                        .multilineTextAlignment(.center)
+                }
+
+                Text(ContextCopy.string(result.textKey, locale: locale))
+                    .font(.body)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(ContextCopy.string(result.analysisKey, locale: locale))
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("result.analysis")
+
+                Text(ContextCopy.string("ui.disclaimer", locale: locale))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("result.disclaimer")
+
+                actions
             }
-
-            Text(ContextCopy.string(result.textKey, locale: locale))
-                .font(.body)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text(ContextCopy.string("ui.disclaimer", locale: locale))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("result.disclaimer")
-
-            actions
+            .padding(.horizontal)
+            .padding(.bottom)
+            .padding(.top, 24)
+            .frame(maxWidth: .infinity)
         }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private var cardBack: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(.regularMaterial)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
+                }
+
+            VStack(spacing: 12) {
+                Text(verbatim: "?")
+                    .font(.system(size: 72, weight: .black, design: .rounded))
+                    .foregroundStyle(.secondary)
+
+                Text(verbatim: "fast mbti")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal)
         .padding(.bottom)
         .padding(.top, 24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder

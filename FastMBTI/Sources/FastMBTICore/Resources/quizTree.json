@@ -274,82 +274,98 @@
     {
       "id": "INTJ",
       "titleKey": "type.INTJ.title",
-      "textKey": "type.INTJ.text"
+      "textKey": "type.INTJ.text",
+      "analysisKey": "type.INTJ.analysis"
     },
     {
       "id": "ISTP",
       "titleKey": "type.ISTP.title",
-      "textKey": "type.ISTP.text"
+      "textKey": "type.ISTP.text",
+      "analysisKey": "type.ISTP.analysis"
     },
     {
       "id": "INTP",
       "titleKey": "type.INTP.title",
-      "textKey": "type.INTP.text"
+      "textKey": "type.INTP.text",
+      "analysisKey": "type.INTP.analysis"
     },
     {
       "id": "INFJ",
       "titleKey": "type.INFJ.title",
-      "textKey": "type.INFJ.text"
+      "textKey": "type.INFJ.text",
+      "analysisKey": "type.INFJ.analysis"
     },
     {
       "id": "INFP",
       "titleKey": "type.INFP.title",
-      "textKey": "type.INFP.text"
+      "textKey": "type.INFP.text",
+      "analysisKey": "type.INFP.analysis"
     },
     {
       "id": "ENTP",
       "titleKey": "type.ENTP.title",
-      "textKey": "type.ENTP.text"
+      "textKey": "type.ENTP.text",
+      "analysisKey": "type.ENTP.analysis"
     },
     {
       "id": "ENFP",
       "titleKey": "type.ENFP.title",
-      "textKey": "type.ENFP.text"
+      "textKey": "type.ENFP.text",
+      "analysisKey": "type.ENFP.analysis"
     },
     {
       "id": "ENTJ",
       "titleKey": "type.ENTJ.title",
-      "textKey": "type.ENTJ.text"
+      "textKey": "type.ENTJ.text",
+      "analysisKey": "type.ENTJ.analysis"
     },
     {
       "id": "ESTP",
       "titleKey": "type.ESTP.title",
-      "textKey": "type.ESTP.text"
+      "textKey": "type.ESTP.text",
+      "analysisKey": "type.ESTP.analysis"
     },
     {
       "id": "ESFP",
       "titleKey": "type.ESFP.title",
-      "textKey": "type.ESFP.text"
+      "textKey": "type.ESFP.text",
+      "analysisKey": "type.ESFP.analysis"
     },
     {
       "id": "ISFP",
       "titleKey": "type.ISFP.title",
-      "textKey": "type.ISFP.text"
+      "textKey": "type.ISFP.text",
+      "analysisKey": "type.ISFP.analysis"
     },
     {
       "id": "ESTJ",
       "titleKey": "type.ESTJ.title",
-      "textKey": "type.ESTJ.text"
+      "textKey": "type.ESTJ.text",
+      "analysisKey": "type.ESTJ.analysis"
     },
     {
       "id": "ISTJ",
       "titleKey": "type.ISTJ.title",
-      "textKey": "type.ISTJ.text"
+      "textKey": "type.ISTJ.text",
+      "analysisKey": "type.ISTJ.analysis"
     },
     {
       "id": "ENFJ",
       "titleKey": "type.ENFJ.title",
-      "textKey": "type.ENFJ.text"
+      "textKey": "type.ENFJ.text",
+      "analysisKey": "type.ENFJ.analysis"
     },
     {
       "id": "ESFJ",
       "titleKey": "type.ESFJ.title",
-      "textKey": "type.ESFJ.text"
+      "textKey": "type.ESFJ.text",
+      "analysisKey": "type.ESFJ.analysis"
     },
     {
       "id": "ISFJ",
       "titleKey": "type.ISFJ.title",
-      "textKey": "type.ISFJ.text"
+      "textKey": "type.ISFJ.text",
+      "analysisKey": "type.ISFJ.analysis"
     }
   ]
 }

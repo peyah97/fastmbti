@@ -351,25 +351,38 @@ final class QuizFlowUITests: XCTestCase {
             expanded.launch()
             enterQuiz(in: expanded)
             let longestType = try XCTUnwrap(tree.types.max {
-                value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count
-                    < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count
+                value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count + value($0.analysisKey, locale: current).count
+                    < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count + value($1.analysisKey, locale: current).count
             })
             for index in try XCTUnwrap(tree.path(to: longestType.id)) {
                 expanded.buttons["option.\(index)"].tap()
             }
             let title = value(longestType.titleKey, locale: current)
             let text = value(longestType.textKey, locale: current)
+            let analysis = value(longestType.analysisKey, locale: current)
             assertFits(expanded.staticTexts[title], label: title, in: expanded, "\(current) result title")
             assertFits(expanded.staticTexts[text], label: text, in: expanded, "\(current) result text")
+            let analysisElement = expanded.staticTexts["result.analysis"]
+            XCTAssertTrue(analysisElement.waitForExistence(timeout: 5), "\(current) result analysis missing")
+            XCTAssertEqual(analysisElement.label, analysis, "\(current) result analysis changed")
+
+            // At AccessibilityXL the result page scrolls; bring the
+            // analysis bottom and retake button into view before fitting.
+            for _ in 0..<3 where !expanded.buttons["result.retake"].isHittable {
+                expanded.swipeUp()
+            }
+            // After scrolling to the bottom the tall analysis paragraph
+            // can extend above the viewport; fit-check the retake button
+            // here and rely on frame ordering for the overlap check.
             assertFits(
                 expanded.buttons["result.retake"],
                 label: value("ui.context.retake", locale: current), in: expanded,
                 "\(current) retake button"
             )
             XCTAssertLessThanOrEqual(
-                expanded.staticTexts[text].frame.maxY,
+                analysisElement.frame.maxY,
                 expanded.buttons["result.retake"].frame.minY + 1,
-                "\(current) result text overlaps retake button"
+                "\(current) result analysis overlaps retake button"
             )
             expanded.terminate()
         }
@@ -417,8 +430,8 @@ final class QuizFlowUITests: XCTestCase {
             enterQuiz(in: expanded)
 
             let longestType = try XCTUnwrap(tree.types.max {
-                value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count
-                    < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count
+                value($0.titleKey, locale: current).count + value($0.textKey, locale: current).count + value($0.analysisKey, locale: current).count
+                    < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count + value($1.analysisKey, locale: current).count
             })
             for index in try XCTUnwrap(tree.path(to: longestType.id)) {
                 expanded.buttons["option.\(index)"].tap()
@@ -428,6 +441,9 @@ final class QuizFlowUITests: XCTestCase {
             resultShot.lifetime = .keepAlways
             add(resultShot)
 
+            for _ in 0..<3 where !expanded.staticTexts["result.disclaimer"].isHittable {
+                expanded.swipeUp()
+            }
             assertFits(
                 expanded.staticTexts["result.disclaimer"],
                 label: value("ui.disclaimer", locale: current), in: expanded,
@@ -739,6 +755,7 @@ private struct QuizTreeFixture: Decodable {
         let id: String
         let titleKey: String
         let textKey: String
+        let analysisKey: String
     }
 
     func node(id: String) -> Node? {
