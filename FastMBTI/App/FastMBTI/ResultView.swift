@@ -43,9 +43,10 @@ struct ResultView: View {
                     .rotation3DEffect(.degrees(flipAngle - 180), axis: (x: 0, y: 1, z: 0))
                     .opacity(flipAngle < 90 ? 0 : 1)
                     .allowsHitTesting(flipAngle >= 90)
+                    .accessibilityHidden(flipAngle < 90)
             }
             .onAppear {
-                withAnimation(.easeInOut(duration: 0.6)) {
+                withAnimation(.easeInOut(duration: 1.2).delay(0.35)) {
                     flipAngle = 180
                 }
             }
@@ -123,20 +124,22 @@ struct ResultView: View {
     private var cardBack: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.regularMaterial)
+                .fill(Color(.systemBackground))
                 .overlay {
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
+                        .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1)
                 }
 
-            VStack(spacing: 12) {
-                Text(verbatim: "?")
-                    .font(.system(size: 72, weight: .black, design: .rounded))
-                    .foregroundStyle(.secondary)
+            VStack(spacing: 16) {
+                Image("Logo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 180, height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 
                 Text(verbatim: "fast mbti")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .foregroundStyle(.primary)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
