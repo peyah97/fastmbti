@@ -60,6 +60,4 @@
 
 ### 7.3 帳號與法務
 
-> 已完成：`Admin`／`Account Holder`、網域＋靜態落地頁、隱私政策頁＋服務條款頁（2 語）、`EU DSA` 已宣告 `non-trader`；值與網址見 `ids.md` §7，勾選見 `todolist.md` §1。
-
-1. `site/privacy.html` 補 Wallet 與 AI 例外並部署驗證：加入 Wallet 的暱稱、AI 報告表單資料傳 Cloudflare Worker 且不留檔；頁面不寫絕對「不收集／never uploaded」（定案見 `docs/guide/wallet.md` 隱私與 IAP 定版，欄位見 `todolist.md` §8 標籤）。
+> 已完成：`Admin`／`Account Holder`、網域＋靜態落地頁、隱私政策頁＋服務條款頁（2 語）、`EU DSA` 已宣告 `non-trader`、`site/privacy.html` Wallet/AI 例外條款已補並部署驗證（2026-12-26，live `/privacy` zh/en；定案見 `docs/guide/wallet.md` 隱私與 IAP 定版）；值與網址見 `ids.md` §7，勾選見 `todolist.md` §1。

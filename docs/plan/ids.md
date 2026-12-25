@@ -112,7 +112,7 @@
 - `IAP` = `com.fastmbti.remove_ads`（`$2.99`；去廣告＋性格對照報告＋AI 個人化報告（每日 3 次／每月 20 次配額）＋全 16 型解鎖；Wallet 不另收費；2026-12-19 定案）
 - 本機記錄：三脈絡結果／`unlockedTypes`／`walletAddedTypes` 存 `UserDefaults`；無帳號，重開有記錄，刪 App 消失；報告可存圖，IAP 用 `AppStore.sync()` restore 資格
 - 網域 = `https://fastmbti.nobaggage2rome.com`（2026-11-25 已上線）；`Privacy` = `/privacy`，`Support` = `/support`，`app-ads.txt` 放子域根
-- 託管 = Cloudflare Pages 專案 `fastmbti-site`（帳號 `Xuehang_98@hotmail.com`）；五個檔 `app-ads.txt`／`index.html`／`privacy.html`／`terms.html`／`support.html` 在根部，`.html` 自動 307 轉乾淨網址
+- 託管 = Worker `fastmbti-site`（帳號 `Xuehang_98@hotmail.com`，account `22d8202270a22fad99090f0d640da7f5`，非 Pages 專案）；assets 為 `site/` 五個檔 `app-ads.txt`／`index.html`／`privacy.html`／`terms.html`／`support.html`，`.html` 自動 307 轉乾淨網址；部署用 `site/wrangler.toml`（`wrangler deploy --config site/wrangler.toml`，2026-11-25 dash 上傳、2026-12-26 wrangler 重部署驗證）
 - `app-ads.txt` 驗證：`curl https://fastmbti.nobaggage2rome.com/app-ads.txt` → 200 `text/plain`，內容 `google.com, pub-9603007011739375, DIRECT, f08c47fec0942fa0`；AdMob 爬蟲驗證待 App 上架後（最多 24h）
 - ASC（2026-11-25 已填並重載確認）：`Marketing URL`（= iOS 的 Developer Website）= `https://fastmbti.nobaggage2rome.com`；`Privacy Policy URL` = `https://fastmbti.nobaggage2rome.com/privacy`；`Support URL` = `https://fastmbti.nobaggage2rome.com/support`；`Terms` = `https://fastmbti.nobaggage2rome.com/terms`（站內頁，非 ASC 欄位）
 - `EU DSA`（2026-11-25）：ASC → `App Compliance` → `Digital Services Act` = `non-trader`（原本誤設 `trader`，已改並重載確認）
