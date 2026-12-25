@@ -34,16 +34,17 @@ struct ResultView: View {
             frontContent
         } else {
             ZStack {
-                cardBack
-                    .rotation3DEffect(.degrees(flipAngle), axis: (x: 0, y: 1, z: 0))
-                    .opacity(flipAngle < 90 ? 1 : 0)
-                    .accessibilityHidden(true)
-
-                frontContent
-                    .rotation3DEffect(.degrees(flipAngle - 180), axis: (x: 0, y: 1, z: 0))
-                    .opacity(flipAngle < 90 ? 0 : 1)
-                    .allowsHitTesting(flipAngle >= 90)
-                    .accessibilityHidden(flipAngle < 90)
+                // Conditional rendering (not opacity): the front face does
+                // not exist in the hierarchy until the flip passes 90°, so
+                // no result text can show through or flash in beforehand.
+                if flipAngle < 90 {
+                    cardBack
+                        .rotation3DEffect(.degrees(flipAngle), axis: (x: 0, y: 1, z: 0))
+                        .accessibilityHidden(true)
+                } else {
+                    frontContent
+                        .rotation3DEffect(.degrees(flipAngle - 180), axis: (x: 0, y: 1, z: 0))
+                }
             }
             .onAppear {
                 withAnimation(.easeInOut(duration: 1.2).delay(0.35)) {
