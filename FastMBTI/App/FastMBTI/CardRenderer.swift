@@ -31,7 +31,8 @@ enum CardRenderer {
     private static func drawLogoTile(in rect: CGRect) {
         guard let logo = UIImage(named: "Logo") else { return }
         UIBezierPath(roundedRect: rect, cornerRadius: 26).addClip()
-        logo.draw(in: rect)
+        // Logo is now a transparent cutout; inset so the figure fills the tile.
+        logo.draw(in: rect.insetBy(dx: rect.width * 0.1, dy: rect.height * 0.1))
     }
 
     static func reportFileName(past: String, present: String, others: String?) -> String {

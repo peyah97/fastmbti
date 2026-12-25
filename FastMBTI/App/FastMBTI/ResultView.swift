@@ -112,13 +112,25 @@ struct ResultView: View {
 
                 actions
             }
-            .padding(.horizontal)
-            .padding(.bottom)
-            .padding(.top, 24)
+            .padding(.horizontal, 16)
+            .padding(.top, 20)
+            .padding(.bottom, 20)
             .frame(maxWidth: .infinity)
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
+        .background {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(Color(.systemBackground))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1.5)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .padding(.horizontal, 16)
+        .padding(.top, 24)
+        .padding(.bottom, 16)
     }
 
     private var cardBack: some View {
@@ -127,15 +139,14 @@ struct ResultView: View {
                 .fill(Color(.systemBackground))
                 .overlay {
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1)
+                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1.5)
                 }
 
             VStack(spacing: 16) {
                 Image("Logo")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 180, height: 180)
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .frame(width: 210, height: 210)
 
                 Text(verbatim: "fast mbti")
                     .font(.system(.title3, design: .rounded, weight: .bold))
