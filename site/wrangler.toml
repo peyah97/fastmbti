@@ -1,0 +1,10 @@
+name = "fastmbti-site"
+compatibility_date = "2026-11-25"
+workers_dev = true
+
+routes = [
+  { pattern = "fastmbti.nobaggage2rome.com", custom_domain = true },
+]
+
+[assets]
+directory = "."
