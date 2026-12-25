@@ -5,9 +5,10 @@
 
 ## 3. 上架前必做
 
+> 已備待驗證：`PrivacyInfo.xcprivacy`、`ITSAppUsesNonExemptEncryption`、`NSPrivacyTracking` 的 code 已就緒（見 `todolist.md` §8），待下次 build／Archive 驗證；分級 `13+` 已存（見 `launch.md` §3 B5）。
+
 - `PrivacyInfo.xcprivacy`：含 `UserDefaults` required-reason（App 本體 `CA92.1`；widget 走 App Group 另見 `widget.md`）。
 - `ITSAppUsesNonExemptEncryption = NO`（只用 HTTPS）。
-- 分級 13+（見 §5 B5）。
 - 截圖真機畫面 2 組：6.9"（1320×2868）、6.5"（1242×2688），不必做 6.7"。
 - App Preview：選配，v1 不做（2026-12-19 決定；若要做需 15–30 秒 app 實錄）。
 - 非個人化廣告：不取 IDFA、不彈 ATT、`NSPrivacyTracking=false`（標籤口徑見 `docs/guide/spec.md` §1）。
@@ -18,15 +19,10 @@
 
 | 編號 | 條件 | 為什麼 |
 |---|---|---|
-| **B3** | `Restore Purchases` 實測通過，IAP 隨版本一起送審；IAP = 去廣告＋報告＋全 16 型 | `3.1.1` 硬性要求；單獨補 IAP 會被退 |
-| **B4** | 隱私標籤與 AdMob 實際行為相符（`Device ID` + `Advertising Data`） | `5.1.1` 不符直接退件，不是警告 |
-| **B5** | 分級為 `13+`（不是已廢的 `12+`） | 新制只有 4+/9+/13+/16+/18+；含廣告能力要誠實回答 |
 | **B6** | 2 語切換後任一畫面無截斷（`ViewThatFits` 過） | `en` 膨脹 40% 是實際會爆的地方 |
-| **B7（第一版分階段，2026-12-18 改寫）** | 256 組合主圖（單型 16＋雙型 256）上傳 CloudKit public DB；Worker `/sign` 即時簽 `combo + name` 成功、實機加入 Wallet；三型 combo 回 notReady 文案（stage3 暫定不處理，4096 完整版後續版本）；`generic` fallback 結構已實作（使用者決定不再驗證，2026-12-19）；離線給明確錯誤；免費版 rewarded 解鎖後加入 | 私鑰只能在 Worker 且必須 Apple 真憑證（Bench 自簽必拒，2026-12-17 實測）；簽章或 manifest 任一錯就加不進去；iOS 26 以下只認 `generic`。定案見 `docs/guide/wallet.md` |
 | **B8** | v1 單顆「現在的你」widget 顯示 present 最新型的當日句（未測 fallback）；`small`／`medium` 正常；extension 有自己的 `PrivacyInfo.xcprivacy`（以前／別人眼中的你兩顆延後，見 `docs/guide/widget.md`） | `2.5.18` 零廣告、manifest 缺會收 `ITMS-91053` |
-| **B9** | 每型 90 天句子（v10，zh＋en）逐句驗收；盲測＋人工 5/5＋兩反應測試併入 waiver 延至 TestFlight 補驗（`docs/guide/quotes-v10.md` §5.2）；IG 不列入 | 句子是 widget 的內容來源 |
 
-> B1 商標風險留痕、B2 `app-ads.txt` 驗證已完成（2026-11-25，見 `docs/guide/spec.md` §1）。
+> B1 商標風險留痕、B2 `app-ads.txt` 驗證已完成（2026-11-25，見 `docs/guide/spec.md` §1）；B3、B4、B5、B7、B9 已完成（見 `launch.md` §3）。
 
 ## 6. 條件觸發事項
 
@@ -66,4 +62,4 @@
 
 > 已完成：`Admin`／`Account Holder`、網域＋靜態落地頁、隱私政策頁＋服務條款頁（2 語）、`EU DSA` 已宣告 `non-trader`；值與網址見 `ids.md` §7，勾選見 `todolist.md` §1。
 
-1. `site/privacy.html` 補 Wallet 例外：「加入 Wallet 時暱稱會傳給簽章服務（Cloudflare Worker），不保留」；頁面不寫「不收集」（定案見 `docs/guide/wallet.md` 隱私與 IAP 定版）。
+1. `site/privacy.html` 補 Wallet 與 AI 例外並部署驗證：加入 Wallet 的暱稱、AI 報告表單資料傳 Cloudflare Worker 且不留檔；頁面不寫絕對「不收集／never uploaded」（定案見 `docs/guide/wallet.md` 隱私與 IAP 定版，欄位見 `todolist.md` §8 標籤）。
