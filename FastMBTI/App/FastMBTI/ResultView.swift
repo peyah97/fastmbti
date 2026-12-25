@@ -142,16 +142,10 @@ struct ResultView: View {
                         .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1.5)
                 }
 
-            VStack(spacing: 16) {
-                Image("Logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 210, height: 210)
-
-                Text(verbatim: "fast mbti")
-                    .font(.system(.title3, design: .rounded, weight: .bold))
-                    .foregroundStyle(.primary)
-            }
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 210, height: 210)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal)
