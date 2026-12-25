@@ -20,7 +20,10 @@
 
   <section lang="zh-Hant">
     <h2>資料存放在哪裡</h2>
-    <p>測驗答案、類型結果、解鎖狀態與 Widget 所需資料只保存在你的裝置上（本機 UserDefaults 與 App Group），不會上傳。本 App 沒有帳號；刪除 App 後，這些資料一併消失。</p>
+    <p>測驗答案、類型結果、解鎖狀態與 Widget 所需資料只保存在你的裝置上（本機 UserDefaults 與 App Group），測驗答案本身不會上傳（例外見下一節）。本 App 沒有帳號；刪除 App 後，這些資料一併消失。</p>
+
+    <h2>加入 Wallet 與 AI 報告</h2>
+    <p>加入 Wallet 時，你輸入的暱稱會傳送到 Cloudflare Worker 用於簽章；Worker 不保留該暱稱，也不保存 pass 本體。AI 個人化報告會把你填寫的表單資料（工作／滿意度／興趣／人生狀態／年齡區間）傳送到同一 Worker 生成報告；Worker 不留檔，報告配方不保存，刪除 App 後本機資料一併消失，需重測。</p>
 
     <h2>廣告</h2>
     <p>廣告由 Google AdMob 提供。AdMob 可能使用裝置識別碼與廣告資料來放送廣告、控制頻次與衡量成效。本 App 不要求「追蹤授權」（ATT）、不使用 IDFA，也不把資料用於跨 App 追蹤。Widget 內沒有廣告。</p>
@@ -39,7 +42,10 @@
 
   <section lang="en">
     <h2>Where your data lives</h2>
-    <p>Quiz answers, type results, unlock status and the data used by widgets stay on your device (local UserDefaults and App Group) and are never uploaded. There is no account; deleting the app removes this data.</p>
+    <p>Quiz answers, type results, unlock status and the data used by widgets stay on your device (local UserDefaults and App Group); quiz answers themselves are never uploaded (see the exceptions below). There is no account; deleting the app removes this data.</p>
+
+    <h2>Adding to Wallet and AI reports</h2>
+    <p>When you add a pass to Wallet, the name you enter is sent to a Cloudflare Worker for signing; the Worker does not retain the name or store the pass itself. AI reports send the form data you enter (work, satisfaction, interests, life stage, age range) to the same Worker to generate the report; the Worker does not store it and the recipe is not saved. Deleting the app removes on-device data, so you would need to retake the quiz.</p>
 
     <h2>Advertising</h2>
     <p>Ads are provided by Google AdMob. AdMob may use device identifiers and advertising data to deliver ads, cap frequency and measure performance. This app does not ask for App Tracking Transparency permission, does not use IDFA, and does not use the data for cross-app tracking. Widgets contain no ads.</p>
