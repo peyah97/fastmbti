@@ -7,7 +7,6 @@
 
 - `PrivacyInfo.xcprivacy`：含 `UserDefaults` required-reason（App 本體 `CA92.1`；widget 走 App Group 另見 `widget.md`）。
 - `ITSAppUsesNonExemptEncryption = NO`（只用 HTTPS）。
-- EU DSA trader／non-trader 宣告（見 §7.3），未宣告歐盟下架。
 - 分級 13+（見 §5 B5）。
 - 截圖真機畫面 2 組：6.9"（1320×2868）、6.5"（1242×2688），不必做 6.7"。
 - App Preview：選配，v1 不做（2026-12-19 決定；若要做需 15–30 秒 app 實錄）。
@@ -43,26 +42,28 @@
 
 ## 7. 帳號、AdMob 與收款（未完成）
 
+> 已完成項不在本節重複：值與紀錄見 `ids.md` §7，勾選見 `todolist.md` §1–2、§6。
+
 ### 7.1 AdMob 設定
 
-1. `Info.plist` 加 `GADApplicationIdentifier` + Google 的 `SKAdNetworkItems`。
-2. 廣告單元先全用測試 ID 驗證，上線前切正式 ID。
-3. 設 `MaxAdContentRating = G`，封鎖敏感類別。
-4. EEA/UK 用 Google UMP 取同意；美國州別提供 opt-out。
-5. 不標「child-directed」（不進 Kids 類別）。
-6. 確認小 app 跑完第一次出帳（見 §7.2-6）前，不接主力 app 流量。
+> 已完成：`Info.plist` 的 `GADApplicationIdentifier`＋`SKAdNetworkItems`；正式 App／Unit ID 見 `ids.md` §7。
+
+1. 廣告單元先全用測試 ID 驗證，上線前切正式 ID（正式值見 `ids.md` §7）。
+2. 設 `MaxAdContentRating = G`，封鎖敏感類別。
+3. EEA/UK 用 Google UMP 取同意；美國州別提供 opt-out。
+4. 不標「child-directed」（不進 Kids 類別）。
+5. 確認小 app 跑完第一次出帳（見 §7.2-3）前，不接主力 app 流量。
 
 ### 7.2 收款前必做
 
-1. 稅表 W-8BEN（3 年效期，過期會 hold）。
-2. 地址 PIN 驗證（達 AdMob 驗證門檻才觸發；W0 不寄）。
-3. 收款人英文名 = 銀行帳戶名（AdMob payee `NOBAGGAGE ENTERPRISE`）。
-4. 銀行 SWIFT / 中轉行資料向銀行確認。
-5. 先讓一個小 app 跑完第一次出帳，確認整條鏈路通了，再接主力 app。
+> 已完成：AdMob 稅表 `W-8BEN` 已提交，payee 與銀行見 `ids.md` §7。
+
+1. 地址 PIN 驗證：達 AdMob 驗證門檻才觸發，現階段不寄。
+2. 首次出帳前驗證：收款人英文名 = 銀行帳戶名、SWIFT／中轉行資料正確。
+3. 先讓一個小 app 跑完第一次出帳，確認整條鏈路通了，再接主力 app。
 
 ### 7.3 帳號與法務
 
-1. 確認 Apple Developer 權限為 `Admin`（`Member` 建不了 Identifier）。
-2. 網域 + 靜態落地頁（只放說明與隱私/支援，不加分析／tracker；文案可寫「測驗答案不離機」，不可寫「不收集」；須補「加入 Wallet 時暱稱會傳給簽章服務，不求久保存」，見 `docs/guide/wallet.md` 隱私與 IAP 定版）。
-3. 隱私政策頁 + 服務條款頁（2 語；含廣告、娛樂免責、裝置端生成說明）。
-4. `EU DSA` 宣告 trader／non-trader。
+> 已完成：`Admin`／`Account Holder`、網域＋靜態落地頁、隱私政策頁＋服務條款頁（2 語）、`EU DSA` 已宣告 `non-trader`；值與網址見 `ids.md` §7，勾選見 `todolist.md` §1。
+
+1. `site/privacy.html` 補 Wallet 例外：「加入 Wallet 時暱稱會傳給簽章服務（Cloudflare Worker），不保留」；頁面不寫「不收集」（定案見 `docs/guide/wallet.md` 隱私與 IAP 定版）。
