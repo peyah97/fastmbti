@@ -338,6 +338,11 @@ struct ContentView: View {
                         }
                     }
                 lightDot(in: proxy.size)
+                if isLoadingCard {
+                    Color.black.opacity(0.15).ignoresSafeArea()
+                    ProgressView()
+                        .controlSize(.large)
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .coordinateSpace(name: "root")
@@ -648,30 +653,38 @@ struct ContentView: View {
             presentCard()
             return
         }
+        // Prefetch the artwork while the rewarded ad plays so the card
+        // sheet appears promptly after the reward.
+        let artworkTask = Task { await WalletService.artworkImage(combo: walletCombo()) }
         Task { @MainActor in
             await rewardService.loadAdIfNeeded()
             rewardService.showAd(
                 onReward: {
                     model.unlock(typeID)
-                    presentCard()
+                    presentCard(prefetched: artworkTask)
                 },
                 onFailure: {
                     // Grace unlock after two consecutive ad failures.
                     model.unlock(typeID)
-                    presentCard()
+                    presentCard(prefetched: artworkTask)
                 }
             )
         }
     }
 
-    private func presentCard() {
+    private func presentCard(prefetched: Task<Result<UIImage, ArtworkLoadError>, Never>? = nil) {
         guard !isLoadingCard else { return }
         let combo = walletCombo()
         guard !combo.isEmpty else { return }
         isLoadingCard = true
         Task { @MainActor in
             defer { isLoadingCard = false }
-            switch await WalletService.artworkImage(combo: combo) {
+            let result = if let prefetched {
+                await prefetched.value
+            } else {
+                await WalletService.artworkImage(combo: combo)
+            }
+            switch result {
             case .success(let image):
                 presentedSheet = .card(image)
             case .failure(let error):
