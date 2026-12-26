@@ -180,5 +180,4 @@
 - [x] `en` 4 型 D1–365（2,000 句池）＋ 同 `(type, day)` 的 kind/scene 對齊（`check_quotes_align.py`）
 - [x] 補平衡：ENTJ D91–120 補獨處、INTJ D331–360 補交通；`check_quotes365.py` 加每塊 8 場景齊全＋en 美式拼字規則
 - [x] 其餘 12 型 D11–365（`gen_<TYPE>.py` → `assemble_coverage.py`，16 型 × 365 皆就位）
-- [ ] `xcstrings` key 格式
 - [x] **B9 驗收**：v10 每型 90 天 zh＋en 定稿（`docs/guide/quotes-v10.md` §5.2）；盲測/人工 5/5/兩反應測試 waiver 延至 TestFlight 補驗 → 已勾 `launch.md` B9（2026-12-13）
