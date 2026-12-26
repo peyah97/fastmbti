@@ -18,7 +18,9 @@ struct ResultView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var flipAngle: Double = 0
+    @State private var backAngle: Double = 0
+    @State private var frontAngle: Double = -90
+    @State private var showsFront = false
 
     private var flipDisabled: Bool {
         #if DEBUG
@@ -34,21 +36,32 @@ struct ResultView: View {
             frontContent
         } else {
             ZStack {
-                // Conditional rendering (not opacity): the front face does
-                // not exist in the hierarchy until the flip passes 90°, so
-                // no result text can show through or flash in beforehand.
-                if flipAngle < 90 {
-                    cardBack
-                        .rotation3DEffect(.degrees(flipAngle), axis: (x: 0, y: 1, z: 0))
-                        .accessibilityHidden(true)
-                } else {
+                // Two-phase physical flip: back rotates 0→90°, faces swap
+                // while edge-on (invisible instant), front rotates -90°→0°.
+                // No opacity anywhere — a real card flip, no crossfade.
+                if showsFront {
                     frontContent
-                        .rotation3DEffect(.degrees(flipAngle - 180), axis: (x: 0, y: 1, z: 0))
+                        .rotation3DEffect(.degrees(frontAngle), axis: (x: 0, y: 1, z: 0))
+                } else {
+                    cardBack
+                        .rotation3DEffect(.degrees(backAngle), axis: (x: 0, y: 1, z: 0))
+                        .accessibilityHidden(true)
                 }
             }
-            .onAppear {
-                withAnimation(.easeInOut(duration: 1.2).delay(0.35)) {
-                    flipAngle = 180
+            .task {
+                // Hold the cover first, then flip in two halves. The face
+                // swap happens outside any animation transaction so it
+                // cannot crossfade.
+                try? await Task.sleep(for: .milliseconds(350))
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeInOut(duration: 0.6)) {
+                    backAngle = 90
+                }
+                try? await Task.sleep(for: .milliseconds(600))
+                guard !Task.isCancelled else { return }
+                showsFront = true
+                withAnimation(.easeInOut(duration: 0.6)) {
+                    frontAngle = 0
                 }
             }
         }
