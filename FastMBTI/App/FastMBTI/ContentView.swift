@@ -573,6 +573,7 @@ struct ContentView: View {
                         presentedSheet = .widgetGuide
                     }
                 )
+                .task { startArtworkPrefetch() }
 
             case .quiz:
                 if let active = model.active {
@@ -699,10 +700,18 @@ struct ContentView: View {
         isLoadingCard = true
         Task { @MainActor in
             defer { isLoadingCard = false }
-            let result = if let prefetched {
+            var result = if let prefetched {
                 await prefetched.value
             } else {
                 await artworkTask().value
+            }
+            // Stage-3 (triple) combo artwork is not uploaded yet (B7 staged
+            // plan); fall back to the present-context single artwork so the
+            // generated card still presents. Wallet add keeps the full combo.
+            if case .failure(.notReady) = result,
+               combo.split(separator: "-").count > 2,
+               let presentType = model.results[.present]?.typeID {
+                result = await WalletService.artworkImage(combo: presentType)
             }
             switch result {
             case .success(let image):

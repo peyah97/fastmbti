@@ -12,6 +12,7 @@ struct CardView: View {
     @State private var isAddingToWallet = false
     @State private var walletErrorMessage: String?
     @State private var saveAlertMessage: String?
+    @State private var showSavedBanner = false
 
     var body: some View {
         NavigationStack {
@@ -69,6 +70,21 @@ struct CardView: View {
         } message: {
             Text(saveAlertMessage ?? "")
         }
+        .overlay(alignment: .bottom) {
+            if showSavedBanner {
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark.circle.fill")
+                    Text(ContextCopy.string("ui.card.saved"))
+                }
+                .font(.body.weight(.semibold))
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.ultraThinMaterial, in: Capsule())
+                .shadow(radius: 8)
+                .padding(.bottom, 24)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
     }
 
     private func saveToPhotos() {
@@ -95,7 +111,13 @@ struct CardView: View {
             PHAssetChangeRequest.creationRequestForAsset(from: image)
         }) { success, error in
             Task { @MainActor in
-                saveAlertMessage = ContextCopy.string(success && error == nil ? "ui.card.saved" : "ui.report.photoFailed")
+                if success && error == nil {
+                    withAnimation { showSavedBanner = true }
+                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                    withAnimation { showSavedBanner = false }
+                } else {
+                    saveAlertMessage = ContextCopy.string("ui.report.photoFailed")
+                }
             }
         }
     }
