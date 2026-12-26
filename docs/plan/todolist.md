@@ -83,7 +83,7 @@
 
 - [ ] 三組 Google 測試 ID 先跑通（App／Rewarded／Banner）
 - [x] Banner：測驗中 + 結果頁共用 1 unit（`.safeAreaInset(edge: .bottom)`；welcome/picker 不載入）
-- [x] Rewarded：`fastmbti_Card_Generate`，新型解鎖生成（目前為程式繪製的最小卡）；同型解鎖後免費
+- [x] Rewarded：`fastmbti_Card_Generate`，新型解鎖生成（生成卡與 Wallet 同 combo master artwork，經 Worker `/artwork` 取圖，2026-12-26）；同型解鎖後免費
 - [x] Rewarded 連續失敗 2 次 → grace unlock（所有使用者同一規則）
 - [x] `Info.plist`：`GADApplicationIdentifier`（Debug 測試 ID／Release 正式 ID）+ `SKAdNetworkItems`（官方 50 個 ID）
 - [ ] UMP 同意（EEA/UK）+ 美國州別 opt-out
