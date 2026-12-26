@@ -149,7 +149,7 @@
 - [x] 89 key en/zh-Hant 完成（ja/ko 143 key 已刪，不上架）、敏感詞全替換
 - [x] 16 段 `type.<ID>.analysis` 紅線掃描（無 MBTI／精準／很準）
 - [x] 266 key 現況 → 加 16 analysis → 282 key 進 catalog
-- [ ] 結果頁翻卡＋分析段落實機截圖
+- [x] 結果頁翻卡＋分析段落實機截圖
 
 ## 13 widget（逐步驟見 `widget.md`）
 
