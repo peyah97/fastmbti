@@ -2857,6 +2857,23 @@
         }
       }
     },
+    "ui.card.saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to Photos"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存到相簿"
+          }
+        }
+      }
+    },
     "ui.card.title" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -318,6 +318,15 @@ final class QuizFlowUITests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
         XCTAssertTrue(saveExists, "generated card sheet missing (Worker /artwork load)")
+
+        save.tap()
+        let savedText = app.staticTexts[try localized("ui.card.saved")]
+        let savedExists = savedText.waitForExistence(timeout: 15)
+        let savedShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+        savedShot.name = "generated-card-saved"
+        savedShot.lifetime = .keepAlways
+        add(savedShot)
+        XCTAssertTrue(savedExists, "saved confirmation missing after Save to Photos")
     }
 
     /// en / zh-Hant with Dynamic Type `AccessibilityXL` as the concrete proxy

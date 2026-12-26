@@ -1,9 +1,9 @@
+import Photos
 import SwiftUI
 import PassKit
 
 struct CardView: View {
     let image: UIImage
-    let onSave: () -> Void
     let onClose: () -> Void
     var onAddToWallet: (String) async -> WalletAddResult = { _ in .failed }
 
@@ -11,6 +11,7 @@ struct CardView: View {
     @State private var nameText = ""
     @State private var isAddingToWallet = false
     @State private var walletErrorMessage: String?
+    @State private var saveAlertMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -25,7 +26,7 @@ struct CardView: View {
                 .frame(height: 50)
                 .accessibilityIdentifier("card.addToWallet")
 
-                Button(action: onSave) {
+                Button(action: saveToPhotos) {
                     Text(ContextCopy.string("ui.card.save"))
                         .frame(maxWidth: .infinity)
                 }
@@ -56,6 +57,46 @@ struct CardView: View {
             Button(ContextCopy.string("ui.close"), role: .cancel) {}
         } message: {
             Text(walletErrorMessage ?? "")
+        }
+        .alert(
+            Text(ContextCopy.string("ui.card.title")),
+            isPresented: Binding(
+                get: { saveAlertMessage != nil },
+                set: { if !$0 { saveAlertMessage = nil } }
+            )
+        ) {
+            Button(ContextCopy.string("ui.close"), role: .cancel) {}
+        } message: {
+            Text(saveAlertMessage ?? "")
+        }
+    }
+
+    private func saveToPhotos() {
+        switch PHPhotoLibrary.authorizationStatus(for: .addOnly) {
+        case .authorized, .limited:
+            writeToPhotos()
+        case .notDetermined:
+            PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+                Task { @MainActor in
+                    if status == .authorized || status == .limited {
+                        writeToPhotos()
+                    } else {
+                        saveAlertMessage = ContextCopy.string("ui.report.photoDenied")
+                    }
+                }
+            }
+        default:
+            saveAlertMessage = ContextCopy.string("ui.report.photoDenied")
+        }
+    }
+
+    private func writeToPhotos() {
+        PHPhotoLibrary.shared().performChanges({
+            PHAssetChangeRequest.creationRequestForAsset(from: image)
+        }) { success, error in
+            Task { @MainActor in
+                saveAlertMessage = ContextCopy.string(success && error == nil ? "ui.card.saved" : "ui.report.photoFailed")
+            }
         }
     }
 

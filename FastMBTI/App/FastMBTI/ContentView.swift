@@ -309,6 +309,8 @@ struct ContentView: View {
     @State private var showPhotoFailedAlert = false
     @State private var cardErrorMessage: String?
     @State private var isLoadingCard = false
+    @State private var artworkPrefetchTask: Task<Result<UIImage, ArtworkLoadError>, Never>?
+    @State private var artworkPrefetchCombo: String?
     @State private var photoAlertContinuation: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -401,7 +403,6 @@ struct ContentView: View {
             case .card(let image):
                 CardView(
                     image: image,
-                    onSave: { saveCard(image) },
                     onClose: { presentedSheet = nil },
                     onAddToWallet: { name in
                         await WalletService.addPass(combo: walletCombo(), name: name)
@@ -616,6 +617,7 @@ struct ContentView: View {
                         },
                         isUnlocked: model.isUnlocked(snapshot.result.id)
                     )
+                    .task { startArtworkPrefetch() }
                 }
             }
         }
@@ -646,6 +648,24 @@ struct ContentView: View {
         pulseDot()
     }
 
+    /// Fetches (once per combo) the artwork backing the generated card,
+    /// starting when the result screen appears so it is usually ready
+    /// by the time the user taps Generate.
+    private func artworkTask() -> Task<Result<UIImage, ArtworkLoadError>, Never> {
+        let combo = walletCombo()
+        if artworkPrefetchCombo == combo, let task = artworkPrefetchTask {
+            return task
+        }
+        let task = Task { await WalletService.artworkImage(combo: combo) }
+        artworkPrefetchCombo = combo
+        artworkPrefetchTask = task
+        return task
+    }
+
+    private func startArtworkPrefetch() {
+        _ = artworkTask()
+    }
+
     private func generateCard() {
         guard let snapshot = model.resultSnapshot else { return }
         let typeID = snapshot.result.id
@@ -653,20 +673,20 @@ struct ContentView: View {
             presentCard()
             return
         }
-        // Prefetch the artwork while the rewarded ad plays so the card
-        // sheet appears promptly after the reward.
-        let artworkTask = Task { await WalletService.artworkImage(combo: walletCombo()) }
+        // Artwork was prefetched when the result screen appeared (and is
+        // restarted here at latest) so the sheet follows the reward promptly.
+        let prefetchTask = artworkTask()
         Task { @MainActor in
             await rewardService.loadAdIfNeeded()
             rewardService.showAd(
                 onReward: {
                     model.unlock(typeID)
-                    presentCard(prefetched: artworkTask)
+                    presentCard(prefetched: prefetchTask)
                 },
                 onFailure: {
                     // Grace unlock after two consecutive ad failures.
                     model.unlock(typeID)
-                    presentCard(prefetched: artworkTask)
+                    presentCard(prefetched: prefetchTask)
                 }
             )
         }
@@ -682,7 +702,7 @@ struct ContentView: View {
             let result = if let prefetched {
                 await prefetched.value
             } else {
-                await WalletService.artworkImage(combo: combo)
+                await artworkTask().value
             }
             switch result {
             case .success(let image):
@@ -697,10 +717,6 @@ struct ContentView: View {
                 cardErrorMessage = ContextCopy.string(key)
             }
         }
-    }
-
-    private func saveCard(_ image: UIImage) {
-        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
     }
 
     /// Wallet combo in test order (present-past-social), completed only.
