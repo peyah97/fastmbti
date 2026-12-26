@@ -251,7 +251,25 @@ export default {
       }, '2026-11-27');
       return new Response(zip, { headers: { 'content-type': 'application/vnd.apple.pkpass', ...cpuHeaders(cpu) } });
     }
-    if (url.pathname !== '/sign') return new Response('use /sign or /bench', { status: 404 });
+    if (url.pathname === '/artwork') {
+      const combo = url.searchParams.get('combo') || '';
+      if (!/^[EI][SN][TF][JP](-[EI][SN][TF][JP]){0,2}$/.test(combo)) {
+        return Response.json({ error: 'invalid combo' }, { status: 400 });
+      }
+      try {
+        const assets = await fetchAssets(combo, env);
+        return new Response(assets.artwork3x, {
+          headers: {
+            'content-type': 'image/png',
+            'cache-control': 'public, max-age=3600',
+          },
+        });
+      } catch (e) {
+        const msg = String(e?.message || e);
+        return Response.json({ error: msg }, { status: msg.includes('NOT_FOUND') ? 404 : 502 });
+      }
+    }
+    if (url.pathname !== '/sign') return new Response('use /sign, /artwork or /bench', { status: 404 });
 
     try {
       const { combo, name, generatedAt } = await request.json();
