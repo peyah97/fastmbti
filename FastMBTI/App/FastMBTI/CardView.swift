@@ -37,7 +37,7 @@ struct CardView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(ContextCopy.string("ui.card.close"), action: onClose)
+                    Button(ContextCopy.string("ui.close"), action: onClose)
                         .accessibilityIdentifier("card.close")
                 }
             }

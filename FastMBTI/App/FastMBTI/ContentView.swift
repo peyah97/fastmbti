@@ -307,6 +307,8 @@ struct ContentView: View {
     @State private var pendingRetake: Context?
     @State private var showPhotoDeniedAlert = false
     @State private var showPhotoFailedAlert = false
+    @State private var cardErrorMessage: String?
+    @State private var isLoadingCard = false
     @State private var photoAlertContinuation: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -445,6 +447,14 @@ struct ContentView: View {
             denied: photoDeniedAlertBinding,
             failed: photoFailedAlertBinding
         )
+        .alert(ContextCopy.string("ui.wallet.addConfirm"), isPresented: Binding(
+            get: { cardErrorMessage != nil },
+            set: { if !$0 { cardErrorMessage = nil } }
+        )) {
+            Button(ContextCopy.string("ui.close"), role: .cancel) {}
+        } message: {
+            Text(cardErrorMessage ?? "")
+        }
         .onChange(of: showPhotoDeniedAlert) { _, presented in
             guard !presented else { return }
             let continuation = photoAlertContinuation
@@ -655,14 +665,25 @@ struct ContentView: View {
     }
 
     private func presentCard() {
-        guard let snapshot = model.resultSnapshot else { return }
-        let image = CardRenderer.render(
-            typeID: snapshot.result.id,
-            title: ContextCopy.string(snapshot.result.titleKey),
-            text: ContextCopy.string(snapshot.result.textKey),
-            context: ContextCopy.string(snapshot.context.titleKey)
-        )
-        presentedSheet = .card(image)
+        guard !isLoadingCard else { return }
+        let combo = walletCombo()
+        guard !combo.isEmpty else { return }
+        isLoadingCard = true
+        Task { @MainActor in
+            defer { isLoadingCard = false }
+            switch await WalletService.artworkImage(combo: combo) {
+            case .success(let image):
+                presentedSheet = .card(image)
+            case .failure(let error):
+                let key: String
+                switch error {
+                case .notReady: key = "ui.wallet.notReady"
+                case .networkUnavailable: key = "ui.wallet.networkError"
+                case .failed: key = "ui.wallet.failed"
+                }
+                cardErrorMessage = ContextCopy.string(key)
+            }
+        }
     }
 
     private func saveCard(_ image: UIImage) {

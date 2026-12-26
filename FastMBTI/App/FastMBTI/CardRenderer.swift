@@ -1,39 +1,9 @@
 import UIKit
 import FastMBTICore
 
-/// Minimal on-device 4:5 card: type letters plus localized title and quote.
-/// Replace with the 16 approved master images when they are ready.
+/// On-device report export rendering (1080 wide). Generated-card artwork
+/// comes from the CloudKit master images (WalletService.artworkImage).
 enum CardRenderer {
-    static func render(typeID: String, title: String, text: String, context: String) -> UIImage {
-        let size = CGSize(width: 1080, height: 1350)
-        let renderer = UIGraphicsImageRenderer(size: size)
-        return renderer.image { ctx in
-            UIColor(red: 0.06, green: 0.07, blue: 0.12, alpha: 1).setFill()
-            ctx.fill(CGRect(origin: .zero, size: size))
-
-            UIColor.systemYellow.setFill()
-            ctx.fill(CGRect(x: 108, y: 108, width: 120, height: 8))
-
-            draw(context, in: CGRect(x: 108, y: 150, width: 864, height: 60),
-                 font: .systemFont(ofSize: 36, weight: .semibold), color: .lightGray)
-            draw(typeID, in: CGRect(x: 108, y: 230, width: 864, height: 260),
-                 font: .systemFont(ofSize: 180, weight: .black), color: .white)
-            draw(title, in: CGRect(x: 108, y: 540, width: 864, height: 140),
-                 font: .boldSystemFont(ofSize: 56), color: .systemYellow)
-            draw(text, in: CGRect(x: 108, y: 710, width: 864, height: 420),
-                 font: .systemFont(ofSize: 42), color: .white)
-            drawLogoTile(in: CGRect(x: 844, y: 1156, width: 128, height: 128))
-            draw("fast mbti", in: CGRect(x: 108, y: 1240, width: 864, height: 50),
-                 font: .systemFont(ofSize: 30, weight: .medium), color: .lightGray)
-        }
-    }
-
-    private static func drawLogoTile(in rect: CGRect) {
-        guard let logo = UIImage(named: "Logo") else { return }
-        UIBezierPath(roundedRect: rect, cornerRadius: 26).addClip()
-        // Logo is now a transparent cutout; inset so the figure fills the tile.
-        logo.draw(in: rect.insetBy(dx: rect.width * 0.1, dy: rect.height * 0.1))
-    }
 
     static func reportFileName(past: String, present: String, others: String?) -> String {
         if let others {

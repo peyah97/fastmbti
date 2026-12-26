@@ -299,6 +299,27 @@ final class QuizFlowUITests: XCTestCase {
         add(shortest)
     }
 
+    func testGenerateCardShowsMasterArtwork() throws {
+        app.launchArguments.append("-uiTestForcePro")
+        app.launch()
+        enterQuiz()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        let generate = app.buttons["result.generateCard"]
+        XCTAssertTrue(generate.waitForExistence(timeout: 10), "generate card button missing")
+        generate.tap()
+        // Generated card now loads the CloudKit master artwork (same combo
+        // record the Wallet pass uses), so the sheet may take a moment.
+        let save = app.buttons["card.save"]
+        let saveExists = save.waitForExistence(timeout: 30)
+        let shot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+        shot.name = "generated-card-INTJ"
+        shot.lifetime = .keepAlways
+        add(shot)
+        XCTAssertTrue(saveExists, "generated card sheet missing (Worker /artwork load)")
+    }
+
     /// en / zh-Hant with Dynamic Type `AccessibilityXL` as the concrete proxy
     /// for the spec's "button +30%, title +40%" expansion check.
     func testExpansionInTwoLocales() throws {

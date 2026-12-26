@@ -9,6 +9,12 @@ enum WalletAddResult: Equatable {
     case failed
 }
 
+enum ArtworkLoadError: Error {
+    case notReady
+    case networkUnavailable
+    case failed
+}
+
 /// Fetches a signed .pkpass from the pass Worker and presents the system
 /// Add-to-Wallet flow. Pass signing stays server-side (secrets never ship
 /// in the app); the app only forwards combo + name + date.
@@ -54,6 +60,32 @@ enum WalletService {
         addController.delegate = delegate
         presenter.present(addController, animated: true)
         return .added
+    }
+
+    /// Fetches the master artwork for a combo via the signing Worker's
+    /// /artwork endpoint — the same CloudKit record the Worker packages
+    /// into the pass — so the generated-card preview/saved image matches
+    /// the Wallet card face. (Direct CloudKit fetches from the app proved
+    /// unreliable without a signed-in iCloud account; the Worker reads
+    /// with the server-to-server key.)
+    static func artworkImage(combo: String) async -> Result<UIImage, ArtworkLoadError> {
+        var components = URLComponents(string: "https://fastmbti-pass-worker.xiaopp970201.workers.dev/artwork")
+        components?.queryItems = [URLQueryItem(name: "combo", value: combo)]
+        guard let url = components?.url else { return .failure(.failed) }
+
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await URLSession.shared.data(from: url)
+        } catch {
+            return .failure(.networkUnavailable)
+        }
+        guard let http = response as? HTTPURLResponse else { return .failure(.failed) }
+        if http.statusCode == 404 { return .failure(.notReady) }
+        guard http.statusCode == 200, let image = UIImage(data: data) else {
+            return .failure(.failed)
+        }
+        return .success(image)
     }
 
     private static func topmostViewController() -> UIViewController? {
