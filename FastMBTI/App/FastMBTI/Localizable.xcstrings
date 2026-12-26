@@ -7,7 +7,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep."
+            "value" : "Yep"
           }
         },
         "zh-Hant" : {
@@ -296,7 +296,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep."
+            "value" : "Yep"
           }
         },
         "zh-Hant" : {
@@ -483,7 +483,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep."
+            "value" : "Yep"
           }
         },
         "zh-Hant" : {
@@ -891,7 +891,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep."
+            "value" : "Yep"
           }
         },
         "zh-Hant" : {
@@ -908,7 +908,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cold-hearted"
+            "value" : "Cold-hearted?"
           }
         },
         "zh-Hant" : {
@@ -1010,7 +1010,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not superstition. It's written in the stars."
+            "value" : "Not superstition. Just following the script."
           }
         },
         "zh-Hant" : {
@@ -1027,7 +1027,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "True Believer"
+            "value" : "Star Believer"
           }
         },
         "zh-Hant" : {
@@ -1503,7 +1503,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heavy Machinery"
+            "value" : "Tinkerer"
           }
         },
         "zh-Hant" : {
@@ -1520,7 +1520,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Watch ad to generate card"
+            "value" : "Watch an ad to generate a card"
           }
         },
         "zh-Hant" : {
@@ -1554,7 +1554,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No reward received, please try again"
+            "value" : "No reward received. Please try again."
           }
         },
         "zh-Hant" : {
@@ -1571,7 +1571,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ad not available right now, please try again later"
+            "value" : "Ad not available right now. Please try again later."
           }
         },
         "zh-Hant" : {
@@ -2676,7 +2676,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Growth Edges"
+            "value" : "Growth Areas"
           }
         },
         "zh-Hant" : {
@@ -2829,7 +2829,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Watch ad to generate"
+            "value" : "Watch an ad to generate"
           }
         },
         "zh-Hant" : {
@@ -2914,7 +2914,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back to perspectives"
+            "value" : "Back to all perspectives"
           }
         },
         "zh-Hant" : {
@@ -3118,7 +3118,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You now"
+            "value" : "Present you"
           }
         },
         "zh-Hant" : {
@@ -3373,7 +3373,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generation failed, please try again"
+            "value" : "Generation failed. Please try again."
           }
         },
         "zh-Hant" : {
@@ -3713,7 +3713,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No ads, report & all types"
+            "value" : "Ad-free, full report & all 16 types"
           }
         },
         "zh-Hant" : {
@@ -3934,7 +3934,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Watch ad to unlock full explanation"
+            "value" : "Watch an ad to unlock the full explanation"
           }
         },
         "zh-Hant" : {
@@ -4240,7 +4240,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't add to Wallet, please try again"
+            "value" : "Could not add to Wallet. Please try again."
           }
         },
         "zh-Hant" : {
@@ -4427,7 +4427,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap Edit in the top corner, then choose Add Widget."
+            "value" : "Tap Edit in the top-left corner, then choose Add Widget."
           }
         },
         "zh-Hant" : {
@@ -4716,7 +4716,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own rhythm beats the outside world's. Quiet isn't boredom — you're living life at your own flavor. Dragged to socialize last-minute, you go, but your mind's already on the next episode. Not warm and chatty doesn't mean you don't care; you keep your caring in actions."
+            "value" : "Your own rhythm beats the outside world's. Quiet isn't boredom — you're living life your own way. Dragged to socialize last-minute, you go, but your mind's already on the next episode. Not warm and chatty doesn't mean you don't care; you keep your caring in actions."
           }
         },
         "zh-Hant" : {

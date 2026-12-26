@@ -38,7 +38,7 @@
 ## 2 文案紅線（違反任一項就不上架）
 
 - 不出現 `MBTI`、`Myers-Briggs`、`16Personalities`、`Enneagram`（名稱、subtitle、keywords、描述、截圖、App 內都算）。
-- 不寫「精準」「科學」「準確率 X%」「很準」；只寫「玩梗用，非心理測驗」＋ `entertainment only`。
+- 不寫「精準」「科學」「準確率 X%」「很準」；只寫「玩梗用，非心理診斷」＋ `entertainment only`。
 - 圖片不得合成、不得標價、不得放其他平台 logo。
 - 商店截圖與 metadata 不出現粗口（`2.3.8`）。
 - 結果頁 `type.<ID>.analysis` 只做「玩梗性格特寫」，不寫心理診斷、分數、百分比重；「別人眼中的你」保留標題，但不得寫成他人實際評價。

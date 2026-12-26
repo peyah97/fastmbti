@@ -108,12 +108,12 @@
 | tree.emotional2.o1 | 是 | Yes | translated |
 | tree.emotional2.o2 | 不 | No | translated |
 | tree.cry.q | 哭天喊地？ | Big feelings? | translated |
-| tree.cry.o1 | 嗯。 | Yep. | translated |
+| tree.cry.o1 | 嗯。 | Yep | translated |
 | tree.sure.q | 果斷？ | Decisive? | translated |
 | tree.sure.o1 | 是 | Yep | translated |
 | tree.sure.o2 | 還好 | Not really | translated |
-| tree.stone.q | 鐵石心腸 | Cold-hearted | translated |
-| tree.stone.o1 | 嗯。 | Yep. | translated |
+| tree.stone.q | 鐵石心腸 | Cold-hearted? | translated |
+| tree.stone.o1 | 嗯。 | Yep | translated |
 | tree.machine.q | 重型機械？ | Heavy machinery? | translated |
 | tree.machine.o1 | 超愛 | Love it | translated |
 | tree.machine.o2 | 還好啦 | Eh, okay | translated |
@@ -121,7 +121,7 @@
 | tree.picky.o1 | 不 | Nah | translated |
 | tree.picky.o2 | 有點 | A bit | translated |
 | tree.money.q | 有點 | Kinda | translated |
-| tree.money.o1 | 嗯。 | Yep. | translated |
+| tree.money.o1 | 嗯。 | Yep | translated |
 | tree.lazy.q | 懶？ | Lazy? | translated |
 | tree.lazy.o1 | 對啊 | Yep | translated |
 | tree.lazy.o2 | 沒 | Nope | translated |
@@ -139,7 +139,7 @@
 | tree.quiet.o1 | 才不 | Nah | translated |
 | tree.quiet.o2 | 嗯嗯 | Yep | translated |
 | tree.impose.q | 強加於他人之上？ | Force it on others? | translated |
-| tree.impose.o1 | 嗯。 | Yep. | translated |
+| tree.impose.o1 | 嗯。 | Yep | translated |
 | tree.loud.q | 公共場合大叫？ | Loud in public? | translated |
 | tree.loud.o1 | 沒錯 | Yep | translated |
 | tree.loud.o2 | 不 | Nah | translated |
@@ -151,7 +151,7 @@
 | tree.school.o2 | 沒 | Nah | translated |
 | type.INTJ.title | 鐵石心腸 | Heart of Stone | translated |
 | type.INTJ.text | 情緒排在明天。 | Emotions? Tomorrow's problem. | translated |
-| type.ISTP.title | 重型機械 | Heavy Machinery | translated |
+| type.ISTP.title | 重型機械 | Tinkerer | translated |
 | type.ISTP.text | 話少，但什麼都拆得開。 | Quiet. Still takes everything apart. | translated |
 | type.INTP.title | 腦內實驗室 | Brain Lab | translated |
 | type.INTP.text | 做到一半，去查量子力學了。 | Halfway through—down a quantum rabbit hole. | translated |
@@ -161,8 +161,8 @@
 | type.INFP.text | 哭完一場，還是選擇原諒。 | Cried it out. Still chose to forgive. | translated |
 | type.ENTP.title | 反骨 | Contrarian | translated |
 | type.ENTP.text | 反對的不是星座，是結論。 | Not against astrology. Against the conclusion. | translated |
-| type.ENFP.title | 星座信徒 | True Believer | translated |
-| type.ENFP.text | 不是迷信，是劇本。 | Not superstition. It's written in the stars. | translated |
+| type.ENFP.title | 星座信徒 | Star Believer | translated |
+| type.ENFP.text | 不是迷信，是劇本。 | Not superstition. Just following the script. | translated |
 | type.ENTJ.title | 沒空 | No Time | translated |
 | type.ENTJ.text | 不是沒情緒，是沒空。 | Not heartless. Just busy. | translated |
 | type.ESTP.title | 心跳加速 | Adrenaline | translated |
@@ -198,7 +198,7 @@
 | `type.ENTJ.analysis` | 不是沒有感覺，是先把路線排完了再說。混亂一進來，你就自動把它切成步驟；會議沒有結論會比你忘記吃飯更難受。直接不等於冷漠，只是你把心疼放在後面。 | It's not that you feel nothing — you lay out the route first, then talk. Chaos walks in and you automatically chop it into steps; a meeting with no conclusion stings more than forgetting lunch. Direct isn't cold; you just put the caring later in the queue. |
 | `type.ESTP.analysis` | 你相信先試了才知道。規則在你手裡是參考用，心跳才是真的；臨場反應快到別人還在讀說明書。最怕被關在原地等——不是不能等，是等的時候場合都過去了。 | You trust trying over knowing. Rules are just references in your hands; your heartbeat is the real thing. Your reflexes fire while everyone's still reading the manual. Worst fear: stuck waiting in place — not that you can't wait, but by then the moment has passed. |
 | `type.ESFP.analysis` | 冷場三秒你就受不了，會立刻把自己丟進去救場。你不一定記得課本，但記得誰今天心情不好；跟你在一起的人通常會多笑幾次。要你安靜配合，等於要你把開關關掉。 | Three seconds of dead air and you're already jumping in to save it. You may forget the textbook, but you remember who's having a bad day; people around you usually laugh a little more. Asking you to sit quietly is asking you to switch yourself off. |
-| `type.ISFP.analysis` | 自己的節奏比外界重要。安靜不是無聊，是你正在用自己的味道過日子；被臨時拉去社交，你會去，但心裡還想著下一集。不熱絡不代表不在意，你只是把記得放在行動裡。 | Your own rhythm beats the outside world's. Quiet isn't boredom — you're living life at your own flavor. Dragged to socialize last-minute, you go, but your mind's already on the next episode. Not warm and chatty doesn't mean you don't care; you keep your caring in actions. |
+| `type.ISFP.analysis` | 自己的節奏比外界重要。安靜不是無聊，是你正在用自己的味道過日子；被臨時拉去社交，你會去，但心裡還想著下一集。不熱絡不代表不在意，你只是把記得放在行動裡。 | Your own rhythm beats the outside world's. Quiet isn't boredom — you're living life your own way. Dragged to socialize last-minute, you go, but your mind's already on the next episode. Not warm and chatty doesn't mean you don't care; you keep your caring in actions. |
 | `type.ESTJ.analysis` | 規則對你來說是讓大家不亂的工具。混亂一進門就被你排序，別人還在抱怨，你已經把分工表寫好；有人不照規則走會比你遲到更煩。話直，但事情你會扛起來。 | Rules, to you, are tools that keep everyone from chaos. Disorder walks in and gets sorted by you; while others complain, you've already written the task list. Someone ignoring the rules annoys you more than being late. Blunt words — but you'll shoulder the work. |
 | `type.ISTJ.analysis` | 說過的就算數，這是你對世界的禮貌。承諾很少打折，標準突然被改才會讓你皺眉；你不高興時通常不吵，只是默默把清單重寫一次。不黏人，但一直在。 | Once you say it, it counts — that's your politeness to the world. Your promises rarely get discounts; only a sudden rule change makes you frown. Unhappy, you usually don't argue — you just quietly rewrite the checklist. Not clingy, but always there. |
 | `type.ENFJ.analysis` | 你先照顧到沒被看見的人，才輪到自己。氣氛裡的空白你補得很快，別人隨口說的話你會記很久；但也別把自己當成許願池——你也需要有人問你今天還好嗎。 | You take care of the unseen person first — yourself comes later. You fill the silences in a room fast, and remember offhand remarks for ages. But don't turn yourself into a wishing well; you need someone to ask how your day was too. |
@@ -221,7 +221,7 @@
 ## 7. 已知限制
 
 - 每題 1 bit，位置偏誤、分支措辭等價性無法完全證明。現在是產品取捨：用「準」換 3–6 題就想玩的傳播力。
-- 文案只能寫「玩梗用，不是心理測驗／不能當 MBTI 診斷」，不能寫「很準」「精準測出」（見 `docs/guide/spec.md` §2 文案紅線）。
+- 文案只能寫「玩梗用，非心理診斷」，不能寫「很準」「精準測出」（見 `docs/guide/spec.md` §2 文案紅線）。
 - 免責文案 `ui.disclaimer` 出現在結果頁；Wallet pass 的 `backFields` 另有免責；生成卡不另加。
 - 梗圖短句很難翻。上線 `en`/`zh-Hant` 人工寫；`ja`/`ko` 不做，之後再評估是否重譯。
 - 原圖版權：只借結構與題意；所有 node 文案為新寫，生成卡不使用原圖。
