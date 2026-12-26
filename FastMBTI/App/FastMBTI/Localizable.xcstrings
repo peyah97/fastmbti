@@ -1730,7 +1730,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "服務器繁忙，明天再試"
+            "value" : "伺服器繁忙，明天再試"
           }
         }
       }
@@ -1775,13 +1775,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To generate your personalized report, we send your MBTI results and the job/interests details you provide to Cloudflare Workers AI (a third-party AI service) for processing. We never send your name, employer, exact age, or other identifying information. This data is used only to generate your report and for no other purpose. Continuing means you agree."
+            "value" : "To generate your personalized report, we send your quiz results and the job/interests details you provide to Cloudflare Workers AI (a third-party AI service) for processing. We never send your name, employer, exact age, or other identifying information. This data is used only to generate your report and for no other purpose. Continuing means you agree."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "為了生成個人化報告，我們會將你的 MBTI 結果與你填寫的職位、興趣等內容傳送至 Cloudflare Workers AI（第三方 AI 服務）進行處理。我們不會傳送姓名、公司名稱、精確年齡等個人身份資訊。這些資料僅用於生成報告，不會用於其他目的。繼續即表示你同意。"
+            "value" : "為了生成個人化報告，我們會將你的測驗結果與你填寫的職位、興趣等內容傳送至 Cloudflare Workers AI（第三方 AI 服務）進行處理。我們不會傳送姓名、公司名稱、精確年齡等個人身份資訊。這些資料僅用於生成報告，不會用於其他目的。繼續即表示你同意。"
           }
         }
       }
@@ -3448,23 +3448,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "載入中…"
-          }
-        }
-      }
-    },
-    "ui.privacy.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No collection, no tracking, no profiling. Everything runs on your device."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不收集、不追蹤、不建檔；全部在裝置端完成。"
           }
         }
       }
