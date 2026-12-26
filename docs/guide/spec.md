@@ -42,3 +42,14 @@
 - 圖片不得合成、不得標價、不得放其他平台 logo。
 - 商店截圖與 metadata 不出現粗口（`2.3.8`）。
 - 結果頁 `type.<ID>.analysis` 只做「玩梗性格特寫」，不寫心理診斷、分數、百分比重；「別人眼中的你」保留標題，但不得寫成他人實際評價。
+
+### en 文案校對規則（2026-12-27 首輪校對定版）
+
+- 流程：`zh-Hant` 人工寫定稿；`en` 由 AI 翻譯後逐句校對（自己＋AI，不另找母語者，2026-12-19 定），改動清單經確認才寫入 catalog（首輪 282 keys 中修訂 21 keys）。
+- 完整句：`en` 用完整自然句（「Watch an ad to generate a card」），不用電報式省略（「Watch ad to generate」）。
+- 標點：完整句以句號結尾；短按鈕詞不加句號（`Yep`/`Nope`）；同組錯誤訊息句式一致。
+- 命名平行：脈絡標題 `Present you` / `Past you` / `How others see you`（sentence case）；`type.*.title` 用短名詞標籤（Title Case）且保留 zh 的梗（星座信徒 → `Star Believer`，不寫 `True Believer`）。
+- 美式與在地用詞：`en` 用美式拼字與詞彙（如 `cilantro` 不用 `coriander`）；`zh` 用台灣詞（伺服器、設定、訊息、影片），不用陸語（服務器、设置、消息、视频）。
+- 用語連動紅線：不寫 `MBTI results`（consent 用 `quiz results`／測驗結果）；免責只寫「玩梗用，非心理診斷」。
+- `analysis` 英譯：保留 zh 的比喻系統（script／story 等梗不換題），en 字元數約為 zh 的 3 倍為正常，以排版可讀為準。
+- 死字串：catalog key 若無 Swift 引用應刪除，不留孤兒字串（`ui.privacy.note` 前例）。

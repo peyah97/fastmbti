@@ -43,7 +43,7 @@
 - [x] 全字串走 `String(localized:)` / `Text("key")`，禁硬編（widget 已改走 catalog `WidgetCopy`；語言名與 bullet 用 `Text(verbatim:)`）
 - [x] 數字/日期/時長用 `FormatStyle`（progress/step 數字、WidgetGuide 步驟號、`WalletService` 日期）
 - [x] 台灣用語（設定／訊息／影片），不用大陸詞（设置／消息／视频）——catalog 已掃
-- [ ] `zh-Hant` 人工寫、`en` 母語者校對（2026-12-19 決定：自己＋AI 校對，不另找母語者）
+- [x] `zh-Hant` 人工寫、`en` 母語者校對（2026-12-19 決定：自己＋AI 校對，不另找母語者；2026-12-27 首輪校對完成，規則見 `docs/guide/spec.md` §2）
 - [x] `ja`／`ko` 從 shipping catalog 刪除（譯文不另存，不進任何 target Resources），不產 `lproj`
 - [x] `CFBundleLocalizations` 只列 `en`、`zh-Hant`（App 與 widget Info.plist）
 - [ ] 每頁 `#Preview` 加 `zh-Hant` locale

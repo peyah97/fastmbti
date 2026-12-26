@@ -231,8 +231,8 @@
 - 所有 ⚠️ 已清除（2026-11-20）。
 - 字面翻譯、平淡、官方語氣已重寫。
 - 敏感詞再掃：`en` 無藥物/性暗示，`ja`/`ko` 無歧視語感。
-- `en`/`zh-Hant` 已進 String Catalog（282 key，全 en/zh-Hant），含 16 段 `type.<ID>.analysis`（2026-12-23，紅線掃描通過）。
-生成卡實機截圖另見 `todolist.md` §12。
+- `en`/`zh-Hant` 已進 String Catalog（282 key，全 en/zh-Hant），含 16 段 `type.<ID>.analysis`（2026-12-23，紅線掃描通過）。生成卡實機截圖另見 `todolist.md` §12。
+- `en` 已於 2026-12-27 首輪校對（21 處修訂），規則見 `docs/guide/spec.md` §2。
 
 ## 9. 統計
 
