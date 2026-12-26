@@ -105,17 +105,35 @@ async function fetchAssets(combo, env) {
     ],
   });
   const json = await cloudkitRequest(subpath, body, env);
-  const result = {};
-  for (let i = 0; i < keys.length; i++) {
+  const entries = await Promise.all(keys.map(async (key, i) => {
     const record = json.records?.[i < 3 ? 0 : 1];
     if (record?.serverErrorCode) throw new Error(`CloudKit ${record.recordName}: ${record.serverErrorCode}`);
-    const url = record?.fields?.[keys[i]]?.value?.downloadURL;
-    if (!url) throw new Error(`No downloadURL for ${keys[i]}`);
+    const url = record?.fields?.[key]?.value?.downloadURL;
+    if (!url) throw new Error(`No downloadURL for ${key}`);
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`${keys[i]} download ${res.status}`);
-    result[keys[i]] = new Uint8Array(await res.arrayBuffer());
-  }
-  return result;
+    if (!res.ok) throw new Error(`${key} download ${res.status}`);
+    return [key, new Uint8Array(await res.arrayBuffer())];
+  }));
+  return Object.fromEntries(entries);
+}
+
+// /artwork only needs the largest rendition — avoid fetchAssets' six
+// sequential downloads (lookup + 1 asset instead of lookup + 6).
+async function fetchArtwork3x(combo, env) {
+  const container = env.CK_CONTAINER;
+  const environment = env.CK_ENV || 'production';
+  const subpath = `/database/1/${container}/${environment}/public/records/lookup`;
+  const body = JSON.stringify({
+    records: [{ recordName: combo, desiredKeys: ['artwork3x'] }],
+  });
+  const json = await cloudkitRequest(subpath, body, env);
+  const record = json.records?.[0];
+  if (record?.serverErrorCode) throw new Error(`CloudKit ${record.recordName}: ${record.serverErrorCode}`);
+  const url = record?.fields?.artwork3x?.value?.downloadURL;
+  if (!url) throw new Error('No downloadURL for artwork3x');
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`artwork3x download ${res.status}`);
+  return new Uint8Array(await res.arrayBuffer());
 }
 
 function passJson(combo, name, serial, env, generatedAt) {
@@ -237,7 +255,7 @@ function cpuHeaders(cpu) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/bench') {
       // CPU-only benchmark with realistic asset sizes (no CloudKit, no network).
@@ -257,13 +275,18 @@ export default {
         return Response.json({ error: 'invalid combo' }, { status: 400 });
       }
       try {
-        const assets = await fetchAssets(combo, env);
-        return new Response(assets.artwork3x, {
+        const cache = caches.default;
+        const cached = await cache.match(request).catch(() => null);
+        if (cached) return cached;
+        const artwork3x = await fetchArtwork3x(combo, env);
+        const resp = new Response(artwork3x, {
           headers: {
             'content-type': 'image/png',
             'cache-control': 'public, max-age=3600',
           },
         });
+        ctx.waitUntil(cache.put(request, resp.clone()).catch(() => {}));
+        return resp;
       } catch (e) {
         const msg = String(e?.message || e);
         return Response.json({ error: msg }, { status: msg.includes('NOT_FOUND') ? 404 : 502 });
