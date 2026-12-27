@@ -10,7 +10,7 @@
 7. 模板抽取改為固定種子；重測前提示存檔。
 8. JSON 全修：繁體化、修正兩句錯向文案、修正 `trailingTemplates["2"]`、補徽章字串。
 9. 閱讀節奏放寬為 60–90 秒，無計時器。
-10. 語系分階段：目前開放 zh-Hant、en；ja/ko 上線後才補。未在清單中的語系隱藏報告入口與付費牆的報告條目。
+10. 語系分階段：目前開放 zh-Hant、en；ja/ko 不做、不再重開。未在清單中的語系隱藏報告入口與付費牆的報告條目。
 11. 衝突修正：不持久化報告快取；時間段與視角段用不同種子；匯出維持有上限的單張圖，不自動分頁。
 12. 卡片改漸進式揭露：picker 依完成進度逐一出現；hero 加三步說明，保留路線點。
 13. 三階段結果頁按鈕依階段定義（免費／買斷差異只在生成卡片與報告頁內鎖定），三階段都有「生成卡片」。
@@ -29,7 +29,7 @@
 3. `start(_:)` 保留門檻作為安全網；已完成的仍可重測。IAP 不影響能否測試。
 4. 完成第 1 步才能開第 2 步，完成第 2 步才能開第 3 步。第 2 步完成後報告入口出現。
 5. 進入「以前的你」前顯示時間錨點輕引導；「別人眼中的你」文案明確為自我代入外界視角，不冒充第三方填答。
-6. `ui.context.social.blurb` en 已改為自我代入外界視角（`Which type do you think others see in you?`）並隨 EN 開放；ja/ko 等上線後再做。
+6. `ui.context.social.blurb` en 已改為自我代入外界視角（`Which type do you think others see in you?`）並隨 EN 開放；ja/ko 不做。
 7. 卡片採漸進式揭露：picker 一開始只顯示「現在的你」，完成第 1 步後出現「以前的你」，完成第 2 步後出現「別人眼中的你」與「看報告」。上方保留 3 個路線點當進度圖，未完成的點不亮；hero 標題下加三步說明「現在的你 → 以前的你 → 別人眼中的你，完成一段才解鎖下一段」。
 
 ## 二、報告入口與 IAP
@@ -37,7 +37,7 @@
 2. 點擊時才讀 `store.isPro`，不靠快取值。免費點擊 `看報告` 進預覽 sheet，不導 `PurchaseView`；廣告解鎖完成後停留在報告頁直接顯示完整內容。購買完成回到原畫面，不自動進報告，玩家再按一次。
 3. `PurchaseView` 已有恢復購買流程，`dismiss: () -> Void` 不用改；`features` 中的 `ui.pro.feature.report`（文案：免廣告看完整報告）依第 5 點的語系旗標決定是否加入。
 4. 按鈕放在完成第 2／3 步的 `ResultView`，以及 picker 已完成 ≥2 時。
-5. 報告語系用單一旗標控管，現值 `AppModel.reportEnabledLocales: Set<String> = ["zh-Hant", "en"]`；實際判斷用 `Bundle.main.preferredLocalizations.first`，不要用 `Locale.current.language.languageCode`（繁中會回傳 `zh`）。ja/ko 上線後再全開。報告入口與 `PurchaseView.features` 都讀同一旗標；未列入的語系看不到入口，付費牆也不顯示 `ui.pro.feature.report`，避免廣告一個看不到的功能。
+5. 報告語系用單一旗標控管，現值 `AppModel.reportEnabledLocales: Set<String> = ["zh-Hant", "en"]`；實際判斷用 `Bundle.main.preferredLocalizations.first`，不要用 `Locale.current.language.languageCode`（繁中會回傳 `zh`）。ja/ko 不做、不在名單內。報告入口與 `PurchaseView.features` 都讀同一旗標；未列入的語系看不到入口，付費牆也不顯示 `ui.pro.feature.report`，避免廣告一個看不到的功能。
 6. 報告本文不存 `UserDefaults`，只存三個 typeID；報告即時重算，明天再開內容相同（種子固定）。報告不會自己消失，只有重測拿到不同型別才讓舊報告算不出來。
    - 報告畫面解鎖後常駐「存照片」按鈕（鎖定預覽不顯示），底部一行小字「重測會更新報告，想留著請先存照片」；離開報告時不彈提示。匯出圖以同一鎖定狀態守衛：鎖定時只畫圖＋摘要段（`renderReport(report:isUnlocked:)`）。
    - 重測前提示只在（`store.isPro == true` 或該 `past+present` 組合已看廣告解鎖）且玩家曾按過「看報告」（`hasViewedReport`，存於 `UserDefaults`）時出現；重測任一已完成脈絡都提示（事先無法知道新結果是否不同）。按鈕：`先存照片`、`直接重測`、`取消`。
@@ -287,7 +287,7 @@
 1. JSON 放 `FastMBTI/Sources/FastMBTICore/Resources/reportTemplates.json`，`Package.swift` 加 `.copy(...)`，`Bundle.module` 載入；EN 階段另加同目錄 `reportTemplates.en.json`，id／placeholder 與 zh-Hant 版一致，`axisLabels` 與 `{remainingLabels}` 用首字大寫的英文片語（如 `How you get your energy`）。
 2. 比對／拼接引擎放 `FastMBTICore`，新增 `ReportEngine.swift`、`ReportInput.swift`；4×3 時間軸放 `FastMBTI/App/FastMBTI/TimelineComparisonView.swift`。
 3. 匯出繪製放 `CardRenderer.swift` 擴充；存檔走靜默寫入相簿（§2.6 定案，不秀 `CardView`），`CardView` 僅型別卡使用；報告畫面本身用 sheet 呈現（`DeviceReportView`，與既有卡片一致），不用 push。
-4. 新增 key 進 `Localizable.xcstrings`：`ui.report.view`、`ui.report.lockedDetail`、`ui.report.unlockAd`、`ui.report.unlockHint`、`ui.report.savePhoto`、`ui.report.retakeWarning`、`ui.report.retakeSave`、`ui.report.retakeDirect`、`ui.report.retakeNote`、`ui.report.photoDenied`、`ui.report.photoFailed`、`ui.report.openSettings`、`ui.report.unlockOthers`、`ui.report.col.past`／`present`／`others`，及 `ui.result.continueNext`（不再用 `ui.report.unlock`／`ui.report.paywall.title`）。`xcstrings` 的 sourceLanguage 是 en，每個 key 都要填 en 值並附 zh-Hant；ja/ko 先留空，上線後再補。
+4. 新增 key 進 `Localizable.xcstrings`：`ui.report.view`、`ui.report.lockedDetail`、`ui.report.unlockAd`、`ui.report.unlockHint`、`ui.report.savePhoto`、`ui.report.retakeWarning`、`ui.report.retakeSave`、`ui.report.retakeDirect`、`ui.report.retakeNote`、`ui.report.photoDenied`、`ui.report.photoFailed`、`ui.report.openSettings`、`ui.report.unlockOthers`、`ui.report.col.past`／`present`／`others`，及 `ui.result.continueNext`（不再用 `ui.report.unlock`／`ui.report.paywall.title`）。`xcstrings` 的 sourceLanguage 是 en，每個 key 都要填 en 值並附 zh-Hant；ja/ko 不做，catalog 只填 en 與 zh-Hant。
 5. `StoreManager` 的 `isPro` 為付款狀態來源，不新增快取。`hasViewedReport` 加進 `LocalDataStore.Key`，以 `UserDefaults` 持久化。
 6. en 與 zh-Hant JSON 的 id／template key parity 由 `ReportEngineTests`（XCTest）覆蓋，確保雙語模板一一對應。
 
@@ -295,12 +295,12 @@
 1. 引擎單元測試：0／1／2／3／4 維、優先序前 2 維、`{remainingLabels}` 代入與雙語連接詞、8 個 directionKey、視角 0 差異與 ≥1 差異、缺模板回退、固定種子一致性、雙語 id parity，以及「完成第 3 步後時間段文案不變」。
 2. 狀態測試：順序門檻與漸進式揭露、三結果頁按鈕矩陣（無「切換」，最多 5 個）、免費／買斷都能完成三測、報告按鈕文案（免費／買斷同為「看報告」，免費頁內廣告解鎖）、付費牆與取消、重測提示（（`isPro` 或廣告解鎖組合）＋持久化的 `hasViewedReport`）三種結果（存檔成功／拒絕權限／其他失敗）、重測重算（分 past／others）、語系旗標（`Bundle.main.preferredLocalizations.first`）控制入口與付費牆條目。
 3. UI 測試：三種視覺狀態、維度聯動捲動、鎖定提示點擊跳轉、hero 三步說明與路線點、Dynamic Type、VoiceOver identifier、匯出圖無裁切、2 步／3 步檔名正確。
-4. 驗收：完成 ≥2 步後可手動進報告（免費預覽、看廣告或買斷解鎖全文）；第 3 步完成後第三層長出且時間段不變；報告可存照片；重測前提示只對看過報告且（買斷或已廣告解鎖）的玩家；目前 zh-Hant、en 看得到報告入口與付費牆報告條目，ja/ko 上線後開放。
+4. 驗收：完成 ≥2 步後可手動進報告（免費預覽、看廣告或買斷解鎖全文）；第 3 步完成後第三層長出且時間段不變；報告可存照片；重測前提示只對看過報告且（買斷或已廣告解鎖）的玩家；目前 zh-Hant、en 看得到報告入口與付費牆報告條目，ja/ko 不開放。
 
 ## 十、建議執行順序
 1. 導入 v1.2 JSON＋`ReportEngine`，跑測試矩陣與文案 id parity 檢查。
 2. 改 enum 順序與順序門檻，接報告入口、IAP 閘道、維度聯動、4×3 時間軸，並接上語系旗標。
-3. 完成匯出圖片（動態高度）、重測提示、UI／快照測試；再補 EN（`reportTemplates.en.json`、en blurb、語系旗標與雙語 parity）；ja/ko 上線後補。
+3. 完成匯出圖片（動態高度）、重測提示、UI／快照測試；再補 EN（`reportTemplates.en.json`、en blurb、語系旗標與雙語 parity）；ja/ko 不做。
 
 ## 十一、AI 報告服務（Cloudflare Workers AI）
 

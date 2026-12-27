@@ -141,7 +141,7 @@
 - [ ] 首月不改廣告頻次，先建立 baseline
 - [ ] 收款驗證當獨立里程碑（第一次出帳 2–3 個月）
 - [ ] ASO＋pass 背面 App Store 連結迭代開始跑（無 Wallet QR、無 IG 分享迴圈）
-- [ ] `ja`／`ko` 評估是否開（等 en/zh-Hant 完整再補）
+- [x] `ja`／`ko` 不再重開，之後也不做（2026-12-27 定）
 
 ## 12 題庫（對照 `quiz/quiz_tree.md`）
 

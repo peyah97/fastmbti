@@ -30,7 +30,7 @@
 |---|---|
 | DAU > 5k | AdMob 加 AppLovin MAX 或 LevelPlay mediation（Phase 2） |
 | Cloudflare Workers Free 冷啟動失敗（>10 ms） | 改 Paid $5/月 |
-| `en`／`zh-Hant` 完整 | 補 `ja`／`ko` |
+| `en`／`zh-Hant` 完整 | 不補 `ja`／`ko`（2026-12-27 定，不再重開）|
 | 4.2 被退件 | 補 16 型圖鑑／結果解釋頁 |
 | 商業量級需要 | 自售／直客（Phase 3） |
 
