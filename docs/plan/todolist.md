@@ -46,9 +46,9 @@
 - [x] `zh-Hant` 人工寫、`en` 母語者校對（2026-12-19 決定：自己＋AI 校對，不另找母語者；2026-12-27 首輪校對完成，規則見 `docs/guide/spec.md` §2）
 - [x] `ja`／`ko` 從 shipping catalog 刪除（譯文不另存，不進任何 target Resources），不產 `lproj`
 - [x] `CFBundleLocalizations` 只列 `en`、`zh-Hant`（App 與 widget Info.plist）
-- [ ] 每頁 `#Preview` 加 `zh-Hant` locale
+- [x] 每頁 `#Preview` 加 `zh-Hant` locale（AdBannerView 為 representable 非頁面，未加）
 - [ ] 膨脹測試：標題 +40%、按鈕 +30%，`ViewThatFits`，不寫死 `lineLimit`（要含 zh-Hant）
-- [ ] `ImageRenderer` + `.environment(\.locale, …)`，不預存英文 PNG
+- [x] `ImageRenderer` + `.environment(\.locale, …)`，不預存英文 PNG（卡片/報告文字皆執行時以在地化字串繪製，底圖無文字）
 - [ ] 翻譯流程走 `xcstrings` → `XLIFF` → `TranslationSession` → 人工複核
 - [ ] 商品頁 2 語（subtitle／描述／keywords 各自寫，不直翻）
 - [x] 16 段 `type.<ID>.analysis`（zh-Hant）＋紅線掃描

@@ -176,3 +176,21 @@ private extension AxisComparison {
     /// `axis-perspective-<axis>`) scrolled to on tap.
     var id: String { "timeline-axis-\(axis)" }
 }
+
+#Preview("Timeline · en") {
+    TimelineComparisonView(
+        report: try! ReportEngine.generate(past: "INTJ", present: "ENFP", others: "ISTP", localeIdentifier: "en"),
+        axisLabels: (try! ReportEngine.loadTemplates(localeIdentifier: "en")).meta.axisLabels
+    )
+    .environment(\.locale, Locale(identifier: "en"))
+    .padding()
+}
+
+#Preview("Timeline · zh-Hant") {
+    TimelineComparisonView(
+        report: try! ReportEngine.generate(past: "INTJ", present: "ENFP", others: "ISTP", localeIdentifier: "zh-Hant"),
+        axisLabels: (try! ReportEngine.loadTemplates(localeIdentifier: "zh-Hant")).meta.axisLabels
+    )
+    .environment(\.locale, Locale(identifier: "zh-Hant"))
+    .padding()
+}

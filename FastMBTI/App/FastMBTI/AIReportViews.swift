@@ -385,3 +385,59 @@ enum AIReportPDFRenderer {
         return lines
     }
 }
+
+#Preview("AIReportForm · en") {
+    AIReportFormView(past: "INTJ", present: "ENFP", others: "ISTP", store: StoreManager(), onGenerated: { _ in })
+        .environment(\.locale, Locale(identifier: "en"))
+}
+
+#Preview("AIReportForm · zh-Hant") {
+    AIReportFormView(past: "INTJ", present: "ENFP", others: "ISTP", store: StoreManager(), onGenerated: { _ in })
+        .environment(\.locale, Locale(identifier: "zh-Hant"))
+}
+
+#Preview("AIReport · en") {
+    AIReportView(
+        report: AIReport(
+            reportId: nil,
+            title: "Sample AI report",
+            migrationNarrative: "Sample migration narrative for preview.",
+            currentTendencies: "Sample current tendencies for preview.",
+            jobFitAnalysis: "Sample job-fit analysis for preview.",
+            perspectiveGap: "Sample perspective gap for preview.",
+            strengths: ["Sample strength one", "Sample strength two"],
+            growthEdges: ["Sample growth edge one"],
+            advice: ["Sample advice one", "Sample advice two"],
+            disclaimer: "Sample disclaimer for preview.",
+            generatedAt: nil,
+            cached: nil
+        ),
+        past: "INTJ",
+        present: "ENFP",
+        others: "ISTP"
+    )
+    .environment(\.locale, Locale(identifier: "en"))
+}
+
+#Preview("AIReport · zh-Hant") {
+    AIReportView(
+        report: AIReport(
+            reportId: nil,
+            title: "範例 AI 報告",
+            migrationNarrative: "預覽用遷移敘事範例。",
+            currentTendencies: "預覽用當前傾向範例。",
+            jobFitAnalysis: "預覽用工作匹配分析範例。",
+            perspectiveGap: "預覽用他人視角範例。",
+            strengths: ["範例優勢一", "範例優勢二"],
+            growthEdges: ["範例成長邊界一"],
+            advice: ["範例建議一", "範例建議二"],
+            disclaimer: "預覽用免責範例。",
+            generatedAt: nil,
+            cached: nil
+        ),
+        past: "INTJ",
+        present: "ENFP",
+        others: "ISTP"
+    )
+    .environment(\.locale, Locale(identifier: "zh-Hant"))
+}

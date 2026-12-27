@@ -192,3 +192,21 @@ private struct AddToWalletButton: UIViewRepresentable {
 
     func updateUIView(_ uiView: PKAddPassButton, context: Context) {}
 }
+
+// Preview-only solid sample image; live previews render a generated card.
+private var previewCardImage: UIImage {
+    UIGraphicsImageRenderer(size: CGSize(width: 270, height: 338)).image { context in
+        UIColor.systemBlue.setFill()
+        context.fill(CGRect(x: 0, y: 0, width: 270, height: 338))
+    }
+}
+
+#Preview("Card · en") {
+    CardView(image: previewCardImage, onClose: {})
+        .environment(\.locale, Locale(identifier: "en"))
+}
+
+#Preview("Card · zh-Hant") {
+    CardView(image: previewCardImage, onClose: {})
+        .environment(\.locale, Locale(identifier: "zh-Hant"))
+}

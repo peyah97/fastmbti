@@ -363,7 +363,7 @@ struct WidgetGuideView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(ContextCopy.string("ui.widget.guide.intro"))
+                    Text(ContextCopy.string("ui.widget.guide.intro", locale: locale))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -372,7 +372,7 @@ struct WidgetGuideView: View {
                     stepRow(2, "ui.widget.guide.step2")
                     stepRow(3, "ui.widget.guide.step3")
 
-                    Text(ContextCopy.string("ui.widget.guide.note"))
+                    Text(ContextCopy.string("ui.widget.guide.note", locale: locale))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -382,11 +382,11 @@ struct WidgetGuideView: View {
                 .frame(maxWidth: 560, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
-            .navigationTitle(ContextCopy.string("ui.widget.guide.title"))
+            .navigationTitle(ContextCopy.string("ui.widget.guide.title", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(ContextCopy.string("ui.close")) { dismiss() }
+                    Button(ContextCopy.string("ui.close", locale: locale)) { dismiss() }
                         .accessibilityIdentifier("widgetGuide.close")
                 }
             }
@@ -401,7 +401,7 @@ struct WidgetGuideView: View {
                 .frame(width: 24, height: 24)
                 .background(Circle().fill(Color.accentColor))
 
-            Text(ContextCopy.string(key))
+            Text(ContextCopy.string(key, locale: locale))
                 .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -431,4 +431,14 @@ struct WidgetGuideView: View {
         onRetake: { _ in }
     )
     .environment(\.locale, Locale(identifier: "zh-Hant"))
+}
+
+#Preview("WidgetGuide · en") {
+    WidgetGuideView(dismiss: {})
+        .environment(\.locale, Locale(identifier: "en"))
+}
+
+#Preview("WidgetGuide · zh-Hant") {
+    WidgetGuideView(dismiss: {})
+        .environment(\.locale, Locale(identifier: "zh-Hant"))
 }

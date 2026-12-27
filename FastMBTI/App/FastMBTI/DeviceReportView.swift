@@ -314,3 +314,27 @@ struct DeviceReportView: View {
         }
     }
 }
+
+#Preview("DeviceReport · en") {
+    DeviceReportView(
+        report: try! ReportEngine.generate(past: "INTJ", present: "ENFP", others: "ISTP", localeIdentifier: "en"),
+        isUnlocked: true,
+        store: StoreManager(),
+        onUnlockAd: {},
+        onSavePhoto: {},
+        onClose: {}
+    )
+    .environment(\.locale, Locale(identifier: "en"))
+}
+
+#Preview("DeviceReport · zh-Hant") {
+    DeviceReportView(
+        report: try! ReportEngine.generate(past: "INTJ", present: "ENFP", others: "ISTP", localeIdentifier: "zh-Hant"),
+        isUnlocked: true,
+        store: StoreManager(),
+        onUnlockAd: {},
+        onSavePhoto: {},
+        onClose: {}
+    )
+    .environment(\.locale, Locale(identifier: "zh-Hant"))
+}
