@@ -282,7 +282,7 @@ final class AppModel {
 
 struct ContentView: View {
     @State private var model = AppModel()
-    @State private var store = StoreManager()
+    @StateObject private var store = StoreManager()
     @State private var rewardService = RewardService()
 
     // Single sheet slot: stacking multiple .sheet modifiers on one view is
@@ -309,6 +309,12 @@ struct ContentView: View {
     @State private var showPhotoFailedAlert = false
     @State private var cardErrorMessage: String?
     @State private var isLoadingCard = false
+    @State private var cardWaitID: UUID?
+    @State private var cardWaitTask: Task<Void, Never>?
+    @State private var cardTimedOut = false
+    #if DEBUG
+    @State private var simulateSlowCard = ProcessInfo.processInfo.arguments.contains("-uiTestSlowFirstCard")
+    #endif
     @State private var artworkPrefetchTask: Task<Result<UIImage, ArtworkLoadError>, Never>?
     @State private var artworkPrefetchCombo: String?
     @State private var photoAlertContinuation: (() -> Void)?
@@ -336,14 +342,39 @@ struct ContentView: View {
                     .safeAreaInset(edge: .bottom) {
                         if showsBanner {
                             AdBannerView(adUnitID: AdMobConfig.bannerUnitID)
+                                .id(AdConsent.shared.revision)
                                 .frame(height: AdMobConfig.bannerHeight)
                         }
                     }
+                    .allowsHitTesting(!isLoadingCard)
+                    .accessibilityHidden(isLoadingCard)
                 lightDot(in: proxy.size)
                 if isLoadingCard {
-                    Color.black.opacity(0.15).ignoresSafeArea()
-                    ProgressView()
-                        .controlSize(.large)
+                    VStack(spacing: 20) {
+                        ProgressView()
+                            .controlSize(.large)
+                            .tint(.primary)
+                            .accessibilityLabel(ContextCopy.string("ui.card.generating"))
+                            .accessibilityIdentifier("card.spinner")
+                        Text(ContextCopy.string("ui.card.generating"))
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .accessibilityIdentifier("card.loading")
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+                    .task(id: cardWaitID) {
+                        guard let id = cardWaitID else { return }
+                        do { try await Task.sleep(for: .seconds(15)) } catch { return }
+                        guard cardWaitID == id else { return }
+                        cardWaitTask?.cancel()
+                        cardWaitTask = nil
+                        cardWaitID = nil
+                        artworkPrefetchTask?.cancel()
+                        artworkPrefetchTask = nil
+                        isLoadingCard = false
+                        cardTimedOut = true
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -396,6 +427,9 @@ struct ContentView: View {
             }
         }
         .task { await store.start() }
+        .task(id: store.isPro) {
+            if !store.isPro { await AdConsent.shared.updateOnce() }
+        }
         .sheet(item: $presentedSheet) { sheet in
             switch sheet {
             case .purchase:
@@ -408,6 +442,7 @@ struct ContentView: View {
                         await WalletService.addPass(combo: walletCombo(), name: name)
                     }
                 )
+                .onAppear { isLoadingCard = false }
             case .report(let report):
                     DeviceReportView(
                         report: report,
@@ -453,7 +488,12 @@ struct ContentView: View {
             denied: photoDeniedAlertBinding,
             failed: photoFailedAlertBinding
         )
-        .alert(ContextCopy.string("ui.wallet.addConfirm"), isPresented: Binding(
+        .alert(ContextCopy.string("ui.card.timeout"), isPresented: $cardTimedOut) {
+            Button(ContextCopy.string("ui.retry")) { generateCard() }
+                .accessibilityIdentifier("card.retry")
+            Button(ContextCopy.string("ui.cancel"), role: .cancel) {}
+        }
+        .alert(ContextCopy.string("ui.card.title"), isPresented: Binding(
             get: { cardErrorMessage != nil },
             set: { if !$0 { cardErrorMessage = nil } }
         )) {
@@ -518,7 +558,8 @@ struct ContentView: View {
 
     /// Banner only on quiz/result, never on the picker (welcome) screen.
     private var showsBanner: Bool {
-        !store.isPro && (model.screen == .quiz || model.screen == .result)
+        !store.isPro && AdConsent.shared.canRequestAds &&
+            (model.screen == .quiz || model.screen == .result)
     }
 
     private var discardAlertBinding: Binding<Bool> {
@@ -657,54 +698,73 @@ struct ContentView: View {
         if artworkPrefetchCombo == combo, let task = artworkPrefetchTask {
             return task
         }
-        let task = Task { await WalletService.artworkImage(combo: combo) }
+        let task = Task<Result<UIImage, ArtworkLoadError>, Never> {
+            #if DEBUG
+            // Isolate the timeout/retry test from the live artwork service.
+            if ProcessInfo.processInfo.arguments.contains("-uiTestSlowFirstCard"),
+               let fixture = UIImage(systemName: "photo") {
+                if simulateSlowCard {
+                    simulateSlowCard = false
+                    do { try await Task.sleep(for: .seconds(30)) }
+                    catch { return .failure(.networkUnavailable) }
+                }
+                return .success(fixture)
+            }
+            #endif
+            return await WalletService.artworkImage(combo: combo)
+        }
         artworkPrefetchCombo = combo
         artworkPrefetchTask = task
         return task
     }
 
     private func startArtworkPrefetch() {
+        guard !walletCombo().isEmpty else { return }
         _ = artworkTask()
     }
 
     private func generateCard() {
-        guard let snapshot = model.resultSnapshot else { return }
+        guard !isLoadingCard, let snapshot = model.resultSnapshot else { return }
+        let combo = walletCombo()
+        guard !combo.isEmpty else { return }
+        isLoadingCard = true
+        let prefetchTask = artworkTask()
         let typeID = snapshot.result.id
+        let showCard = {
+            presentCard(combo: combo, prefetched: prefetchTask)
+        }
         if store.isPro || model.isUnlocked(typeID) {
-            presentCard()
+            showCard()
             return
         }
-        // Artwork was prefetched when the result screen appeared (and is
-        // restarted here at latest) so the sheet follows the reward promptly.
-        let prefetchTask = artworkTask()
-        Task { @MainActor in
-            await rewardService.loadAdIfNeeded()
+        cardWaitID = UUID()
+        cardWaitTask = Task { @MainActor in
+            guard await rewardService.loadAdIfNeeded(), !Task.isCancelled else { return }
+            // Do not time out while the player is watching the ad.
+            cardWaitID = nil
+            cardWaitTask = nil
+            let unlock = {
+                model.unlock(typeID)
+                showCard()
+            }
             rewardService.showAd(
-                onReward: {
-                    model.unlock(typeID)
-                    presentCard(prefetched: prefetchTask)
-                },
-                onFailure: {
-                    // Grace unlock after two consecutive ad failures.
-                    model.unlock(typeID)
-                    presentCard(prefetched: prefetchTask)
-                }
+                onReward: unlock,
+                onFailure: unlock,
+                onCancel: { isLoadingCard = false }
             )
         }
     }
 
-    private func presentCard(prefetched: Task<Result<UIImage, ArtworkLoadError>, Never>? = nil) {
-        guard !isLoadingCard else { return }
-        let combo = walletCombo()
-        guard !combo.isEmpty else { return }
-        isLoadingCard = true
-        Task { @MainActor in
-            defer { isLoadingCard = false }
-            var result = if let prefetched {
-                await prefetched.value
-            } else {
-                await artworkTask().value
-            }
+    private func presentCard(
+        combo: String,
+        prefetched: Task<Result<UIImage, ArtworkLoadError>, Never>
+    ) {
+        cardWaitID = UUID()
+        cardWaitTask = Task { @MainActor in
+            // Start after ad dismissal so time behind the ad never counts.
+            let revealTime = ContinuousClock.now.advanced(by: .milliseconds(1200))
+            var result = await prefetched.value
+            guard !Task.isCancelled else { return }
             // Stage-3 (triple) combo artwork is not uploaded yet (B7 staged
             // plan); fall back to the present-context single artwork so the
             // generated card still presents. Wallet add keeps the full combo.
@@ -713,10 +773,16 @@ struct ContentView: View {
                let presentType = model.results[.present]?.typeID {
                 result = await WalletService.artworkImage(combo: presentType)
             }
+            guard !Task.isCancelled else { return }
+            cardWaitID = nil
+            cardWaitTask = nil
             switch result {
             case .success(let image):
+                try? await Task.sleep(until: revealTime, clock: .continuous)
                 presentedSheet = .card(image)
             case .failure(let error):
+                isLoadingCard = false
+                artworkPrefetchTask = nil
                 let key: String
                 switch error {
                 case .notReady: key = "ui.wallet.notReady"
@@ -767,7 +833,7 @@ struct ContentView: View {
             return
         }
         Task { @MainActor in
-            await rewardService.loadAdIfNeeded()
+            guard await rewardService.loadAdIfNeeded() else { return }
             rewardService.showAd(
                 onReward: {
                     model.unlockReport(past: report.past, present: report.present)

@@ -106,6 +106,15 @@ struct ContextPicker: View {
                     .accessibilityIdentifier("context.widgetGuide")
                 }
 
+                if AdConsent.shared.requiresOptions {
+                    Button(ContextCopy.string("ui.ad.privacy")) {
+                        Task { await AdConsent.shared.showOptions() }
+                    }
+                    .disabled(AdConsent.shared.busy)
+                    .accessibilityIdentifier("context.adPrivacy")
+                    .alert(ContextCopy.string("ui.ad.privacyError"),
+                           isPresented: Bindable(AdConsent.shared).optionsError) {}
+                }
                 footer
             }
             .padding(.horizontal, 20)

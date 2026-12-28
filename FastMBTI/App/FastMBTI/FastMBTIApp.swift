@@ -1,4 +1,3 @@
-import GoogleMobileAds
 import SwiftUI
 import WidgetKit
 import FastMBTICore
@@ -6,7 +5,6 @@ import FastMBTICore
 @main
 struct FastMBTIApp: App {
     init() {
-        MobileAds.shared.start(completionHandler: nil)
         WidgetTimelineRefresh.refreshIfStaleOnLaunch()
     }
 

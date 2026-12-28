@@ -1,5 +1,69 @@
 import XCTest
 
+final class UMPVerification: XCTestCase {
+    func testChoices() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-uiTestDisableAnimations"]
+        let entry = app.buttons["context.adPrivacy"]
+        func tap(_ name: String) {
+            let item = app.descendants(matching: .any).matching(NSPredicate(format:"label ==[c] %@ OR identifier == %@", name, name)).firstMatch
+            if !item.waitForExistence(timeout: 20) { print(app.debugDescription); XCTFail(name); return }
+            item.tap()
+        }
+        for region in ["EEA", "US"] {
+            app.launchEnvironment["UMP_REGION"] = region
+            app.launch()
+            if region == "EEA" {
+                if entry.waitForExistence(timeout: 6) { entry.tap() }
+                tap("Consent")
+                tap("context.adPrivacy")
+                tap("Do not consent")
+            } else {
+                tap("context.adPrivacy")
+                tap("Don't sell or share my data")
+                tap("Save and close")
+            }
+            XCTAssertTrue(entry.wait(for: \.isHittable, toEqual: true, timeout: 12))
+            app.terminate()
+        }
+    }
+}
+
+final class PublishedUMPTests: XCTestCase {
+    func testPublishedForms() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-uiTestDisableAnimations"]
+        func tap(_ label: String) {
+            let button = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR identifier == %@", label, label)).firstMatch
+            guard button.waitForExistence(timeout: 16) else {
+                print("UMP tree", app.debugDescription)
+                XCTFail("Missing \(label)")
+                return
+            }
+            button.tap()
+        }
+        for region in ["EEA", "US"] {
+            app.launchEnvironment["UMP_REGION"] = region
+            app.launch()
+            if region == "EEA" {
+                tap("context.adPrivacy")
+                tap("Consent")
+                tap("context.adPrivacy")
+                tap("Do not consent")
+            } else {
+                tap("context.adPrivacy")
+                tap("Don't sell or share my data")
+                tap("Save and close")
+            }
+            XCTAssertTrue(app.buttons["context.adPrivacy"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["context.adPrivacy"].wait(for: \.isHittable, toEqual: true, timeout: 8))
+            app.terminate()
+        }
+    }
+}
+
 final class QuizFlowUITests: XCTestCase {
     private var app: XCUIApplication!
     private var tree: QuizTreeFixture!
@@ -299,6 +363,25 @@ final class QuizFlowUITests: XCTestCase {
         add(shortest)
     }
 
+    func testCardTimeoutAllowsRetry() throws {
+        app.launchArguments += ["-uiTestForcePro", "-uiTestSlowFirstCard"]
+        app.launch()
+        enterQuiz()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        let generate = app.buttons["result.generateCard"]
+        XCTAssertTrue(generate.waitForExistence(timeout: 10))
+        let start = Date()
+        generate.tap()
+        let retry = app.alerts.buttons["card.retry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 20))
+        XCTAssertGreaterThanOrEqual(Date().timeIntervalSince(start), 15)
+        XCTAssertTrue(app.alerts.buttons[try localized("ui.cancel")].exists)
+        retry.tap()
+        XCTAssertTrue(app.buttons["card.save"].waitForExistence(timeout: 18))
+    }
+
     func testGenerateCardShowsMasterArtwork() throws {
         app.launchArguments.append("-uiTestForcePro")
         app.launch()
@@ -309,6 +392,14 @@ final class QuizFlowUITests: XCTestCase {
         let generate = app.buttons["result.generateCard"]
         XCTAssertTrue(generate.waitForExistence(timeout: 10), "generate card button missing")
         generate.tap()
+        let loading = app.staticTexts["card.loading"]
+        XCTAssertTrue(loading.waitForExistence(timeout: 2))
+        XCTAssertEqual(loading.label, try localized("ui.card.generating"))
+        XCTAssertTrue(app.activityIndicators["card.spinner"].exists)
+        let loadingShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
+        loadingShot.name = "generating-card-INTJ"
+        loadingShot.lifetime = .keepAlways
+        add(loadingShot)
         // Generated card now loads the CloudKit master artwork (same combo
         // record the Wallet pass uses), so the sheet may take a moment.
         let save = app.buttons["card.save"]

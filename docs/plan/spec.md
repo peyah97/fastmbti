@@ -44,10 +44,10 @@
 
 > 已完成：`Info.plist` 的 `GADApplicationIdentifier`＋`SKAdNetworkItems`；正式 App／Unit ID 見 `ids.md` §7。
 
-1. 廣告單元先全用測試 ID 驗證，上線前切正式 ID（正式值見 `ids.md` §7）。
-2. 設 `MaxAdContentRating = G`，封鎖敏感類別。
-3. EEA/UK 用 Google UMP 取同意；美國州別提供 opt-out。
-4. 不標「child-directed」（不進 Kids 類別）。
+1. 廣告單元已以測試 ID 全數驗證（2026-12-28，見 `todolist.md` §6）；正式 ID 由 Debug／Release 自動分流（正式值見 `ids.md` §7）。
+2. `MaxAdContentRating = G`（code 已設定）、敏感類別已全數封鎖（2026-12-28，見 `todolist.md` §6）。
+3. Google UMP App 端已接入，AdMob 歐洲與美國州別訊息已發布並以專案 App ID 驗證（`todolist.md` §6，2026-12-28）。
+4. 不標「child-directed」（不進 Kids 類別）：code 已確認無 TFCD 設定（2026-12-28）。
 5. 確認小 app 跑完第一次出帳（見 §7.2-3）前，不接主力 app 流量。
 
 ### 7.2 收款前必做

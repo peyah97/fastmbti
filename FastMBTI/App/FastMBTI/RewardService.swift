@@ -6,31 +6,51 @@ import SwiftUI
 @MainActor
 final class RewardService: NSObject, ObservableObject {
     private var rewardedAd: RewardedAd?
-    private var isLoading = false
+    private var adRevision: Int?
+    private var loadID: UUID?
     private var consecutiveFailures = 0
     private var pendingFailure: (() -> Void)?
+    private var pendingDismiss: (() -> Void)?
 
-    func loadAdIfNeeded() async {
-        guard rewardedAd == nil, !isLoading else { return }
-        isLoading = true
-        defer { isLoading = false }
+    /// Only the current request may present an ad or count a load failure.
+    func loadAdIfNeeded() async -> Bool {
+        let consent = AdConsent.shared
+        let revision = consent.revision
+        if adRevision != revision || !consent.canRequestAds { rewardedAd = nil }
+        // Use the existing missing-ad path once per tap, without an SDK request.
+        guard consent.canRequestAds else { return !Task.isCancelled }
+        guard rewardedAd == nil else { return true }
+        // A retry can supersede a timed-out SDK request still in flight.
+        let id = UUID()
+        loadID = id
+        defer { if loadID == id { loadID = nil } }
         do {
             let ad = try await RewardedAd.load(
                 with: AdMobConfig.rewardedUnitID,
-                request: Request()
+                request: AdMobConfig.request()
             )
+            guard !Task.isCancelled, loadID == id else { return false }
+            guard consent.canRequestAds, consent.revision == revision else { return true }
             ad.fullScreenContentDelegate = self
+            adRevision = revision
             rewardedAd = ad
         } catch {
             // Do not count here: showAd() runs right after loadAdIfNeeded()
             // in the same user tap and counts the missing ad once. Counting
             // both places made a single offline tap trigger the grace unlock.
         }
+        return loadID == id && !Task.isCancelled
     }
 
-    func showAd(onReward: @escaping () -> Void, onFailure: @escaping () -> Void) {
+    func showAd(
+        onReward: @escaping () -> Void,
+        onFailure: @escaping () -> Void,
+        onCancel: (() -> Void)? = nil
+    ) {
         pendingFailure = onFailure
-        guard let rewardedAd else {
+        pendingDismiss = onCancel
+        guard AdConsent.shared.canRequestAds, adRevision == AdConsent.shared.revision,
+              let rewardedAd else {
             noteFailure()
             triggerFailureIfNeeded()
             return
@@ -39,7 +59,12 @@ final class RewardService: NSObject, ObservableObject {
             Task { @MainActor in
                 self?.consecutiveFailures = 0
                 self?.pendingFailure = nil
-                onReward()
+                // A new sheet must wait until the full-screen ad is gone.
+                if onCancel != nil {
+                    self?.pendingDismiss = onReward
+                } else {
+                    onReward()
+                }
             }
         }
     }
@@ -49,10 +74,11 @@ final class RewardService: NSObject, ObservableObject {
     }
 
     private func triggerFailureIfNeeded() {
-        guard consecutiveFailures >= 2 else { return }
-        let handler = pendingFailure
+        let graceUnlock = consecutiveFailures >= 2
+        let handler = graceUnlock ? pendingFailure : pendingDismiss
         pendingFailure = nil
-        consecutiveFailures = 0
+        pendingDismiss = nil
+        if graceUnlock { consecutiveFailures = 0 }
         handler?()
     }
 }
@@ -62,6 +88,9 @@ extension RewardService: FullScreenContentDelegate {
         Task { @MainActor in
             self.rewardedAd = nil
             self.pendingFailure = nil
+            let handler = self.pendingDismiss
+            self.pendingDismiss = nil
+            handler?()
         }
     }
 

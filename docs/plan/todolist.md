@@ -81,14 +81,16 @@
 
 ## 6 廣告（W2）
 
-- [ ] 三組 Google 測試 ID 先跑通（App／Rewarded／Banner）
+- [x] 三組 Google 測試 ID 跑通（2026-12-28 模擬器實測）：Banner 於測驗中與結果頁顯示、Rewarded 看完 Reward granted → 回調解鎖 → 卡片 sheet 出現（INFJ 路徑）；App ID 測試值由 Debug build 設定自動套用
 - [x] Banner：測驗中 + 結果頁共用 1 unit（`.safeAreaInset(edge: .bottom)`；welcome/picker 不載入）
 - [x] Rewarded：`fastmbti_Card_Generate`，新型解鎖生成（生成卡與 Wallet 同 combo master artwork，經 Worker `/artwork` 取圖，2026-12-26）；同型解鎖後免費
 - [x] Rewarded 連續失敗 2 次 → grace unlock（所有使用者同一規則）
 - [x] `Info.plist`：`GADApplicationIdentifier`（Debug 測試 ID／Release 正式 ID）+ `SKAdNetworkItems`（官方 50 個 ID）
-- [ ] UMP 同意（EEA/UK）+ 美國州別 opt-out
-- [ ] `MaxAdContentRating = G`；不取 IDFA、不彈 ATT
-- [ ] 獎勵回調成功後才切正式 ID（上線前切）
+- [x] UMP App 端（2026-12-27）：啟動更新、必要時顯示表單、首頁廣告隱私選項；更新失敗或 `canRequestAds=false` 時停止 Banner／Rewarded，廣告請求帶 `npa=1`。Debug 模擬器 `UMP_REGION=EEA`／`US`／`OTHER` 用 Google 範例 App ID，確認歐洲表單、美國選項入口、其他地區不要求入口。
+- [x] AdMob → Privacy & messaging（2026-12-28 已發布並驗證）：European regulations（EEA+UK+Switzerland、Do not consent 全國開啟、Close Off）與 US state regulations（All current and future supported US States）均綁 `fastmbti`；專案 App ID＋測試單元實測：EEA 顯示 fast mbti 同意表單（含 Do not consent）、US `requiresOptions=true` 且首頁顯示 Ad privacy options、OTHER `canRequestAds=true`。2026-12-28 真機（Ahpey）點擊流程全數驗證：EEA 表單跳出 → Consent → 首頁 Ad privacy options 重開 → 關閉兩目的開關 → Confirm choices；US 首頁按鈕 → Don't sell or share → Save and close。Debug 真機以 IDFV 自動註冊 UMP 測試裝置。
+- [x] `MaxAdContentRating = G`（2026-12-28 code：`AdConsent.finish()` 啟動 SDK 前設定，Debug 編譯通過）；不取 IDFA、不彈 ATT（code 經 grep 確認無 `AppTrackingTransparency`／TFCD 設定，預設即不標 child-directed）
+- [x] 封鎖敏感類別（2026-12-28）：AdMob `fastmbti` Blocking controls，Standard 11 類＋Restricted（Gambling & Betting）全 Blocked
+- [x] 正式 ID 切換機制（2026-12-28 確認）：`AdMobConfig` 以 `#if DEBUG` 自動分流測試／正式 App·Banner·Rewarded ID，Release build 即正式值，無需手動切換；上線前最終確認 Release 產物 ID 即可
 
 ## 7 IAP（W2）
 
