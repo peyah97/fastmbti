@@ -1,6 +1,6 @@
 # wallet guide：已定案與已驗證事實
 
-> 事實基準：working tree code + 真機驗證（2026-12-18）。未處理事項見 `docs/plan/add-to-wallet.md`；送審門檻見 `docs/plan/launch.md` B7。
+> 事實基準：working tree code + 真機驗證（2026-12-18）。未處理事項見 `docs/plan/add-to-wallet.md`；B7 已完成（2026-12-18），定案見本檔與 `docs/guide/spec.md` §1。
 > 本檔取代舊 `add-to-wallet.md` §0.5 決策表與 §2–§5 已定案內容；商標例外見 `spec.md` §1。
 
 ## 範圍定版（分階段，2026-12-18）
@@ -46,7 +46,7 @@
 ## 隱私與 IAP 定版
 
 - 加入 Wallet 時玩家名字傳到 Worker 用於簽章（User Content）；Worker 不保留、不存 pass 本體。App Privacy 須如實勾 User Content，不能寫「資料不離機」。
-- `PrivacyInfo.xcprivacy` 已宣告 `OtherUserContent`（not linked/not tracking）+ UserDefaults `CA92.1`（2026-12-23 補入並 lint 通過，下次 build 帶入）；ASC App Privacy 標籤已於 2026-12-23 發布（Device ID／Advertising Data／Diagnostics／Other User Content，皆 Not Linked、Not Tracking，見 `launch.md` B4），Review Notes 待送審前補（見 `add-to-wallet.md`）。
+- `PrivacyInfo.xcprivacy` 已宣告 `OtherUserContent`（not linked/not tracking）+ UserDefaults `CA92.1`（2026-12-23 補入並 lint 通過，下次 build 帶入）；ASC App Privacy 標籤已於 2026-12-23 發布（Device ID／Advertising Data／Diagnostics／Other User Content，皆 Not Linked、Not Tracking，見 `docs/guide/spec.md` §1），Review Notes 待送審前補（見 `add-to-wallet.md`）。
 - 結果型別與配方只存本機；**不做 CloudKit private DB 配方還原**（2026-12-19 決定）：刪 App 後本機資料一併消失，需重測，與 `spec.md` 資料列一致。未來版本如需再議。
 
 ## 驗證紀錄（2026-12-17/18）
