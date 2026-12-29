@@ -75,12 +75,25 @@ struct ContextPicker: View {
     var onViewReport: (() -> Void)? = nil
     var onOpenWidgetGuide: (() -> Void)? = nil
 
+    private var showsOverview: Bool { model.completedCount == Context.allCases.count }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                hero
+                if showsOverview {
+                    Text(ContextCopy.string("ui.home.overview", locale: model.appLanguage.locale))
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("context.overview")
+                } else {
+                    hero
+                }
                 languagePicker
                 ContextRoute(results: model.results, active: model.active?.context)
+                if showsOverview, let present = model.results[.present] {
+                    DailyQuoteCard(present: present, language: model.appLanguage)
+                    reportButton
+                }
 
                 VStack(spacing: 12) {
                     ForEach(visibleContexts) { context in
@@ -88,16 +101,9 @@ struct ContextPicker: View {
                     }
                 }
 
-                if model.completedCount >= 2, model.isReportEnabled, let onViewReport {
-                    Button(action: onViewReport) {
-                        Text(ContextCopy.string("ui.report.view"))
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("context.viewReport")
-                }
+                if !showsOverview { reportButton }
 
-                if let onOpenWidgetGuide {
+                if let onOpenWidgetGuide, model.results[.present] != nil {
                     Button(action: onOpenWidgetGuide) {
                         Label(ContextCopy.string("ui.widget.guide.open"), systemImage: "square.grid.2x2")
                             .frame(maxWidth: .infinity)
@@ -139,6 +145,19 @@ struct ContextPicker: View {
         }
     }
 
+    @ViewBuilder
+    private var reportButton: some View {
+        if model.completedCount >= 2, model.isReportEnabled, let onViewReport {
+            Button(action: onViewReport) {
+                Text(ContextCopy.string("ui.report.view"))
+                    .frame(maxWidth: .infinity)
+                    .foregroundStyle(PaperTheme.onAccent)
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("context.viewReport")
+        }
+    }
+
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(ContextCopy.string("ui.context.hero"))
@@ -148,7 +167,7 @@ struct ContextPicker: View {
 
             Text(ContextCopy.string("ui.context.subtitle"))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(PaperTheme.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -168,12 +187,12 @@ struct ContextPicker: View {
         VStack(spacing: 6) {
             Text(ContextCopy.progress(model.completedCount))
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(PaperTheme.muted)
                 .accessibilityIdentifier("context.progress")
 
             Text(ContextCopy.string("ui.disclaimer"))
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(PaperTheme.muted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("context.disclaimer")
@@ -208,31 +227,29 @@ struct ContextPicker: View {
 
             if let result, let type {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(result.typeID)
+                    PaperTheme.typeLabel(result.typeID, present: model.results[.present]?.typeID)
                         .font(.system(size: 36, weight: .black, design: .rounded))
                         .accessibilityIdentifier("context.\(context.rawValue).type")
 
                     Text(ContextCopy.string(type.titleKey))
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } else {
                 Text(ContextCopy.string(context.blurbKey))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(PaperTheme.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             HStack(spacing: 10) {
-                Button {
-                    primaryAction(for: context, inProgress: inProgress, hasResult: result != nil)
-                } label: {
-                    Text(primaryLabel(inProgress: inProgress, hasResult: result != nil))
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("context.\(context.rawValue).primary")
+                primaryButton(
+                    for: context,
+                    inProgress: inProgress,
+                    hasResult: result != nil,
+                    isFocused: isFocused(context, inProgress: inProgress)
+                )
 
                 if let secondaryLabel = secondaryLabel(inProgress: inProgress, hasResult: result != nil) {
                     Button {
@@ -248,24 +265,63 @@ struct ContextPicker: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(PaperTheme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay {
+            let focused = inProgress || isFocused(context, inProgress: inProgress)
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(
-                    inProgress ? Color.accentColor.opacity(0.55) : Color.primary.opacity(0.08),
-                    lineWidth: 1
+                    focused ? PaperTheme.accent : PaperTheme.ink.opacity(0.14),
+                    lineWidth: focused ? 1.5 : 1
                 )
+        }
+    }
+
+    /// Only the next action stands out: the perspective in progress, else
+    /// the first perspective not yet completed (Start / Continue).
+    private func isFocused(_ context: Context, inProgress: Bool) -> Bool {
+        if inProgress { return true }
+        if let active = model.active?.context { return active == context }
+        guard model.results[context] == nil else { return false }
+        return Context.allCases.first { model.results[$0] == nil } == context
+    }
+
+    @ViewBuilder
+    private func primaryButton(
+        for context: Context,
+        inProgress: Bool,
+        hasResult: Bool,
+        isFocused: Bool
+    ) -> some View {
+        if isFocused {
+            Button {
+                primaryAction(for: context, inProgress: inProgress, hasResult: hasResult)
+            } label: {
+                Text(primaryLabel(inProgress: inProgress, hasResult: hasResult))
+                    .frame(maxWidth: .infinity)
+                    .foregroundStyle(PaperTheme.onAccent)
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("context.\(context.rawValue).primary")
+        } else {
+            Button {
+                primaryAction(for: context, inProgress: inProgress, hasResult: hasResult)
+            } label: {
+                Text(primaryLabel(inProgress: inProgress, hasResult: hasResult))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("context.\(context.rawValue).primary")
         }
     }
 
     private func statusBadge(_ text: String, highlighted: Bool) -> some View {
         Text(text)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(highlighted ? Color.accentColor : Color.secondary)
+            .foregroundStyle(highlighted ? PaperTheme.accent : PaperTheme.muted)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(
-                highlighted ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.1),
+                highlighted ? PaperTheme.accent.opacity(0.1) : PaperTheme.ink.opacity(0.06),
                 in: Capsule()
             )
     }
@@ -309,37 +365,94 @@ struct ContextPicker: View {
     }
 }
 
+private struct DailyQuoteCard: View {
+    let present: ContextResult
+    let language: AppLanguage
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var quote: String?
+    private static let store = (try? QuoteStore.load()) ?? .empty
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(ContextCopy.string("ui.home.daily", locale: language.locale)
+                .replacingOccurrences(of: "%@", with: present.typeID), systemImage: "quote.opening")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(PaperTheme.accent)
+            if let quote {
+                Text(verbatim: quote)
+                    .font(.system(.title3, design: .serif, weight: .medium))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("context.dailyQuote")
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PaperTheme.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 20))
+        .onChange(of: language, initial: true) { refresh() }
+        .onChange(of: present) { refresh() }
+        .onChange(of: scenePhase) { if scenePhase == .active { refresh() } }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            refresh()
+        }
+    }
+
+    private func refresh() {
+        let timeline = QuoteTimeline(context: .present, defaults: QuoteCycle.sharedDefaults()) { Self.store }
+        quote = timeline?.quote(for: Date())
+    }
+}
+
 private struct ContextRoute: View {
     let results: ContextResults
     let active: Context?
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(alignment: .top, spacing: 0) {
+            let lineColor = PaperTheme.ink.opacity(0.2)
             ForEach(Array(Context.allCases.enumerated()), id: \.offset) { index, context in
-                RouteNode(
-                    isComplete: results[context] != nil,
-                    isActive: active == context
-                )
-                .background {
-                    GeometryReader { geometry in
-                        Color.clear.preference(
-                            key: RouteNodeFrameKey.self,
-                            value: [context: geometry.frame(in: .named("root"))]
-                        )
+                let isComplete = results[context] != nil
+                let isActive = active == context
+                VStack(spacing: 8) {
+                    ZStack {
+                        HStack(spacing: 0) {
+                            Rectangle()
+                                .fill(index == 0 ? Color.clear : lineColor)
+                                .frame(height: 2)
+                            Color.clear.frame(width: 24)
+                            Rectangle()
+                                .fill(index == Context.allCases.count - 1 ? Color.clear : lineColor)
+                                .frame(height: 2)
+                        }
+                        RouteNode(isComplete: isComplete, isActive: isActive)
+                            .background {
+                                GeometryReader { geometry in
+                                    Color.clear.preference(
+                                        key: RouteNodeFrameKey.self,
+                                        value: [context: geometry.frame(in: .named("root"))]
+                                    )
+                                }
+                            }
+                    }
+                    .frame(height: 24)
+
+                    Text(ContextCopy.string(context.titleKey))
+                        .font(.caption.weight(isComplete || isActive ? .semibold : .regular))
+                        .foregroundStyle(isComplete || isActive ? PaperTheme.ink : PaperTheme.muted)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("context.route.\(context.rawValue)")
+                    if results.completedCount == Context.allCases.count, let result = results[context] {
+                        PaperTheme.typeLabel(result.typeID, present: results[.present]?.typeID)
+                            .font(.system(.headline, design: .rounded, weight: .bold))
+                            .minimumScaleFactor(0.65)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("context.overview.\(context.rawValue)")
                     }
                 }
-
-                if index < Context.allCases.count - 1 {
-                    Rectangle()
-                        .fill(Color.secondary.opacity(0.2))
-                        .frame(height: 2)
-                        .frame(maxWidth: .infinity)
-                }
+                .frame(maxWidth: .infinity)
             }
         }
-        .frame(height: 24)
-        .padding(.horizontal, 12)
-        .accessibilityHidden(true)
+        .padding(.horizontal, 8)
     }
 }
 
@@ -350,12 +463,12 @@ private struct RouteNode: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(isComplete ? Color.accentColor : Color.secondary.opacity(0.25))
+                .fill(isComplete ? PaperTheme.accent : PaperTheme.ink.opacity(0.25))
                 .frame(width: 10, height: 10)
 
             if isActive {
                 Circle()
-                    .stroke(Color.accentColor.opacity(0.55), lineWidth: 1.5)
+                    .stroke(PaperTheme.accent.opacity(0.7), lineWidth: 1.5)
                     .frame(width: 20, height: 20)
             }
         }
@@ -374,7 +487,7 @@ struct WidgetGuideView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(ContextCopy.string("ui.widget.guide.intro", locale: locale))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                     stepRow(1, "ui.widget.guide.step1")
@@ -383,7 +496,7 @@ struct WidgetGuideView: View {
 
                     Text(ContextCopy.string("ui.widget.guide.note", locale: locale))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 4)
                 }
@@ -391,6 +504,7 @@ struct WidgetGuideView: View {
                 .frame(maxWidth: 560, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            .paperScreen()
             .navigationTitle(ContextCopy.string("ui.widget.guide.title", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -406,9 +520,9 @@ struct WidgetGuideView: View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(number.formatted(.number.locale(locale)))
                 .font(.footnote.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(PaperTheme.onAccent)
                 .frame(width: 24, height: 24)
-                .background(Circle().fill(Color.accentColor))
+                .background(Circle().fill(PaperTheme.accent))
 
             Text(ContextCopy.string(key, locale: locale))
                 .font(.body)

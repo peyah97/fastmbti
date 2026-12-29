@@ -1,11 +1,12 @@
 import SwiftUI
 import FastMBTICore
 
-/// On-device report sheet: 4x3 timeline on top, narrative below.
+/// On-device report sheet: summary first, then the 4x3 timeline, then narrative.
 /// Locked (free, not ad-unlocked) shows timeline + lead sentence only.
 struct DeviceReportView: View {
     let report: Report
     let isUnlocked: Bool
+    let isUnlocking: Bool
     let store: StoreManager
     let onUnlockAd: () -> Void
     let onSavePhoto: () -> Void
@@ -25,12 +26,14 @@ struct DeviceReportView: View {
 
     @State private var highlightedAxis: String?
     @State private var aiSheet: AISheet?
+    @State private var showUnlockedToast = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let templates: ReportTemplates?
 
     init(
         report: Report,
         isUnlocked: Bool,
+        isUnlocking: Bool = false,
         store: StoreManager,
         onUnlockAd: @escaping () -> Void,
         onSavePhoto: @escaping () -> Void,
@@ -39,6 +42,7 @@ struct DeviceReportView: View {
     ) {
         self.report = report
         self.isUnlocked = isUnlocked
+        self.isUnlocking = isUnlocking
         self.store = store
         self.onUnlockAd = onUnlockAd
         self.onSavePhoto = onSavePhoto
@@ -53,6 +57,8 @@ struct DeviceReportView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        leadText
+
                         TimelineComparisonView(
                             report: report,
                             axisLabels: templates?.meta.axisLabels ?? [:],
@@ -77,8 +83,6 @@ struct DeviceReportView: View {
                             }
                         )
 
-                        leadText
-
                         if isUnlocked {
                             unlockedSections
                         } else {
@@ -93,14 +97,15 @@ struct DeviceReportView: View {
 
                         Text(ContextCopy.string("ui.disclaimer"))
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(PaperTheme.muted)
                             .frame(maxWidth: .infinity, alignment: .center)
                     }
                     .padding(20)
                     .frame(maxWidth: 560)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .accessibilityIdentifier("report")
+            .accessibilityIdentifier("report")
+            .paperScreen()
             }
             .navigationTitle(ContextCopy.string("ui.report.view"))
             .navigationBarTitleDisplayMode(.inline)
@@ -132,36 +137,78 @@ struct DeviceReportView: View {
                 }
             }
         }
+        .onChange(of: isUnlocked) { wasUnlocked, nowUnlocked in
+            guard !wasUnlocked, nowUnlocked else { return }
+            withAnimation { showUnlockedToast = true }
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                withAnimation { showUnlockedToast = false }
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if showUnlockedToast {
+                Label(ContextCopy.string("ui.report.unlocked"), systemImage: "checkmark.seal.fill")
+                    .font(.body.weight(.semibold))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .shadow(radius: 8)
+                    .padding(.bottom, 24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .accessibilityIdentifier("report.unlocked")
+            }
+        }
     }
 
+    /// One paragraph comparing past with present; after the third context
+    /// completes, the same paragraph also compares present with the
+    /// self-estimated "how others see you" result.
     @ViewBuilder
     private var leadText: some View {
-        if let leadContent {
-            Text(leadContent)
+        if !report.summary.isEmpty {
+            Text(report.summary)
                 .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("report.lead")
         }
     }
 
-    /// Lead = summary, or the zero-change narrative (which is itself a
-    /// summary). 1-2 change reports have no summary, so no lead is shown:
-    /// the first per-axis sentence stays behind the unlock, locked or not
-    /// (unlocked it appears once, in its axis section below).
-    private var leadContent: String? {
-        if let summary = report.time.summary {
-            return summary
-        }
-        if report.time.axisSentences.isEmpty {
-            return report.time.narrative
-        }
-        return nil
-    }
-
     // MARK: - Unlocked
 
     @ViewBuilder
     private var unlockedSections: some View {
+        if report.time.axisSentences.isEmpty,
+           report.time.summary == nil,
+           !report.time.narrative.isEmpty {
+            Text(report.time.narrative)
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    PaperTheme.surface,
+                    in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                )
+                .accessibilityIdentifier("report.timeNarrative")
+        }
+
+        if let sameType = report.sameTypeAnalysis, !sameType.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(ContextCopy.string("ui.report.sameType"))
+                    .font(.headline)
+                Text(sameType)
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("report.sameType")
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                PaperTheme.surface,
+                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+            )
+        }
+
         ForEach(detailedSentences, id: \.axis) { item in
             VStack(alignment: .leading, spacing: 6) {
                 if let headline = headline(for: item.axis) {
@@ -174,7 +221,7 @@ struct DeviceReportView: View {
             }
             .padding(12)
             .background(
-                highlightedAxis == item.axis ? Color.yellow.opacity(0.35) : Color.secondary.opacity(0.08),
+                highlightedAxis == item.axis ? PaperTheme.accent.opacity(0.14) : PaperTheme.surface,
                 in: RoundedRectangle(cornerRadius: 12, style: .continuous)
             )
             .id("axis-detail-\(item.axis)")
@@ -215,7 +262,7 @@ struct DeviceReportView: View {
                         }
                         .padding(12)
                         .background(
-                            highlightedAxis == axis ? Color.yellow.opacity(0.35) : Color.secondary.opacity(0.08),
+                            highlightedAxis == axis ? PaperTheme.accent.opacity(0.14) : PaperTheme.surface,
                             in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                         )
                         .id("axis-perspective-\(axis)")
@@ -270,6 +317,7 @@ struct DeviceReportView: View {
         } label: {
             Text(ContextCopy.string("ui.ai.open"))
                 .frame(maxWidth: .infinity)
+                .foregroundStyle(PaperTheme.onAccent)
         }
         .buttonStyle(.borderedProminent)
         .accessibilityIdentifier("report.aiOpen")
@@ -282,20 +330,29 @@ struct DeviceReportView: View {
                 .multilineTextAlignment(.center)
 
             Button(action: onUnlockAd) {
-                Text(ContextCopy.string("ui.report.unlockAd"))
-                    .frame(maxWidth: .infinity)
+                HStack(spacing: 8) {
+                    if isUnlocking {
+                        ProgressView()
+                            .tint(PaperTheme.onAccent)
+                            .accessibilityIdentifier("report.unlockSpinner")
+                    }
+                    Text(ContextCopy.string(isUnlocking ? "ui.ad.loading" : "ui.report.unlockAd"))
+                }
+                .frame(maxWidth: .infinity)
+                .foregroundStyle(PaperTheme.onAccent)
             }
             .buttonStyle(.borderedProminent)
+            .disabled(isUnlocking)
             .accessibilityIdentifier("report.unlockAd")
 
             Text(ContextCopy.string("ui.report.unlockHint"))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(PaperTheme.muted)
                 .multilineTextAlignment(.center)
         }
         .padding(16)
         .frame(maxWidth: .infinity)
-        .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(PaperTheme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var saveSection: some View {
@@ -303,13 +360,14 @@ struct DeviceReportView: View {
             Button(action: onSavePhoto) {
                 Text(ContextCopy.string("ui.report.savePhoto"))
                     .frame(maxWidth: .infinity)
+                    .foregroundStyle(PaperTheme.onAccent)
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("report.savePhoto")
 
             Text(ContextCopy.string("ui.report.retakeNote"))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(PaperTheme.muted)
                 .multilineTextAlignment(.center)
         }
     }

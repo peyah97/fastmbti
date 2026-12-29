@@ -106,6 +106,35 @@
       }
     ]
   },
+  "sameType": {
+    "fallback": "You're still the same {present}: all four core dimensions are unchanged, and this familiar rhythm is still the way you handle life most naturally.",
+    "analyses": {
+      "INTJ": "You're still the same INTJ: stepping back to see the whole picture, then quietly lining up the next move. People may read that as distant, but you've simply put what you care about into the plan.",
+      "INTP": "You're still the same INTP: there's a lab in your head, and everything is worth taking apart to see how it works. You may finish more of what you start these days, but your curiosity hasn't closed up.",
+      "ENTJ": "You're still the same ENTJ: once a goal appears, your mind starts mapping routes and budgeting time. You've learned to slow down a little, but the drive to make things happen hasn't changed.",
+      "ENTP": "You're still the same ENTP: one topic in and you're already flipping it for another angle, with ideas arriving before plans. You haven't settled down - you just know better which debates are worth your energy.",
+      "INFJ": "You're still the same INFJ: quick to sense what people leave unsaid, and quick to wonder what it all means. You've learned to save some of that care for yourself, but your read on people is as sharp as ever.",
+      "INFP": "You're still the same INFP: you hold a whole inner standard for what's good and fair, and you still pour yourself into what you love. You haven't grown numb - you've just learned which tears are worth shedding.",
+      "ENFJ": "You're still the same ENFJ: walk into a room and you notice who's left out and who needs catching. You've always been good at cheering people on, and now you're learning you don't have to carry everyone's feelings to prove your worth.",
+      "ENFP": "You're still the same ENFP: endlessly curious about new people and ideas, and your eyes still light up when you talk about what you love. The spark never left - you've just learned to spend it on the connections that last.",
+      "ISTJ": "You're still the same ISTJ: if you said you'd do it, it gets done, and no step gets skipped. People see the rules; what you're really keeping is a sense of reliability that lets everyone around you breathe easy.",
+      "ISFJ": "You're still the same ISFJ: you remember other people's small habits and small no-gos, and looking after them comes naturally. Lately you've started to see that caring for others should leave a little room for you too.",
+      "ESTJ": "You're still the same ESTJ: hand you a task and it ends up with an order and a deadline. You push for things to be done right not to control anyone, but because you believe responsibility is simply how you treat people.",
+      "ESFJ": "You're still the same ESFJ: you can tell at a glance who's close to whom and who's having an off day. You've always been happy to mind the mood, and now you also know you don't have to carry everyone's feelings on your back.",
+      "ISTP": "You're still the same ISTP: when something breaks, you'd rather take it apart than talk it through. You don't say much, but when real trouble shows up, you're the first person everyone thinks of.",
+      "ISFP": "You're still the same ISFP: still tuned to beauty and to a comfortable pace, still quietly trying what you feel like trying. You don't rush to explain yourself, yet you keep shaping days that feel like your own.",
+      "ESTP": "You're still the same ESTP: spot an opening and you want to try it right away, always a beat ahead. You still love a rush and something new - you just know which risks are worth it and which can be left to someone else.",
+      "ESFP": "You're still the same ESFP: with you around, the room rarely goes quiet, and people loosen up. You still love a lively moment, and you've also grown to treasure quiet time with the people who matter."
+    }
+  },
+  "summary": {
+    "timeSame": "From {past} back then to {present} now, all four dimensions are the same - your core hasn't shifted.",
+    "timeDiff": "From {past} back then to {present} now, {changedCount} dimensions changed: {changedLabels}.",
+    "allSame": "You think others see you as {others} too, so all three views point to the same you.",
+    "timeSamePerspectiveDiff": "Still, you think others see you as {others}, which differs from {present} now on {perspLabels} - maybe that side is one you don't show as often.",
+    "perspectiveSame": "And you think others see you as {others}, which matches who you are now as {present}.",
+    "bothDiff": "You also think others see you as {others}, which differs from {present} now on {perspLabels} - both comparisons show a gap."
+  },
   "axisTransitions": {
     "E_TO_I": {
       "axis": "EI", "from": "E", "to": "I",

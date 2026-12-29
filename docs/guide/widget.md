@@ -26,7 +26,8 @@
 
 ## 資料寫入
 
-- 唯一寫入點：`AppModel.answer()` 測驗完成分支（`ContentView.swift`），同一次完成依序執行 `results.record`、`store.saveContextResults`、`QuoteCycle.record`、`WidgetCenter.shared.reloadTimelines(ofKind:)`（只該 context 的 `widgetKind`）、`store.clearQuizProgress()`；重測走同一路徑。
+- `AppModel.answer()` 測驗完成分支（`ContentView.swift`）依序執行 `results.record`、`store.saveContextResults`、`QuoteCycle.record`、`WidgetTimelineRefresh.reload(for:)`、`store.clearQuizProgress()`；重測走同一路徑。三視角各自保存型別與週期，僅 present 觸發 WidgetKit 刷新。
+- 啟動時若 App Group 缺少 present 資料或型別不符，以本機最新結果與其完成日期補回並請求刷新；已有同型週期時保留原起點。
 - App Group suite = `group.app.fastmbti.ios`；suite 建立失敗時 fallback `UserDefaults.standard`。
 - 鍵：`quoteTypeID.present` / `.past` / `.social`；`quoteCycleStartDate.<context rawValue>` 存 `Date`（`startOfDay`）。
 - `QuoteCycle.record` 語意：同型且錨點存在 = 不寫；換型 = 寫型別並以 `startOfDay(now)` 重置錨點；同型但錨點缺失 = 補寫錨點。
@@ -55,8 +56,8 @@
 
 ## Timeline 現行
 
-- `getTimeline`：以 `QuoteCycle.timelineDates(from:)` 自今日起交連續 90 筆 `startOfDay` entries，`policy = .after(最後一筆日期)`。
-- 啟動重交：App 啟動時 `WidgetTimelineRefresh.refreshIfStaleOnLaunch()` 檢查 App Group `widgetTimelineSubmittedDate` 與 `widgetTimelineLanguageIdentifier`，無紀錄、距今 ≥90 天、或語言組別改變（en↔非 en）時重排 present widget 並寫入當日日期與目前語言；測驗完成觸發的 reload 也寫入同一組戳記。
+- `getTimeline`：以 `QuoteCycle.timelineDates(from:)` 自今日起交連續 90 筆 `startOfDay` entries，`policy = .after(最後一筆日期)`。每次請求由 `QuoteTimeline` 讀取一次型別、週期起點與語言，共用一次解析的句子庫；未測時直接使用 fallback，不載入句子庫。
+- 啟動重交：App 啟動時 `WidgetTimelineRefresh.refreshIfStaleOnLaunch()` 檢查 App Group `widgetTimelineSubmittedDate` 與 `widgetTimelineLanguageIdentifier`，無紀錄、距今 ≥90 天、或語言組別改變（en↔非 en）時重排 present widget 並寫入當日日期與目前語言；只有 present 的刷新請求可更新這組戳記。
 - `getSnapshot`：回傳 `entry(for: Date())`。
 - 實機驗證（2026-12-17）：偽時間、改時區、低耗電三項通過。
 

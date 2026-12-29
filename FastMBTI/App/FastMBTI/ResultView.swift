@@ -14,6 +14,7 @@ struct ResultView: View {
     let openPurchase: () -> Void
     let generateCard: () -> Void
     let isUnlocked: Bool
+    var onBack: (() -> Void)? = nil
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
@@ -21,6 +22,7 @@ struct ResultView: View {
     @State private var backAngle: Double = 0
     @State private var frontAngle: Double = -90
     @State private var showsFront = false
+    @State private var previewImage: UIImage?
 
     private var flipDisabled: Bool {
         #if DEBUG
@@ -70,17 +72,29 @@ struct ResultView: View {
     private var frontContent: some View {
         ScrollView {
             VStack(spacing: 16) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .center, spacing: 8) {
+                    if let onBack {
+                        Button(action: onBack) {
+                            Image(systemName: "chevron.left")
+                                .font(.headline)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(ContextCopy.string("ui.context.back", locale: locale))
+                        .accessibilityIdentifier("result.back")
+                    }
+
                     Text(ContextCopy.string(context.titleKey, locale: locale))
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .accessibilityIdentifier("result.contextTitle")
 
                     Spacer(minLength: 8)
 
                     Text(ContextCopy.progress(completedCount, locale: locale))
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .accessibilityIdentifier("result.contextProgress")
                 }
 
@@ -119,7 +133,7 @@ struct ResultView: View {
 
                 Text(ContextCopy.string("ui.disclaimer", locale: locale))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(PaperTheme.muted)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("result.disclaimer")
@@ -135,11 +149,11 @@ struct ResultView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(Color(.systemBackground))
+                .fill(PaperTheme.surface)
         }
         .overlay {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1.5)
+                .strokeBorder(PaperTheme.ink.opacity(0.18), lineWidth: 1.5)
         }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .padding(.horizontal, 16)
@@ -150,22 +164,73 @@ struct ResultView: View {
     private var cardBack: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(Color(.systemBackground))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1.5)
+                .fill(PaperTheme.surface)
+            if let previewImage {
+                if isUnlocked || store.isPro {
+                    artworkImage(previewImage)
+                } else {
+                    lockedArtworkPreview(previewImage)
                 }
-
-            Image("Logo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 210, height: 210)
+            } else {
+                Image("Logo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 210, height: 210)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .strokeBorder(PaperTheme.ink.opacity(0.18), lineWidth: 1.5)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal)
         .padding(.bottom)
         .padding(.top, 24)
         .accessibilityHidden(true)
+        .task(id: result.id) {
+            await loadPreviewArtwork()
+        }
+    }
+
+    private func artworkImage(_ image: UIImage) -> some View {
+        GeometryReader { geometry in
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                .clipped()
+        }
+    }
+
+    /// Locked cover shows only the upper part of the character, fading into
+    /// the paper; the full card stays behind the rewarded unlock.
+    private func lockedArtworkPreview(_ image: UIImage) -> some View {
+        artworkImage(image)
+            .mask {
+                LinearGradient(
+                    stops: [
+                        .init(color: .black, location: 0),
+                        .init(color: .black, location: 0.5),
+                        .init(color: .clear, location: 0.7)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+            .overlay(alignment: .bottom) {
+                Image(systemName: "lock.fill")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(PaperTheme.muted)
+                    .padding(.bottom, 28)
+            }
+    }
+
+    private func loadPreviewArtwork() async {
+        guard previewImage == nil else { return }
+        guard case .success(let image) = await WalletService.artworkImage(combo: result.id) else { return }
+        guard !Task.isCancelled else { return }
+        previewImage = image
     }
 
     @ViewBuilder
@@ -177,60 +242,96 @@ struct ResultView: View {
         }
     }
 
+    /// Stage hierarchy: 1/3 continues to past, 2/3 continues to how others
+    /// see you while keeping the preliminary report entry, and 3/3 opens the
+    /// full comparison report. Card, Pro, and retake stay secondary.
     @ViewBuilder
     private var actionButtons: some View {
-        Button(action: generateCard) {
-            Text(ContextCopy.string(
-                (isUnlocked || store.isPro) ? "ui.card.generate" : "ui.card.generate.ad"
-            ))
-            .frame(maxWidth: .infinity)
+        if completedCount >= 3, showsReport, let onViewReport {
+            primaryReportButton(onViewReport)
+        } else if let nextContext, let onContinue {
+            primaryContinueButton(nextContext: nextContext, action: onContinue)
         }
-        .buttonStyle(.borderedProminent)
-        .accessibilityIdentifier("result.generateCard")
+
+        if completedCount < 3, showsReport, let onViewReport {
+            secondaryReportButton(onViewReport)
+        }
+
+        generateCardButton
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("result.generateCard")
 
         if store.isPro {
             Label(ContextCopy.string("ui.pro.purchased"), systemImage: "checkmark.seal.fill")
                 .font(.footnote)
-                .foregroundStyle(.green)
+                .foregroundStyle(PaperTheme.accent)
                 .accessibilityIdentifier("result.pro")
         } else {
             Button(action: openPurchase) {
-                Text(ContextCopy.string("ui.pro.short"))
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("result.openPurchase")
-        }
-
-        if let nextContext, let onContinue {
-            Button(action: onContinue) {
-                Text(
-                    String(
-                        format: ContextCopy.string("ui.result.continueNext", locale: locale),
-                        ContextCopy.string(nextContext.titleKey, locale: locale)
-                    )
-                )
+                VStack(spacing: 3) {
+                    Text(ContextCopy.string("ui.pro.short", locale: locale))
+                        .font(.subheadline.weight(.semibold))
+                    Text(ContextCopy.string("ui.pro.entryDetail", locale: locale))
+                        .font(.caption)
+                        .foregroundStyle(PaperTheme.muted)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("result.continueNext")
-        }
-
-        if showsReport, let onViewReport {
-            Button(action: onViewReport) {
-                Text(ContextCopy.string("ui.report.view"))
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("result.viewReport")
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("result.openPurchase")
         }
 
         Button(action: retake) {
             Text(ContextCopy.string("ui.context.retake"))
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(.borderless)
         .accessibilityIdentifier("result.retake")
+    }
+
+    private func primaryReportButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(ContextCopy.string("ui.report.view"))
+                .frame(maxWidth: .infinity)
+                .foregroundStyle(PaperTheme.onAccent)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("result.viewReport")
+    }
+
+    private func primaryContinueButton(nextContext: Context, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(
+                String(
+                    format: ContextCopy.string("ui.result.continueNext", locale: locale),
+                    ContextCopy.string(nextContext.titleKey, locale: locale)
+                )
+            )
+            .frame(maxWidth: .infinity)
+            .foregroundStyle(PaperTheme.onAccent)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("result.continueNext")
+    }
+
+    private func secondaryReportButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(ContextCopy.string("ui.report.view"))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("result.viewReport")
+    }
+
+    private var generateCardButton: some View {
+        Button(action: generateCard) {
+            Text(ContextCopy.string(
+                (isUnlocked || store.isPro) ? "ui.card.generate" : "ui.card.generate.ad"
+            ))
+            .frame(maxWidth: .infinity)
+        }
     }
 }
 

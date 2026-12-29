@@ -78,6 +78,8 @@ public struct Report: Sendable, Equatable {
     public let past: String
     public let present: String
     public let others: String?
+    public let summary: String
+    public let sameTypeAnalysis: String?
     public let axes: [AxisComparison]
     public let time: ReportTimeSection
     public let perspective: ReportPerspectiveSection?
@@ -86,6 +88,8 @@ public struct Report: Sendable, Equatable {
         past: String,
         present: String,
         others: String? = nil,
+        summary: String = "",
+        sameTypeAnalysis: String? = nil,
         axes: [AxisComparison],
         time: ReportTimeSection,
         perspective: ReportPerspectiveSection? = nil
@@ -93,6 +97,8 @@ public struct Report: Sendable, Equatable {
         self.past = past
         self.present = present
         self.others = others
+        self.summary = summary
+        self.sameTypeAnalysis = sameTypeAnalysis
         self.axes = axes
         self.time = time
         self.perspective = perspective

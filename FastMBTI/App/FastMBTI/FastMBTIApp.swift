@@ -16,6 +16,12 @@ struct FastMBTIApp: App {
 }
 
 enum WidgetTimelineRefresh {
+    static func reload(for context: Context, now: Date = Date()) {
+        QuoteCycle.refreshTimeline(for: context, now: now, defaults: QuoteCycle.sharedDefaults()) { kind in
+            WidgetCenter.shared.reloadTimelines(ofKind: kind)
+        }
+    }
+
     static func refreshIfStaleOnLaunch(now: Date = Date()) {
         let defaults = QuoteCycle.sharedDefaults()
         let last = defaults.object(forKey: QuoteCycle.timelineSubmittedKey) as? Date
@@ -23,7 +29,6 @@ enum WidgetTimelineRefresh {
         guard QuoteCycle.timelineNeedsResubmit(
             lastSubmitted: last, now: now,
             submittedLanguageIdentifier: submittedLanguage) else { return }
-        WidgetCenter.shared.reloadTimelines(ofKind: Context.present.widgetKind)
-        QuoteCycle.recordTimelineSubmission(now: now, defaults: defaults)
+        reload(for: .present, now: now)
     }
 }

@@ -61,6 +61,26 @@ public struct QuoteStore: Sendable {
     }
 }
 
+/// Snapshot the inputs once per WidgetKit request, before iterating over dates.
+public struct QuoteTimeline {
+    public let typeID: String
+    private let startDate: Date
+    private let language: String
+    private let store: QuoteStore
+
+    public init?(context: Context, defaults: UserDefaults, load: () throws -> QuoteStore) {
+        guard let current = QuoteCycle.current(in: defaults, context: context) else { return nil }
+        typeID = current.typeID
+        startDate = current.startDate
+        language = AppLanguageStore.current(in: defaults).rawValue
+        store = (try? load()) ?? .empty
+    }
+
+    public func quote(for date: Date) -> String {
+        store.quote(typeID: typeID, localeIdentifier: language, date: date, cycleStart: startDate)
+    }
+}
+
 /// 90 天循環錨點：App 於測驗完成時依脈絡（present/past/social）寫入 App Group；
 /// v1 widget 只讀 present（其他脈絡鍵保留給 App／後續版本）。同脈絡同型別重複完成不重置；該脈絡型別變更才重置 anchor。
 public enum QuoteCycle {
@@ -93,6 +113,13 @@ public enum QuoteCycle {
             return nil
         }
         return (typeID, startDate)
+    }
+
+    /// Restore a missing App Group record without resetting an existing same-type cycle.
+    public static func restorePresentIfNeeded(_ result: ContextResult, defaults: UserDefaults) -> Bool {
+        guard current(in: defaults, context: .present)?.typeID != result.typeID else { return false }
+        record(typeID: result.typeID, context: .present, defaults: defaults, now: result.updatedAt)
+        return true
     }
 
     /// Number of days submitted per timeline (v10 quote cycle).
@@ -137,11 +164,15 @@ public enum QuoteCycle {
         return days >= dayCount
     }
 
-    public static func recordTimelineSubmission(
+    public static func refreshTimeline(
+        for context: Context,
         now: Date = Date(),
         defaults: UserDefaults,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        reload: (String) -> Void
     ) {
+        guard context == .present else { return }
+        reload(context.widgetKind)
         defaults.set(calendar.startOfDay(for: now), forKey: timelineSubmittedKey)
         defaults.set(AppLanguageStore.current(in: defaults).rawValue, forKey: timelineLanguageKey)
     }

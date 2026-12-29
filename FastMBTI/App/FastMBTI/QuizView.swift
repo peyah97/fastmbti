@@ -1,64 +1,81 @@
-import SwiftUI
 import FastMBTICore
+import SwiftUI
 
 struct QuizView: View {
     let engine: QuizEngine
     let context: Context
     let step: Int?
-    let back: () -> Void
+    let home: () -> Void
+    let previous: () -> Void
     let answer: (Int) -> Void
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(spacing: 24) {
-            header
-
-            if let node = engine.currentNode {
-                ViewThatFits {
-                    Text(ContextCopy.string(node.questionKey, locale: locale))
-                        .font(.largeTitle.bold())
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Text(ContextCopy.string(node.questionKey, locale: locale))
-                        .font(.title.bold())
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                VStack(spacing: 12) {
-                    ForEach(node.options.indices, id: \.self) { index in
-                        Button {
-                            answer(index)
-                        } label: {
-                            Text(ContextCopy.string(node.options[index].labelKey, locale: locale))
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 8)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityIdentifier("option.\(index)")
-                    }
+        ScrollView {
+            VStack(spacing: 20) {
+                header
+                if let node = engine.currentNode {
+                    question(node)
                 }
             }
+            .padding()
         }
-        .padding(.horizontal)
-        .padding(.bottom)
-        .padding(.top, 32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .scrollBounceBehavior(.basedOnSize)
+        .id(engine.currentID)
+        .paperScreen()
+    }
+
+    @ViewBuilder
+    private func question(_ node: QuizNode) -> some View {
+        // A vertical ScrollView proposes unlimited height; choose by line width.
+        ViewThatFits(in: .horizontal) {
+            Text(ContextCopy.string(node.questionKey, locale: locale))
+                .font(.largeTitle.bold())
+                .multilineTextAlignment(.center)
+                .fixedSize()
+
+            Text(ContextCopy.string(node.questionKey, locale: locale))
+                .font(.title.bold())
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+
+        VStack(spacing: 12) {
+            ForEach(node.options.indices, id: \.self) { index in
+                Button {
+                    answer(index)
+                } label: {
+                    Text(ContextCopy.string(node.options[index].labelKey, locale: locale))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .foregroundStyle(PaperTheme.onAccent)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("option.\(index)")
+            }
+        }
     }
 
     private var header: some View {
-        HStack(alignment: .top, spacing: 8) {
-            Button(action: back) {
-                Image(systemName: "chevron.left")
-                    .font(.headline)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
+        VStack(spacing: 8) {
+            HStack {
+                Button(action: home) {
+                    Label(ContextCopy.string("ui.quiz.home", locale: locale), systemImage: "house")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("quiz.back")
+                Spacer()
+                Button(action: previous) {
+                    Label(ContextCopy.string("ui.quiz.previous", locale: locale), systemImage: "chevron.left")
+                        .frame(minHeight: 44)
+                }
+                .disabled(!engine.canGoBack)
+                .accessibilityIdentifier("quiz.previous")
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(ContextCopy.string("ui.context.back", locale: locale))
-            .accessibilityIdentifier("quiz.back")
+            .font(.subheadline.weight(.medium))
+            .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 4) {
                 Text(ContextCopy.string(context.titleKey, locale: locale))
@@ -68,13 +85,19 @@ struct QuizView: View {
 
                 Text(stepText)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(PaperTheme.muted)
                     .accessibilityIdentifier("quiz.contextStep")
+                if let count = engine.answeredCount {
+                    Text(
+                        ContextCopy.string("ui.quiz.answered", locale: locale)
+                            .replacingOccurrences(of: "%@", with: count.formatted(.number.locale(locale)))
+                    )
+                    .font(.subheadline.monospacedDigit())
+                    .accessibilityIdentifier("quiz.answered")
+                }
             }
             .frame(maxWidth: .infinity)
 
-            Color.clear
-                .frame(width: 44, height: 44)
         }
     }
 
@@ -91,7 +114,8 @@ struct QuizView: View {
         engine: try! QuizEngine(tree: QuizTree.load()),
         context: .present,
         step: 1,
-        back: {},
+        home: {},
+        previous: {},
         answer: { _ in }
     )
     .environment(\.locale, Locale(identifier: "en"))
@@ -102,7 +126,8 @@ struct QuizView: View {
         engine: try! QuizEngine(tree: QuizTree.load()),
         context: .present,
         step: 1,
-        back: {},
+        home: {},
+        previous: {},
         answer: { _ in }
     )
     .environment(\.locale, Locale(identifier: "zh-Hant"))

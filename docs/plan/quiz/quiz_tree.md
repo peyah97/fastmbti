@@ -8,9 +8,9 @@
 ## 1. 機制
 
 - 一棵決策樹：根 `你奇怪嗎？` → 3–6 題後抵達 16 型之一。
-- 同一棵樹跑三次脈絡：以前的你／現在的你／別人眼中的你；可任意順序、可重測，只換視角說明。
-- 每題 2 個選項（少數 3 個）；點完立刻換下一個 node。無計分、無軸分、無強度。
-- **分支就是整個機制**：每題直接決定下一題，沒有量表計分。
+- 同一棵樹依現在→以前→別人眼中跑三次脈絡；完成後可重測，只換視角說明。
+- 分支題有 2 個選項，`rules` 有 3 個；另有 4 個單按鈕吐槽過場。3–6 題按畫面數計，含過場。
+- 選項直接決定下一個 node；過場只有一條出口，不判斷人格。無計分、無軸分、無強度。
 - 進度條：**不顯示**（2026-11-21 定案）；只顯示脈絡進度 `1/3–3/3`。路徑長短不一（3–6 題），顯示「第 n 題」會跳。
 - 結果頁：翻卡動畫→4 字母→`title`／`text`／`analysis` 段落＋免責；2/3 脈絡報告另見 `docs/guide/spec.md` §0.5。
 
@@ -19,15 +19,15 @@
 ```json
 {
   "id": "root",
-  "q": "你奇怪嗎？",
+  "questionKey": "tree.root.q",
   "options": [
-    { "label": "有些", "next": "social" },
-    { "label": "不",   "next": "rules"  }
+    { "labelKey": "tree.root.o1", "next": "social" },
+    { "labelKey": "tree.root.o2", "next": "rules" }
   ]
 }
 ```
 
-- 內部 node 同上；terminal node：`{ "id": "INTJ", "title": "...", "text": "..." }`，`title`/`text` 見 §5。
+- `quizTree.json` 的 `root` 指定起點，`nodes` 放上述題目，`types` 放結果，例如 `{ "id": "INTJ", "titleKey": "type.INTJ.title", "textKey": "type.INTJ.text", "analysisKey": "type.INTJ.analysis" }`。
 - `next` 必指向存在的 id；驗收時跑一次遍歷，確認 16 個 terminal 全部可達、無孤兒 node、無迴圈。
 
 ## 3. 節點結構表（20 個 node，只有拓樸）
@@ -54,10 +54,14 @@
 | `quiet` | `o1`→`ESFP` ／ `o2`→`ISFP` |
 | `impose` | `o1`→`loud` |
 | `loud` | `o1`→`ESTJ` ／ `o2`→`ISTJ` |
-| `easygoing` | `o1`→`school` ／ `o2`→`ISFJ` |
+| `easygoing` | `o1`→`ISFJ` ／ `o2`→`school` |
 | `school` | `o1`→`ENFJ` ／ `o2`→`ESFJ` |
 
 `rational`（理性嗎？）為真分支：是→`emotional`、不→`emotional2`，兩個「感性嗎？」分開，照原梗圖。
+
+`easygoing` 和 `school` 保留既有 ID。此支只剩 ISFJ、ENFJ、ESFJ，先問平時偏好的充電方式（獨處 I／互動 E），再用人文社科閱讀情境問偏好的資訊類型（模式 N／事例 S）。這只區分此支的候選型，單題無法驗證人格或測量準確率。
+
+`horoscope`、`machine`、`loud` 2026-12-29 重設計（保留 ID 與 next）：`horoscope` 問先看感應（F→ENFP）或證據（T→ENTP）；`machine` 問先查哪裡壞了（S→ISTP）或為何壞掉（N→INTP）；`loud` 問先說出來（E→ESTJ）或先想一想（I→ISTJ）。直接問對應偏好，取代信不信星座／愛不愛機械／大叫與否的弱代理。
 
 ## 4. 16 型路徑表（18 條路徑）
 
@@ -66,8 +70,8 @@
 | `INTJ` | 6 | root → social → rational → emotional2 → sure → stone → INTJ |
 | `ISTP` | 6 | root → social → rational → emotional2 → sure → machine → ISTP |
 | `INTP` | 6 | root → social → rational → emotional2 → sure → machine → INTP |
-| `INFJ` | 4 / 5 | root → social → rational → emotional → INFJ ／ root → social → rational → emotional2 → INFJ |
-| `INFP` | 5 | root → social → rational → emotional → cry → INFP ／ root → social → picky → cry → INFP |
+| `INFJ` | 4 | root → social → rational → emotional → INFJ ／ root → social → rational → emotional2 → INFJ |
+| `INFP` | 5 / 4 | root → social → rational → emotional → cry → INFP ／ root → social → picky → cry → INFP |
 | `ENTP` | 6 | root → social → picky → money → lazy → horoscope → ENTP |
 | `ENFP` | 6 | root → social → picky → money → lazy → horoscope → ENFP |
 | `ENTJ` | 5 | root → social → picky → money → lazy → ENTJ |
@@ -76,19 +80,21 @@
 | `ISFP` | 4 | root → rules → extreme → quiet → ISFP |
 | `ESTJ` | 4 | root → rules → impose → loud → ESTJ |
 | `ISTJ` | 4 | root → rules → impose → loud → ISTJ |
-| `ENFJ` | 4 | root → rules → easygoing（是）→ school → ENFJ |
-| `ESFJ` | 4 | root → rules → easygoing（是）→ school → ESFJ |
-| `ISFJ` | 3 | root → rules → easygoing（還好）→ ISFJ |
+| `ENFJ` | 4 | root → rules → easygoing（互動）→ school（模式）→ ENFJ |
+| `ESFJ` | 4 | root → rules → easygoing（互動）→ school（事例）→ ESFJ |
+| `ISFJ` | 3 | root → rules → easygoing（獨處）→ ISFJ |
 
 最長 6 題（`INTJ` 等）、最短 3 題（`ESTP`、`ISFJ`）。`INFJ`、`INFP` 各有兩條路徑（兩個「感性嗎？」／`cry` 與 `picky`），其餘 14 型各一條——這棵樹不是嚴格分割，是沿用原梗圖的交叉連線。
 
-## 5. 文案與 String Catalog key（89 個）
+## 5. 文案與 String Catalog key（主表 89 個，含 §5.1 共 105 個）
+
+> 2026-12-28 已同步 catalog：`tree.{cry,stone,money,impose,easygoing,school}.*` 與 `type.ESFJ.text`；2026-12-29 弱代理重設計同步 `tree.{horoscope,machine,loud}.*`。
 
 > `sourceLanguage = en`。命名：`tree.<id>.q` 題目、`tree.<id>.o1/o2/o3` 選項、`type.<TYPE>.title` 結果標題、`type.<TYPE>.text` 結果短句、`type.<TYPE>.analysis` 玩梗性格特寫。
-> 結果頁依序放 4 字母＋`title`＋`text`＋`analysis`；`text` ≤ 14 字，翻卡後直接顯示，不加「玩梗性格解析」標題。
+> 結果頁依序放 4 字母＋`title`＋`text`＋`analysis`；繁中 `text` ≤ 14 字，翻卡後直接顯示，不加「玩梗性格解析」標題。
 > 生成卡只放「4 字母 + `text`」；不做分享卡，也不做 IG 分享。
 > 口語化原則：不要直接翻譯；用各語言自己的諺語、口語、網路語感重寫。**不要機翻鐵石心腸、星座信徒、一個人追劇**。
-> 四個單按鈕 node（`cry`／`stone`／`money`／`impose`）的 `o1` 是通用「嗯」按鈕，原梗圖只有箭頭、沒有按鈕文字。
+> 四個單按鈕過場（`cry`／`stone`／`money`／`impose`）用 `q` 吐槽、`o1` 接梗，點一下繼續。
 
 | key | zh-Hant | en | state |
 |---|---|---|---|
@@ -107,27 +113,27 @@
 | tree.emotional2.q | 感性嗎？ | Emotional? | translated |
 | tree.emotional2.o1 | 是 | Yes | translated |
 | tree.emotional2.o2 | 不 | No | translated |
-| tree.cry.q | 哭天喊地？ | Big feelings? | translated |
-| tree.cry.o1 | 嗯。 | Yep | translated |
+| tree.cry.q | 眼淚怎麼先到了？ | How did the tears get here first? | translated |
+| tree.cry.o1 | 它抄近路 | They took a shortcut | translated |
 | tree.sure.q | 果斷？ | Decisive? | translated |
 | tree.sure.o1 | 是 | Yep | translated |
 | tree.sure.o2 | 還好 | Not really | translated |
-| tree.stone.q | 鐵石心腸 | Cold-hearted? | translated |
-| tree.stone.o1 | 嗯。 | Yep | translated |
-| tree.machine.q | 重型機械？ | Heavy machinery? | translated |
-| tree.machine.o1 | 超愛 | Love it | translated |
-| tree.machine.o2 | 還好啦 | Eh, okay | translated |
+| tree.stone.q | 情緒也要預約？ | Do feelings need an appointment? | translated |
+| tree.stone.o1 | 明天有空 | Tomorrow works | translated |
+| tree.machine.q | 機器壞了先檢查？ | A machine breaks — check what first? | translated |
+| tree.machine.o1 | 哪裡壞了 | What's broken | translated |
+| tree.machine.o2 | 為何壞掉 | Why it broke | translated |
 | tree.picky.q | 有點難搞？ | High-maintenance? | translated |
 | tree.picky.o1 | 不 | Nah | translated |
 | tree.picky.o2 | 有點 | A bit | translated |
-| tree.money.q | 有點 | Kinda | translated |
-| tree.money.o1 | 嗯。 | Yep | translated |
+| tree.money.q | 「有點」是多少？ | How much is “a bit”? | translated |
+| tree.money.o1 | 看誰問 | Depends who's asking | translated |
 | tree.lazy.q | 懶？ | Lazy? | translated |
 | tree.lazy.o1 | 對啊 | Yep | translated |
 | tree.lazy.o2 | 沒 | Nope | translated |
-| tree.horoscope.q | 星座？ | Horoscopes? | translated |
-| tree.horoscope.o1 | 相信 | I do | translated |
-| tree.horoscope.o2 | 誰信啊 | Yeah right | translated |
+| tree.horoscope.q | 星座講什麼先看？ | What do you check first in a horoscope? | translated |
+| tree.horoscope.o1 | 有沒有感應 | Does it feel right? | translated |
+| tree.horoscope.o2 | 有沒有證據 | Where's the evidence? | translated |
 | tree.rules.q | 規則？ | Rules? | translated |
 | tree.rules.o1 | 就是要拿來打破的 | Made to be broken | translated |
 | tree.rules.o2 | 為了社會是必須的 | Needed for society | translated |
@@ -138,17 +144,17 @@
 | tree.quiet.q | 一個人追劇？ | Binge alone? | translated |
 | tree.quiet.o1 | 才不 | Nah | translated |
 | tree.quiet.o2 | 嗯嗯 | Yep | translated |
-| tree.impose.q | 強加於他人之上？ | Force it on others? | translated |
-| tree.impose.o1 | 嗯。 | Yep | translated |
-| tree.loud.q | 公共場合大叫？ | Loud in public? | translated |
-| tree.loud.o1 | 沒錯 | Yep | translated |
-| tree.loud.o2 | 不 | Nah | translated |
-| tree.easygoing.q | 隨性？ | Easygoing? | translated |
-| tree.easygoing.o1 | 是 | Yep | translated |
-| tree.easygoing.o2 | 還好 | Not really | translated |
-| tree.school.q | 讀過很多書嗎？ | Read a lot? | translated |
-| tree.school.o1 | 人文社科 | Humanities | translated |
-| tree.school.o2 | 沒 | Nah | translated |
+| tree.impose.q | 誰把規則置頂了？ | Who pinned the rules? | translated |
+| tree.impose.o1 | 好啦，是我 | Okay, it was me | translated |
+| tree.loud.q | 心裡有話先說出來？ | Say it out loud first? | translated |
+| tree.loud.o1 | 直接說 | Out loud | translated |
+| tree.loud.o2 | 先想一想 | Think it over first | translated |
+| tree.easygoing.q | 平常怎麼充電？ | How do you usually recharge? | translated |
+| tree.easygoing.o1 | 自己靜一靜 | Spend time alone | translated |
+| tree.easygoing.o2 | 找人聊聊天 | Chat with someone | translated |
+| tree.school.q | 讀人文社科，先注意什麼？ | What stands out to you in a humanities or social science article? | translated |
+| tree.school.o1 | 背後的模式 | Underlying patterns | translated |
+| tree.school.o2 | 具體的事例 | Specific examples | translated |
 | type.INTJ.title | 鐵石心腸 | Heart of Stone | translated |
 | type.INTJ.text | 情緒排在明天。 | Emotions? Tomorrow's problem. | translated |
 | type.ISTP.title | 重型機械 | Tinkerer | translated |
@@ -178,7 +184,7 @@
 | type.ENFJ.title | 人文社科 | Humanities | translated |
 | type.ENFJ.text | 讀的不是書，是別人的心。 | Didn't read books. Read people. | translated |
 | type.ESFJ.title | 人情滿分 | Social A+ | translated |
-| type.ESFJ.text | 書沒讀幾本，人情滿分。 | Few books. Great social life. | translated |
+| type.ESFJ.text | 小事都記得，人情滿分。 | You remember the little things. | translated |
 | type.ISFJ.title | 很規律 | Creature of Habit | translated |
 | type.ISFJ.text | 很規律，也很會記得你。 | Routine, and I remember you. | translated |
 
@@ -210,34 +216,34 @@
 | 原圖 | 風險 | 上架版 |
 |---|---|---|
 | 我寧願吸毒 / 安靜吸？ | 藥物使用，廣告與分級 | 我寧願追劇 / 一個人追劇？ |
-| 約炮？ | 性暗示 | 隨性？ |
+| 約炮？ | 性暗示 | 改問充電方式（`easygoing`） |
 | 性別研究學 | 易被讀成歧視 | 人文社科 |
 | *複誦佛經* | 宗教 | 很規律 |
-| 狗屁 | 輕微髒話 | 誰信啊 |
-| 邊場大聲大叫？ | 錯字/方言 | 公共場合大叫？ |
+| 狗屁 | 輕微髒話 | 有沒有證據 |
+| 邊場大聲大叫？ | 錯字/方言 | 心裡有話先說出來？ |
 
 其餘（社恐、鐵石心腸、重型機械）保留；原圖交叉連線有矛盾（同一框通往兩型），每個框收斂成單一 `next`，不改梗的辨識度。
 
 ## 7. 已知限制
 
-- 每題 1 bit，位置偏誤、分支措辭等價性無法完全證明。現在是產品取捨：用「準」換 3–6 題就想玩的傳播力。
+- 過場不提供分類資訊；分支題可能受選項位置、情境與措辭影響。短路徑未逐一測量四個偏好，不能推論測驗準確率。`horoscope`／`machine`／`loud` 已改為直接問 F/T、S/N、E/I 偏好，但仍是單題推測。
 - 文案只能寫「玩梗用，非心理診斷」，不能寫「很準」「精準測出」（見 `docs/guide/spec.md` §2 文案紅線）。
 - 免責文案 `ui.disclaimer` 出現在結果頁；Wallet pass 的 `backFields` 另有免責；生成卡不另加。
 - 梗圖短句很難翻。上線 `en`/`zh-Hant` 人工寫；`ja`/`ko` 不做，之後也不再重開。
 - 原圖版權：只借結構與題意；所有 node 文案為新寫，生成卡不使用原圖。
 
-## 8. 母語者複核狀態
+## 8. 雙語校對狀態（本人＋AI）
 
 - 所有 ⚠️ 已清除（2026-11-20）。
 - 字面翻譯、平淡、官方語氣已重寫。
 - 敏感詞再掃：`en` 無藥物/性暗示（`ja`/`ko` 不做）。
-- `en`/`zh-Hant` 已進 String Catalog（282 key，全 en/zh-Hant），含 16 段 `type.<ID>.analysis`（2026-12-23，紅線掃描通過）。生成卡實機截圖另見 `todolist.md` §12。
+- `en`/`zh-Hant` 已進 String Catalog（289 key，全 en/zh-Hant），含 16 段 `type.<ID>.analysis`（2026-12-23，紅線掃描通過）。生成卡實機截圖另見 `todolist.md` §12。
 - `en` 已於 2026-12-27 首輪校對（21 處修訂），規則見 `docs/guide/spec.md` §2。
 
 ## 9. 統計
 
-- 題庫 key 數：**89**
-- String Catalog 現況：**282**（全 `en`/`zh-Hant`，含 widget 4 key 與 16 段 `type.<ID>.analysis`）
+- 題庫 key 數：**105**（主表 89 ＋ analysis 16）
+- String Catalog 於 2026-12-28 檢查時共 **289** 個 key；全 App 數量不作為題庫驗收條件。
 - node 題目 `tree.*.q`：20
 - 選項 `tree.*.o*`：37
 - 型別 `type.*`：32（16 型 × title/text）＋16 analysis = 48
@@ -248,6 +254,6 @@
 2. 敏感詞表全數替換，`en`/`zh-Hant` 版面不爆（node 題目 ≤ 12 繁中字）；`ja`/`ko` 不做，不在此驗收範圍。
 3. 結果頁為翻卡→4 字母＋`title`＋`text`＋`analysis`＋免責（`ui.disclaimer`，見 `docs/guide/spec.md` §2）；無強度、無「不穩／亂答」標記；不做分享卡。
 4. 文案與商店圖說不含「精準／很準／MBTI 診斷」；analysis 也不寫心理診斷／百分比。
-5. 16 型 `text` 皆 ≤ 14 字、`title` 2–5 字；`en`/`zh-Hant` 依各語言膨脹率重測。
+5. 繁中 16 型 `text` 皆 ≤ 14 字、`title` 2–5 字；`en`/`zh-Hant` 依各語言膨脹率重測。
 6. `rational` 的 `o1`→`emotional`、`o2`→`emotional2`（真分支）。
-7. §5 的 89 列與 §3（20 node／37 選項）、§4（16 型）數量一致，無缺 key、無多餘 key；另加 16 段 `type.<ID>.analysis`，catalog 到 144。
+7. §5 主表 89 列加 §5.1 的 16 段 `analysis`，共 105 個 `tree.*`／`type.*` key，兩語皆無缺漏。

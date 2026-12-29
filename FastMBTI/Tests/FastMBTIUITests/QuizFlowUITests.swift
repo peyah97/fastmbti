@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 final class UMPVerification: XCTestCase {
@@ -123,6 +124,33 @@ final class QuizFlowUITests: XCTestCase {
             .replacingOccurrences(of: "%@", with: step.formatted(.number.locale(Locale(identifier: locale))))
     }
 
+    func testPreviousAndBranchAfterRelaunch() throws {
+        app.launch()
+        enterQuiz()
+        let previous = app.buttons["quiz.previous"]
+        XCTAssertFalse(previous.isEnabled)
+        app.buttons["option.1"].tap()
+        app.buttons["option.1"].tap()
+        app.buttons["option.0"].tap()
+        XCTAssertTrue(app.staticTexts[try localized("tree.loud.q")].waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLocalData" }
+        app.launch()
+        XCTAssertTrue(previous.waitForExistence(timeout: 5))
+        previous.tap()
+        XCTAssertTrue(app.staticTexts[try localized("tree.rules.q")].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["quiz.answered"].label,
+                       try localized("ui.quiz.answered").replacingOccurrences(of: "%@", with: "1"))
+        app.buttons["quiz.back"].tap()
+        enterQuiz()
+        app.buttons["option.0"].tap()
+        XCTAssertTrue(app.staticTexts[try localized("tree.extreme.q")].waitForExistence(timeout: 5))
+        previous.tap()
+        previous.tap()
+        XCTAssertTrue(app.staticTexts[try localized("tree.root.q")].waitForExistence(timeout: 5))
+        XCTAssertFalse(previous.isEnabled)
+    }
+
     func testRootIsLocalizedInZhHant() throws {
         app.launch()
         enterQuiz()
@@ -184,6 +212,22 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertEqual(disclaimer.label, try localized("ui.disclaimer"))
     }
 
+    func testRestoreFailureShowsOnlyRestoreError() throws {
+        app.launchArguments.append("-uiTestRestoreFailure")
+        app.launch()
+        enterQuiz()
+        try completeCurrentQuiz("ESTP")
+        app.buttons["result.openPurchase"].tap()
+        let restore = app.buttons["pro.restore"]
+        XCTAssertTrue(restore.wait(for: \.isEnabled, toEqual: true, timeout: 10))
+        restore.tap()
+        let error = app.staticTexts["pro.restoreError"]
+        XCTAssertTrue(error.waitForExistence(timeout: 5))
+        XCTAssertEqual(error.label, try localized("ui.pro.restore_failed"))
+        XCTAssertFalse(app.staticTexts["pro.restoreMessage"].exists)
+        XCTAssertFalse(app.staticTexts["pro.error"].exists)
+    }
+
     func testPaywallExposesRestoreAndPrice() throws {
         app.launch()
         enterQuiz()
@@ -199,6 +243,67 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertTrue(restore.waitForExistence(timeout: 5))
         XCTAssertEqual(restore.label, try localized("ui.pro.restore"))
         XCTAssertTrue(app.staticTexts["pro.price"].exists)
+    }
+
+    func testHomeLabelsThreePerspectivesAndGatesWidgetGuide() throws {
+        app.launch()
+        for context in ["present", "past", "social"] {
+            let label = app.staticTexts["context.route.\(context)"]
+            XCTAssertTrue(label.waitForExistence(timeout: 5), "home missing \(context) perspective label")
+            XCTAssertEqual(label.label, try localized("ui.context.\(context).title"))
+        }
+        XCTAssertFalse(app.buttons["context.widgetGuide"].exists, "widget guide must wait for present completion")
+        XCTAssertEqual(app.buttons["context.present.primary"].label, try localized("ui.context.start"))
+
+        enterQuiz()
+        try completeCurrentQuiz("INTJ")
+        app.buttons["result.back"].tap()
+        XCTAssertTrue(app.staticTexts["context.progress"].waitForExistence(timeout: 5))
+
+        let widgetGuide = app.buttons["context.widgetGuide"]
+        XCTAssertTrue(widgetGuide.waitForExistence(timeout: 5), "widget guide missing after finishing present")
+        widgetGuide.tap()
+        let close = app.buttons["widgetGuide.close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5), "widget guide sheet did not open")
+        close.tap()
+        XCTAssertTrue(app.buttons["context.past.primary"].waitForExistence(timeout: 5), "past entry missing after present")
+        XCTAssertFalse(app.buttons["context.social.primary"].exists, "social must wait for past completion")
+        XCTAssertTrue(app.staticTexts["context.route.social"].exists, "all three perspective labels always shown")
+    }
+
+    func testOverviewQuoteLanguageAndPresentRetake() throws {
+        let data = try Data(contentsOf: treeURL.deletingLastPathComponent().appendingPathComponent("quotes.json"))
+        let quotes = try JSONDecoder().decode([String: [String: [String]]].self, from: data)
+        try completePresentAndPast()
+        app.buttons["result.back"].tap()
+        let quote = app.staticTexts["context.dailyQuote"]
+        XCTAssertTrue(app.buttons["context.social.primary"].waitForExistence(timeout: 5))
+        XCTAssertFalse(quote.exists)
+        XCTAssertFalse(app.staticTexts["context.overview"].exists)
+        app.buttons["context.social.primary"].tap()
+        try completeCurrentQuiz("INFJ")
+        app.buttons["result.back"].tap()
+        XCTAssertTrue(quote.waitForExistence(timeout: 5))
+        XCTAssertLessThan(app.buttons["context.viewReport"].frame.minY,
+                          app.buttons["context.present.primary"].frame.minY)
+        for (context, type) in [("present", "INTJ"), ("past", "ENTJ"), ("social", "INFJ")] {
+            XCTAssertEqual(app.staticTexts["context.overview.\(context)"].label, type)
+        }
+        let index = try XCTUnwrap(quotes["INTJ"]?["zh"]?.firstIndex(of: quote.label))
+        app.buttons["English"].tap()
+        XCTAssertEqual(quote.label, quotes["INTJ"]?["en"]?[index])
+        XCTAssertEqual(app.staticTexts["context.overview"].label, try localized("ui.home.overview", locale: "en"))
+        app.buttons["繁體中文"].tap()
+        XCTAssertEqual(quote.label, quotes["INTJ"]?["zh"]?[index])
+        app.buttons["context.present.secondary"].tap()
+        try completeCurrentQuiz("ESTP")
+        app.buttons["result.back"].tap()
+        XCTAssertTrue(quote.waitForExistence(timeout: 5))
+        XCTAssertEqual(quote.label, quotes["ESTP"]?["zh"]?.first)
+        XCTAssertEqual(app.staticTexts["context.overview.present"].label, "ESTP")
+        relaunchWithoutReset()
+        XCTAssertTrue(quote.waitForExistence(timeout: 5))
+        XCTAssertEqual(quote.label, quotes["ESTP"]?["zh"]?.first)
     }
 
     func testContextProgressAndRetest() throws {
@@ -363,6 +468,20 @@ final class QuizFlowUITests: XCTestCase {
         add(shortest)
     }
 
+    func testCardAdTimeoutUnlocksOnlyOnRetry() throws {
+        app.launchArguments.append("-uiTestAdTimeout")
+        app.launch()
+        enterQuiz()
+        try completeCurrentQuiz("ESTP")
+        app.buttons["result.generateCard"].tap()
+        let retry = app.alerts.buttons["card.retry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 6))
+        XCTAssertFalse(app.buttons["card.save"].exists)
+        retry.tap()
+        XCTAssertTrue(app.buttons["card.save"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+    }
+
     func testCardTimeoutAllowsRetry() throws {
         app.launchArguments += ["-uiTestForcePro", "-uiTestSlowFirstCard"]
         app.launch()
@@ -375,7 +494,7 @@ final class QuizFlowUITests: XCTestCase {
         let start = Date()
         generate.tap()
         let retry = app.alerts.buttons["card.retry"].firstMatch
-        XCTAssertTrue(retry.waitForExistence(timeout: 20))
+        XCTAssertTrue(retry.waitForExistence(timeout: 55))
         XCTAssertGreaterThanOrEqual(Date().timeIntervalSince(start), 15)
         XCTAssertTrue(app.alerts.buttons[try localized("ui.cancel")].exists)
         retry.tap()
@@ -383,7 +502,8 @@ final class QuizFlowUITests: XCTestCase {
     }
 
     func testGenerateCardShowsMasterArtwork() throws {
-        app.launchArguments.append("-uiTestForcePro")
+        app.launchArguments += ["-uiTestForcePro", "-uiTestSlowCardReveal"]
+        app.resetAuthorizationStatus(for: .photos)
         app.launch()
         enterQuiz()
         for index in try XCTUnwrap(tree.path(to: "INTJ")) {
@@ -403,7 +523,7 @@ final class QuizFlowUITests: XCTestCase {
         // Generated card now loads the CloudKit master artwork (same combo
         // record the Wallet pass uses), so the sheet may take a moment.
         let save = app.buttons["card.save"]
-        let saveExists = save.waitForExistence(timeout: 30)
+        let saveExists = save.waitForExistence(timeout: 60)
         let shot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
         shot.name = "generated-card-INTJ"
         shot.lifetime = .keepAlways
@@ -411,6 +531,13 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertTrue(saveExists, "generated card sheet missing (Worker /artwork load)")
 
         save.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons.matching(
+            NSPredicate(format: "label IN %@", ["Allow", "允許"])
+        ).firstMatch
+        if allow.waitForExistence(timeout: 5) {
+            allow.tap()
+        }
         let savedText = app.staticTexts[try localized("ui.card.saved")]
         let savedExists = savedText.waitForExistence(timeout: 15)
         let savedShot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
@@ -420,16 +547,115 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertTrue(savedExists, "saved confirmation missing after Save to Photos")
     }
 
+    func testBannerOptionsInBothLanguages() throws {
+        for language in ["en", "zh-Hant"] {
+            app.launchArguments = Self.arguments(for: language) + [
+                "-uiTestBannerLayout", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
+            ]
+            app.launch()
+            enterQuiz()
+            let banner = app.staticTexts["test.banner"]
+            XCTAssertTrue(banner.waitForExistence(timeout: 5))
+            // safeAreaInset also reserves the bottom safe area (34pt on Face ID
+            // devices) beyond the 50pt banner slot, so the frame is 84pt there.
+            let bottomInset = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first?.windows.first { $0.isKeyWindow }?.safeAreaInsets.bottom ?? 0
+            XCTAssertEqual(banner.frame.height, 50 + bottomInset, accuracy: 1)
+            XCTAssertEqual(banner.frame.width, app.windows.firstMatch.frame.width, accuracy: 1)
+            let top = banner.frame.minY
+            var checked = Set<String>()
+            // Pick a route to each remaining uncovered node, preferring the deepest.
+            let paths = try tree.nodes.map { node in
+                (node.id, try XCTUnwrap(tree.path(to: node.id)))
+            }.sorted { $0.1.count > $1.1.count }
+            for (id, path) in paths where !checked.contains(id) {
+                var nodeID = tree.root
+                for choice in path {
+                    let node = try XCTUnwrap(tree.node(id: nodeID))
+                    if checked.insert(nodeID).inserted {
+                        checkOptions(node, language: language, bannerTop: top)
+                    }
+                    tapVisibleOption(choice, in: app, bottom: top)
+                    nodeID = node.options[choice].next
+                }
+                let target = try XCTUnwrap(tree.node(id: id))
+                checkOptions(target, language: language, bannerTop: top)
+                checked.insert(id)
+                if checked.count == tree.nodes.count { break }
+                if !app.buttons["quiz.back"].isHittable { app.scrollViews.firstMatch.swipeDown() }
+                app.buttons["quiz.back"].tap()
+                app.buttons["context.present.secondary"].tap()
+                XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5))
+            }
+            XCTAssertEqual(checked, Set(tree.nodes.map(\.id)))
+            app.terminate()
+        }
+    }
+
+    private func tapVisibleOption(_ index: Int, in target: XCUIApplication, bottom: CGFloat) {
+        let button = target.buttons["option.\(index)"]
+        let scroll = target.scrollViews.firstMatch
+        for _ in 0..<4 {
+            let frame = button.frame
+            if frame.maxY > bottom + 1 {
+                scroll.swipeUp(velocity: .slow)
+            } else if frame.minY < 0 {
+                scroll.swipeDown(velocity: .slow)
+            } else {
+                break
+            }
+        }
+        XCTAssertTrue(button.isHittable)
+        XCTAssertLessThanOrEqual(button.frame.maxY, bottom + 1)
+        button.tap()
+    }
+
+    private func checkOptions(_ node: QuizTreeFixture.Node, language: String, bannerTop top: CGFloat) {
+        XCTAssertTrue(app.staticTexts[value(node.questionKey, locale: language)].waitForExistence(timeout: 5))
+        for (index, option) in node.options.enumerated() {
+            let button = app.buttons["option.\(index)"]
+            XCTAssertEqual(button.label, value(option.labelKey, locale: language))
+            for _ in 0..<5 where button.frame.maxY > top + 1 {
+                app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+            }
+            XCTAssertTrue(button.isHittable, "\(language) \(option.labelKey)")
+            XCTAssertLessThanOrEqual(button.frame.maxY, top + 1, option.labelKey)
+            XCTAssertGreaterThanOrEqual(button.frame.minY, 0, option.labelKey)
+        }
+    }
+
+    func testEnglishComparisonColumnsFit() throws {
+        locale = "en"
+        app.launchArguments = Self.arguments(for: "en") + [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
+        ]
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+        let past = app.staticTexts["timeline.ui.report.col.past"]
+        let now = app.staticTexts["timeline.ui.report.col.present"]
+        let others = app.staticTexts["timeline.ui.report.col.others"]
+        assertFits(others, label: "Others", in: app, "English comparison")
+        XCTAssertLessThanOrEqual(others.frame.height, now.frame.height + 1)
+        XCTAssertLessThanOrEqual(past.frame.maxX, now.frame.minX)
+        XCTAssertLessThanOrEqual(now.frame.maxX, others.frame.minX)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "English comparison"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     /// en / zh-Hant with Dynamic Type `AccessibilityXL` as the concrete proxy
     /// for the spec's "button +30%, title +40%" expansion check.
     func testExpansionInTwoLocales() throws {
         for current in ["en", "zh-Hant"] {
             let expanded = XCUIApplication()
             expanded.launchArguments = Self.arguments(for: current) + [
-                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
+                "-uiTestBannerLayout", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"
             ]
             expanded.launch()
             enterQuiz(in: expanded)
+            let bannerTop = expanded.staticTexts["test.banner"].frame.minY
 
             let rootQuestion = value("tree.root.q", locale: current)
             assertFits(
@@ -451,7 +677,7 @@ final class QuizFlowUITests: XCTestCase {
                 value($0.questionKey, locale: current).count < value($1.questionKey, locale: current).count
             })
             for index in try XCTUnwrap(tree.path(to: longestNode.id)) {
-                expanded.buttons["option.\(index)"].tap()
+                tapVisibleOption(index, in: expanded, bottom: bannerTop)
             }
             let nodeQuestion = value(longestNode.questionKey, locale: current)
             assertFits(
@@ -476,7 +702,7 @@ final class QuizFlowUITests: XCTestCase {
                     < value($1.titleKey, locale: current).count + value($1.textKey, locale: current).count + value($1.analysisKey, locale: current).count
             })
             for index in try XCTUnwrap(tree.path(to: longestType.id)) {
-                expanded.buttons["option.\(index)"].tap()
+                tapVisibleOption(index, in: expanded, bottom: bannerTop)
             }
             let title = value(longestType.titleKey, locale: current)
             let text = value(longestType.textKey, locale: current)
@@ -631,6 +857,92 @@ final class QuizFlowUITests: XCTestCase {
         app.launch()
     }
 
+    func testResultBackReturnsToPicker() throws {
+        app.launch()
+        enterQuiz()
+        for index in try XCTUnwrap(tree.path(to: "INTJ")) {
+            app.buttons["option.\(index)"].tap()
+        }
+        let back = app.buttons["result.back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "result back button missing")
+        XCTAssertEqual(back.label, try localized("ui.context.back"))
+        back.tap()
+        XCTAssertTrue(app.buttons["context.present.primary"].waitForExistence(timeout: 5), "did not return to picker")
+        XCTAssertTrue(app.staticTexts["context.present.type"].exists, "completed result missing from picker")
+    }
+
+    func testReportAdTimeoutUnlocksOnlyOnRetry() throws {
+        app.launchArguments.append("-uiTestAdTimeout")
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+        app.buttons["report.unlockAd"].tap()
+        let retry = app.alerts.buttons["report.unlockRetry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 6))
+        XCTAssertFalse(app.buttons["report.savePhoto"].exists)
+        retry.tap()
+        XCTAssertTrue(anyElement("report.axis.EI").waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["report.unlockAd"].exists)
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+    }
+
+    func testReportAdFailureRetryUnlocksInPlace() throws {
+        app.launchArguments.append("-uiTestAdUnavailable")
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+
+        let unlockAd = app.buttons["report.unlockAd"]
+        XCTAssertTrue(unlockAd.waitForExistence(timeout: 5))
+        let timeline = anyElement("timeline.axis.EI")
+        XCTAssertTrue(timeline.waitForExistence(timeout: 5))
+        let timelineFrameBefore = timeline.frame
+
+        unlockAd.tap()
+        let retry = app.alerts.buttons["report.adRetry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 10), "ad failure prompt missing")
+        XCTAssertTrue(app.alerts.staticTexts[try localized("ui.ad.unavailable")].exists)
+        XCTAssertFalse(app.buttons["report.savePhoto"].exists, "report unlocked before grace retry")
+
+        retry.tap()
+        XCTAssertTrue(anyElement("report.unlocked").waitForExistence(timeout: 3), "unlock notice missing")
+        XCTAssertTrue(anyElement("report.axis.EI").waitForExistence(timeout: 10), "grace unlock did not reveal report")
+        XCTAssertFalse(app.buttons["report.unlockAd"].exists)
+        let timelineFrameAfter = anyElement("timeline.axis.EI").frame
+        XCTAssertEqual(timelineFrameBefore.minY, timelineFrameAfter.minY, accuracy: 4, "unlock reset the scroll position")
+    }
+
+    func testComparisonPaletteAcrossThreeContexts() throws {
+        func capture(_ name: String) {
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            shot.name = name
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+
+        // The two non-present columns must match one another, including
+        // the underline on E when compared with the present I.
+        for comparison in ["ENTJ", "INTJ"] {
+            app.launch()
+            enterQuiz()
+            for (index, type) in ["INTJ", comparison, comparison].enumerated() {
+                try completeCurrentQuiz(type)
+                XCTAssertTrue(app.staticTexts["result.\(type)"].waitForExistence(timeout: 5))
+                if index < 2 { app.buttons["result.continueNext"].tap() }
+            }
+            tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+            XCTAssertTrue(anyElement("timeline.axis.EI").waitForExistence(timeout: 5))
+            capture("palette-report-\(comparison)")
+            app.buttons["report.close"].tap()
+            app.buttons["result.back"].tap()
+            for (context, type) in [("present", "INTJ"), ("past", comparison), ("social", comparison)] {
+                let label = app.staticTexts["context.\(context).type"]
+                XCTAssertTrue(label.waitForExistence(timeout: 5))
+                XCTAssertEqual(label.label, type)
+            }
+            capture("palette-home-\(comparison)")
+            app.terminate()
+        }
+    }
+
     func testReportEntryLockedPreviewAfterTwoContexts() throws {
         try completePresentAndPast()
 
@@ -656,6 +968,134 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertTrue(pickerReport.waitForExistence(timeout: 5), "picker report entry missing")
         tapReportEntry(pickerReport, signal: "report.unlockAd")
         XCTAssertTrue(app.buttons["report.unlockAd"].waitForExistence(timeout: 5), "locked preview from picker missing")
+    }
+
+    func testReportSummaryComparesPastPresentThenAddsOthers() throws {
+        try completePresentAndPast()
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+
+        let lead = anyElement("report.lead")
+        XCTAssertTrue(lead.waitForExistence(timeout: 10), "2/3 summary missing")
+        let timeline = anyElement("timeline.axis.EI")
+        XCTAssertTrue(timeline.waitForExistence(timeout: 5), "timeline missing")
+        XCTAssertLessThan(lead.frame.minY, timeline.frame.minY, "summary must precede the 4-axis chart")
+        let twoContextSummary = lead.label
+        XCTAssertTrue(twoContextSummary.contains("INTJ"), twoContextSummary)
+        XCTAssertTrue(twoContextSummary.contains("ENTJ"), twoContextSummary)
+        app.buttons["report.close"].tap()
+
+        let continueNext = app.buttons["result.continueNext"]
+        XCTAssertTrue(continueNext.waitForExistence(timeout: 5), "continue to third context missing")
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "third quiz did not start")
+        try completeCurrentQuiz("INTJ")
+
+        XCTAssertTrue(app.staticTexts["result.INTJ"].waitForExistence(timeout: 5), "third result missing")
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+        XCTAssertTrue(lead.waitForExistence(timeout: 10), "3/3 summary missing")
+        let threeContextSummary = lead.label
+        XCTAssertNotEqual(threeContextSummary, twoContextSummary)
+        XCTAssertTrue(
+            threeContextSummary.contains(twoContextSummary),
+            "3/3 summary should extend the 2/3 summary: \(threeContextSummary)"
+        )
+    }
+
+    func testResultActionHierarchyAcrossStages() throws {
+        app.launch()
+        enterQuiz()
+        try completeCurrentQuiz("INTJ")
+        let continueNext = app.buttons["result.continueNext"]
+        let generate = app.buttons["result.generateCard"]
+        let retake = app.buttons["result.retake"]
+        XCTAssertTrue(continueNext.waitForExistence(timeout: 5), "1/3 primary continue missing")
+        XCTAssertTrue(generate.exists, "1/3 card missing")
+        XCTAssertTrue(retake.exists, "1/3 retake missing")
+        XCTAssertFalse(app.buttons["result.viewReport"].exists, "1/3 report must wait for second context")
+        XCTAssertLessThan(continueNext.frame.minY, generate.frame.minY, "1/3 continue must lead the actions")
+        XCTAssertLessThan(generate.frame.minY, retake.frame.minY, "1/3 card must precede retake")
+
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "past quiz did not start")
+        try completeCurrentQuiz("ENTJ")
+        XCTAssertTrue(continueNext.waitForExistence(timeout: 5), "2/3 primary continue missing")
+        let viewReport = app.buttons["result.viewReport"]
+        XCTAssertTrue(viewReport.waitForExistence(timeout: 5), "2/3 preliminary report missing")
+        XCTAssertLessThan(continueNext.frame.minY, viewReport.frame.minY, "2/3 continue must lead the actions")
+        XCTAssertLessThan(viewReport.frame.minY, generate.frame.minY, "2/3 report must stay above card")
+
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "third quiz did not start")
+        try completeCurrentQuiz("INTJ")
+        XCTAssertTrue(app.staticTexts["result.INTJ"].waitForExistence(timeout: 5), "3/3 result missing")
+        XCTAssertTrue(viewReport.waitForExistence(timeout: 5), "3/3 report missing")
+        XCTAssertFalse(continueNext.exists, "3/3 must not offer another context")
+        XCTAssertLessThan(viewReport.frame.minY, generate.frame.minY, "3/3 report must be the primary action")
+        XCTAssertLessThan(generate.frame.minY, retake.frame.minY, "3/3 card must precede retake")
+    }
+
+    func testSameTypeReportUnlocksDedicatedAnalysis() throws {
+        app.launch()
+        enterQuiz()
+        try completeCurrentQuiz("INTJ")
+        let continueNext = app.buttons["result.continueNext"]
+        XCTAssertTrue(continueNext.waitForExistence(timeout: 5), "continue to past missing")
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "past quiz did not start")
+        try completeCurrentQuiz("INTJ")
+        XCTAssertEqual(app.staticTexts["result.contextProgress"].label, try progressText(2))
+
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.unlockAd")
+        let lead = anyElement("report.lead")
+        XCTAssertTrue(lead.waitForExistence(timeout: 10), "same-type summary missing")
+        XCTAssertTrue(lead.label.contains("INTJ"), lead.label)
+        XCTAssertFalse(anyElement("report.sameType").exists, "same-type analysis must wait for unlock")
+        XCTAssertFalse(anyElement("report.timeNarrative").exists, "zero-change narrative must wait for unlock")
+        let lockedSummary = lead.label
+        app.buttons["report.close"].tap()
+
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLocalData" }
+        app.launchArguments.append("-uiTestUnlockAllReports")
+        app.launch()
+        tapReportEntry(app.buttons["context.viewReport"], signal: "report.sameType")
+        let sameType = anyElement("report.sameType")
+        XCTAssertTrue(sameType.waitForExistence(timeout: 10), "2/3 same-type analysis missing after unlock")
+        XCTAssertTrue(sameType.label.contains("INTJ"), sameType.label)
+        XCTAssertNotEqual(sameType.label, lockedSummary, "unlocked analysis must add new reading")
+        app.buttons["report.close"].tap()
+
+        let social = app.buttons["context.social.primary"]
+        XCTAssertTrue(social.waitForExistence(timeout: 5), "third context entry missing")
+        social.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "third quiz did not start")
+        try completeCurrentQuiz("INTJ")
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.perspective")
+        XCTAssertTrue(anyElement("report.sameType").waitForExistence(timeout: 10), "3/3 same-type analysis missing after unlock")
+        XCTAssertTrue(anyElement("report.perspective").waitForExistence(timeout: 10), "3/3 perspective missing")
+    }
+
+    func testDifferentTypeReportUnlocksAxisAndPerspective() throws {
+        app.launchArguments.append("-uiTestUnlockAllReports")
+        app.launch()
+        enterQuiz()
+        try completeCurrentQuiz("INTJ")
+        let continueNext = app.buttons["result.continueNext"]
+        XCTAssertTrue(continueNext.waitForExistence(timeout: 5), "continue to past missing")
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "past quiz did not start")
+        try completeCurrentQuiz("ENTJ")
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.axis.EI")
+        XCTAssertTrue(anyElement("report.axis.EI").waitForExistence(timeout: 10), "2/3 different-type axis reading missing after unlock")
+        XCTAssertFalse(anyElement("report.sameType").exists, "different types must not show same-type analysis")
+        app.buttons["report.close"].tap()
+
+        continueNext.tap()
+        XCTAssertTrue(app.staticTexts["quiz.contextStep"].waitForExistence(timeout: 5), "third quiz did not start")
+        try completeCurrentQuiz("ENFP")
+        tapReportEntry(app.buttons["result.viewReport"], signal: "report.perspective")
+        XCTAssertTrue(anyElement("report.axis.EI").waitForExistence(timeout: 10), "3/3 axis reading missing after unlock")
+        XCTAssertTrue(anyElement("report.perspective").waitForExistence(timeout: 10), "3/3 perspective missing after unlock")
     }
 
     func testUnlockOthersStartsThirdQuiz() throws {
@@ -818,6 +1258,12 @@ final class QuizFlowUITests: XCTestCase {
         XCTAssertTrue(element.waitForExistence(timeout: 5), "\(message): missing")
         XCTAssertEqual(element.label, expected, "\(message): text changed or truncated")
         let screen = app.windows.firstMatch.frame
+        for _ in 0..<4 where element.frame.maxY > screen.maxY + 1 {
+            app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+        }
+        if element.elementType == .button {
+            XCTAssertTrue(element.isHittable, "\(message): not tappable")
+        }
         let frame = element.frame
         XCTAssertGreaterThan(frame.width, 0, "\(message): zero width")
         XCTAssertGreaterThan(frame.height, 0, "\(message): zero height")

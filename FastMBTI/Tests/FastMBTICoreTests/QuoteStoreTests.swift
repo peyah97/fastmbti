@@ -173,10 +173,69 @@ final class QuoteStoreTests: XCTestCase {
             submittedLanguageIdentifier: "zh-Hant", currentLanguageIdentifier: "zh-TW"))
     }
 
-    func testRecordTimelineSubmissionStoresLanguage() {
-        let defaults = UserDefaults.standard
-        QuoteCycle.recordTimelineSubmission(now: date(2026, 1, 1), defaults: defaults, calendar: utcCalendar)
-        XCTAssertEqual(defaults.string(forKey: QuoteCycle.timelineLanguageKey), AppLanguageStore.current(in: defaults).rawValue)
+    func testHomeAndWidgetAcrossMidnightAndRestoredPresent() throws {
+        let suite = "FastMBTICoreTests.Midnight.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: date(2026, 1, 10))
+        let tomorrow = try XCTUnwrap(cal.date(byAdding: .day, value: 1, to: today))
+        let result = ContextResult(typeID: "INTJ", updatedAt: today)
+        AppLanguageStore.set(.en, in: defaults)
+        XCTAssertTrue(QuoteCycle.restorePresentIfNeeded(result, defaults: defaults))
+        let widget = try XCTUnwrap(QuoteTimeline(context: .present, defaults: defaults) { store })
+        let dates = QuoteCycle.timelineDates(from: today)
+        XCTAssertEqual(widget.quote(for: tomorrow.addingTimeInterval(-1)), widget.quote(for: dates[0]))
+        let sameType = ContextResult(typeID: "INTJ", updatedAt: tomorrow)
+        XCTAssertFalse(QuoteCycle.restorePresentIfNeeded(sameType, defaults: defaults))
+        let home = try XCTUnwrap(QuoteTimeline(context: .present, defaults: defaults) { store })
+        XCTAssertEqual(home.quote(for: tomorrow), widget.quote(for: dates[1]))
+        XCTAssertEqual(home.quote(for: tomorrow), store.quote(typeID: "INTJ", localeIdentifier: "en", dayIndex: 1))
+        XCTAssertNotEqual(home.quote(for: tomorrow), widget.quote(for: dates[0]))
+    }
+
+    func testTimelineLoadsOnceAndSnapshotsLanguageAndType() throws {
+        let suite = "FastMBTICoreTests.Timeline.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var loads = 0
+        func load() -> QuoteStore {
+            loads += 1
+            return store
+        }
+        XCTAssertNil(QuoteTimeline(context: .present, defaults: defaults, load: load))
+        XCTAssertEqual(loads, 0)
+        let start = date(2026, 1, 1)
+        AppLanguageStore.set(.en, in: defaults)
+        QuoteCycle.record(typeID: "INTJ", context: .present, defaults: defaults, now: start)
+        let timeline = try XCTUnwrap(QuoteTimeline(context: .present, defaults: defaults, load: load))
+        AppLanguageStore.set(.zhHant, in: defaults)
+        QuoteCycle.record(typeID: "INFP", context: .present, defaults: defaults, now: start)
+        let dates = QuoteCycle.timelineDates(from: start)
+        XCTAssertEqual(dates.map(timeline.quote(for:)), (0..<90).map {
+            store.quote(typeID: "INTJ", localeIdentifier: "en", dayIndex: $0)
+        })
+        XCTAssertEqual(loads, 1)
+        let next = try XCTUnwrap(QuoteTimeline(context: .present, defaults: defaults, load: load))
+        XCTAssertEqual(next.quote(for: start), store.quote(typeID: "INFP", localeIdentifier: "zh-Hant", dayIndex: 0))
+        XCTAssertEqual(loads, 2)
+    }
+
+    func testOnlyPresentRefreshesAndRecordsTimelineSubmission() throws {
+        let suite = "FastMBTICoreTests.Refresh.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var kinds: [String] = []
+        AppLanguageStore.set(.en, in: defaults)
+        QuoteCycle.refreshTimeline(for: .present, now: date(2026, 1, 1), defaults: defaults,
+                                   calendar: utcCalendar) { kinds.append($0) }
+        AppLanguageStore.set(.zhHant, in: defaults)
+        for context in [Context.past, .social] {
+            QuoteCycle.refreshTimeline(for: context, now: date(2026, 2, 1), defaults: defaults,
+                                       calendar: utcCalendar) { kinds.append($0) }
+        }
+        XCTAssertEqual(kinds, [Context.present.widgetKind])
+        XCTAssertEqual(defaults.string(forKey: QuoteCycle.timelineLanguageKey), "en")
         XCTAssertEqual(
             defaults.object(forKey: QuoteCycle.timelineSubmittedKey) as? Date,
             utcCalendar.startOfDay(for: date(2026, 1, 1)))

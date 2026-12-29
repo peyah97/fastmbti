@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep"
+            "value" : "They took a shortcut"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嗯。"
+            "value" : "它抄近路"
           }
         }
       }
@@ -24,13 +24,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big feelings?"
+            "value" : "How did the tears get here first?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "哭天喊地？"
+            "value" : "眼淚怎麼先到了？"
           }
         }
       }
@@ -41,13 +41,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep"
+            "value" : "Spend time alone"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "是"
+            "value" : "自己靜一靜"
           }
         }
       }
@@ -58,13 +58,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not really"
+            "value" : "Chat with someone"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "還好"
+            "value" : "找人聊聊天"
           }
         }
       }
@@ -75,13 +75,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easygoing?"
+            "value" : "How do you usually recharge?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隨性？"
+            "value" : "平常怎麼充電？"
           }
         }
       }
@@ -245,13 +245,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I do"
+            "value" : "Does it feel right?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "相信"
+            "value" : "有沒有感應"
           }
         }
       }
@@ -262,13 +262,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yeah right"
+            "value" : "Where's the evidence?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "誰信啊"
+            "value" : "有沒有證據"
           }
         }
       }
@@ -279,13 +279,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Horoscopes?"
+            "value" : "What do you check first in a horoscope?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "星座？"
+            "value" : "星座講什麼先看？"
           }
         }
       }
@@ -296,13 +296,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep"
+            "value" : "Okay, it was me"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嗯。"
+            "value" : "好啦，是我"
           }
         }
       }
@@ -313,13 +313,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Force it on others?"
+            "value" : "Who pinned the rules?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "強加於他人之上？"
+            "value" : "誰把規則置頂了？"
           }
         }
       }
@@ -381,13 +381,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep"
+            "value" : "Out loud"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "沒錯"
+            "value" : "直接說"
           }
         }
       }
@@ -398,13 +398,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nah"
+            "value" : "Think it over first"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不"
+            "value" : "先想一想"
           }
         }
       }
@@ -415,13 +415,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loud in public?"
+            "value" : "Say it out loud first?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "公共場合大叫？"
+            "value" : "心裡有話先說出來？"
           }
         }
       }
@@ -432,13 +432,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Love it"
+            "value" : "What's broken"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "超愛"
+            "value" : "哪裡壞了"
           }
         }
       }
@@ -449,13 +449,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eh, okay"
+            "value" : "Why it broke"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "還好啦"
+            "value" : "為何壞掉"
           }
         }
       }
@@ -466,13 +466,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heavy machinery?"
+            "value" : "A machine breaks — check what first?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重型機械？"
+            "value" : "機器壞了先檢查？"
           }
         }
       }
@@ -483,13 +483,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep"
+            "value" : "Depends who's asking"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嗯。"
+            "value" : "看誰問"
           }
         }
       }
@@ -500,13 +500,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kinda"
+            "value" : "How much is “a bit”?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "有點"
+            "value" : "「有點」是多少？"
           }
         }
       }
@@ -789,13 +789,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Humanities"
+            "value" : "Underlying patterns"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "人文社科"
+            "value" : "背後的模式"
           }
         }
       }
@@ -806,13 +806,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nah"
+            "value" : "Specific examples"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "沒"
+            "value" : "具體的事例"
           }
         }
       }
@@ -823,13 +823,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read a lot?"
+            "value" : "What stands out to you in a humanities or social science article?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "讀過很多書嗎？"
+            "value" : "讀人文社科，先注意什麼？"
           }
         }
       }
@@ -891,13 +891,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yep"
+            "value" : "Tomorrow works"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嗯。"
+            "value" : "明天有空"
           }
         }
       }
@@ -908,13 +908,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cold-hearted?"
+            "value" : "Do feelings need an appointment?"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "鐵石心腸"
+            "value" : "情緒也要預約？"
           }
         }
       }
@@ -1112,13 +1112,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Few books. Great social life."
+            "value" : "You remember the little things."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "書沒讀幾本，人情滿分。"
+            "value" : "小事都記得，人情滿分。"
           }
         }
       }
@@ -1526,6 +1526,23 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn’t open privacy options. Please try again later." } },
         "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "無法開啟隱私選項，請稍後再試。" } }
+      }
+    },
+    "ui.ad.failedTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t load the ad"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法載入廣告"
+          }
+        }
       }
     },
     "ui.ad.generate" : {
@@ -3313,6 +3330,41 @@
         }
       }
     },
+    "ui.home.overview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your personality at a glance" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "你的人格總覽" } }
+      }
+    },
+    "ui.home.daily" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today’s quote for %@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "%@ 的每日金句" } }
+      }
+    },
+    "ui.quiz.answered" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Answered: %@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "已答 %@ 題" } }
+      }
+    },
+    "ui.quiz.home" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Home" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "回首頁" } }
+      }
+    },
+    "ui.quiz.previous" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Previous" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "上一題" } }
+      }
+    },
     "ui.context.step" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3517,6 +3569,23 @@
         }
       }
     },
+    "ui.pro.entryDetail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ads · Full report · AI report · All 16 types"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免廣告・完整報告・AI 報告・全 16 型"
+          }
+        }
+      }
+    },
     "ui.pro.failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3670,6 +3739,13 @@
         }
       }
     },
+    "ui.pro.restore_failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn’t restore purchases. Please try again." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "無法恢復購買，請稍後再試。" } }
+      }
+    },
     "ui.pro.restore_empty" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3710,13 +3786,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove ads"
+            "value" : "Unlock Pro"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "去廣告"
+            "value" : "解鎖 Pro"
           }
         }
       }
@@ -3744,13 +3820,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ad-free, full report & all 16 types"
+            "value" : "Ad-free, full report, AI report & all 16 types"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "去廣告、報告＋全 16 型"
+            "value" : "去廣告、完整報告、AI 報告＋全 16 型"
           }
         }
       }
@@ -3942,6 +4018,23 @@
         }
       }
     },
+    "ui.report.sameType" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same-type analysis"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同型專屬分析"
+          }
+        }
+      }
+    },
     "ui.report.savePhoto" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3976,6 +4069,23 @@
         }
       }
     },
+    "ui.report.unlocked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full explanation unlocked"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已解鎖完整講解"
+          }
+        }
+      }
+    },
     "ui.report.unlockHint" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3989,6 +4099,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一支廣告永久解鎖這份報告，買斷免廣告"
+          }
+        }
+      }
+    },
+    "ui.report.unlockTimeout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ad is taking longer than expected. Try again?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "廣告載入逾時，要再試一次嗎？"
           }
         }
       }

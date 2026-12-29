@@ -76,6 +76,137 @@ final class ReportEngineTests: XCTestCase {
             XCTAssertEqual(Set(zh.axisTransitions[key]!.timeShiftTemplates.map(\.id)), Set(en.axisTransitions[key]!.timeShiftTemplates.map(\.id)))
         }
         XCTAssertEqual(Set(zh.perspectiveSection.closingQuotes.map(\.id)), Set(en.perspectiveSection.closingQuotes.map(\.id)))
+        XCTAssertEqual(Set(zh.sameType.analyses.keys), Set(en.sameType.analyses.keys))
+    }
+
+    func testSummaryTwoOfThreeComparesPastAndPresentInBothLocales() throws {
+        for locale in ["zh-Hant", "en"] {
+            let same = try ReportEngine.generate(past: "INTJ", present: "INTJ", localeIdentifier: locale)
+            let diff = try ReportEngine.generate(past: "INTJ", present: "ENTJ", localeIdentifier: locale)
+            XCTAssertNil(same.perspective)
+            XCTAssertFalse(same.summary.isEmpty, locale)
+            XCTAssertFalse(diff.summary.isEmpty, locale)
+            XCTAssertNotEqual(same.summary, diff.summary, locale)
+            XCTAssertTrue(diff.summary.contains("INTJ"), locale)
+            XCTAssertTrue(diff.summary.contains("ENTJ"), locale)
+            let label = locale == "en" ? "How you get your energy" : "社交與精力流向"
+            XCTAssertTrue(diff.summary.contains(label), "\(locale): \(diff.summary)")
+            XCTAssertFalse(diff.summary.contains("{"), "\(locale): \(diff.summary)")
+        }
+    }
+
+    func testSummaryThreeOfThreeCoversAllFourComparisonCases() throws {
+        let cases: [(past: String, present: String, others: String)] = [
+            ("INTJ", "INTJ", "INTJ"), // all same
+            ("INTJ", "INTJ", "ENFP"), // past == present, third view differs
+            ("INTJ", "ENFP", "ENFP"), // past differs, third view == present
+            ("INTJ", "ENFP", "ISTP")  // both comparisons differ
+        ]
+        for locale in ["zh-Hant", "en"] {
+            var summaries: [String] = []
+            for c in cases {
+                let two = try ReportEngine.generate(
+                    past: c.past, present: c.present, localeIdentifier: locale
+                )
+                let three = try ReportEngine.generate(
+                    past: c.past, present: c.present, others: c.others, localeIdentifier: locale
+                )
+                XCTAssertTrue(three.summary.hasPrefix(two.summary), "\(locale) \(c)")
+                XCTAssertGreaterThan(three.summary.count, two.summary.count, "\(locale) \(c)")
+                XCTAssertTrue(three.summary.contains(c.others), "\(locale) \(c): \(three.summary)")
+                XCTAssertFalse(three.summary.contains("\n"), "\(locale) \(c)")
+                XCTAssertFalse(three.summary.contains("{"), "\(locale) \(c): \(three.summary)")
+                summaries.append(three.summary)
+            }
+            XCTAssertEqual(Set(summaries).count, 4, "\(locale): four cases must differ")
+        }
+    }
+
+    func testSummaryAllThreeSameStaysSameAcrossLocalesOnlyLanguageChanges() throws {
+        for locale in ["zh-Hant", "en"] {
+            let report = try ReportEngine.generate(
+                past: "INTJ", present: "INTJ", others: "INTJ", localeIdentifier: locale
+            )
+            XCTAssertTrue(report.summary.contains("INTJ"), locale)
+            let keyword = locale == "en" ? "all three views" : "三個視角"
+            XCTAssertTrue(report.summary.contains(keyword), "\(locale): \(report.summary)")
+        }
+    }
+
+    func testSameTypeAnalysisIsTypeSpecificInBothLocales() throws {
+        let types = ["INTJ", "INTP", "ENTJ", "ENTP", "INFJ", "INFP", "ENFJ", "ENFP",
+                     "ISTJ", "ISFJ", "ESTJ", "ESFJ", "ISTP", "ISFP", "ESTP", "ESFP"]
+        for locale in ["zh-Hant", "en"] {
+            var analyses: [String] = []
+            for type in types {
+                let report = try ReportEngine.generate(past: type, present: type, localeIdentifier: locale)
+                let analysis = try XCTUnwrap(report.sameTypeAnalysis, "\(locale) \(type)")
+                XCTAssertTrue(analysis.contains(type), "\(locale) \(type): \(analysis)")
+                XCTAssertFalse(analysis.contains("{"), "\(locale) \(type)")
+                analyses.append(analysis)
+            }
+            XCTAssertEqual(Set(analyses).count, types.count, "\(locale): 16 types must read differently")
+
+            let diff = try ReportEngine.generate(past: "INTJ", present: "ENTJ", localeIdentifier: locale)
+            XCTAssertNil(diff.sameTypeAnalysis, "\(locale): different types have no same-type analysis")
+        }
+    }
+
+    func testSameTypeAnalysisFallsBackWhenTypeMissing() throws {
+        let zh = try ReportEngine.loadTemplates(localeIdentifier: "zh-Hant")
+        let damaged = ReportTemplates(
+            meta: zh.meta,
+            zeroChange: zh.zeroChange,
+            multiShift: zh.multiShift,
+            perspectiveSection: zh.perspectiveSection,
+            summary: zh.summary,
+            sameType: ReportSameTypeTemplates(fallback: zh.sameType.fallback, analyses: [:]),
+            axisTransitions: zh.axisTransitions
+        )
+        let report = try ReportEngine.generate(
+            input: ReportInput(past: "INTJ", present: "INTJ", localeIdentifier: "zh-Hant"),
+            templates: damaged
+        )
+        let analysis = try XCTUnwrap(report.sameTypeAnalysis)
+        XCTAssertTrue(analysis.contains("INTJ"))
+        XCTAssertFalse(analysis.contains("{"))
+    }
+
+    func testUnlockedContentAddsReadingForSameAndDifferentTypes() throws {
+        // 2/3 and 3/3, same-type and different-type: unlocking must add text
+        // beyond the free summary (2/3 same-type cannot rely on the third view).
+        let cases: [(past: String, present: String, others: String?)] = [
+            ("INTJ", "INTJ", nil),
+            ("INTJ", "INTJ", "ENFP"),
+            ("INTJ", "ENTJ", nil),
+            ("INTJ", "ENTJ", "ESFP")
+        ]
+        for locale in ["zh-Hant", "en"] {
+            for c in cases {
+                let report = try ReportEngine.generate(
+                    past: c.past, present: c.present, others: c.others, localeIdentifier: locale
+                )
+                let free = report.summary
+                var unlocked: [String] = []
+                if report.time.axisSentences.isEmpty {
+                    unlocked.append(report.time.narrative)
+                } else {
+                    unlocked.append(contentsOf: report.time.axisSentences)
+                }
+                if let sameType = report.sameTypeAnalysis { unlocked.append(sameType) }
+                if let trailing = report.time.trailing { unlocked.append(trailing) }
+                if let perspective = report.perspective { unlocked.append(perspective.narrative) }
+                XCTAssertFalse(free.isEmpty, "\(locale) \(c)")
+                XCTAssertFalse(unlocked.isEmpty, "\(locale) \(c)")
+                XCTAssertFalse(unlocked.contains(free), "\(locale) \(c): free summary is not the unlocked reading")
+                XCTAssertTrue(unlocked.allSatisfy { !$0.isEmpty && !$0.contains("{") }, "\(locale) \(c)")
+                if c.past == c.present {
+                    XCTAssertNotNil(report.sameTypeAnalysis, "\(locale) \(c)")
+                } else {
+                    XCTAssertNil(report.sameTypeAnalysis, "\(locale) \(c)")
+                }
+            }
+        }
     }
 
     func testThirdStepDoesNotChangeTimeNarrative() throws {
@@ -117,6 +248,8 @@ final class ReportEngineTests: XCTestCase {
             zeroChange: zh.zeroChange,
             multiShift: zh.multiShift,
             perspectiveSection: zh.perspectiveSection,
+            summary: zh.summary,
+            sameType: zh.sameType,
             axisTransitions: transitions
         )
         let report = try ReportEngine.generate(
@@ -134,6 +267,8 @@ final class ReportEngineTests: XCTestCase {
             zeroChange: ReportZeroChange(badgeText: zh.zeroChange.badgeText, templates: []),
             multiShift: zh.multiShift,
             perspectiveSection: zh.perspectiveSection,
+            summary: zh.summary,
+            sameType: zh.sameType,
             axisTransitions: zh.axisTransitions
         )
         let report = try ReportEngine.generate(

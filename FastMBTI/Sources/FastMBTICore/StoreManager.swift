@@ -11,6 +11,7 @@ public final class StoreManager: ObservableObject {
         case purchased
         case cancelled
         case failed(String)
+        case restoreFailed(String)
     }
 
     public enum StoreError: Error {
@@ -100,11 +101,18 @@ public final class StoreManager: ObservableObject {
     public func restore() async {
         status = .loading
         do {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-uiTestRestoreFailure") {
+                throw URLError(.notConnectedToInternet)
+            }
+            #endif
             try await AppStore.sync()
             await refreshEntitlements()
             status = isPro ? .purchased : .idle
+        } catch StoreKitError.userCancelled {
+            status = .cancelled
         } catch {
-            status = .failed(error.localizedDescription)
+            status = .restoreFailed(error.localizedDescription)
         }
     }
 

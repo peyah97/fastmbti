@@ -38,6 +38,10 @@ final class StoreKitFlowTests: XCTestCase {
 
         let transaction = try await session.buyProduct(identifier: Self.productID)
         XCTAssertEqual(transaction.productID, Self.productID)
+        // SKTestSession updates the simulated server, but on the iOS 26
+        // simulator Transaction.currentEntitlements only reflects the new
+        // purchase after the app syncs with the store.
+        try await AppStore.sync()
         let afterPurchase = await isEntitled()
         XCTAssertTrue(afterPurchase)
 

@@ -21,6 +21,11 @@ enum ArtworkLoadError: Error {
 @MainActor
 enum WalletService {
     private static var presenter: PassPresenter?
+    private static let artworkCache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 8
+        return cache
+    }()
 
     static func addPass(combo: String, name: String) async -> WalletAddResult {
         let endpoint = "https://fastmbti-pass-worker.xiaopp970201.workers.dev/sign"
@@ -69,6 +74,9 @@ enum WalletService {
     /// unreliable without a signed-in iCloud account; the Worker reads
     /// with the server-to-server key.)
     static func artworkImage(combo: String) async -> Result<UIImage, ArtworkLoadError> {
+        if let cached = artworkCache.object(forKey: combo as NSString) {
+            return .success(cached)
+        }
         var components = URLComponents(string: "https://fastmbti-pass-worker.xiaopp970201.workers.dev/artwork")
         components?.queryItems = [URLQueryItem(name: "combo", value: combo)]
         guard let url = components?.url else { return .failure(.failed) }
@@ -85,6 +93,7 @@ enum WalletService {
         guard http.statusCode == 200, let image = UIImage(data: data) else {
             return .failure(.failed)
         }
+        artworkCache.setObject(image, forKey: combo as NSString)
         return .success(image)
     }
 

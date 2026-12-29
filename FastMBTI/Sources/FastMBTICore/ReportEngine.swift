@@ -23,6 +23,20 @@ public struct ReportPerspectiveTemplates: Codable, Sendable, Equatable {
     public let closingQuotes: [ReportTemplate]
 }
 
+public struct ReportSummaryTemplates: Codable, Sendable, Equatable {
+    public let timeSame: String
+    public let timeDiff: String
+    public let allSame: String
+    public let timeSamePerspectiveDiff: String
+    public let perspectiveSame: String
+    public let bothDiff: String
+}
+
+public struct ReportSameTypeTemplates: Codable, Sendable, Equatable {
+    public let fallback: String
+    public let analyses: [String: String]
+}
+
 public struct ReportAxisTransition: Codable, Sendable, Equatable {
     public let axis: String
     public let from: String
@@ -37,6 +51,8 @@ public struct ReportTemplates: Codable, Sendable, Equatable {
     public let zeroChange: ReportZeroChange
     public let multiShift: ReportMultiShift
     public let perspectiveSection: ReportPerspectiveTemplates
+    public let summary: ReportSummaryTemplates
+    public let sameType: ReportSameTypeTemplates
     public let axisTransitions: [String: ReportAxisTransition]
 
     public struct ReportMeta: Codable, Sendable, Equatable {
@@ -127,14 +143,96 @@ public enum ReportEngine {
             )
         }
 
+        let summary = buildSummary(
+            past: past,
+            present: present,
+            others: others,
+            templates: templates,
+            localeIdentifier: input.localeIdentifier
+        )
+
+        let sameTypeAnalysis: String? = past == present
+            ? buildSameTypeAnalysis(present: present, templates: templates)
+            : nil
+
         return Report(
             past: past,
             present: present,
             others: others,
+            summary: summary,
+            sameTypeAnalysis: sameTypeAnalysis,
             axes: axes,
             time: time,
             perspective: perspective
         )
+    }
+
+    // MARK: - Same type
+
+    /// Type-specific paragraph shown only after the report is unlocked
+    /// (ad or Pro). Free players see only the same-type summary sentence.
+    private static func buildSameTypeAnalysis(
+        present: String,
+        templates: ReportTemplates
+    ) -> String {
+        let template = templates.sameType.analyses[present] ?? templates.sameType.fallback
+        return applyPlaceholders(template, values: ["past": present, "present": present])
+    }
+
+    // MARK: - Summary
+
+    /// One paragraph for both 2/3 and 3/3 reports. The 2/3 summary compares
+    /// past with present; completing the third context appends the
+    /// self-estimated "how others see you" comparison to the same paragraph.
+    private static func buildSummary(
+        past: String,
+        present: String,
+        others: String?,
+        templates: ReportTemplates,
+        localeIdentifier: String
+    ) -> String {
+        let meta = templates.meta
+        let axesOrder = meta.axesOrder
+        let isEnglish = localeIdentifier.hasPrefix("en")
+        let timeDiffAxes = diffAxes(past: past, present: present, axesOrder: axesOrder)
+        let timeChanged = !timeDiffAxes.isEmpty
+
+        var values = [
+            "past": past,
+            "present": present,
+            "changedCount": String(timeDiffAxes.count),
+            "changedLabels": joinLabels(
+                timeDiffAxes.map { meta.axisLabels[$0] ?? $0 },
+                localeIdentifier: localeIdentifier
+            )
+        ]
+
+        let baseTemplate = timeChanged ? templates.summary.timeDiff : templates.summary.timeSame
+        let base = applyPlaceholders(baseTemplate, values: values)
+        guard let others else { return base }
+
+        let perspectiveAxes = diffAxes(past: present, present: others, axesOrder: axesOrder)
+        let perspectiveChanged = !perspectiveAxes.isEmpty
+        values["others"] = others
+        values["perspCount"] = String(perspectiveAxes.count)
+        values["perspLabels"] = joinLabels(
+            perspectiveAxes.map { meta.axisLabels[$0] ?? $0 },
+            localeIdentifier: localeIdentifier
+        )
+
+        let additionTemplate: String
+        switch (timeChanged, perspectiveChanged) {
+        case (false, false):
+            additionTemplate = templates.summary.allSame
+        case (false, true):
+            additionTemplate = templates.summary.timeSamePerspectiveDiff
+        case (true, false):
+            additionTemplate = templates.summary.perspectiveSame
+        case (true, true):
+            additionTemplate = templates.summary.bothDiff
+        }
+        let addition = applyPlaceholders(additionTemplate, values: values)
+        return base + (isEnglish ? " " : "") + addition
     }
 
     // MARK: - Time

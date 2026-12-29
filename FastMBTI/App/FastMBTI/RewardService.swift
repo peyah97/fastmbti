@@ -1,96 +1,119 @@
 import GoogleMobileAds
 import SwiftUI
 
-/// Loads and presents the single rewarded ad. Two consecutive failures unlock
-/// the card without an ad, per spec.md §1 (grace unlock).
+/// Card and report requests share the consecutive-failure policy in spec.md §1.
 @MainActor
 final class RewardService: NSObject, ObservableObject {
-    private var rewardedAd: RewardedAd?
-    private var adRevision: Int?
-    private var loadID: UUID?
-    private var consecutiveFailures = 0
-    private var pendingFailure: (() -> Void)?
-    private var pendingDismiss: (() -> Void)?
-
-    /// Only the current request may present an ad or count a load failure.
-    func loadAdIfNeeded() async -> Bool {
-        let consent = AdConsent.shared
-        let revision = consent.revision
-        if adRevision != revision || !consent.canRequestAds { rewardedAd = nil }
-        // Use the existing missing-ad path once per tap, without an SDK request.
-        guard consent.canRequestAds else { return !Task.isCancelled }
-        guard rewardedAd == nil else { return true }
-        // A retry can supersede a timed-out SDK request still in flight.
-        let id = UUID()
-        loadID = id
-        defer { if loadID == id { loadID = nil } }
-        do {
-            let ad = try await RewardedAd.load(
-                with: AdMobConfig.rewardedUnitID,
-                request: AdMobConfig.request()
-            )
-            guard !Task.isCancelled, loadID == id else { return false }
-            guard consent.canRequestAds, consent.revision == revision else { return true }
-            ad.fullScreenContentDelegate = self
-            adRevision = revision
-            rewardedAd = ad
-        } catch {
-            // Do not count here: showAd() runs right after loadAdIfNeeded()
-            // in the same user tap and counts the missing ad once. Counting
-            // both places made a single offline tap trigger the grace unlock.
-        }
-        return loadID == id && !Task.isCancelled
+    enum Outcome {
+        case rewarded, graceUnlock, cancelled, unavailable, timedOut
     }
 
-    func showAd(
-        onReward: @escaping () -> Void,
-        onFailure: @escaping () -> Void,
-        onCancel: (() -> Void)? = nil
-    ) {
-        pendingFailure = onFailure
-        pendingDismiss = onCancel
-        guard AdConsent.shared.canRequestAds, adRevision == AdConsent.shared.revision,
-              let rewardedAd else {
-            noteFailure()
-            triggerFailureIfNeeded()
+    private var rewardedAd: RewardedAd?
+    private var loadTask: Task<Void, Never>?
+    private var timeoutTask: Task<Void, Never>?
+    private var completion: ((Outcome) -> Void)?
+    private var earnedReward = false
+    private var consecutiveFailures = 0
+
+    func request(_ completion: @escaping (Outcome) -> Void) {
+        guard self.completion == nil else {
+            completion(.unavailable)
             return
         }
-        rewardedAd.present(from: nil) { [weak self] in
-            Task { @MainActor in
-                self?.consecutiveFailures = 0
-                self?.pendingFailure = nil
-                // A new sheet must wait until the full-screen ad is gone.
-                if onCancel != nil {
-                    self?.pendingDismiss = onReward
-                } else {
-                    onReward()
-                }
+        self.completion = completion
+        var timeout: Duration = .seconds(15)
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-uiTestAdTimeout") {
+            timeout = .seconds(1)
+        }
+        #endif
+        timeoutTask = Task { @MainActor in
+            do { try await Task.sleep(for: timeout) } catch { return }
+            guard !Task.isCancelled else { return }
+            finish(.timedOut)
+        }
+        loadTask = Task { @MainActor in
+            guard !Task.isCancelled else { return }
+            #if DEBUG
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("-uiTestAdTimeout") { return }
+            if arguments.contains("-uiTestAdUnavailable") {
+                finish(.unavailable)
+                return
             }
+            #endif
+            let consent = AdConsent.shared
+            guard consent.canRequestAds else {
+                finish(.unavailable)
+                return
+            }
+            let revision = consent.revision
+            let ad = try? await RewardedAd.load(
+                with: AdMobConfig.rewardedUnitID, request: AdMobConfig.request()
+            )
+            // The SDK may return after timeout, cancellation or a new retry.
+            guard !Task.isCancelled else { return }
+            guard let ad, consent.canRequestAds, consent.revision == revision else {
+                finish(.unavailable)
+                return
+            }
+            present(ad)
         }
     }
 
-    private func noteFailure() {
-        consecutiveFailures += 1
+    private func present(_ ad: RewardedAd) {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        loadTask = nil
+        rewardedAd = ad
+        ad.fullScreenContentDelegate = self
+        ad.present(from: nil) { [weak self, weak ad] in
+            guard let self, let ad, self.rewardedAd === ad else { return }
+            // Wait for dismissal before presenting a new sheet.
+            self.earnedReward = true
+        }
     }
 
-    private func triggerFailureIfNeeded() {
-        let graceUnlock = consecutiveFailures >= 2
-        let handler = graceUnlock ? pendingFailure : pendingDismiss
-        pendingFailure = nil
-        pendingDismiss = nil
-        if graceUnlock { consecutiveFailures = 0 }
-        handler?()
+    func cancelLoad() {
+        guard loadTask != nil else { return }
+        stopLoading()
+        completion = nil
+    }
+
+    private func stopLoading() {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        loadTask?.cancel()
+        loadTask = nil
+    }
+
+    private func finish(_ outcome: Outcome) {
+        guard let handler = completion else { return }
+        completion = nil
+        stopLoading()
+        rewardedAd = nil
+        earnedReward = false
+        switch outcome {
+        case .unavailable, .timedOut:
+            consecutiveFailures += 1
+            if consecutiveFailures >= 2 {
+                consecutiveFailures = 0
+                handler(.graceUnlock)
+                return
+            }
+        case .cancelled, .rewarded, .graceUnlock:
+            consecutiveFailures = 0
+        }
+        handler(outcome)
     }
 }
 
 extension RewardService: FullScreenContentDelegate {
     nonisolated func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
+        let id = ObjectIdentifier(ad as AnyObject)
         Task { @MainActor in
-            self.rewardedAd = nil
-            self.pendingFailure = nil
-            let handler = self.pendingDismiss
-            self.pendingDismiss = nil
-            handler?()
+            guard let current = self.rewardedAd, ObjectIdentifier(current) == id else { return }
+            self.finish(self.earnedReward ? .rewarded : .cancelled)
         }
     }
 
@@ -98,10 +121,10 @@ extension RewardService: FullScreenContentDelegate {
         _ ad: FullScreenPresentingAd,
         didFailToPresentFullScreenContentWithError error: Error
     ) {
+        let id = ObjectIdentifier(ad as AnyObject)
         Task { @MainActor in
-            self.rewardedAd = nil
-            self.noteFailure()
-            self.triggerFailureIfNeeded()
+            guard let current = self.rewardedAd, ObjectIdentifier(current) == id else { return }
+            self.finish(.unavailable)
         }
     }
 }

@@ -12,6 +12,93 @@ enum CardRenderer {
         return "fastmbti-\(past)-\(present).png"
     }
 
+    /// Composes the generated card: master artwork overlaid with the result
+    /// type letters and localized title at the bottom. Wallet passes keep the
+    /// untouched artwork (signing Worker packages the original master image).
+    static func renderGeneratedCard(artwork: UIImage, typeID: String, title: String) -> UIImage {
+        let size = artwork.size
+        guard size.width > 0, size.height > 0 else { return artwork }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = artwork.scale
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: size, format: format)
+        return renderer.image { ctx in
+            artwork.draw(in: CGRect(origin: .zero, size: size))
+
+            let cg = ctx.cgContext
+            let gradientTop = size.height * 0.55
+            let colors = [
+                UIColor.clear.cgColor,
+                UIColor.black.withAlphaComponent(0.35).cgColor,
+                UIColor.black.withAlphaComponent(0.78).cgColor
+            ] as CFArray
+            if let gradient = CGGradient(
+                colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                colors: colors,
+                locations: [0, 0.5, 1]
+            ) {
+                cg.saveGState()
+                cg.clip(to: CGRect(
+                    x: 0,
+                    y: gradientTop,
+                    width: size.width,
+                    height: size.height - gradientTop
+                ))
+                cg.drawLinearGradient(
+                    gradient,
+                    start: CGPoint(x: 0, y: gradientTop),
+                    end: CGPoint(x: 0, y: size.height),
+                    options: []
+                )
+                cg.restoreGState()
+            }
+
+            let typeFont = roundedFont(size: size.width * 0.135, weight: .black)
+            let titleFont = roundedFont(size: size.width * 0.052, weight: .semibold)
+            let marginX = size.width * 0.075
+            let bottomInset = size.height * 0.06
+            let spacing = size.width * 0.012
+            let typeHeight = ceil(typeFont.lineHeight)
+            let titleHeight = ceil(titleFont.lineHeight)
+            let typeRect = CGRect(
+                x: marginX,
+                y: size.height - bottomInset - typeHeight - spacing - titleHeight,
+                width: size.width - marginX * 2,
+                height: typeHeight
+            )
+            let titleRect = CGRect(
+                x: marginX,
+                y: typeRect.maxY + spacing,
+                width: size.width - marginX * 2,
+                height: titleHeight
+            )
+
+            let shadow = NSShadow()
+            shadow.shadowColor = UIColor.black.withAlphaComponent(0.45)
+            shadow.shadowOffset = CGSize(width: 0, height: size.width * 0.004)
+            shadow.shadowBlurRadius = size.width * 0.012
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.alignment = .left
+            paragraph.lineBreakMode = .byTruncatingTail
+            let typeAttributes: [NSAttributedString.Key: Any] = [
+                .font: typeFont,
+                .foregroundColor: UIColor.white,
+                .shadow: shadow,
+                .paragraphStyle: paragraph
+            ]
+            var titleAttributes = typeAttributes
+            titleAttributes[.font] = titleFont
+            (typeID as NSString).draw(in: typeRect, withAttributes: typeAttributes)
+            (title as NSString).draw(in: titleRect, withAttributes: titleAttributes)
+        }
+    }
+
+    private static func roundedFont(size: CGFloat, weight: UIFont.Weight) -> UIFont {
+        let base = UIFont.systemFont(ofSize: size, weight: weight)
+        guard let descriptor = base.fontDescriptor.withDesign(.rounded) else { return base }
+        return UIFont(descriptor: descriptor, size: size)
+    }
+
     /// Dynamic-height report export: width 1080, single image, height capped
     /// at ~4000px by shrinking fonts (never paginates).
     static func renderReport(report: Report, isUnlocked: Bool) -> UIImage {
@@ -36,25 +123,21 @@ enum CardRenderer {
         if let badge = report.time.badgeText {
             paragraphs.append(badge)
         }
-        // Locked export mirrors the on-screen preview: lead only, never the
-        // per-axis or perspective text an ad unlock is supposed to gate.
-        guard isUnlocked else {
-            if let summary = report.time.summary {
-                paragraphs.append(summary)
-            } else if report.time.axisSentences.isEmpty {
-                paragraphs.append(report.time.narrative)
-            }
-            return paragraphs
+        if !report.summary.isEmpty {
+            paragraphs.append(report.summary)
         }
-        if let summary = report.time.summary {
-            paragraphs.append(summary)
-        }
+        // Locked export mirrors the on-screen preview: summary only, never
+        // the per-axis or perspective text an ad unlock is supposed to gate.
+        guard isUnlocked else { return paragraphs }
         if report.time.axisSentences.isEmpty {
             // Zero-change narrative is the whole time section; it must not be
             // dropped just because a perspective section also exists.
             paragraphs.append(report.time.narrative)
         } else {
             paragraphs.append(contentsOf: report.time.axisSentences)
+        }
+        if let sameType = report.sameTypeAnalysis, !sameType.isEmpty {
+            paragraphs.append(sameType)
         }
         if let trailing = report.time.trailing {
             paragraphs.append(trailing)
@@ -93,20 +176,22 @@ enum CardRenderer {
         let size = CGSize(width: 1080, height: layout.totalHeight)
         let renderer = UIGraphicsImageRenderer(size: size)
         return renderer.image { ctx in
-            UIColor(red: 0.06, green: 0.07, blue: 0.12, alpha: 1).setFill()
+            PaperTheme.cream.setFill()
             ctx.fill(CGRect(origin: .zero, size: size))
 
             let margin: CGFloat = 108
             let width: CGFloat = 1080 - margin * 2
             var y: CGFloat = 108 * scale
 
-            UIColor.systemYellow.setFill()
+            PaperTheme.clay.setFill()
             ctx.fill(CGRect(x: margin, y: y, width: 120, height: 8))
             y += 42 * scale
 
-            draw("\(report.past) → \(report.present)" + (report.others.map { " → \($0)" } ?? ""),
-                 in: CGRect(x: margin, y: y, width: width, height: 90 * scale),
-                 font: .systemFont(ofSize: 64 * scale, weight: .black), color: .white)
+            drawTypeHeader(
+                report: report,
+                in: CGRect(x: margin, y: y, width: width, height: 90 * scale),
+                font: .systemFont(ofSize: 64 * scale, weight: .black)
+            )
             y += 126 * scale
 
             y = drawTimeline(report: report, x: margin, y: y, width: width, scale: scale) + 36 * scale
@@ -115,10 +200,47 @@ enum CardRenderer {
             for (index, text) in reportParagraphs(report: report, isUnlocked: isUnlocked).enumerated() {
                 let height = layout.blockHeights[index]
                 draw(text, in: CGRect(x: margin, y: y, width: width, height: height),
-                     font: bodyFont, color: .white, lineSpacing: 8 * scale)
+                     font: bodyFont, color: PaperTheme.espresso, lineSpacing: 8 * scale)
                 y += height + 36 * scale
             }
         }
+    }
+
+    /// Header type string mirrors the on-screen rule: compare every type
+    /// against the present one per axis; only differing letters are clay
+    /// and underlined, matching letters and the present type stay espresso.
+    private static func drawTypeHeader(report: Report, in rect: CGRect, font: UIFont) {
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.lineBreakMode = .byTruncatingTail
+        let base: [NSAttributedString.Key: Any] = [
+            .font: font,
+            .foregroundColor: PaperTheme.espresso,
+            .paragraphStyle: paragraph
+        ]
+        var accent = base
+        accent[.foregroundColor] = PaperTheme.clay
+        accent[.underlineStyle] = NSUnderlineStyle.single.rawValue
+
+        let result = NSMutableAttributedString()
+        let groups = [report.past, report.present] + (report.others.map { [$0] } ?? [])
+        for (groupIndex, type) in groups.enumerated() {
+            if groupIndex > 0 {
+                result.append(NSAttributedString(string: " → ", attributes: base))
+            }
+            let isPresent = groupIndex == 1
+            let letters = Array(type)
+            let presentLetters = Array(report.present)
+            for (letterIndex, letter) in letters.enumerated() {
+                let differs = !isPresent
+                    && letterIndex < presentLetters.count
+                    && letter != presentLetters[letterIndex]
+                result.append(NSAttributedString(
+                    string: String(letter),
+                    attributes: differs ? accent : base
+                ))
+            }
+        }
+        result.draw(in: rect)
     }
 
     private static func drawTimeline(report: Report, x: CGFloat, y: CGFloat, width: CGFloat, scale: CGFloat) -> CGFloat {
@@ -141,7 +263,7 @@ enum CardRenderer {
         for (index, centerX) in centersX.enumerated() {
             draw(columnTitles[index],
                  in: CGRect(x: centerX - 70 * scale, y: cursorY, width: 140 * scale, height: 40 * scale),
-                 font: headerFont, color: .lightGray, alignment: .center)
+                 font: headerFont, color: PaperTheme.espresso, alignment: .center)
         }
         cursorY += 48 * scale
         for axis in report.axes {
@@ -149,45 +271,39 @@ enum CardRenderer {
             let perspDiff = axis.others != nil && axis.present != axis.others
             let label = axisLabels[axis.axis].map { "\(axis.axis) \($0)" } ?? axis.axis
             draw(label, in: CGRect(x: x, y: cursorY + 8 * scale, width: labelWidth - 16 * scale, height: 80 * scale),
-                 font: .systemFont(ofSize: 34 * scale, weight: .medium), color: .white)
+                 font: .systemFont(ofSize: 34 * scale, weight: .medium), color: PaperTheme.espresso)
             let letters = [axis.past, axis.present, axis.others ?? "?"]
-            let fills: [UIColor] = [
-                timeDiff ? .systemYellow : .darkGray,
-                timeDiff ? .systemYellow : (perspDiff ? .systemBlue : .darkGray),
-                axis.others == nil ? .clear : (perspDiff ? .systemBlue : .darkGray)
-            ]
-            // White on systemYellow is unreadable; dark text on yellow fills.
-            let textColors: [UIColor] = [
-                timeDiff ? .black : .white,
-                timeDiff ? .black : .white,
-                axis.others == nil ? .lightGray : .white
-            ]
+            let differences = [timeDiff, false, perspDiff]
             for (index, centerX) in centersX.enumerated() {
                 if index > 0 {
                     let changed = index == 1 ? timeDiff : perspDiff
-                    let color: UIColor = axis.others == nil && index == 2 ? .darkGray : (changed ? (index == 1 ? .systemYellow : .systemBlue) : .darkGray)
+                    let color = changed ? PaperTheme.clay : PaperTheme.espresso.withAlphaComponent(0.3)
                     drawConnector(fromX: centersX[index - 1] + nodeDiameter / 2, toX: centerX - nodeDiameter / 2,
                                   y: cursorY + nodeDiameter / 2, color: color, dashed: index == 2 && perspDiff)
                 }
                 drawNode(letter: letters[index], centerX: centerX, centerY: cursorY + nodeDiameter / 2,
-                         diameter: nodeDiameter, fill: fills[index], textColor: textColors[index], scale: scale)
+                         diameter: nodeDiameter, differs: differences[index], scale: scale)
             }
             cursorY += 96 * scale
         }
         return cursorY
     }
 
-    private static func drawNode(letter: String, centerX: CGFloat, centerY: CGFloat, diameter: CGFloat, fill: UIColor, textColor: UIColor, scale: CGFloat) {
+    private static func drawNode(letter: String, centerX: CGFloat, centerY: CGFloat, diameter: CGFloat, differs: Bool, scale: CGFloat) {
         let rect = CGRect(x: centerX - diameter / 2, y: centerY - diameter / 2, width: diameter, height: diameter)
-        fill.setFill()
-        UIBezierPath(ovalIn: rect).fill()
-        if fill == .clear {
+        if letter == "?" {
             let border = UIBezierPath(ovalIn: rect)
             border.lineWidth = 3 * scale
-            UIColor.gray.setStroke()
+            PaperTheme.espresso.withAlphaComponent(0.5).setStroke()
             border.stroke()
+        } else {
+            PaperTheme.espresso.withAlphaComponent(0.05).setFill()
+            UIBezierPath(ovalIn: rect).fill()
         }
-        draw(letter, in: rect, font: .systemFont(ofSize: 34 * scale, weight: .bold), color: textColor)
+        let font = UIFont.systemFont(ofSize: 34 * scale, weight: .bold)
+        let textRect = CGRect(x: rect.minX, y: centerY - font.lineHeight / 2, width: diameter, height: diameter)
+        draw(letter, in: textRect, font: font, color: differs ? PaperTheme.clay : PaperTheme.espresso,
+             alignment: .center, underline: differs)
     }
 
     private static func drawConnector(fromX: CGFloat, toX: CGFloat, y: CGFloat, color: UIColor, dashed: Bool) {
@@ -200,7 +316,7 @@ enum CardRenderer {
         path.stroke()
     }
 
-    private static func draw(_ string: String, in rect: CGRect, font: UIFont, color: UIColor, lineSpacing: CGFloat = 0, alignment: NSTextAlignment = .left) {
+    private static func draw(_ string: String, in rect: CGRect, font: UIFont, color: UIColor, lineSpacing: CGFloat = 0, alignment: NSTextAlignment = .left, underline: Bool = false) {
         let style = NSMutableParagraphStyle()
         style.lineBreakMode = .byWordWrapping
         style.lineSpacing = lineSpacing
@@ -208,6 +324,7 @@ enum CardRenderer {
         (string as NSString).draw(in: rect, withAttributes: [
             .font: font,
             .foregroundColor: color,
+            .underlineStyle: underline ? NSUnderlineStyle.single.rawValue : 0,
             .paragraphStyle: style
         ])
     }

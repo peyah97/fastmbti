@@ -86,7 +86,7 @@
 2. `Product ID` = `com.fastmbti.remove_ads`（與 `BundleID` 前綴一致，鎖死不改）。
 3. `Reference Name` = `Pro Bundle - No Ads, Report & All Types`，Display Name = `去廣告＋報告＋全型解鎖` / `No Ads, Report & All Types`，Description = `永久移除所有廣告、解鎖三視角性格對照報告、AI 個人化報告（每日 3 次／每月 20 次配額）、全 16 型卡片解鎖；Wallet 不另收費。`（AI 報告納入 IAP 為 2026-12-19 決定）；價格與調價條件見 `docs/guide/spec.md` §1，審核圖截付費牆。
 4. 本地先建 `StoreKit Configuration (.storekit)` 同 `Product ID` 跑通購買 + `Restore Purchases` 按鈕，再隨版本一起送審（`3.1.1` 要求）。
-5. 本機資料：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`、`contextIntroPlayed`（只記首頁動畫播過與否，布林）；`ads_removed` 只當 cache；`quiz_progress` 只存 `{context, currentID}`。不存答案內容；不存 `path`、`app_language`。無帳號，重開有記錄、刪 App 消失；IAP 用 StoreKit restore，報告不自動回來。
+5. 本機資料：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`、`contextIntroPlayed`（只記首頁動畫播過與否，布林）；`ads_removed` 只當 cache；`quiz_progress` 暫存 `{context, currentID, path}`，路徑只留本機供改答與續測，完成或重新開始時清除。無帳號，重開有記錄、刪 App 消失；IAP 用 StoreKit restore，報告不自動回來。
 
 驗收：沙盒帳號買過 + 刪 App 重裝按 `Restore` 能回來。
 

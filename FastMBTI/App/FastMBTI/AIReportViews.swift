@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreText
 import FastMBTICore
 
 // MARK: - Form
@@ -64,6 +65,7 @@ struct AIReportFormView: View {
                 } footer: {
                     Text(ContextCopy.string("ui.ai.hintOnce"))
                 }
+                .listRowBackground(PaperTheme.surface)
 
                 Section {
                     Button(action: generateTapped) {
@@ -74,12 +76,16 @@ struct AIReportFormView: View {
                                  : ContextCopy.string("ui.ai.generate"))
                         }
                         .frame(maxWidth: .infinity)
+                        .foregroundStyle(PaperTheme.onAccent)
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(isGenerating)
                     .accessibilityIdentifier("ai.form.generate")
                 }
+                .listRowBackground(PaperTheme.surface)
             }
+            .scrollContentBackground(.hidden)
+            .paperScreen()
             .navigationTitle(ContextCopy.string("ui.ai.open"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -239,19 +245,20 @@ struct AIReportView: View {
 
                     Text(report.disclaimer)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                     if let generatedAt = report.generatedAt {
                         Text(generatedAt)
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(PaperTheme.muted)
                     }
                 }
                 .padding(20)
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .paperScreen()
             .navigationTitle(ContextCopy.string("ui.ai.open"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -368,19 +375,23 @@ enum AIReportPDFRenderer {
 
     private static func wrappedLines(_ text: String, font: UIFont, width: CGFloat) -> [String] {
         var lines: [String] = []
+        let attributes: [NSAttributedString.Key: Any] = [.font: font]
         for paragraph in text.components(separatedBy: "\n") {
-            if paragraph.isEmpty { continue }
-            var current = ""
-            for word in paragraph.components(separatedBy: " ") {
-                let candidate = current.isEmpty ? word : current + " " + word
-                if candidate.size(withAttributes: [.font: font]).width <= width || current.isEmpty {
-                    current = candidate
-                } else {
-                    lines.append(current)
-                    current = word
-                }
+            let ns = paragraph as NSString
+            guard ns.length > 0 else {
+                lines.append("")
+                continue
             }
-            if !current.isEmpty { lines.append(current) }
+            let attributed = NSAttributedString(string: paragraph, attributes: attributes)
+            let typesetter = CTTypesetterCreateWithAttributedString(attributed)
+            var start = 0
+            while start < ns.length {
+                let length = CTTypesetterSuggestLineBreak(typesetter, start, Double(width))
+                guard length > 0 else { break }
+                let line = ns.substring(with: NSRange(location: start, length: length))
+                lines.append(line.trimmingCharacters(in: .newlines))
+                start += length
+            }
         }
         return lines
     }

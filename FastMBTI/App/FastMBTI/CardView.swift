@@ -30,11 +30,14 @@ struct CardView: View {
                 Button(action: saveToPhotos) {
                     Text(ContextCopy.string("ui.card.save"))
                         .frame(maxWidth: .infinity)
+                        .foregroundStyle(PaperTheme.onAccent)
                 }
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("card.save")
             }
             .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .paperScreen()
             .navigationTitle(ContextCopy.string("ui.card.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -145,8 +148,11 @@ struct CardView: View {
                     .accessibilityIdentifier("card.walletSkip")
                     .disabled(isAddingToWallet)
 
-                    Button(ContextCopy.string("ui.wallet.addConfirm")) {
+                    Button {
                         Task { await addToWallet(name: nameText.trimmingCharacters(in: .whitespaces)) }
+                    } label: {
+                        Text(ContextCopy.string("ui.wallet.addConfirm"))
+                            .foregroundStyle(PaperTheme.onAccent)
                     }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("card.walletConfirm")
@@ -155,6 +161,8 @@ struct CardView: View {
             }
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .paperScreen()
             .navigationTitle(ContextCopy.string("ui.wallet.addConfirm"))
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -196,7 +204,7 @@ private struct AddToWalletButton: UIViewRepresentable {
 // Preview-only solid sample image; live previews render a generated card.
 private var previewCardImage: UIImage {
     UIGraphicsImageRenderer(size: CGSize(width: 270, height: 338)).image { context in
-        UIColor.systemBlue.setFill()
+        PaperTheme.clay.setFill()
         context.fill(CGRect(x: 0, y: 0, width: 270, height: 338))
     }
 }

@@ -25,6 +25,21 @@ private enum WidgetCopy {
     }
 }
 
+/// Mirrors the app's PaperTheme palette (cream / espresso / clay) so the
+/// widget follows the same warm palette in light and dark appearance.
+private enum WidgetTheme {
+    private static let cream = UIColor(red: 250/255, green: 246/255, blue: 239/255, alpha: 1)
+    private static let espresso = UIColor(red: 52/255, green: 45/255, blue: 39/255, alpha: 1)
+
+    private static func adaptive(_ light: UIColor, _ dark: UIColor) -> Color {
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+    }
+
+    static let canvas = adaptive(cream, UIColor(red: 33/255, green: 30/255, blue: 28/255, alpha: 1))
+    static let ink = adaptive(espresso, cream)
+    static let muted = ink.opacity(0.74)
+}
+
 struct FastMBTIWidgetEntry: TimelineEntry {
     let date: Date
     let text: String
@@ -35,29 +50,25 @@ struct FastMBTIWidgetEntry: TimelineEntry {
 struct FastMBTIWidgetProvider: TimelineProvider {
     let context: FastMBTICore.Context
 
-    private func entry(for date: Date) -> FastMBTIWidgetEntry {
-        guard let current = QuoteCycle.current(in: QuoteCycle.sharedDefaults(), context: context) else {
+    private func makeEntryBuilder() -> (Date) -> FastMBTIWidgetEntry {
+        // The extension bundles quotes.json directly, without the SPM resource bundle.
+        let timeline = QuoteTimeline(context: context, defaults: QuoteCycle.sharedDefaults()) {
+            try QuoteStore.load(bundle: .main)
+        }
+        guard let timeline else {
+            let fallback = WidgetCopy.string("ui.widget.fallback")
+            return { date in
+                FastMBTIWidgetEntry(date: date, text: fallback, type: "", isFallback: true)
+            }
+        }
+        return { date in
             return FastMBTIWidgetEntry(
                 date: date,
-                text: WidgetCopy.string("ui.widget.fallback"),
-                type: "",
-                isFallback: true
+                text: timeline.quote(for: date),
+                type: timeline.typeID,
+                isFallback: false
             )
         }
-        // Appex contains no SPM resource bundle (Bundle.module would
-        // fatalError); quotes.json is copied into the appex Resources.
-        let store = (try? QuoteStore.load(bundle: .main)) ?? .empty
-        return FastMBTIWidgetEntry(
-            date: date,
-            text: store.quote(
-                typeID: current.typeID,
-                localeIdentifier: AppLanguageStore.current().rawValue,
-                date: date,
-                cycleStart: current.startDate
-            ),
-            type: current.typeID,
-            isFallback: false
-        )
     }
 
     func placeholder(in context: WidgetKit.TimelineProviderContext) -> FastMBTIWidgetEntry {
@@ -65,11 +76,12 @@ struct FastMBTIWidgetProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: WidgetKit.TimelineProviderContext, completion: @escaping (FastMBTIWidgetEntry) -> Void) {
-        completion(entry(for: Date()))
+        let entry = makeEntryBuilder()
+        completion(entry(Date()))
     }
 
     func getTimeline(in context: WidgetKit.TimelineProviderContext, completion: @escaping (Timeline<FastMBTIWidgetEntry>) -> Void) {
-        let entries = QuoteCycle.timelineDates(from: Date()).map { entry(for: $0) }
+        let entries = QuoteCycle.timelineDates(from: Date()).map(makeEntryBuilder())
         completion(Timeline(entries: entries, policy: .after(entries.last?.date ?? Date())))
     }
 }
@@ -91,6 +103,7 @@ struct FastMBTIWidgetView: View {
         ZStack {
             Text(entry.text)
                 .font(.system(size: quoteFontSize, weight: .semibold))
+                .foregroundStyle(WidgetTheme.ink)
                 .minimumScaleFactor(0.75)
                 .lineLimit(quoteLineLimit)
                 .multilineTextAlignment(.center)
@@ -100,7 +113,7 @@ struct FastMBTIWidgetView: View {
                 VStack {
                     Text(entry.type)
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(WidgetTheme.muted)
                     Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -108,7 +121,7 @@ struct FastMBTIWidgetView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .widgetAccentable()
-        .containerBackground(.fill.tertiary, for: .widget)
+        .containerBackground(WidgetTheme.canvas, for: .widget)
         .modifier(WidgetFallbackLink(isFallback: entry.isFallback))
     }
 }

@@ -4,9 +4,12 @@ public struct QuizProgress: Codable, Equatable, Sendable {
     public let context: Context
     public let currentID: String
 
-    public init(context: Context, currentID: String) {
+    public let path: [String]?
+
+    public init(context: Context, currentID: String, path: [String]? = nil) {
         self.context = context
         self.currentID = currentID
+        self.path = path
     }
 }
 

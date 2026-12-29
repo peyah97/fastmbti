@@ -6,11 +6,21 @@
 
 | 項目 | 決定 |
 |---|---|
+| UI／UX 改版方向（2026-12-28 定案，待實作） | 溫暖紙藝風格，保留 iOS 原生操作。三視角固定依「現在 → 以前 → 別人眼中」完成。 |
+| 結果頁主操作 | 1/3 測以前、2/3 測別人眼中的自己（保留初步報告入口）、3/3 查看完整比較報告。卡片、Pro、重測為次要操作。 |
+| 卡片預覽 | 未解鎖只展示局部角色；看廣告後取得完整卡片、存圖與 Wallet。已解鎖該型或 Pro 可直接取得。 |
+| 同型專屬解讀 | 以前與現在同型時，免費摘要先說明相同之處；看廣告解鎖新增的同型專屬分析。報告已解鎖或 Pro 直接閱讀。2/3 即須有新增內容，不能依賴第三視角。 |
+| 完成三視角後的首頁 | 顯示三視角人格總覽與「現在的你」每日金句，主操作為查看比較報告。首頁與 Widget 共用 `QuoteTimeline`；跨日、回前景、切換語言及重測後重新取得當日句。 |
+| 深色模式（待實作） | 介面跟隨系統淺色／深色外觀，紙藝卡片保留淺色原圖。 |
+| 介面配色 | 全 App 使用 2–3 個和諧色系：暖米白、深棕、陶土棕。深淺模式沿用同色系調整明度。首頁與報告不按視角分色；以現在為基準，相同面向的相同字母同色，只標示有差異的字母並加底線。三型相同時整組同色。 |
+| 比較報告摘要 | 2/3 只比較以前與現在；3/3 在同一段摘要中加入「你推測的『別人眼中的你』」與現在的異同。依實際結果區分三者相同、以前與現在相同但第三視角不同、以前與現在不同但第三視角與現在相同、兩組比較皆有差異。第三視角不代表他人實際評價。 |
 | 主名 | `fast mbti`（已知含 `MBTI` 商標、風險自負；`Myers-Briggs`、`16Personalities` 不入名、不入 keyword） |
 | Bundle ID | `app.fastmbti.ios`（上架前定案） |
 | 最低版本 | **iOS 18.0**（不用 17；`iOS 26` 與 `iOS 27 posterGeneric` 專屬 API 只留 `@available` hook；pass 檔靠 `posterGeneric` + `generic` 雙樣式相容，不再拉高最低版本） |
 | 語言 | 上架 **`en` / `zh-Hant`** 兩語同版送審（不分批），`String Catalog .xcstrings`，`Base = en`；`zh-Hans` 不做（舊 480 seed 已於 2026-11-25 移除）；`ja`/`ko` 已從 shipping catalog 刪除，譯文不另存（不進任何 target Resources／bundle，不產 `lproj`），之後也不再重開（2026-12-27 定） |
-| 測驗 | 同一棵決策樹 3–6 題直出 16 型；三次脈絡（以前／現在／別人眼中的你）可任意順序、可重測；根 `你奇怪嗎？`，分支即機制，無軸分/強度 |
+| 測驗 | 同一棵決策樹 3–6 題直出 16 型；三脈絡依現在→以前→別人眼中完成，完成後可重測；根 `你奇怪嗎？`，分支即機制，無軸分/強度 |
+| 測驗分支決策 D1–D3（2026-12-28 定） | D1：`easygoing` 先分 E/I，自己靜一靜 → `ISFJ`、找人聊聊天 → `school`。D3：`school` 用人文社科閱讀情境分 N/S，背後的模式 → `ENFJ`、具體的事例 → `ESFJ`；`type.ESFJ.text` 改為「小事都記得，人情滿分。／You remember the little things.」。D2：`cry`／`stone`／`money`／`impose` 保留單按鈕過場，改用吐槽題目＋接梗按鈕，不提供分類資訊。分支只對齊候選型偏好，不宣稱測驗準確率；題庫文案與拓樸以 `docs/plan/quiz/quiz_tree.md` 為準。 |
+| 弱代理分支重設計（2026-12-29 定） | `horoscope` 改問先看感應（F→`ENFP`）或證據（T→`ENTP`）；`machine` 改問先查哪裡壞了（S→`ISTP`）或為何壞掉（N→`INTP`）；`loud` 改問先說出來（E→`ESTJ`）或先想一想（I→`ISTJ`）。保留 node ID 與分支；單題仍屬推測，不宣稱準確率。 |
 | 定位 | **純娛樂玩梗**：16 型梗文案＋結果分析＋Wallet；禁寫「精準／很準／MBTI 診斷」 |
 | 結果 | 翻卡動畫→4 字母→`title`／`text`／`analysis` 段落＋免責；**無強度、無不穩/亂答標記**；不做分享卡 |
 | 變現 | AdMob Banner（測驗中＋結果頁）＋ Rewarded 1 點（`fastmbti_Card_Generate`，新型解鎖生成）＋ StoreKit 2 `$2.99`（去廣告＋性格對照報告＋AI 個人化報告每日 3 次／每月 20 次＋全 16 型解鎖；2026-12-19 定案） |
@@ -35,7 +45,9 @@
 | `app-ads.txt`（2026-11-25） | 抓取成功，Developer Website 與網域一致（launch B2 已勾）；AdMob 爬蟲驗證待上架後。 |
 | 4.2 維持小 app（2026-11-21 定案） | 不補雜項功能，維持小 app；以三脈絡、2/3 脈絡報告、widget「現在的你」為差異點。被退才補 16 型圖鑑／結果解釋頁。 |
 | 廣告合規（2026-12-28 定版） | UMP：App 啟動先更新同意狀態，通過 `canRequestAds` 才啟動 MobileAds；EEA/UK/瑞士顯示同意表單（Consent／Do not consent／Manage options）、美國受管制州顯示隱私選項（首頁 `Ad privacy options`），其他地區不顯示；更新失敗或 `canRequestAds=false` 時不載 Banner／Rewarded；廣告請求帶 `npa=1`（非個人化）。`MaxAdContentRating = G`；不取 IDFA、不彈 ATT、不標 child-directed（不進 Kids 類別）；敏感類別全封鎖（Standard 11 類＋Gambling & Betting）。Banner 只在測驗中＋結果頁（picker 不載），Rewarded 新型解鎖、同型免費、連續失敗 2 次 grace unlock。AdMob 後台 Privacy & messaging：European regulations（EEA+UK+Switzerland、Do not consent 全國開啟、Close Off）與 US state regulations（All current and future supported US States）均綁 `fastmbti` 並已發布。Debug／Release 以 `#if DEBUG` 自動分流測試／正式 ID；Debug 真機以 IDFV 自動註冊 UMP 測試裝置（環境變數 `UMP_REGION`／`UMP_TEST_ID` 僅 Debug）。 |
-| 資料儲存（2026-12-28 定版） | 本機 UserDefaults：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`；`ads_removed` 只當 cache，IAP 真相是 StoreKit `currentEntitlements`。`quiz_progress` 只存 `{context, currentID}`，重新開始／進結果頁清除，買 IAP 不清。不存答題過程、不上傳答案內容；App Group 型別按脈絡存，v1 widget 只讀 present。無帳號：重開有記錄、刪 App 消失（配方不保存、刪 App 需重測，購買頁明示）。IAP Restore 沙盒實測（2026-12-19）：購買→刪 App→重裝啟動自動同步權益，不需手動點 Restore（按鈕保留）。圖只寫 `tmp/`。 |
+| 資料儲存（2026-12-29 更新） | 本機 UserDefaults：`contextResults`（脈絡→型別＋時間）、`unlockedTypes`、`walletAddedTypes`、`quizVersion`；`ads_removed` 只當 cache，IAP 真相是 StoreKit `currentEntitlements`。`quiz_progress` 暫存 `{context, currentID, path}`，`path` 為已走過的節點 ID，可推知選擇；重新開始／完成該次測驗清除，買 IAP 不清。不上傳路徑或答案；App Group 型別按脈絡存，v1 widget 只讀 present。無帳號：重開有記錄、刪 App 消失（配方不保存、刪 App 需重測，購買頁明示）。IAP Restore 沙盒實測（2026-12-19）：購買→刪 App→重裝啟動自動同步權益，不需手動點 Restore（按鈕保留）。圖只寫 `tmp/`。 |
+| 測驗導航 | 回首頁保留進度；上一題跳過單選項過場並移除後續路徑。已答題數只計多選項節點，與視角進度分列。舊進度只回推唯一可確定的歷史；合流點 `cry` 可續測，隱藏未知題數並停用上一題。 |
+| 第一輪版面驗收（2026-12-29） | iPhone SE 3 模擬器（iOS 26.2、AccessibilityXL）：英文報告 `Past / Now / Others` 同行且無重疊。測驗長題按可用寬度調整字級；使用 50 pt 測試 Banner，`en`、`zh-Hant` 各 20 個節點、37 個選項均可捲至廣告上方並通過 `isHittable`。正式廣告填充與全畫面 B6 另驗。 |
 | ASC 定案（2026-12-23 已存） | 分類 Primary `Lifestyle`／Secondary `Entertainment`；分級 `13+`（問卷計算 9+，Override 至 13+）；首發不開中國區。值與網址見 `docs/plan/ids.md` §7。商店截圖規格：真機畫面 6.9"（1320×2868）＋6.5"（1242×2688），各 4–6 張、`en`／`zh-Hant` 各一組，不做 6.7"；App Preview v1 不做（2026-12-19 定；若要做需 15–30 秒 app 實錄）。 |
 
 ## 2 文案紅線（違反任一項就不上架）

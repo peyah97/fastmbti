@@ -28,7 +28,7 @@ struct PurchaseView: View {
                             .multilineTextAlignment(.center)
                         Text(ContextCopy.string("ui.pro.subtitle"))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(PaperTheme.muted)
                             .multilineTextAlignment(.center)
                     }
 
@@ -44,14 +44,16 @@ struct PurchaseView: View {
                     VStack(spacing: 10) {
                         if store.isPro {
                             Label(ContextCopy.string("ui.pro.purchased"), systemImage: "checkmark.seal.fill")
-                                .foregroundStyle(.green)
+                                .foregroundStyle(PaperTheme.accent)
                                 .accessibilityIdentifier("pro.purchased")
                         } else {
                             Button {
+                                restoreMessage = nil
                                 Task { await store.purchase() }
                             } label: {
                                 Text(ContextCopy.string("ui.pro.buy"))
                                     .frame(maxWidth: .infinity)
+                                    .foregroundStyle(PaperTheme.onAccent)
                             }
                             .buttonStyle(.borderedProminent)
                             .disabled(store.product == nil || store.status == .loading)
@@ -59,11 +61,14 @@ struct PurchaseView: View {
                         }
 
                         Button(ContextCopy.string("ui.pro.restore")) {
+                            restoreMessage = nil
                             Task {
                                 await store.restore()
-                                restoreMessage = ContextCopy.string(
-                                    store.isPro ? "ui.pro.restored" : "ui.pro.restore_empty"
-                                )
+                                switch store.status {
+                                case .purchased: restoreMessage = ContextCopy.string("ui.pro.restored")
+                                case .idle: restoreMessage = ContextCopy.string("ui.pro.restore_empty")
+                                default: break
+                                }
                             }
                         }
                         .buttonStyle(.bordered)
@@ -73,20 +78,25 @@ struct PurchaseView: View {
                         if let restoreMessage {
                             Text(restoreMessage)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(PaperTheme.muted)
                                 .accessibilityIdentifier("pro.restoreMessage")
                         }
-                        if case .failed = store.status {
+                        if case .restoreFailed = store.status {
+                            Text(ContextCopy.string("ui.pro.restore_failed"))
+                                .font(.footnote)
+                                .foregroundStyle(PaperTheme.accent)
+                                .accessibilityIdentifier("pro.restoreError")
+                        } else if case .failed = store.status {
                             Text(ContextCopy.string("ui.pro.failed"))
                                 .font(.footnote)
-                                .foregroundStyle(.red)
+                                .foregroundStyle(PaperTheme.accent)
                                 .accessibilityIdentifier("pro.error")
                         }
                     }
 
                     Text(ContextCopy.string("ui.pro.note"))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(PaperTheme.muted)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -94,6 +104,7 @@ struct PurchaseView: View {
                 .frame(maxWidth: 480)
                 .frame(maxWidth: .infinity)
             }
+            .paperScreen()
             .navigationTitle(ContextCopy.string("ui.pro.short"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -111,7 +122,7 @@ struct PurchaseView: View {
             .accessibilityIdentifier("pro.price")
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
-            .background(.quaternary, in: .rect(cornerRadius: 12))
+            .background(PaperTheme.ink.opacity(0.07), in: .rect(cornerRadius: 12))
     }
 }
 

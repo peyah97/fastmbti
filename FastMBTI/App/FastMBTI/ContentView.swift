@@ -38,6 +38,7 @@ final class AppModel {
     var loadError: String?
     var screen: Screen = .picker
     var results = ContextResults()
+    var unlockedReports: Set<String> = []
     var active: ActiveQuiz?
     var resultSnapshot: ResultSnapshot?
     var pendingStart: Context?
@@ -52,8 +53,7 @@ final class AppModel {
         didSet {
             AppLanguageStore.set(appLanguage)
             ContextCopy.locale = appLanguage.locale
-            WidgetCenter.shared.reloadTimelines(ofKind: Context.present.widgetKind)
-            QuoteCycle.recordTimelineSubmission(defaults: QuoteCycle.sharedDefaults())
+            WidgetTimelineRefresh.reload(for: .present)
         }
     }
 
@@ -73,6 +73,11 @@ final class AppModel {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-uiTestResetLocalData") {
             store.resetAll()
+            if let language = UserDefaults.standard.stringArray(forKey: "AppleLanguages")?.first,
+               let selected = AppLanguage(rawValue: language) {
+                AppLanguageStore.set(selected)
+                appLanguage = selected
+            }
             hasPlayedIntro = false
         }
         if ProcessInfo.processInfo.arguments.contains("-uiTestUnlockAllReports") {
@@ -91,12 +96,15 @@ final class AppModel {
 
         ContextCopy.locale = appLanguage.locale
         results = store.loadContextResults()
+        if let present = results[.present],
+           QuoteCycle.restorePresentIfNeeded(present, defaults: QuoteCycle.sharedDefaults()) {
+            WidgetTimelineRefresh.reload(for: .present)
+        }
+        unlockedReports = store.loadUnlockedReports()
 
         if let progress = store.loadQuizProgress(),
            let tree,
-           !tree.isResult(progress.currentID),
-           tree.node(id: progress.currentID) != nil,
-           let engine = try? QuizEngine(tree: tree, startingAt: progress.currentID) {
+           let engine = try? QuizEngine(tree: tree, restoring: progress) {
             active = ActiveQuiz(context: progress.context, engine: engine)
             screen = .quiz
         } else {
@@ -193,8 +201,7 @@ final class AppModel {
             results.record(result.id, for: active.context)
             store.saveContextResults(results)
             QuoteCycle.record(typeID: result.id, context: active.context, defaults: QuoteCycle.sharedDefaults())
-            WidgetCenter.shared.reloadTimelines(ofKind: active.context.widgetKind)
-            QuoteCycle.recordTimelineSubmission(defaults: QuoteCycle.sharedDefaults())
+            WidgetTimelineRefresh.reload(for: active.context)
             store.clearQuizProgress()
             resultSnapshot = ResultSnapshot(
                 context: active.context,
@@ -204,12 +211,22 @@ final class AppModel {
             self.active = nil
             screen = .result
         } else {
-            store.saveQuizProgress(
-                QuizProgress(context: active.context, currentID: active.engine.currentID)
-            )
+            saveProgress(active)
         }
 
         return true
+    }
+
+    private func saveProgress(_ quiz: ActiveQuiz) {
+        store.saveQuizProgress(QuizProgress(context: quiz.context, currentID: quiz.engine.currentID,
+                                            path: quiz.engine.path))
+    }
+
+    func previousQuestion() {
+        guard var active, active.engine.canGoBack else { return }
+        active.engine.previousQuestion()
+        self.active = active
+        saveProgress(active)
     }
 
     func isUnlocked(_ typeID: String) -> Bool {
@@ -221,18 +238,16 @@ final class AppModel {
     }
 
     func isReportUnlocked(past: String, present: String) -> Bool {
-        let keys = store.loadUnlockedReports()
         #if DEBUG
         // "*" is a UI-test-only wildcard (see DEBUG launch args in init).
-        if keys.contains("*") { return true }
+        if unlockedReports.contains("*") { return true }
         #endif
-        return keys.contains(Self.reportUnlockKey(past: past, present: present))
+        return unlockedReports.contains(Self.reportUnlockKey(past: past, present: present))
     }
 
     func unlockReport(past: String, present: String) {
-        var keys = store.loadUnlockedReports()
-        keys.insert(Self.reportUnlockKey(past: past, present: present))
-        store.saveUnlockedReports(keys)
+        unlockedReports.insert(Self.reportUnlockKey(past: past, present: present))
+        store.saveUnlockedReports(unlockedReports)
     }
 
     /// One unlocked type covers every output path (save / Wallet).
@@ -303,7 +318,9 @@ struct ContentView: View {
     }
 
     @State private var presentedSheet: PresentedSheet?
-    @State private var reportUnlockTick = 0
+    @State private var isUnlockingReport = false
+    @State private var reportAdTimedOut = false
+    @State private var reportAdAlertMessage: String?
     @State private var pendingRetake: Context?
     @State private var showPhotoDeniedAlert = false
     @State private var showPhotoFailedAlert = false
@@ -340,7 +357,13 @@ struct ContentView: View {
             ZStack {
                 content
                     .safeAreaInset(edge: .bottom) {
-                        if showsBanner {
+                        if usesTestBanner {
+                            Text(verbatim: "Test banner")
+                                .frame(maxWidth: .infinity)
+                                .frame(height: AdMobConfig.bannerHeight)
+                                .background(.gray.opacity(0.2))
+                                .accessibilityIdentifier("test.banner")
+                        } else if showsBanner {
                             AdBannerView(adUnitID: AdMobConfig.bannerUnitID)
                                 .id(AdConsent.shared.revision)
                                 .frame(height: AdMobConfig.bannerHeight)
@@ -353,19 +376,19 @@ struct ContentView: View {
                     VStack(spacing: 20) {
                         ProgressView()
                             .controlSize(.large)
-                            .tint(.primary)
+                            .tint(PaperTheme.accent)
                             .accessibilityLabel(ContextCopy.string("ui.card.generating"))
                             .accessibilityIdentifier("card.spinner")
                         Text(ContextCopy.string("ui.card.generating"))
                             .font(.headline)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(PaperTheme.ink)
                             .accessibilityIdentifier("card.loading")
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+                    .background(PaperTheme.canvas.ignoresSafeArea())
                     .task(id: cardWaitID) {
                         guard let id = cardWaitID else { return }
-                        do { try await Task.sleep(for: .seconds(15)) } catch { return }
+                        do { try await Task.sleep(for: .seconds(45)) } catch { return }
                         guard cardWaitID == id else { return }
                         cardWaitTask?.cancel()
                         cardWaitTask = nil
@@ -426,11 +449,12 @@ struct ContentView: View {
                 )
             }
         }
+        .paperScreen()
         .task { await store.start() }
         .task(id: store.isPro) {
             if !store.isPro { await AdConsent.shared.updateOnce() }
         }
-        .sheet(item: $presentedSheet) { sheet in
+        .sheet(item: $presentedSheet, onDismiss: { cancelReportAdWait() }) { sheet in
             switch sheet {
             case .purchase:
                 PurchaseView(store: store) { presentedSheet = nil }
@@ -447,11 +471,16 @@ struct ContentView: View {
                     DeviceReportView(
                         report: report,
                         isUnlocked: store.isPro || model.isReportUnlocked(past: report.past, present: report.present),
+                        isUnlocking: isUnlockingReport,
                         store: store,
                         onUnlockAd: { unlockReportViaAd() },
                         onSavePhoto: { saveReportPhoto() },
-                        onClose: { presentedSheet = nil },
+                        onClose: {
+                            cancelReportAdWait()
+                            presentedSheet = nil
+                        },
                         onStartOthers: {
+                            cancelReportAdWait()
                             presentedSheet = nil
                             _ = model.start(.social)
                         }
@@ -462,7 +491,11 @@ struct ContentView: View {
                         denied: sheetPhotoDeniedAlertBinding,
                         failed: sheetPhotoFailedAlertBinding
                     )
-                    .id(reportUnlockTick)
+                    .reportUnlockAlerts(
+                        timedOut: $reportAdTimedOut,
+                        failure: $reportAdAlertMessage,
+                        onRetry: { unlockReportViaAd() }
+                    )
             case .widgetGuide:
                 WidgetGuideView { presentedSheet = nil }
             }
@@ -556,6 +589,15 @@ struct ContentView: View {
         }
     }
 
+    private var usesTestBanner: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-uiTestBannerLayout") &&
+            (model.screen == .quiz || model.screen == .result)
+        #else
+        false
+        #endif
+    }
+
     /// Banner only on quiz/result, never on the picker (welcome) screen.
     private var showsBanner: Bool {
         !store.isPro && AdConsent.shared.canRequestAds &&
@@ -581,7 +623,7 @@ struct ContentView: View {
                     .font(.headline)
                 Text(loadError)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(PaperTheme.muted)
                     .multilineTextAlignment(.center)
             }
             .padding()
@@ -622,9 +664,8 @@ struct ContentView: View {
                         engine: active.engine,
                         context: active.context,
                         step: model.step(for: active.context),
-                        back: {
-                            model.backToPicker()
-                        },
+                        home: model.backToPicker,
+                        previous: model.previousQuestion,
                         answer: { index in
                             handleAnswer(index)
                         }
@@ -657,7 +698,8 @@ struct ContentView: View {
                         generateCard: {
                             generateCard()
                         },
-                        isUnlocked: model.isUnlocked(snapshot.result.id)
+                        isUnlocked: model.isUnlocked(snapshot.result.id),
+                        onBack: { model.backToPicker() }
                     )
                     .task { startArtworkPrefetch() }
                 }
@@ -701,11 +743,12 @@ struct ContentView: View {
         let task = Task<Result<UIImage, ArtworkLoadError>, Never> {
             #if DEBUG
             // Isolate the timeout/retry test from the live artwork service.
-            if ProcessInfo.processInfo.arguments.contains("-uiTestSlowFirstCard"),
+            if (ProcessInfo.processInfo.arguments.contains("-uiTestSlowFirstCard") ||
+                ProcessInfo.processInfo.arguments.contains("-uiTestAdTimeout")),
                let fixture = UIImage(systemName: "photo") {
                 if simulateSlowCard {
                     simulateSlowCard = false
-                    do { try await Task.sleep(for: .seconds(30)) }
+                    do { try await Task.sleep(for: .seconds(60)) }
                     catch { return .failure(.networkUnavailable) }
                 }
                 return .success(fixture)
@@ -730,39 +773,47 @@ struct ContentView: View {
         isLoadingCard = true
         let prefetchTask = artworkTask()
         let typeID = snapshot.result.id
+        let title = ContextCopy.string(snapshot.result.titleKey)
         let showCard = {
-            presentCard(combo: combo, prefetched: prefetchTask)
+            presentCard(combo: combo, prefetched: prefetchTask, typeID: typeID, title: title)
         }
         if store.isPro || model.isUnlocked(typeID) {
             showCard()
             return
         }
-        cardWaitID = UUID()
-        cardWaitTask = Task { @MainActor in
-            guard await rewardService.loadAdIfNeeded(), !Task.isCancelled else { return }
-            // Do not time out while the player is watching the ad.
-            cardWaitID = nil
-            cardWaitTask = nil
-            let unlock = {
+        rewardService.request { outcome in
+            switch outcome {
+            case .rewarded, .graceUnlock:
                 model.unlock(typeID)
                 showCard()
+            case .timedOut:
+                isLoadingCard = false
+                cardTimedOut = true
+            case .unavailable:
+                isLoadingCard = false
+                cardErrorMessage = ContextCopy.string("ui.ad.unavailable")
+            case .cancelled:
+                isLoadingCard = false
             }
-            rewardService.showAd(
-                onReward: unlock,
-                onFailure: unlock,
-                onCancel: { isLoadingCard = false }
-            )
         }
     }
 
     private func presentCard(
         combo: String,
-        prefetched: Task<Result<UIImage, ArtworkLoadError>, Never>
+        prefetched: Task<Result<UIImage, ArtworkLoadError>, Never>,
+        typeID: String,
+        title: String
     ) {
         cardWaitID = UUID()
         cardWaitTask = Task { @MainActor in
             // Start after ad dismissal so time behind the ad never counts.
-            let revealTime = ContinuousClock.now.advanced(by: .milliseconds(1200))
+            #if DEBUG
+            let revealDelay = ProcessInfo.processInfo.arguments.contains("-uiTestSlowCardReveal")
+                ? 4000 : 1200
+            #else
+            let revealDelay = 1200
+            #endif
+            let revealTime = ContinuousClock.now.advanced(by: .milliseconds(revealDelay))
             var result = await prefetched.value
             guard !Task.isCancelled else { return }
             // Stage-3 (triple) combo artwork is not uploaded yet (B7 staged
@@ -778,8 +829,13 @@ struct ContentView: View {
             cardWaitTask = nil
             switch result {
             case .success(let image):
+                let cardImage = CardRenderer.renderGeneratedCard(
+                    artwork: image,
+                    typeID: typeID,
+                    title: title
+                )
                 try? await Task.sleep(until: revealTime, clock: .continuous)
-                presentedSheet = .card(image)
+                presentedSheet = .card(cardImage)
             case .failure(let error):
                 isLoadingCard = false
                 artworkPrefetchTask = nil
@@ -816,6 +872,7 @@ struct ContentView: View {
 
     private func openDeviceReport() {
         guard model.isReportEnabled, let report = currentReport() else { return }
+        cancelReportAdWait()
         model.hasViewedReport = true
         // Yield one runloop turn so the sheet presentation is not coalesced
         // with the result-screen dot animation transaction (which dropped
@@ -828,24 +885,30 @@ struct ContentView: View {
 
     private func unlockReportViaAd() {
         guard case .report(let report) = presentedSheet else { return }
-        if store.isPro {
-            reportUnlockTick += 1
-            return
+        guard store.isPro == false, !isUnlockingReport else { return }
+
+        isUnlockingReport = true
+        reportAdAlertMessage = nil
+        rewardService.request { outcome in
+            isUnlockingReport = false
+            switch outcome {
+            case .rewarded, .graceUnlock:
+                model.unlockReport(past: report.past, present: report.present)
+            case .timedOut:
+                reportAdTimedOut = true
+            case .cancelled:
+                reportAdAlertMessage = ContextCopy.string("ui.ad.no_reward")
+            case .unavailable:
+                reportAdAlertMessage = ContextCopy.string("ui.ad.unavailable")
+            }
         }
-        Task { @MainActor in
-            guard await rewardService.loadAdIfNeeded() else { return }
-            rewardService.showAd(
-                onReward: {
-                    model.unlockReport(past: report.past, present: report.present)
-                    reportUnlockTick += 1
-                },
-                onFailure: {
-                    // Grace unlock after two consecutive ad failures.
-                    model.unlockReport(past: report.past, present: report.present)
-                    reportUnlockTick += 1
-                }
-            )
-        }
+    }
+
+    private func cancelReportAdWait() {
+        if isUnlockingReport { rewardService.cancelLoad() }
+        isUnlockingReport = false
+        reportAdTimedOut = false
+        reportAdAlertMessage = nil
     }
 
     /// Silent save (no CardView interstitial): success or permission denial
@@ -999,9 +1062,9 @@ struct ContentView: View {
     private func lightDot(in size: CGSize) -> some View {
         if let point = dotPoint(in: size) {
             Circle()
-                .fill(Color.yellow)
+                .fill(PaperTheme.accent)
                 .frame(width: 10, height: 10)
-                .shadow(color: Color.yellow.opacity(0.65), radius: 9)
+                .shadow(color: PaperTheme.accent.opacity(0.4), radius: 9)
                 .scaleEffect(dotPulse ? 1.35 : 1)
                 .position(point)
                 .allowsHitTesting(false)
@@ -1056,6 +1119,42 @@ private extension View {
                 Button(ContextCopy.string("ui.close"), role: .cancel) {}
             } message: {
                 Text(ContextCopy.string("ui.report.photoFailed"))
+            }
+    }
+
+    /// Report-sheet alerts for rewarded-ad loading: 15s timeout and per-failure
+    /// retry prompt (grace unlock still fires on the second consecutive miss).
+    func reportUnlockAlerts(
+        timedOut: Binding<Bool>,
+        failure: Binding<String?>,
+        onRetry: @escaping () -> Void
+    ) -> some View {
+        self
+            .alert(
+                Text(ContextCopy.string("ui.report.unlockTimeout")),
+                isPresented: timedOut
+            ) {
+                Button(ContextCopy.string("ui.retry")) { onRetry() }
+                    .accessibilityIdentifier("report.unlockRetry")
+                Button(ContextCopy.string("ui.cancel"), role: .cancel) {}
+            }
+            .alert(
+                Text(ContextCopy.string("ui.ad.failedTitle")),
+                isPresented: Binding(
+                    get: { failure.wrappedValue != nil },
+                    set: { if !$0 { failure.wrappedValue = nil } }
+                )
+            ) {
+                Button(ContextCopy.string("ui.retry")) {
+                    failure.wrappedValue = nil
+                    onRetry()
+                }
+                .accessibilityIdentifier("report.adRetry")
+                Button(ContextCopy.string("ui.cancel"), role: .cancel) {
+                    failure.wrappedValue = nil
+                }
+            } message: {
+                Text(failure.wrappedValue ?? "")
             }
     }
 }
