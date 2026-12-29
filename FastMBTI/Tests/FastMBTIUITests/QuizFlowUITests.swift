@@ -21,6 +21,10 @@ final class UMPVerification: XCTestCase {
                 tap("context.adPrivacy")
                 tap("Do not consent")
             } else {
+                if !entry.waitForExistence(timeout: 6) {
+                    tap("Don't sell or share my data")
+                    tap("Save and close")
+                }
                 tap("context.adPrivacy")
                 tap("Don't sell or share my data")
                 tap("Save and close")
@@ -49,11 +53,21 @@ final class PublishedUMPTests: XCTestCase {
             app.launchEnvironment["UMP_REGION"] = region
             app.launch()
             if region == "EEA" {
+                // EEA first launch auto-presents the consent form; later
+                // launches expose the form through the home privacy button.
+                if !app.buttons["context.adPrivacy"].waitForExistence(timeout: 8) {
+                    tap("Consent")
+                }
                 tap("context.adPrivacy")
                 tap("Consent")
                 tap("context.adPrivacy")
                 tap("Do not consent")
             } else {
+                // US first launch auto-presents the US state regulations form.
+                if !app.buttons["context.adPrivacy"].waitForExistence(timeout: 8) {
+                    tap("Don't sell or share my data")
+                    tap("Save and close")
+                }
                 tap("context.adPrivacy")
                 tap("Don't sell or share my data")
                 tap("Save and close")
