@@ -69,3 +69,13 @@
 - 用語連動紅線：不寫 `MBTI results`（consent 用 `quiz results`／測驗結果）；免責只寫「玩梗用，非心理診斷」。
 - `analysis` 英譯：保留 zh 的比喻系統（script／story 等梗不換題），en 字元數約為 zh 的 3 倍為正常，以排版可讀為準。
 - 死字串：catalog key 若無 Swift 引用應刪除，不留孤兒字串（`ui.privacy.note` 前例）。
+
+## 3 Debug 真機驗證紀錄（2026-12-30）
+
+- 裝置：iPhone 15 Pro「Ahpey」（UDID `00008130-001818D92230001C`，iOS 27.2.1）。
+- StoreKit 設定：`FastMBTI.xcscheme`／`FastMBTIUITests.xcscheme` 的 `.storekit` 參照改為 `../../App/FastMBTI/FastMBTI.storekit`（相對於 `.xcodeproj/project.xcworkspace/`）；Xcode Issue 消失，本機 `.storekit` 在 Debug 生效。
+- 結果頁卡背固定 `Image("Logo")` 封面；角色圖只出現在解鎖／Pro 的卡片 sheet。實機確認卡背為 Logo、生成卡片有真實圖片。
+- 實機 Debug AdMob（測試 ID）：首頁無 Banner、結果頁有 Banner；完整看完 Rewarded 解鎖 ESTJ（`unlockedTypes` 寫入）。
+- 廣告逾時與 grace unlock：以 Debug launch arg `-uiTestAdTimeout` 重現卡片生成逾時 Alert「卡片生成逾時，要再試一次嗎？」，按「重試」第 2 次連續失敗觸發 grace unlock ENFP；測後已從 scheme 移除 arg。`prefs.plist` 最終 `unlockedTypes = ["ENFP","ESTJ"]`、`ads_removed = false`。
+- 自動測試：`xcodebuild build` 成功；卡片／逾時／結果頁 5 個＋付款頁／Restore／AI 購買提示 3 個 UI tests 共 8/8 通過；scheme 修正前完整 `FastMBTIUITests` 為 39 passed／1 skipped（缺 dev key）／0 failed。
+- 已知限制：Google 測試 Rewarded 廣告無 X／Skip 鈕，無法重現中途關閉；播放完整即自動關閉並發獎勵。Release／TestFlight 的正式 AdMob ID 與真實沙盒 StoreKit 購買／Restore 尚未實機驗。

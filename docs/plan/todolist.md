@@ -66,6 +66,9 @@
 - [ ] 舊機測試：iPhone SE 3、iPhone 12（發熱、記憶體）
 - [ ] 崩潰率、2 語切換、AdMob 填充、Restore、Reduce Motion 全測
 - [ ] 同型不二次廣告、新型才廣告、連續失敗 grace unlock
+- [ ] 重跑完整 `FastMBTIUITests`（scheme StoreKit 路徑修正前為 39 passed／1 skipped／0 failed，skip 為缺 dev key 的 `testAIGenerateSuccessWithForceProAndDevKey`）
+- [ ] 實機重驗 Rewarded 中途關閉不解鎖（`.cancelled` 路徑；Google 測試素材無 X／Skip，需正式可跳過素材）
+- [ ] Release／TestFlight 實機驗正式 AdMob ID 與真實沙盒 StoreKit 購買／Restore
 - [ ] 2/3 脈絡報告、3/3 升級、IAP 解鎖、報告存圖
 - [ ] widget「現在的你」：已測 present 型別、未測 fallback、重測更新
 - [ ] 送審前逐項核對 `launch.md` §3 的 B6、B8（B1–B5、B7、B9 已完成）
