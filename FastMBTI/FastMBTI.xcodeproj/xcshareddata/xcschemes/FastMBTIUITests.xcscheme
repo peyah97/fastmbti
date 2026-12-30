@@ -71,7 +71,7 @@
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
-         identifier = "../App/FastMBTI/FastMBTI.storekit">
+         identifier = "../../App/FastMBTI/FastMBTI.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction

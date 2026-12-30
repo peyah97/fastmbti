@@ -22,7 +22,6 @@ struct ResultView: View {
     @State private var backAngle: Double = 0
     @State private var frontAngle: Double = -90
     @State private var showsFront = false
-    @State private var previewImage: UIImage?
 
     private var flipDisabled: Bool {
         #if DEBUG
@@ -165,18 +164,10 @@ struct ResultView: View {
         ZStack {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .fill(PaperTheme.surface)
-            if let previewImage {
-                if isUnlocked || store.isPro {
-                    artworkImage(previewImage)
-                } else {
-                    lockedArtworkPreview(previewImage)
-                }
-            } else {
-                Image("Logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 210, height: 210)
-            }
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 210, height: 210)
         }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay {
@@ -188,49 +179,6 @@ struct ResultView: View {
         .padding(.bottom)
         .padding(.top, 24)
         .accessibilityHidden(true)
-        .task(id: result.id) {
-            await loadPreviewArtwork()
-        }
-    }
-
-    private func artworkImage(_ image: UIImage) -> some View {
-        GeometryReader { geometry in
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
-                .frame(width: geometry.size.width, height: geometry.size.height)
-                .clipped()
-        }
-    }
-
-    /// Locked cover shows only the upper part of the character, fading into
-    /// the paper; the full card stays behind the rewarded unlock.
-    private func lockedArtworkPreview(_ image: UIImage) -> some View {
-        artworkImage(image)
-            .mask {
-                LinearGradient(
-                    stops: [
-                        .init(color: .black, location: 0),
-                        .init(color: .black, location: 0.5),
-                        .init(color: .clear, location: 0.7)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            }
-            .overlay(alignment: .bottom) {
-                Image(systemName: "lock.fill")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(PaperTheme.muted)
-                    .padding(.bottom, 28)
-            }
-    }
-
-    private func loadPreviewArtwork() async {
-        guard previewImage == nil else { return }
-        guard case .success(let image) = await WalletService.artworkImage(combo: result.id) else { return }
-        guard !Task.isCancelled else { return }
-        previewImage = image
     }
 
     @ViewBuilder
